@@ -1,0 +1,110 @@
+"""Builds the hosted site (Netlify runs this on every push to main) into deploy/.
+
+    python3 build.py
+
+src/template.html is the page shell. Every file in css/ and js/ is joined into it, in the order listed below.
+The Gm logo is drawn from brand/gm-path.txt (the letters as outlines), so it never depends on the web font loading.
+"""
+import hashlib, json, pathlib, re, shutil, subprocess, sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+SITE = 'https://projectgamma.netlify.app'  # change to the custom domain once one is attached
+CSS = ['base.css', 'gamma.css']
+JS = ['data.js', 'core.js', 'pages.js', 'tabs.js', 'boot.js']
+
+# The logo gradient: neon yellow-green, to green, to teal (top left to bottom right)
+GRAD = [('0', '#d4ff3a'), ('.55', '#22c55e'), ('1', '#14b8a6')]
+
+
+def grad(gid):
+    stops = ''.join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in GRAD)
+    return f'<linearGradient id="{gid}" x1="0" y1="0" x2="1" y2="1">{stops}</linearGradient>'
+
+
+def logo_svg(path, size, gid, cls='logo', label='Project Gamma'):
+    """The ring and Gm, same geometry as the iR and uV logos (ring r=28, stroke 5, 64-unit box)."""
+    return (f'<svg class="{cls}" width="{size}" height="{size}" viewBox="0 0 64 64" role="img" aria-label="{label}" xmlns="http://www.w3.org/2000/svg">'
+            f'<defs>{grad(gid)}</defs><circle cx="32" cy="32" r="28" fill="none" stroke="url(#{gid})" stroke-width="5"/>'
+            f'<path d="{path}" fill="url(#{gid})"/></svg>')
+
+
+def tile_svg(path):
+    """App icon and favicon: the logo on a dark tile, a little bolder so it reads at 16 pixels."""
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">'
+            f'<defs>{grad("t")}<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c211e"/><stop offset="1" stop-color="#0b0d0c"/></linearGradient></defs>'
+            '<rect width="64" height="64" rx="14" fill="url(#bg)"/>'
+            '<g transform="translate(32 32) scale(.86) translate(-32 -32)">'
+            '<circle cx="32" cy="32" r="27.6" fill="none" stroke="url(#t)" stroke-width="6.2"/>'
+            f'<path d="{path}" fill="url(#t)" stroke="url(#t)" stroke-width=".5" stroke-linejoin="round"/></g></svg>')
+
+
+def og_svg(path):
+    """Link preview picture (1200 x 630): the logo glowing on a dark field."""
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">'
+            f'<defs>{grad("o")}<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#22c55e" stop-opacity=".28"/>'
+            '<stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient></defs>'
+            '<rect width="1200" height="630" fill="#0b0d0c"/><circle cx="600" cy="315" r="300" fill="url(#glow)"/>'
+            '<g transform="translate(600 315) scale(6.2) translate(-32 -32)">'
+            '<circle cx="32" cy="32" r="28" fill="none" stroke="url(#o)" stroke-width="5"/>'
+            f'<path d="{path}" fill="url(#o)"/></g></svg>')
+
+
+def main():
+    path = (HERE / 'brand' / 'gm-path.txt').read_text(encoding='utf-8').strip()
+    s = (HERE / 'src' / 'template.html').read_text(encoding='utf-8')
+    css = '\n'.join((HERE / 'css' / n).read_text(encoding='utf-8') for n in CSS)
+    js = f'const GM_PATH = {json.dumps(path)};\nconst GM_GRAD = {json.dumps(GRAD)};\n'
+    js += '\n'.join((HERE / 'js' / n).read_text(encoding='utf-8') for n in JS)
+    # Catch a broken script before it goes live
+    tmp = HERE / 'deploy' / '.check.js'
+    tmp.parent.mkdir(exist_ok=True)
+    tmp.write_text(js, encoding='utf-8')
+    try:
+        subprocess.run(['node', '--check', str(tmp)], check=True)
+    except FileNotFoundError:
+        print('build: node not found, skipped the script check')
+    finally:
+        tmp.unlink(missing_ok=True)
+    rep = {'{{CSS}}': css, '{{JS}}': js, '{{SITE}}': SITE,
+           '{{BGLOGO}}': logo_svg(path, 980, 'gmbg', 'bglogo', ''),
+           '{{LOGO36}}': logo_svg(path, 36, 'gms1'), '{{LOGO38}}': logo_svg(path, 38, 'gms2')}
+    for k, v in rep.items():
+        if k not in s:
+            sys.exit(f'build: {k} is missing from src/template.html')
+        s = s.replace(k, v)
+    out = HERE / 'deploy'
+    out.mkdir(exist_ok=True)
+    (out / 'index.html').write_text(s, encoding='utf-8')
+
+    # One inline script, allowed by its hash. The policy starts as Report-Only, as on the sister sites:
+    # once the browser console shows no Content-Security-Policy reports, rename the header to Content-Security-Policy.
+    scripts = re.findall(r'<script>(.*?)</script>', s, re.S)
+    hashes = ' '.join("'sha256-" + __import__('base64').b64encode(hashlib.sha256(x.encode()).digest()).decode() + "'" for x in scripts)
+    csp = (f"default-src 'self'; script-src 'self' {hashes}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+           "font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; manifest-src 'self'; "
+           "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'")
+    (out / '_headers').write_text('/*\n  X-Frame-Options: DENY\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n'
+                                  '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()\n'
+                                  '  Strict-Transport-Security: max-age=31536000; includeSubDomains\n'
+                                  '  Content-Security-Policy-Report-Only: ' + csp + '\n')
+    (out / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
+    (out / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE}/</loc></url></urlset>\n')
+    (out / 'favicon.svg').write_text(tile_svg(path), encoding='utf-8')
+    for n in ['og-image.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'favicon-32.png', 'favicon-64.png']:
+        if (HERE / 'brand' / n).exists():
+            shutil.copy(HERE / 'brand' / n, out / n)
+    (out / 'site.webmanifest').write_text(json.dumps({
+        'name': 'Project Gamma', 'short_name': 'Gamma', 'start_url': '/', 'display': 'standalone',
+        'background_color': '#0D0D0F', 'theme_color': '#0D0D0F',
+        'icons': [{'src': '/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
+                  {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]}, indent=2))
+    try:
+        sha = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True, cwd=HERE).stdout.strip()
+    except Exception:
+        sha = ''
+    (out / 'version.txt').write_text((sha or 'unknown') + '\n', encoding='utf-8')
+    print('built', out / 'index.html', len(s))
+
+
+if __name__ == '__main__':
+    main()
