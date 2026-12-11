@@ -33,7 +33,7 @@ def logo_path(font):
     return pen.getCommands()
 
 sys.path.insert(0, str(HERE))
-from build import logo_svg, tile_svg, og_svg  # same drawings the site uses
+from build import logo_svg, tile_svg, round_svg, og_svg  # same drawings the site uses
 
 if __name__ == '__main__':
     if len(sys.argv) > 1:
@@ -42,8 +42,10 @@ if __name__ == '__main__':
     path = (BRAND / 'logo-path.txt').read_text(encoding='utf-8').strip()
     def png(svg, w, h, name):
         cairosvg.svg2png(bytestring=svg.encode(), output_width=w, output_height=h, write_to=str(BRAND / name))
-    for n, name in [(32, 'favicon-32.png'), (64, 'favicon-64.png'), (180, 'apple-touch-icon.png'), (192, 'icon-192.png'), (512, 'icon-512.png')]:
-        png(tile_svg(path), n, n, name)
+    for n, name in [(32, 'favicon-32.png'), (64, 'favicon-64.png')]:
+        png(round_svg(path), n, n, name)  # browser tab: round, like the sister sites
+    for n, name in [(180, 'apple-touch-icon.png'), (192, 'icon-192.png'), (512, 'icon-512.png')]:
+        png(tile_svg(path), n, n, name)  # home-screen icons stay square, as phones crop them
     png(og_svg(path), 1200, 630, 'og-image.png')
     png(logo_svg(path, 1024, 'gmx'), 1024, 1024, 'logo-1024.png')
     print('brand files written to', BRAND)

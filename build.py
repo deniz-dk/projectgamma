@@ -29,13 +29,22 @@ def logo_svg(path, size, gid, cls='logo', label='Project Gamma'):
 
 
 def tile_svg(path):
-    """App icon and favicon: the logo on a dark tile, a little bolder so it reads at 16 pixels."""
+    """Home-screen icon: the logo on a square dark tile, like the iR and uV app icons (phones round the corners themselves)."""
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">'
             f'<defs>{grad("t")}<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c211e"/><stop offset="1" stop-color="#0b0d0c"/></linearGradient></defs>'
-            '<rect width="64" height="64" rx="14" fill="url(#bg)"/>'
+            '<rect width="64" height="64" fill="url(#bg)"/>'
             '<g transform="translate(32 32) scale(.86) translate(-32 -32)">'
             '<circle cx="32" cy="32" r="27.6" fill="none" stroke="url(#t)" stroke-width="6.2"/>'
             f'<path d="{path}" fill="url(#t)" stroke="url(#t)" stroke-width=".5" stroke-linejoin="round"/></g></svg>')
+
+
+def round_svg(path):
+    """Browser-tab favicon: a round badge like the iR and uV favicons. Thick ring out to the edge, dark inside, clear corners."""
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">'
+            f'<defs>{grad("r")}</defs>'
+            '<circle cx="32" cy="32" r="30" fill="#0b0d0c"/>'
+            '<circle cx="32" cy="32" r="28.6" fill="none" stroke="url(#r)" stroke-width="6.4"/>'
+            f'<path d="{path}" fill="url(#r)" stroke="url(#r)" stroke-width=".6" stroke-linejoin="round"/></svg>')
 
 
 def og_svg(path):
@@ -103,7 +112,7 @@ def main():
                                   '  Content-Security-Policy-Report-Only: ' + csp + '\n')
     (out / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     (out / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE}/</loc></url></urlset>\n')
-    (out / 'favicon.svg').write_text(tile_svg(path), encoding='utf-8')
+    (out / 'favicon.svg').write_text(round_svg(path), encoding='utf-8')
     for n in ['og-image.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'favicon-32.png', 'favicon-64.png']:
         if (HERE / 'brand' / n).exists():
             shutil.copy(HERE / 'brand' / n, out / n)
