@@ -17,10 +17,9 @@
   --w1: var(--wa); --w1-bg: var(--wa-bg); --w2: var(--wb); --w2-bg: var(--wb-bg); --w3: var(--wc); --w3-bg: var(--wc-bg); --w4: var(--wd); --w4-bg: var(--wd-bg);
   --w9: var(--wa); --w9-bg: var(--wa-bg); --w10: var(--wb); --w10-bg: var(--wb-bg); --w11: var(--wc); --w11-bg: var(--wc-bg); --w12: var(--wd); --w12-bg: var(--wd-bg);
   --w13: var(--wa); --w13-bg: var(--wa-bg); --w14: var(--wb); --w14-bg: var(--wb-bg); --w15: var(--wc); --w15-bg: var(--wc-bg);
-  --vio: var(--wb); --vio-bg: var(--wb-bg);           /* the accent: links, current items */
   --saf: light-dark(#4d7c0f, #c6f36b); --saf-bg: light-dark(#eef8d6, #263010); /* must-know */
   --iod: light-dark(#a66a00, #ffc44f); --iod-bg: light-dark(#fff3d3, #332a0e);
-  --sky: light-dark(#0369a1, #6cc7f5); --sky-bg: light-dark(#e5f4fc, #11283a);
+  --sky: light-dark(#0f766e, #2dd4bf); --sky-bg: light-dark(#e0f5f1, #10282a); /* Gamma teal, the far end of its gradient */
   --mint: light-dark(#0f766e, #5eead4); --mint-bg: light-dark(#e0f5f1, #112c28);
   --rose: light-dark(#be185d, #f78fbd); --rose-bg: light-dark(#fce8f1, #381a29);
   --hl: light-dark(#e6fb8a, #3d4d10);                   /* the highlighter on key facts */
@@ -33,11 +32,8 @@
   font: 16.5px/1.6 var(--sans);
   color: var(--ink);
 }
-.med[data-wk] { --vio: var(--wb); --vio-bg: var(--wb-bg); }
-.med[data-wi="1"] { --vio: var(--wa); --vio-bg: var(--wa-bg); }
-.med[data-wi="2"] { --vio: var(--wb); --vio-bg: var(--wb-bg); }
-.med[data-wi="3"] { --vio: var(--wc); --vio-bg: var(--wc-bg); }
-.med[data-wi="4"] { --vio: var(--wd); --vio-bg: var(--wd-bg); }
+/* one accent everywhere, Gamma's own green (no colour per week) */
+.med, .med[data-wk], .med[data-wi] { --vio: var(--scrub); --vio-bg: var(--scrub-soft); }
 .med, .med *{box-sizing:border-box;min-width:0}
 .med h1,.med h2,.med h3,.med h4,.med .tt{font-family:var(--sans);letter-spacing:-.01em;line-height:1.12;text-wrap:balance;margin:0}
 .med a{color:var(--vio)}

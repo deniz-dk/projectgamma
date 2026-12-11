@@ -387,7 +387,7 @@ window.addEventListener("scroll", markStuck, { passive: true });
 window.addEventListener("resize", setNavH);
 
 /* ---------- touch screens have no hover: a tap raises a button or card, the next tap lowers it ---------- */
-const RAISABLE = ".btn, .gc, .tbbrand, .unitcard, .pcard, .subjtile, .mcourse, .chc";
+const RAISABLE = ".btn, .gc, .tbbrand, .unitcard, .pcard, .subjtile, .mcourse, .chc, .chip, .lec, .wksheet, .wkjump a";
 document.addEventListener("click", (e) => {
   if (!matchMedia("(hover: none)").matches) return;
   const el = e.target.closest && e.target.closest(RAISABLE);
