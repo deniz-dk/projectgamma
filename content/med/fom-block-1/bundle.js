@@ -46,9 +46,9 @@ secs:[
 <table class="tbl"><tr><th>Type</th><th>What it means</th><th>Examples</th></tr>
 <tr><td><b>Undifferentiated</b></td><td>Symptom <span class="k">not specific to one body system</span></td><td>Fatigue, malaise, weight loss</td></tr>
 <tr><td><b>Single typical</b></td><td>Symptom <span class="k">specific to one body system</span></td><td>Abdominal pain, diarrhea, knee swelling, skin rash, red eye</td></tr>
-<tr><td><b>Multiple problems / multisystem</b></td><td>Several symptoms across body systems; one cause or several</td><td>Fever, cough, shortness of breath, fatigue</td></tr>
+<tr><td><b>Multiple problems / multisystem</b></td><td><span class="k">Several symptoms across body systems</span>; one cause or several</td><td>Fever, cough, shortness of breath, fatigue</td></tr>
 <tr><td><b>Life threatening</b></td><td>May cause death within hours–days</td><td>Sudden loss of consciousness, vomiting blood</td></tr>
-<tr><td><b>Preventive care / health promotion</b></td><td>No complaint: screening and advice</td><td>Pap test, fecal blood test, blood sugar, serum lipids, vaccine counselling</td></tr></table>
+<tr><td><b>Preventive care / health promotion</b></td><td>No complaint: <span class="k">screening and advice</span></td><td>Pap test, fecal blood test, blood sugar, serum lipids, vaccine counselling</td></tr></table>
 <p class="small">The slides list "life threatening" as one of the five types without a separate example slide; its examples come from the immediacy table.</p>
 `},
 {t:"What to know for every presentation", lo:[3], y:"M", h:`
@@ -247,7 +247,7 @@ secs:[
 `},
 {t:"ADLs and IADLs", lo:[3], y:"H", h:`
 <p class="why">Function is how illness shows up in a person's life, and ADL loss decides whether someone can safely go home.</p>
-<div class="cmp"><div><h5>Basic ADLs</h5><p>Fundamental skills to <b>care for oneself</b>.</p><ul><li>Ambulating</li><li>Feeding</li><li>Dressing</li><li>Personal hygiene (bathing)</li><li>Continence</li><li>Toileting</li></ul></div><div><h5>Instrumental ADLs</h5><p>More complex activities that are <b>instrumental to living independently in the community</b>.</p><ul><li>Transportation</li><li>Managing finances</li><li>Shopping and meal preparation</li><li>House cleaning and home maintenance</li><li>Managing communication</li><li>Managing medications</li></ul></div></div>
+<div class="cmp"><div><h5>Basic ADLs</h5><p>Fundamental skills to <span class="k">care for oneself</span>.</p><ul><li>Ambulating</li><li>Feeding</li><li>Dressing</li><li>Personal hygiene (bathing)</li><li>Continence</li><li>Toileting</li></ul></div><div><h5>Instrumental ADLs</h5><p>More complex activities that are <span class="k">instrumental to living independently in the community</span>.</p><ul><li>Transportation</li><li>Managing finances</li><li>Shopping and meal preparation</li><li>House cleaning and home maintenance</li><li>Managing communication</li><li>Managing medications</li></ul></div></div>
 <p class="mn"><b>DEATH</b> for basic ADLs: Dressing, Eating, Ambulating, Toileting, Hygiene (plus continence). <b>SHAFT</b> for IADLs: Shopping, Housekeeping, Accounting (finances), Food preparation, Transportation (plus communication and medications).</p>
 <p><b>Clinical significance:</b> being unable to do ADLs leads to unsafe conditions and poor quality of life. Assessing them is routine and tells you whether a patient needs rehabilitation, help at home, or a skilled nursing or long-term care facility.</p>
 <div class="case">"All of the following are ADLs except: feeding, transportation, bathing, dressing." Answer: <span class="k">transportation</span> (an IADL).</div>
@@ -316,12 +316,12 @@ secs:[
 <p class="why">Explains why Canadian medicine is mostly chronic disease, and why the global burden looks so different.</p>
 <p><b>Epidemiological transition</b> (Omran, 1971): <span class="k">a characteristic shift in a population's disease pattern as countries develop economically: acute infectious diseases fall, chronic degenerative diseases rise, and deaths shift from younger to older ages</span>.</p>
 <table class="tbl"><tr><th>Stage</th><th>What happens</th><th>Life expectancy</th><th>CVD deaths</th><th>Examples today</th></tr>
-<tr><td>1. Pestilence and famine</td><td>Malnutrition and infection predominate</td><td>35</td><td>5–10%</td><td>Sub-Saharan Africa</td></tr>
-<tr><td>2. Receding pandemics</td><td>Better nutrition and public health cut infection; people live long enough for chronic disease</td><td>50</td><td>15–35%</td><td>South Asia, parts of Latin America</td></tr>
-<tr><td>3. Degenerative and man-made diseases</td><td>More tobacco, alcohol, fat and calories; chronic disease deaths overtake infection</td><td>60</td><td>&gt;50%</td><td>Europe, central Asia, Middle East, urban India</td></tr>
-<tr><td>4. Delayed degenerative diseases</td><td>CVD and cancer lead; prevention delays onset and treatment prolongs survival, so age-adjusted rates fall; more Alzheimer's</td><td>&gt;70</td><td>&lt;50%</td><td>High-income countries</td></tr></table>
+<tr><td>1. <span class="k">Pestilence and famine</span></td><td>Malnutrition and infection predominate</td><td>35</td><td>5–10%</td><td>Sub-Saharan Africa</td></tr>
+<tr><td>2. <span class="k">Receding pandemics</span></td><td>Better nutrition and public health cut infection; people live long enough for chronic disease</td><td>50</td><td>15–35%</td><td>South Asia, parts of Latin America</td></tr>
+<tr><td>3. <span class="k">Degenerative and man-made diseases</span></td><td>More tobacco, alcohol, fat and calories; chronic disease deaths overtake infection</td><td>60</td><td>&gt;50%</td><td>Europe, central Asia, Middle East, urban India</td></tr>
+<tr><td>4. <span class="k">Delayed degenerative diseases</span></td><td>CVD and cancer lead; prevention delays onset and treatment prolongs survival, so age-adjusted rates fall; more Alzheimer's</td><td>&gt;70</td><td>&lt;50%</td><td>High-income countries</td></tr></table>
 <p>Omran's propositions: mortality drives population change; the biggest changes are in <b>children, youth and young women</b>; the transition travels with a <b>demographic and socioeconomic transition</b>; three models: <b>classical (western), accelerated (Japan), contemporary (low- and middle-income countries)</b>. Within CVD, hypertensive disease peaks first and atherosclerotic disease later, as smoking, fat and salt intake rise with urbanization and affluence.</p>
-<div class="cmp"><div><h5>Canada 1921–25: top causes of death</h5><ol><li>Cardiovascular-renal disease</li><li>Influenza, bronchitis, pneumonia</li><li>Diseases of early infancy</li><li>Tuberculosis</li><li>Cancer</li></ol></div><div><h5>Canada 2012</h5><ol><li><span class="k">Cancer (30%)</span></li><li>Heart disease (20%)</li><li>Cerebrovascular disease (5%)</li><li>Accidents (5%)</li><li>Chronic lower respiratory disease (5%)</li></ol><p class="small">Then diabetes, Alzheimer's, influenza/pneumonia, suicide, renal disease.</p></div></div>
+<div class="cmp"><div><h5>Canada 1921–25: top causes of death</h5><ol><li>Cardiovascular-renal disease</li><li>Influenza, bronchitis, pneumonia</li><li>Diseases of early infancy</li><li>Tuberculosis</li><li>Cancer</li></ol></div><div><h5>Canada 2012</h5><ol><li>Cancer (30%)</li><li>Heart disease (20%)</li><li>Cerebrovascular disease (5%)</li><li>Accidents (5%)</li><li>Chronic lower respiratory disease (5%)</li></ol><p class="small">Then diabetes, Alzheimer's, influenza/pneumonia, suicide, renal disease.</p></div></div>
 `},
 {t:"Levels of prevention", lo:[2], y:"H", h:`
 <p class="why">Classifying an intervention by level is a classic exam question; the trick is where the patient is on the disease timeline.</p>
@@ -343,7 +343,7 @@ secs:[
 <tr><td>Disadvantages</td><td>Medicalises prevention; screening costs; palliative and temporary, not radical; weak prediction for individuals; little effect on incidence; behaviourally inappropriate</td><td><span class="k">Small benefit to each individual (prevention paradox)</span>; poor motivation of subject and physician; benefit-to-risk can be worrisome (e.g. immunization)</td></tr></table>
 <div class="box"><b>Prevention paradox</b>: "A preventive measure that brings large benefits to the community offers little to each participating individual." Many must change, only a few benefit, you can't predict who, yet the community gains a lot.</div>
 <table class="tbl"><tr><th>Population-wide drop in systolic BP</th><th>Stroke mortality</th><th>CHD mortality</th><th>Total mortality</th></tr>
-<tr><td>2 mmHg</td><td>−6%</td><td>−4%</td><td>−3%</td></tr><tr><td>3 mmHg</td><td>−8%</td><td>−5%</td><td>−4%</td></tr><tr><td>5 mmHg</td><td><span class="k">−14%</span></td><td>−9%</td><td>−7%</td></tr></table>
+<tr><td>2 mmHg</td><td>−6%</td><td>−4%</td><td>−3%</td></tr><tr><td>3 mmHg</td><td>−8%</td><td>−5%</td><td>−4%</td></tr><tr><td>5 mmHg</td><td>−14%</td><td>−9%</td><td>−7%</td></tr></table>
 <p>Rose: many diseases will need both approaches, but "the priority of concern should always be the discovery and control of the <b>causes of incidence</b>."</p>
 `},
 {t:"Chronic disease, risk factors and risk conditions", lo:[3], y:"H", h:`
@@ -354,7 +354,7 @@ secs:[
 <tr><td><b>Risk</b></td><td>Probability that an action or exposure leads to a negative health outcome</td><td></td></tr>
 <tr><td><b>Risk factor</b></td><td>Individual characteristic or behaviour that raises the likelihood of a bad outcome; genetic, social/economic/environmental, or lifestyle</td><td>Smoking</td></tr>
 <tr><td><b>Risk condition</b></td><td>A <span class="k">chronic condition</span> that adds to the risk of disease, disability or death</td><td>Obesity, pre-diabetes</td></tr>
-<tr><td><b>Multimorbidity</b></td><td>Two or more chronic conditions in one person, none necessarily central; holistic, patient-centred</td><td></td></tr>
+<tr><td><b>Multimorbidity</b></td><td><span class="k">Two or more chronic conditions</span> in one person, none necessarily central; holistic, patient-centred</td><td></td></tr>
 <tr><td><b>Comorbidity</b></td><td>An <span class="k">index disease</span> takes priority over the others; specialist, disease-centred</td><td></td></tr></table>
 <p>Chronic diseases <b>share risk factors and conditions</b>: non-modifiable, behavioural and cultural/environmental factors → intermediate conditions (<b>hypertension, high lipids, overweight/obesity, pre-diabetes</b>) → CVD, diabetes, arthritis, chronic respiratory disease, several cancers.</p>
 <p>Risk factors <b>cluster</b> (healthy people tend to be healthy across behaviours; disadvantage clusters with unhealthy lifestyles) and can be <b>synergistic</b> (calcium builds bone, exercise maintains it). You can't run randomized trials of risk factors (unethical), only prevention trials.</p>
@@ -403,7 +403,7 @@ secs:[
 rr:["Epidemiological transition (Omran 1971): infections fall, chronic disease rises, deaths shift to older ages as countries develop.","Four stages: pestilence/famine (LE 35) → receding pandemics (50) → degenerative/man-made (60, CVD >50%) → delayed degenerative (>70).","Prevention: primordial (prevent risk factors), primary (prevent onset), secondary (early diagnosis, prompt treatment), tertiary (reduce complications/disability).","Rose: high-risk strategy truncates the tail; population strategy shifts the whole curve.","Prevention paradox: large community benefit, little benefit to each individual.","A 5 mmHg population drop in systolic BP: stroke deaths −14%, CHD −9%, total −7%.","Risk factor = behaviour/characteristic (smoking); risk condition = chronic condition (obesity, pre-diabetes); multimorbidity = 2+ chronic conditions, none central.","Smoking: leading preventable cause of premature death (37 000/yr). Diet: ~30% of cancers. Hypertension: >1 in 5, top reason for meds.","SDH = conditions where people are born, grow, work, live, age; 'your life' = 50% of what makes Canadians sick.","Indigenous determinants: distal = colonialism, racism/exclusion, self-determination. WHO SDH: improve living conditions, redistribute power/money/resources, measure and assess."],
 cards:[["Define the epidemiological transition.","A shift in a population's disease pattern as countries develop: acute infections fall, chronic degenerative diseases rise, and deaths shift to older ages (Omran 1971)."],["Four stages of the epidemiological transition?","Pestilence and famine; receding pandemics; degenerative and man-made diseases; delayed degenerative diseases."],["Life expectancy and CVD share at the 'degenerative and man-made' stage?","About 60 years; over 50% of deaths from CVD."],["Three models of transition?","Classical (western), accelerated (Japan), contemporary (low- and middle-income countries)."],["Leading cause of death in Canada in 2012?","Malignant neoplasms (cancer), 30%; heart disease second, 20%."],["Primordial prevention?","Preventing the development of risk factors."],["Primary prevention?","Managing risk factors to prevent the onset of disease."],["Secondary prevention?","Early diagnosis and prompt treatment of asymptomatic disease."],["Tertiary prevention?","Reducing complications and disability in symptomatic disease."],["Four goals of prevention and control?","Reduce incidence, delay onset, alleviate severity, improve health-related quality and length of life."],["Clinical vs population approach: what does each explain?","Clinical: causes of cases (why this patient). Population: causes of incidence (why this population)."],["What does the high-risk strategy do to the risk distribution?","Truncates it: treats the high-risk tail."],["What does the population strategy do to the risk distribution?","Shifts the whole distribution (lowers the mean)."],["Two advantages of the high-risk strategy?","Any two: fits the individual, motivates subject and physician, cost-effective, favourable benefit-to-risk, may reduce mortality."],["Main disadvantage of the population strategy?","Small benefit to each individual (the prevention paradox); poor motivation."],["State the prevention paradox.","A preventive measure that brings large benefits to the community offers little to each participating individual."],["Effect of a 5 mmHg population-wide fall in systolic BP?","Stroke mortality −14%, CHD −9%, total −7%."],["Three core features of chronic disease?","Prolonged course, doesn't resolve spontaneously, complete cure rarely achieved."],["Order of the chronic disease continuum?","Upstream social/economic determinants → behaviours → chronic conditions → chronic disease → disability and death."],["Risk factor vs risk condition?","Risk factor: characteristic or behaviour (smoking). Risk condition: a chronic condition adding risk (obesity, pre-diabetes)."],["Multimorbidity vs comorbidity?","Multimorbidity: 2+ chronic diseases, none central (holistic). Comorbidity: an index disease takes priority (disease-centred)."],["Four intermediate risk conditions shared by chronic diseases?","Hypertension, high blood lipids, overweight/obesity, pre-diabetes."],["Why can't we run RCTs on risk factors?","It would be unethical; prevention trials are used instead."],["Leading preventable cause of premature death in Canada?","Smoking (about 37 000 deaths a year)."],["Share of cancers attributed to diet?","About 30%."],["Physical inactivity is related to SES how?","Inversely: more inactivity at lower socioeconomic status."],["BMI cut-off for class 1 obesity? Childhood obesity?","30.0–34.9 kg/m²; ≥95th percentile for age and sex in children."],["Hypertension facts on the slides?","Affects >1 in 5; most common reason to see a doctor; number one reason for medication; 90% lifetime risk at 55–65."],["Define metabolic syndrome and its risk.","3+ of: overweight/obesity, high cholesterol, high glucose, high BP; raises MI/stroke risk 2–6 times."],["Top risk factor for DALYs in North America?","Tobacco (12%), then high BP (11%)."],["Define the social determinants of health.","The conditions in which people are born, grow, work, live and age, and the wider forces and systems shaping daily life."],["What share of what makes Canadians sick is 'your life' (social/economic)?","50% (health care 25%, biology 15%, environment 10%)."],["Distal Indigenous determinants of health?","Colonialism, racism and social exclusion, self-determination."],["WHO definition of health equity?","The absence of avoidable or remediable differences among groups of people defined socially, economically, demographically or geographically."],["WHO SDH Commission's three recommendations?","Improve daily living conditions; tackle inequitable distribution of power, money and resources; measure and understand the problem and assess action."]]}
 ,
-{id:"w1-culture", title:"Introduction to Cultural Competence and Refugee Health", who:"Dr. Bhooma Bhayana, Dr. Shiva Ahanchian & Dr. Allison Henderson", y:2, mins:10,
+{id:"w1-culture", title:"Introduction to Cultural Competence and Refugee Health", who:"Dr. Bhooma Bhayana, Dr. Shiva Ahanchian & Dr. Allison Henderson", y:3, mins:10,
 big:"Culture is mostly below the waterline, so good care needs competence (skills), safety (a spiritually, socially and physically safe space), humility (knowing you'll never master another culture) and attention to your own implicit bias; refugees add trauma, access barriers and specific health problems.",
 los:["Define culture, cultural competence, cultural safety and cultural humility","Examine and understand one's own implicit bias","Demonstrate understanding of the reasons for incorporating cultural competence in medical practice","Demonstrate understanding of these concepts in the context of equity and social determinants of health","Demonstrate understanding of the special needs of refugees and the factors that impact their health care"],
 secs:[
@@ -417,14 +417,14 @@ secs:[
 <p>The <b>cultural iceberg</b>: above the waterline are visible things (dress, art, holidays, language, food, laws, etiquette); below are the hidden ones that drive behaviour (<b>values, traditions, beliefs, ethics, customs, morals, meaning of life</b>).</p>
 <p>Cultural safety was first defined by <span class="k">Irihapeti Ramsden</span>, a Māori nurse in New Zealand, after poor Māori health outcomes and discontent with a health system; it is grounded in <b>self-determination and decolonization</b>. Cultural humility recognizes that your own perspective is not the only one, and not necessarily the "correct" one.</p>
 `},
-{t:"The cultural competency continuum", lo:[1,3], y:"M", h:`
+{t:"The cultural competency continuum", lo:[1,3], y:"H", h:`
 <p class="why">Places individuals and organizations on a scale; "treat everyone the same" is lower on it than most people expect.</p>
 <table class="tbl"><tr><th>Stage</th><th>Looks like</th></tr>
-<tr><td>1. Cultural destructiveness</td><td>Forced assimilation, subjugation, rights for dominant groups only</td></tr>
+<tr><td>1. Cultural destructiveness</td><td><span class="k">Forced assimilation</span>, subjugation, rights for dominant groups only</td></tr>
 <tr><td>2. Cultural incapacity</td><td>Racism, stereotypes, unfair hiring</td></tr>
 <tr><td>3. <b>Cultural blindness</b></td><td>Differences ignored, <span class="k">"treat everyone the same"</span>, only the dominant group's needs met</td></tr>
 <tr><td>4. Cultural pre-competence</td><td>Explores cultural issues, committed, assesses needs</td></tr>
-<tr><td>5. Cultural competence</td><td>Recognizes differences, seeks advice from diverse groups, hires culturally unbiased staff</td></tr>
+<tr><td>5. Cultural competence</td><td><span class="k">Recognizes differences</span>, seeks advice from diverse groups, hires culturally unbiased staff</td></tr>
 <tr><td>6. Cultural proficiency</td><td><span class="k">Implements changes</span> to improve services based on cultural needs</td></tr></table>
 `},
 {t:"Implicit bias", lo:[2], y:"H", h:`
@@ -552,7 +552,7 @@ secs:[
 <tr><td>Yellow bile</td><td>Fire</td><td>Hot, dry</td><td><b>Choleric</b>: quick-tempered, stubborn</td></tr>
 <tr><td>Black bile</td><td>Earth</td><td>Cold, dry</td><td><b>Melancholic</b>: depressed, despondent</td></tr>
 <tr><td>Phlegm</td><td>Water</td><td>Cold, moist</td><td><b>Phlegmatic</b>: unemotional, apathetic</td></tr></table>
-<p><b>Timeline of disease concepts:</b> miasma (500–420 BC) → contagion (<span class="k">1546</span>) → germ theory (<span class="k">1860s–1870s</span>) → genetic, nutritional, immunological (20th century).</p>
+<p><b>Timeline of disease concepts:</b> miasma (500–420 BC) → contagion (1546) → germ theory (<span class="k">1860s–1870s</span>) → genetic, nutritional, immunological (20th century).</p>
 `},
 {t:"Hippocrates and Galen", lo:[3,4], y:"H", h:`
 <p class="why">The two figures who set Western medicine's model of the physician for nearly 2000 years.</p>
@@ -643,9 +643,9 @@ secs:[
 <p>Proteins are chains of <b>20 or 21 amino acids</b>, folded at four levels:</p>
 <ol class="steps"><li><b>Primary</b>: the amino acid sequence.</li><li><b>Secondary</b>: regular local shapes (α helix, β sheet).</li><li><b>Tertiary</b>: the whole 3-D fold.</li><li><b>Quaternary</b>: several protein chains in one complex.</li></ol>
 <table class="tbl"><tr><th>Function</th><th>Examples on the slide</th></tr>
-<tr><td>Structure and mechanics</td><td>Actin, myosin, troponin</td></tr>
-<tr><td>Enzymes</td><td>Trypsin, pepsin, DNA polymerase</td></tr>
-<tr><td>Hormones</td><td>Insulin, glucagon, gastrin</td></tr>
+<tr><td><span class="k">Structure and mechanics</span></td><td>Actin, myosin, troponin</td></tr>
+<tr><td><span class="k">Enzymes</span></td><td>Trypsin, pepsin, DNA polymerase</td></tr>
+<tr><td><span class="k">Hormones</span></td><td>Insulin, glucagon, gastrin</td></tr>
 <tr><td>Signalling</td><td>Adenylate cyclase</td></tr>
 <tr><td>Antibodies</td><td>Immunoglobulins</td></tr>
 <tr><td>Fluid and acid-base balance</td><td>Albumin, vasopressin; plasma proteins</td></tr>
@@ -692,8 +692,8 @@ secs:[
 {t:"Passive transport: diffusion and what sets its rate", lo:[3,4], y:"H", h:`
 <p class="why">The rate factors explain real disease: emphysema destroys alveolar surface area, so less O₂ diffuses into the blood.</p>
 <p><b>Diffusion</b> = net movement down a concentration gradient until evenly spread; no ATP.</p>
-<ul><li><b>Simple diffusion</b>: small non-polar molecules straight through the bilayer; small ions through <b>channel proteins</b>.</li>
-<li><b>Facilitated diffusion</b>: polar molecules (sugars, amino acids) bind a <b>carrier protein</b> that changes shape to release them on the other side.</li></ul>
+<ul><li><b>Simple diffusion</b>: <span class="k">small non-polar molecules</span> straight through the bilayer; small ions through <b>channel proteins</b>.</li>
+<li><b>Facilitated diffusion</b>: polar molecules (sugars, amino acids) bind a <span class="k">carrier protein</span> that changes shape to release them on the other side.</li></ul>
 <table class="tbl"><tr><th>Factor</th><th>Effect on net flux</th></tr>
 <tr><td>Concentration gradient</td><td>Bigger difference → more flux</td></tr>
 <tr><td>Electrical gradient</td><td>Charge difference across the membrane pushes or pulls ions</td></tr>
@@ -710,8 +710,8 @@ secs:[
 <p><b>Active transport</b> uses energy (<span class="k">ATP</span>) to move a substance <span class="k">against its concentration gradient</span>, like bailing water out of a boat.</p>
 <table class="tbl"><tr><th>Carrier type</th><th>Moves</th><th>Slide example</th></tr>
 <tr><td><b>Uniport</b></td><td>One kind of substrate</td><td>Glucose (GLUT)</td></tr>
-<tr><td><b>Symport</b> (cotransporter)</td><td>Two or more substrates, same direction</td><td>Na⁺ with glucose (SGLT)</td></tr>
-<tr><td><b>Antiport</b> (cotransporter)</td><td>Substrates in opposite directions</td><td>Na⁺/K⁺-ATPase</td></tr></table>
+<tr><td><b>Symport</b> (cotransporter)</td><td>Two or more substrates, <span class="k">same direction</span></td><td>Na⁺ with glucose (SGLT)</td></tr>
+<tr><td><b>Antiport</b> (cotransporter)</td><td>Substrates in <span class="k">opposite directions</span></td><td>Na⁺/K⁺-ATPase</td></tr></table>
 <p><b>Na⁺/K⁺ pump cycle:</b> 3 Na⁺ bind from inside → ATP phosphorylates the pump → shape change releases Na⁺ outside → K⁺ binds from outside → phosphate released → pump returns to its shape and releases K⁺ inside.</p>
 <p><b>Secondary active transport</b> uses the Na⁺ gradient made by the Na⁺/K⁺-ATPase instead of ATP directly:</p>
 <ul><li><b>Proximal tubule</b>: apical <b>SGLT</b> carries Na⁺ and glucose into the cell (symport); basolateral Na⁺/K⁺-ATPase pumps Na⁺ out; glucose leaves to the blood by <b>GLUT</b> (facilitated).</li>
@@ -737,7 +737,7 @@ cards:[["Define physiology.","The study of body systems and their normal functio
 big:"A cell's shape, organelles and surface are built for its job, and epithelial cells are tied together by four junctions (tight, adherens, desmosome, gap) into sheets that are named by layers and top-cell shape.",
 los:["Describe the general organization of a cell and how its compartmentalization is related to function","Using examples, explain how cell structure is customized for specific functions in tissues","Describe the four basic types of junctional complexes found between epithelial cells","Explain how epithelia are characterized and named","List at least four types of epithelia, and name their main functions"],
 secs:[
-{t:"Seeing tissue: H&E and microscopy", lo:[1], y:"M", h:`
+{t:"Seeing tissue: H&E and microscopy", lo:[1], y:"H", h:`
 <p class="why">Every histology image this week is H&E; knowing what is blue and what is pink lets you read any slide.</p>
 <ol class="steps"><li>Embed tissue in <b>paraffin</b> (or quick-freeze) and cut thin sections.</li>
 <li><b>Hematoxylin</b> = a <span class="k">basic</span> stain that colours <span class="k">acids blue</span> (DNA, so nuclei).</li>
@@ -915,7 +915,7 @@ secs:[
 <li><b>Matrix synthesis and formation</b>: osteoblasts fill the pit with new bone, then the surface rests again.</li></ol>
 <p>Remodeling is <span class="k">a balance between osteoclast and osteoblast activity</span>; on a micrograph you can see osteoblasts on one trabecular surface and an osteoclast in its resorption bay on another.</p>
 `},
-{t:"How bone forms: two routes", lo:[1,4], y:"M", h:`
+{t:"How bone forms: two routes", lo:[1,4], y:"H", h:`
 <p class="why">Achondroplasia shows the difference: only bones built on a cartilage template are short.</p>
 <div class="cmp"><div><h5>Intramembranous ossification</h5><p><span class="k">Without</span> a cartilage template. Skull, maxilla, mandible, pelvis, clavicle, subperiosteal surface of long bones.</p></div>
 <div><h5>Endochondral ossification</h5><p><span class="k">Replaces</span> a cartilage template. Length of long bones, vertebrae, pelvis, base of skull.</p></div></div>
@@ -1013,8 +1013,8 @@ secs:[
 <tr><td><span class="k">Endoneurium</span></td><td>Each nerve fibre</td></tr></table>
 <p>Nervous tissue has two kinds of cell: <b>neurons</b> (about 80–100 billion; receive and conduct electrical signals) and <b>supporting cells</b> (Schwann cells, oligodendrocytes, astrocytes), which are non-conducting and <b>nourish, protect and insulate</b> nerve fibres.</p>
 <table class="tbl"><tr><th>Type</th><th>Shape</th><th>Carries</th></tr>
-<tr><td><b>Motor</b></td><td><span class="k">Multipolar</span></td><td>Brain, cord, ganglia → effector cells (muscle, glands): <span class="k">efferent</span></td></tr>
-<tr><td><b>Sensory</b></td><td><span class="k">Pseudo-unipolar or bipolar</span>, cell body in ganglia</td><td>Receptors → CNS: <span class="k">afferent</span></td></tr>
+<tr><td><b>Motor</b></td><td>Multipolar</td><td>Brain, cord, ganglia → effector cells (muscle, glands): <span class="k">efferent</span></td></tr>
+<tr><td><b>Sensory</b></td><td>Pseudo-unipolar or bipolar, cell body in ganglia</td><td>Receptors → CNS: <span class="k">afferent</span></td></tr>
 <tr><td><b>Integrative</b> (interneurons)</td><td>Multipolar</td><td>Networks between sensory and motor neurons; <span class="k">99% of all neurons</span></td></tr></table>
 <p>The sciatic nerve carries <b>both motor and sensory</b> fibres, and <b>both myelinated and unmyelinated</b> ones (most nerves are mixed), which is why the boy has pain, tingling and weakness together. Sciatica usually settles with rest, physical therapy and medication; surgery is occasionally needed.</p>
 `},
@@ -1039,8 +1039,8 @@ secs:[
 <p class="why">Myelin is how axons conduct fast, and the Schwann cell rules (one cell, one axon segment) are the classic true/false trap.</p>
 <div class="cmp"><div><h5>Unmyelinated fibres</h5><p>Axons sit in pockets of <b>Schwann cell cytoplasm</b> ("ensheathing"). <span class="k">One Schwann cell can engulf many axons.</span> The fold of membrane leading into each pocket is the <b>mesaxon</b>.</p></div>
 <div><h5>Myelinated fibres</h5><p>The Schwann cell wraps its membrane round the axon <b>&gt;150 times</b>, squeezing out its cytoplasm. <span class="k">Each Schwann cell myelinates only one axon</span> (a segment of it); <span class="k">one axon is myelinated by many Schwann cells</span>.</p></div></div>
-<ul><li>The <b>myelin sheath</b> = concentric layers of lipid membrane plus proteins (<b>myelin basic protein</b>) that <span class="k">insulate the axon</span>. Thick (dense) lines form where the <b>inner leaflets of the bilayer fuse</b>.</li>
-<li><span class="k">Schmidt-Lantermann clefts</span>: pockets of Schwann cell cytoplasm that cross the compact myelin. Here <b>connexin 32 (Cx32)</b> channels let small molecules pass <i>within</i> the Schwann cell, needed for myelin health.</li>
+<ul><li>The <b>myelin sheath</b> = concentric layers of lipid membrane plus proteins (<b>myelin basic protein</b>) that insulate the axon. Thick (dense) lines form where the <b>inner leaflets of the bilayer fuse</b>.</li>
+<li><b>Schmidt-Lantermann clefts</b>: pockets of Schwann cell cytoplasm that cross the compact myelin. Here <b>connexin 32 (Cx32)</b> channels let small molecules pass <i>within</i> the Schwann cell, needed for myelin health.</li>
 <li><span class="k">Charcot-Marie-Tooth disease</span>: Cx32 mutations at the clefts. The slide quiz stresses that this is <b>not</b> a failure of gap junctions <i>between</i> Schwann cells.</li></ul>
 <p class="small">The slide titled "Schmidt-Lantermann Cleft" mostly shows the one-cell, one-axon rule and the chain of Schwann cells, with satellite cells around the sensory cell body in its ganglion.</p>
 `},
@@ -1051,7 +1051,7 @@ secs:[
 <li>Demyelinating disease causes severe neurological disorders: <span class="k">multiple sclerosis = loss of myelination in the CNS</span>.</li></ul>
 <table class="tbl"><tr><th></th><th>Schwann cell</th><th>Oligodendrocyte</th></tr>
 <tr><td>Where</td><td>PNS</td><td>CNS</td></tr>
-<tr><td>Axons myelinated per cell</td><td><span class="k">One</span> (a single segment)</td><td><span class="k">Many</span> (40–50 segments)</td></tr>
+<tr><td>Axons myelinated per cell</td><td>One (a single segment)</td><td>Many (40–50 segments)</td></tr>
 <tr><td>Unmyelinated axons</td><td>Ensheathes many</td><td></td></tr>
 <tr><td>After injury</td><td>Proliferates, guides regrowth</td><td>Does not proliferate</td></tr></table>
 `},
@@ -1132,9 +1132,9 @@ secs:[
 {t:"From muscle to myofilament", lo:[2], y:"H", h:`
 <p class="why">You need the parts list (fibre, SR, T-tubules, actin, troponin, tropomyosin, myosin) before the contraction steps make sense; the histology lecture gave the bands, this gives the molecules.</p>
 <p><b>Whole muscle → fascicle → muscle cell (fibre) → myofibril → sarcomere → myofilaments</b> (thick and thin).</p>
-<p><b>The muscle fibre:</b> <span class="k">sarcolemma</span> (cell membrane), <span class="k">transverse (T) tubules</span> dipping in from it, <span class="k">sarcoplasmic reticulum (SR)</span> wrapped round each myofibril with <b>lateral sacs</b> beside the T-tubules, and mitochondria.</p>
+<p><b>The muscle fibre:</b> <b>sarcolemma</b> (cell membrane), <span class="k">transverse (T) tubules</span> dipping in from it, <span class="k">sarcoplasmic reticulum (SR)</span> wrapped round each myofibril with <b>lateral sacs</b> beside the T-tubules, and mitochondria.</p>
 <div class="cmp"><div><h5>Thin myofilament</h5><ul><li>Twisted double strand of <span class="k">G-actin</span> beads, each with a <b>myosin-binding site</b>.</li><li><span class="k">Tropomyosin</span> strands lie along the actin.</li><li><span class="k">Troponin</span> complexes sit on tropomyosin.</li><li>Anchored at the Z line.</li></ul></div>
-<div><h5>Thick myofilament</h5><ul><li>Made of many <span class="k">myosin</span> molecules.</li><li>Each myosin = <span class="k">2 long polypeptide chains</span>, each forming part of the <b>tail</b> and one <b>head</b>.</li><li>Each head has an <span class="k">actin-binding site</span> and an <span class="k">ATP-binding site (ATPase)</span>; the head pivots in the <b>powerstroke</b>.</li></ul></div></div>
+<div><h5>Thick myofilament</h5><ul><li>Made of many <b>myosin</b> molecules.</li><li>Each myosin = 2 long polypeptide chains, each forming part of the <b>tail</b> and one <b>head</b>.</li><li>Each head has an <span class="k">actin-binding site</span> and an <span class="k">ATP-binding site (ATPase)</span>; the head pivots in the <b>powerstroke</b>.</li></ul></div></div>
 <p><b>Titin</b> runs from the Z line through the thick filaments.</p>
 `},
 {t:"Sliding filament theory", lo:[3], y:"H", h:`
@@ -1211,13 +1211,13 @@ secs:[
 {t:"Surface landmarks: neck and thorax", lo:[3], y:"H", h:`
 <p class="why">These are the landmarks you will put your hands on in every chest and neck exam.</p>
 <p><b>Neck:</b></p>
-<ul><li><span class="k">Sternocleidomastoid</span>: runs obliquely from behind the ear down to the sternum and clavicle.</li>
-<li><span class="k">Thyroid cartilage</span> (Adam's apple), with the <span class="k">cricoid cartilage</span> just below it; the <b>thyroid gland</b> wraps the trachea below that.</li>
+<ul><li><b>Sternocleidomastoid</b>: runs obliquely from behind the ear down to the sternum and clavicle.</li>
+<li><span class="k">Thyroid cartilage</span> (Adam's apple), with the <b>cricoid cartilage</b> just below it; the <b>thyroid gland</b> wraps the trachea below that.</li>
 <li><span class="k">Jugular notch</span>: the V at the top of the sternum.</li>
 <li><span class="k">C7 spinous process</span>: the prominent bump at the back of the base of the neck.</li></ul>
 <p><b>Thorax:</b></p>
 <ul><li><b>Jugular notch</b> at the top of the <b>sternum</b>; the <span class="k">sternal angle</span> a little below it.</li>
-<li><span class="k">Anterior median line</span>: vertical line down the middle of the sternum. <span class="k">Midclavicular line</span>: vertical line through the middle of the clavicle.</li>
+<li><b>Anterior median line</b>: vertical line down the middle of the sternum. <span class="k">Midclavicular line</span>: vertical line through the middle of the clavicle.</li>
 <li><span class="k">Costal margin</span>: the curved lower edge of the rib cage.</li>
 <li><b>Axilla</b> (armpit), bounded by the <b>anterior and posterior axillary folds</b>; on the side of the chest the <b>anterior axillary, midaxillary and posterior axillary lines</b>.</li></ul>
 `},
@@ -1225,13 +1225,13 @@ secs:[
 <p class="why">The abdominal landmarks set up the quadrants and regions in the next lecture; the limb names correct everyday words ("leg" means below the knee).</p>
 <p><b>Abdomen:</b> diaphragm (dome), costal margin, <span class="k">umbilicus</span>, <span class="k">anterior superior iliac spine (ASIS)</span> at the front of the iliac crest, and the <span class="k">inguinal ligament</span> running from the ASIS toward the pubis.</p>
 <table class="tbl"><tr><th>Region</th><th>Correct term</th></tr>
-<tr><td>Hip to knee</td><td><span class="k">Thigh</span></td></tr>
+<tr><td>Hip to knee</td><td>Thigh</td></tr>
 <tr><td>Knee to ankle</td><td><span class="k">Leg</span></td></tr>
-<tr><td>Hollow behind the knee</td><td><span class="k">Popliteal fossa</span></td></tr>
+<tr><td>Hollow behind the knee</td><td>Popliteal fossa</td></tr>
 <tr><td>Buttock</td><td>Gluteal region</td></tr>
 <tr><td>Shoulder to elbow</td><td><span class="k">Arm (brachium)</span></td></tr>
-<tr><td>Elbow to wrist</td><td><span class="k">Forearm (antebrachium)</span></td></tr>
-<tr><td>Hollow in front of the elbow</td><td><span class="k">Cubital fossa</span></td></tr>
+<tr><td>Elbow to wrist</td><td>Forearm (antebrachium)</td></tr>
+<tr><td>Hollow in front of the elbow</td><td>Cubital fossa</td></tr>
 <tr><td>Armpit</td><td>Axilla</td></tr></table>
 `}
 ],
@@ -1316,7 +1316,7 @@ secs:[
 <li><b>Sympathetic</b>: mobilizes during activity</li>
 <li><b>Parasympathetic</b>: conserves energy, housekeeping at rest</li></ul></li></ul></li></ul></li></ul>
 <p>A spinal nerve supplies a strip of skin (<span class="k">dermatome</span>) and a group of muscles (<span class="k">myotome</span>).</p>
-<p><b>Classification exercise:</b> pain from skin = <span class="k">somatic sensory</span>; efferent to a gland = <span class="k">autonomic motor</span>; efferent to gluteus maximus = <span class="k">somatic motor</span>; stomachache = <span class="k">visceral sensory</span>.</p>
+<p><b>Classification exercise:</b> pain from skin = somatic sensory; efferent to a gland = autonomic motor; efferent to gluteus maximus = somatic motor; stomachache = visceral sensory.</p>
 `}
 ],
 
@@ -1329,13 +1329,13 @@ los:["Demonstrate a basic awareness of conventional radiography (plain films), C
 secs:[
 {t:"Conventional radiography: shadows of density", lo:[1,3], y:"H", h:`
 <p class="why">Plain films are the first image ordered for most problems, and reading them means knowing why each tissue is a particular shade of grey.</p>
-<p>The patient sits between an X-ray source and a detector. Tissue that blocks (absorbs) X-rays casts a "shadow"; the <span class="k">differential absorption</span> recorded on the detector is the image.</p>
+<p>The patient sits between an X-ray source and a detector. Tissue that blocks (absorbs) X-rays casts a "shadow"; the <b>differential absorption</b> recorded on the detector is the image.</p>
 <table class="tbl"><tr><th>Opacity</th><th>Appears</th></tr>
 <tr><td><span class="k">Air</span> (least dense, absorbs least)</td><td><b>Black</b></td></tr>
 <tr><td>Fat, soft tissue, liquid</td><td>Shades of grey (darker)</td></tr>
 <tr><td><span class="k">Bone</span> (dense)</td><td>Light grey to white</td></tr>
-<tr><td><span class="k">Metal</span> (absorbs all)</td><td><b>White</b></td></tr></table>
-<p><span class="k">Thickness matters too</span>: a thicker piece of the same tissue looks whiter, because the beam passes through more of it.</p>
+<tr><td>Metal (absorbs all)</td><td><b>White</b></td></tr></table>
+<p><b>Thickness matters too</b>: a thicker piece of the same tissue looks whiter, because the beam passes through more of it.</p>
 <ul><li><span class="k">Silhouetting</span>: a structure is seen only where it borders a different opacity (the heart's soft-tissue outline shows against the air-filled lungs). Neighbours of the same tissue blur together, so <b>muscles and tendons can't be told apart</b> and the <b>brain and internal joint structures aren't seen</b>.</li>
 <li><span class="k">Summation (superimposition)</span>: 3-D anatomy is flattened to 2-D, so structures overlap and can mimic disease. Hence <span class="k">at least two views at right angles</span>.</li>
 <li><b>Risk:</b> X-rays are <span class="k">ionizing</span> (they knock electrons off atoms), which can break DNA and cause cell death or mutation; dose-dependent, and low risk at diagnostic doses.</li></ul>
@@ -1393,15 +1393,15 @@ rr:["Radiograph = differential absorption: air black, fat/soft tissue/fluid grey
 cards:[["How is a radiograph formed?","X-rays pass through the patient; tissues absorb different amounts; the detector records what gets through (differential absorption)."],["Colour of air and metal on a radiograph?","Air black; metal white."],["Why does a thicker structure look whiter?","The beam passes through more tissue, so more radiation is absorbed."],["What is silhouetting?","A structure is visible only where it borders a different opacity (heart against lung air)."],["What can't plain films show?","Muscle vs tendon, the brain, internal joint structures."],["What is summation?","Overlap of structures in a 2-D projection that can mimic abnormality."],["Minimum number of radiographic views?","Two, at right angles."],["Why are X-rays a risk?","They are ionizing: they can break DNA, causing cell death or mutation (dose-dependent)."],["What is a voxel?","A small 3-D volume element; CT and MRI images are matrices of voxels."],["Main advantage of CT over plain film?","No superimposition, better contrast; detects small lesions and subtle fractures."],["CT appearance of bone, soft tissue, air?","Bone white, soft tissue grey, air black."],["Why avoid CT in pregnancy?","Much larger dose of ionizing radiation."],["Does MRI use ionizing radiation?","No: a magnet and radio waves."],["T1-weighted TE and TR?","Short TE, short TR; shows fat best."],["T2-weighted TE and TR?","Long TE, long TR; fluid bright, shows pathology."],["Proton density weighting?","Short TE, long TR; shows dense tissue (cartilage, tendon)."],["Why is T2 good for injury?","Fluid builds up around damaged tissue and is bright on T2."],["Three MRI safety concerns?","Pacemakers, cochlear implants, ferromagnetic metal implants."],["Most expensive and slowest modality?","MRI (30–60 minutes)."],["How does an ultrasound transducer work?","Piezoelectric crystals emit sound pressure waves and convert returning echoes to electrical signals."],["Fluid on ultrasound?","Black (few or no echoes)."],["Cheapest modality with no ionizing radiation?","Ultrasound."],["How are AP radiographs viewed?","As if facing the patient in anatomical position."],["How are axial CT/MRI images viewed?","From the supine patient's feet looking toward the head; patient's right on viewer's left."],["Ultrasound orientation rules?","Top of screen = nearest the probe; screen left = probe's indicator side."]]}
 ]},
 {name:"5 · Evidence-based medicine", lectures:[
-{id:"w2-ebm", title:"Introduction to Evidence-Based Medicine", who:"Katie Holmes, Maren Goodman (Western Libraries) and Ashley McKeown", y:2, mins:12,
+{id:"w2-ebm", title:"Introduction to Evidence-Based Medicine", who:"Katie Holmes, Maren Goodman (Western Libraries) and Ashley McKeown", y:3, mins:12,
 big:"EBM integrates research evidence, clinical expertise and patient values through five steps (Ask, Acquire, Appraise, Apply, Assess); you ask with PICO, acquire with databases and Boolean search strings, and appraise for validity and bias, remembering that the evidence pyramid itself leaves out some people and some ways of knowing.",
 los:["Define evidence-based medicine (EBM)","Identify the standard steps to develop a question and define evidence using an EBM model","Recognize levels of evidence and study designs within academic research","Recognize the biases and limitations in an evidence-based approach","Consider how epistemic injustice impacts medicine and the implications for your future professional practice","Identify relevant databases for medical research available through Western Libraries","Use and refine your search strategy using the PICO method, Boolean operators, inclusive keywords and terminology, and diverse forms of knowledge","Identify common sources of study bias in academic research","Explore traditional and anti-racist approaches to critical appraisal"],
 secs:[
 {t:"What EBM is: three circles and five A's", lo:[1,2], y:"H", h:`
 <p class="why">The definition (three overlapping circles) and the five steps are the backbone of the module and of the in-class safe infant sleep case.</p>
-<p><span class="k">Evidence-based medicine</span> is an approach to clinical decision-making that sits at the overlap of three circles:</p>
+<p><b>Evidence-based medicine</b> is an approach to clinical decision-making that sits at the overlap of three circles:</p>
 <ul><li><span class="k">Research evidence</span></li><li><span class="k">Clinical expertise</span></li><li><span class="k">Patient values and preferences</span></li></ul>
-<p>It is tied to <b>empiricism</b> (understanding reality through direct observation, measurement or experience), which is <i>one</i> way of knowing. The term was first used in <span class="k">1991 by the Canadian physician Gordon Guyatt</span>; weighing evidence was not new, but EBM made it a formal, rigorous process.</p>
+<p>It is tied to <b>empiricism</b> (understanding reality through direct observation, measurement or experience), which is <i>one</i> way of knowing. The term was first used in 1991 by the Canadian physician Gordon Guyatt; weighing evidence was not new, but EBM made it a formal, rigorous process.</p>
 <table class="tbl"><tr><th>Step</th><th>What you do</th></tr>
 <tr><td><span class="k">Ask</span></td><td>Turn the need for information into an answerable question</td></tr>
 <tr><td><span class="k">Acquire</span></td><td>Find the evidence</td></tr>
@@ -1427,10 +1427,10 @@ secs:[
 <p>Rigour rises toward the top; the <span class="k">quantity of evidence falls</span> toward the top.</p>
 <table class="tbl"><tr><th>Level (top to bottom)</th><th>What it is</th></tr>
 <tr><td><b>Clinical practice guidelines</b></td><td>Recommendations informed by a systematic review of evidence</td></tr>
-<tr><td><b>Systematic review / meta-analysis</b> (secondary, pre-appraised, filtered)</td><td>Reviews all relevant studies on a question; a meta-analysis combines their data into one conclusion</td></tr>
+<tr><td><b>Systematic review / meta-analysis</b> (secondary, pre-appraised, filtered)</td><td>Reviews all relevant studies on a question; a meta-analysis <span class="k">combines their data into one conclusion</span></td></tr>
 <tr><td><b>Randomized controlled trial</b></td><td>Participants randomly put in experimental or control groups; prospective, tests treatment</td></tr>
 <tr><td><b>Cohort study</b> (observational)</td><td>Follows an exposed group over time for the outcome (prospective)</td></tr>
-<tr><td><b>Case-control study</b> (observational)</td><td>Compares people with the outcome (cases) and without (controls), looking back for risk factors; no intervention</td></tr>
+<tr><td><b>Case-control study</b> (observational)</td><td>Compares people with the outcome (cases) and without (controls), <span class="k">looking back</span> for risk factors; no intervention</td></tr>
 <tr><td><b>Case report/series, narrative reviews, expert opinion, editorials</b></td><td>No design; single patients told as a story</td></tr>
 <tr><td><b>Animal and laboratory studies</b></td><td>No humans involved</td></tr></table>
 <p>If no systematic review exists, move down the pyramid to the next best form.</p>
@@ -1490,7 +1490,7 @@ secs:[
 ],
 
 rr:["EBM = research evidence + clinical expertise + patient values and preferences; term coined 1991 by Gordon Guyatt (Canadian).","Five A's: Ask, Acquire, Appraise, Apply, Assess.","Question types: therapy (most common), prevention, diagnosis, prognosis, etiology.","PICO: population, intervention, comparison, outcome.","Pyramid (top down): guidelines, SR/meta-analysis, RCT, cohort, case-control, case reports/opinion, animal/lab. Rigour up, quantity down.","Best design: therapy RCT; prognosis cohort; etiology RCT, cohort or case-control.","Epistemic injustice = injustice related to knowledge; positionality shapes research; evidence gaps and epistemicide.","DynaMed (point of care), Cochrane (systematic reviews), PubMed (4500+ journals), Scopus, AccessMedicine.","Boolean: OR widens, AND narrows, NOT excludes; quotes, brackets, truncation*.","Internal vs external validity (generalizability); biases: selection, allocation, observation, confirmation, confounding, recall, attrition. Naicker's antiracism tool; Two-Eyed Seeing."],
-cards:[["Three components of EBM?","Research evidence, clinical expertise, patient values and preferences."],["Who coined 'evidence-based medicine', and when?","Gordon Guyatt, a Canadian physician, in 1991."],["Philosophy EBM is tied to?","Empiricism: knowledge through observation, measurement, experience."],["The five A's of EBM?","Ask, Acquire, Appraise, Apply, Assess."],["What does the Apply step integrate?","The appraised evidence with clinical expertise and the patient's values and preferences."],["Most frequently asked question type?","Therapy (treatment)."],["What must prevention questions weigh?","Harms as well as benefits."],["What does PICO stand for?","Population/patient/problem, Intervention, Comparison/control, Outcome."],["Exercise vs diet to prevent heart attacks in heart disease: question type?","Prevention."],["Top of the evidence pyramid (as shown)?","Clinical practice guidelines, then systematic reviews/meta-analyses."],["What happens to quantity of evidence higher in the pyramid?","It decreases."],["Systematic review vs meta-analysis?","SR comprehensively reviews all relevant studies; a meta-analysis is a subset that combines their data into one conclusion."],["Cohort vs case-control?","Cohort follows an exposed group forward for the outcome; case-control compares those with and without the outcome, looking back for risk factors."],["Optimal design for a therapy question?","RCT."],["Optimal design for a prognosis question?","Cohort study."],["Define epistemic injustice.","Injustice related to knowledge: devaluing or dismissing people in their capacity as knowers."],["What is positionality?","The values, views and location in time and space that shape how one understands the world."],["Example of epistemicide by researchers on the module?","Nutritional experiments on residential school children; 'Maslow's' hierarchy taken from Blackfoot teaching."],["Database of Cochrane Reviews contains?","Systematic reviews and meta-analyses."],["Point-of-care clinical summary tool?","DynaMed."],["How many journals does PubMed index?","Over 4500 biomedical journals."],["Boolean OR vs AND?","OR widens (synonyms); AND narrows (combines concepts)."],["What does truncation (*) do?","Finds all word endings (diet* → diet, diets, dietary)."],["Define external validity.","Generalizability to other people, settings and measures."],["Define internal validity.","Whether the study measured what it set out to, without other explanations."],["Attrition bias?","Loss of participants leaving systematic differences between groups."],["Confounding bias?","Factors other than the intervention influence the results."],["Observation bias?","Participants change behaviour because they know they are observed."],["What does Naicker's tool add?","Questions to identify racial bias, used alongside standard appraisal tools."],["What is Two-Eyed Seeing (Etuaptmumk)?","Seeing with Indigenous and Western ways of knowing together; gifted by Mi'kmaw Elder Albert Marshall."]]}
+cards:[["Three components of EBM?","Research evidence, clinical expertise, patient values and preferences."],["Who coined 'evidence-based medicine', and when?","Gordon Guyatt, a Canadian physician, in 1991."],["Philosophy EBM is tied to?","Empiricism: knowledge through observation, measurement, experience."],["The five A's of EBM?","Ask, Acquire, Appraise, Apply, Assess."],["What does the Apply step integrate?","The appraised evidence with clinical expertise and the patient's values and preferences."],["Most frequently asked question type?","Therapy (treatment)."],["What must prevention questions weigh?","Harms as well as benefits."],["What does PICO stand for?","Population/patient/problem, Intervention, Comparison/control, Outcome."],["Exercise vs diet to prevent heart attacks in heart disease: question type?","Prevention."],["Top of the evidence pyramid (as shown)?","Clinical practice guidelines, then systematic reviews/meta-analyses."],["What happens to quantity of evidence higher in the pyramid?","It decreases."],["Systematic review vs meta-analysis?","SR comprehensively reviews all relevant studies; a meta-analysis is a subset that combines their data into one conclusion."],["Cohort vs case-control?","Cohort follows an exposed group forward for the outcome; case-control compares those with and without the outcome, looking back for risk factors."],["Optimal design for a therapy question?","RCT."],["Optimal design for a prognosis question?","Cohort study."],["Define epistemic injustice.","Injustice related to knowledge: devaluing or dismissing people in their capacity as knowers."],["What is positionality?","The values, views and location in time and space that shape how one understands the world."],["Example of epistemicide by researchers on the module?","Nutritional experiments on residential school children; 'Maslow's' hierarchy taken from Blackfoot teaching."],["Database of Cochrane Reviews contains?","Systematic reviews and meta-analyses."],["Point-of-care clinical summary tool?","DynaMed."],["Define critical appraisal.","Carefully and systematically examining research to judge its trustworthiness, value and relevance in a particular context."],["Boolean OR vs AND?","OR widens (synonyms); AND narrows (combines concepts)."],["What does truncation (*) do?","Finds all word endings (diet* → diet, diets, dietary)."],["Define external validity.","Generalizability to other people, settings and measures."],["Define internal validity.","Whether the study measured what it set out to, without other explanations."],["Attrition bias?","Loss of participants leaving systematic differences between groups."],["Confounding bias?","Factors other than the intervention influence the results."],["Observation bias?","Participants change behaviour because they know they are observed."],["What does Naicker's tool add?","Questions to identify racial bias, used alongside standard appraisal tools."],["What is Two-Eyed Seeing (Etuaptmumk)?","Seeing with Indigenous and Western ways of knowing together; gifted by Mi'kmaw Elder Albert Marshall."]]}
 ]}
 ]});
 
@@ -1517,7 +1517,7 @@ secs:[
 <li><b>Global developmental delay (GDD)</b> = <span class="k">significant delay in two or more domains</span>: gross motor, fine motor, speech/language, cognition, social/personal (and activities of daily living). Delay in one domain is a <b>specific</b> developmental delay; delay in height only is growth delay.</li></ul>
 <p><b>Biopsychosocial model:</b> biological (genetics, brain development, overall health), psychological (thoughts, emotions, behaviour, temperament) and social (environment, family, culture, relationships) factors are interconnected; no single factor acts alone.</p>
 <ul><li>About <span class="k">a quarter of brain development happens before birth</span>.</li>
-<li><b>Sensitive periods</b>: "use it or lose it". Stimulation strengthens neural circuits; without it they are eliminated.</li>
+<li><span class="k">Sensitive periods</span>: "use it or lose it". Stimulation strengthens neural circuits; without it they are eliminated.</li>
 <li>The <span class="k">first three years</span> are the foundational period for brain development.</li></ul>
 <p class="small">The study notes list five GDD domains; the knowledge-check feedback and the Developmental Milestones module add activities of daily living as a sixth.</p>
 `},
@@ -1544,7 +1544,7 @@ secs:[
 <p class="why">Prematurity questions are easy marks if you remember two rules: correct the age for growth (and development) until 2 years, but never for vaccines.</p>
 <ul><li>Canada uses the <span class="k">WHO Growth Charts</span>: based on healthy, breastfed infants from diverse ethnic backgrounds.</li>
 <li>For an infant born before 37 weeks, plot growth at the <b>corrected age</b>, because standard charts are built on term infants.</li></ul>
-<p class="flow"><b>Corrected age</b> = chronological age − weeks premature (40 − gestational age at birth), used <b>until 24 months</b> chronological age</p>
+<p class="flow"><b>Corrected age</b> = chronological age − weeks premature (40 − gestational age at birth), used <span class="k">until 24 months</span> chronological age</p>
 <div class="case"><b>Arun at his 6-month visit:</b> born at 32 weeks, so 40 − 32 = 8 weeks premature. 6 months ≈ 24 weeks; 24 − 8 = 16 weeks ≈ <b>4 months corrected</b>. Plot him at 4 months.</div>
 <p class="warn"><b>Immunizations follow chronological age</b> (the routine term schedule), as long as the infant is clinically stable. Do not delay vaccines for prematurity.</p>
 <p class="small">After 2 years most preterm infants have caught up, so chronological age is used.</p>
@@ -1715,7 +1715,7 @@ secs:[
 <tr><td><b>Penetrance</b></td><td><span class="k">Fraction of people carrying a variant who show the phenotype</span>. Complete or incomplete (some carriers are unaffected, so it can seem to skip a generation)</td><td>Retinoblastoma</td></tr>
 <tr><td><b>Expressivity</b></td><td>Variable expressivity: people with the same variant are affected to <b>different degrees</b></td><td>Neurofibromatosis type 1: a few café-au-lait macules in one person, many neurofibromas in another</td></tr>
 <tr><td><b>Anticipation</b></td><td>Symptoms appear at an <span class="k">earlier age with each generation</span></td><td><span class="k">Triplet repeat disorders</span>: fragile X syndrome, Huntington disease</td></tr>
-<tr><td><b>Imprinting</b></td><td>An epigenetic effect: a gene's expression depends on <b>which parent</b> it came from</td><td>Listed under non-mendelian inheritance</td></tr></table>
+<tr><td><b>Imprinting</b></td><td>An epigenetic effect: a gene's expression depends on <span class="k">which parent</span> it came from</td><td>Listed under non-mendelian inheritance</td></tr></table>
 <div class="mn">Penetrance is yes/no (affected at all?); expressivity is how much (how severe?).</div>
 <p class="small">The slides list imprinting but do not define it or give an example; the definition above is a one-line clarification.</p>
 `}
@@ -1784,7 +1784,7 @@ cards:[["How many generations should a family history cover?","Three."],["Pregna
 big:"Screening finds people at risk, not people with disease: Ontario screens every newborn for treatable conditions, offers carrier screening by ancestry, and offers every pregnancy non-invasive screening (eFTS, anatomy scan, NIPT for higher risk), with CVS or amniocentesis giving the definitive diagnosis.",
 los:["Describe the components of the Ontario Newborn Screening Program","State the principles of population-based screening programs","Cite the components of a comprehensive family history that are relevant in the context of prenatal care","Identify risk factors present in a pregnancy that could impact on mother or child health and well-being","State the routine prenatal screening options for a low risk pregnancy"],
 secs:[
-{t:"Clinical diagnosis: history, exam and biochemistry", lo:[1], y:"M", h:`
+{t:"Clinical diagnosis: history, exam and biochemistry", lo:[1], y:"H", h:`
 <p class="why">Screening and testing come after the bedside: a good history alone can make a metabolic diagnosis, and some conditions are diagnosed by criteria with no DNA test.</p>
 <p>Three ways to diagnose genetic disease: <b>clinical diagnosis</b>, <b>screening tests</b>, <b>diagnostic testing</b>.</p>
 <div class="case"><b>Take a good history.</b> A young hockey player had headaches for weeks, then confusion, nausea and vomiting, and died during training season. Ammonia was markedly high: a <span class="k">urea cycle disorder</span>, unmasked by the <b>protein supplements</b> he was taking.</div>
@@ -1935,7 +1935,7 @@ secs:[
 <p><b>A VUS</b> (e.g. a 305 kb deletion at 6q22.1 containing one brain-expressed gene not yet linked to disease, in an adult with autism): ask (1) are there OMIM disease genes in the region? (2) deletion or duplication (duplications less likely significant unless large)? (3) <b>was it inherited</b>? (4) how distinctive is the phenotype (delay is not specific)? <span class="k">Parental samples</span> are needed.</p>
 <p class="small">The slide defines a DNA microarray as measuring "expression levels of large numbers of genes"; that describes an expression array. The clinical chromosomal microarray (the SNP array in the slide's figure) measures DNA copy number.</p>
 `},
-{t:"QF-PCR for rapid aneuploidy", lo:[4], y:"M", h:`
+{t:"QF-PCR for rapid aneuploidy", lo:[4], y:"H", h:`
 <p class="why">When a quick answer matters (a prenatal sample, a sick newborn, ambiguous genitalia), QF-PCR answers in about 2 days, but it can't replace the karyotype.</p>
 <ul><li><b>Quantitative fluorescence PCR</b> amplifies polymorphic markers on <span class="k">chromosomes 13, 18, 21 and the sex chromosomes</span> and compares peak sizes.</li>
 <li>Normal (disomic): two peaks 1:1. Trisomic: <b>three peaks 1:1:1</b> or <b>two peaks 2:1</b>. One peak = uninformative.</li>
@@ -1963,7 +1963,7 @@ rr:["Acrocentric chromosomes: 13, 14, 15, 21, 22 (p arms only rDNA; losing them 
 cards:[["Which chromosomes are acrocentric?","13, 14, 15, 21 and 22."],["Why does losing the p arm of an acrocentric chromosome cause no disease?","It holds only repetitive ribosomal DNA, no unique genes."],["Numerical vs structural chromosome anomalies: mechanism?","Numerical: nondisjunction in meiosis (aneuploidy) or mitosis (mosaicism). Structural: recombination errors."],["Most common cause of trisomy 21?","Meiosis I nondisjunction."],["Three causes of trisomy 21 and their frequencies?","Nondisjunction 93%, Robertsonian translocation 5%, mosaicism 2%."],["Recurrence risk after nondisjunction trisomy 21?","At least 1% for any aneuploidy (higher after maternal age 40); parents need not be tested."],["What is a Robertsonian translocation?","Fusion of two acrocentric chromosomes (13, 14, 15, 21, 22) at the centromere."],["Karyotype of translocation trisomy 21 on the slide?","46,XY,der(14;21)(q10;q10),+21."],["Why karyotype the parents in translocation Down syndrome?","If one is a balanced carrier, recurrence risk is high."],["Read 46,XY[20]/47,XY,+21[10].","Mosaic trisomy 21: 20 normal cells and 10 trisomic cells."],["Hallmark of trisomy 13?","Midline defects (holoprosencephaly, omphalocele, heart), plus cleft lip/palate, polydactyly, cutis aplasia."],["Hand and foot signs of trisomy 18?","Overlapping (clenched) fingers and rocker-bottom feet."],["Turner syndrome: commonest karyotype and four features?","45,X; webbed neck, coarctation of the aorta, short stature, streak ovaries with infertility (normal intelligence)."],["Which Turner karyotype needs monitoring for gonadoblastoma?","45,X/46,XY mosaicism."],["Klinefelter karyotype and features?","47,XXY; tall, gynecomastia, small testes, infertility, possible learning disability."],["Four features of 22q11.2 deletion?","Cleft palate, congenital heart defect, hypocalcemia, immunodeficiency."],["How do interstitial deletions and duplications arise?","Unequal crossing over between two misaligned homologous chromosomes."],["Steps of a karyotype?","Heparin blood, PHA culture ~72 h, colchicine (metaphase), hypotonic and fixative, trypsin-Giemsa stain, microscopy."],["Four indications for chromosome studies?","Congenital anomalies, unexplained stillbirth or neonatal death, disorders of sex development, infertility or amenorrhea."],["Resolution of a karyotype?","About >5 Mb."],["Main limitation of FISH?","It detects changes only in the region the probe targets."],["Read 46,XY.ish del(22)(q11.2q11.2)(HIRA-).","Normal karyotype, but FISH shows a 22q11.2 deletion (DiGeorge)."],["Best genetic test for a child with developmental delay?","Chromosomal microarray."],["Read arr(1-22)x2,(XY)x1.","Normal male microarray: two copies of 1–22, one X, one Y."],["Read 17p11.2(16,590,716–20,441,358)x3.","3.8 Mb duplication of 17p11.2 (Potocki-Lupski syndrome)."],["Five ACMG classes?","Pathogenic, likely pathogenic, variant of uncertain significance, likely benign, benign."],["Four questions for a microarray VUS?","OMIM disease genes in the region? Deletion or duplication? Inherited? How distinctive is the phenotype?"],["What does QF-PCR test, and how fast?","Copy number of chromosomes 13, 18, 21, X and Y; about 48 hours."],["Next step after QF-PCR confirms trisomy 21?","G-band karyotype (to rule out a translocation and give recurrence risk)."],["What is a nonsense variant?","A codon changes to a stop codon, truncating the protein."],["What is a frameshift?","An insertion or deletion not in multiples of three that changes every amino acid downstream."],["What is the exome?","All exons, the protein-coding ~1% of the genome."],["Why doesn't a negative gene test rule out a disease?","Imperfect detection, another undiscovered gene, or a variant in an untested part of the gene."]]}
 ]},
 {name:"4 · Feeding and nutrition", lectures:[
-{id:"w3-nutrition", title:"Introduction to Nutrition", who:"", y:1, mins:6,
+{id:"w3-nutrition", title:"Introduction to Nutrition", who:"", y:2, mins:6,
 big:"Macronutrients (carbohydrate, protein, fat) give energy at 4, 4 and 9 kcal/g; micronutrients (16 minerals, 13 vitamins) give none but run the chemistry; population needs are set as DRIs (EAR for half the population, RDA = EAR + 2 SD for 97.5%), and Canada's 2019 Food Guide gives principles rather than servings.",
 los:["Understand general concepts in nutrition, including macronutrients and micronutrients","Know the basic metabolism and functions of macronutrients and micronutrients","Understand key nutrition recommendations in Canada's Food Guide","Consider the complexities of healthy food choices and current dietary trends"],
 secs:[
@@ -2093,7 +2093,7 @@ cards:[["CPS/WHO breastfeeding recommendation?","Exclusive breastfeeding to 6 mo
 big:"Most infants who don't grow aren't getting enough in, but the history sorts the rest into higher needs, losses or malabsorption, and altered growth potential; measure properly, read weight-for-length and velocity, remember wasting is reversible and stunting isn't, and look for the usual hidden culprits: iron and vitamin D.",
 los:["Assess growth using a standardized tool and propose appropriate anticipatory guidance","Identify abnormal findings, create a problem list, propose and interpret investigations, interventions and follow-up","Identify the most common nutritional deficiencies associated with undernutrition in an infant with growth failure, and develop a diagnostic pathway for evaluating them","Describe the symptoms of common nutritional deficiencies and when and in whom they are likely to occur"],
 secs:[
-{t:"Defining undernutrition", lo:[3], y:"M", h:`
+{t:"Defining undernutrition", lo:[3], y:"H", h:`
 <p class="why">Wasting, stunting and underweight are different measurements with different meanings; mixing them up is a classic error.</p>
 <table class="tbl"><tr><th>Term</th><th>Meaning</th></tr>
 <tr><td>Malnutrition</td><td>Deficiency, excess or imbalance of energy or nutrients: includes undernutrition, micronutrient lack, overweight and obesity</td></tr>
@@ -2101,7 +2101,7 @@ secs:[
 <tr><td><span class="k">Wasting</span></td><td><b>Low weight-for-height</b>: usually recent, severe weight loss (acute starvation or disease)</td></tr>
 <tr><td><span class="k">Stunting</span></td><td><b>Low height-for-age</b>: failure to reach linear growth potential (chronic)</td></tr>
 <tr><td>Underweight</td><td>Low weight-for-age: a composite of stunting and/or wasting, hard to interpret alone</td></tr>
-<tr><td>Failure to thrive</td><td>Children not growing as expected</td></tr>
+<tr><td>Failure to thrive</td><td><span class="k">Children not growing as expected</span></td></tr>
 <tr><td>Faltering growth</td><td>Fall in z-score (e.g. <span class="k">&gt;1 SD</span>) of a measurement</td></tr>
 <tr><td>Cachexia</td><td>Ongoing loss of muscle mass, only partly reversible with nutrition</td></tr></table>
 `},
@@ -2252,9 +2252,9 @@ secs:[
 <p><b>Goals</b>: optimize performance, <span class="k">prevent school failure</span>, anticipate the need for remediation or special supports, advocate for the child, and prevent loss of self-esteem, poor motivation and behaviour problems.</p>
 <table class="tbl"><tr><th>Readiness</th><th>What it needs</th></tr>
 <tr><td><b>Physical health</b></td><td>Optimize <span class="k">hearing and vision</span>; for chronic conditions, avoid doses in school hours, explain the illness's effect to educators, coordinate the health team and community services</td></tr>
-<tr><td><b>Attitude and motivation</b></td><td>Knows school matters and is hard work; can <b>delay gratification</b> somewhat</td></tr>
+<tr><td><b>Attitude and motivation</b></td><td>Knows school matters and is hard work; can <span class="k">delay gratification</span> somewhat</td></tr>
 <tr><td><b>Attentional</b></td><td>Sit and attend; know when to interrupt (ask for help); listen without eye contact; take in verbal information while doing a task</td></tr>
-<tr><td><b>Emotional</b></td><td>Tolerate <b>separation</b> from a parent; accept correction; make friends</td></tr>
+<tr><td><b>Emotional</b></td><td>Tolerate <span class="k">separation</span> from a parent; accept correction; make friends</td></tr>
 <tr><td><b>Cognitive</b></td><td>Previous milestones achieved</td></tr>
 <tr><td><b>Cultural</b></td><td>Success is higher when the family values school and family and school are congruent</td></tr>
 <tr><td><b>Academic</b></td><td>Reading: ability to <span class="k">rhyme and isolate single phonemes</span> ("trail" without the t = "rail") predicts reading readiness. Writing: fine motor dexterity. Arithmetic: symbolic thinking, number concepts</td></tr></table>
@@ -2277,7 +2277,7 @@ cards:[["What age range is 'school age'?","About 6 to 12 years."],["Piaget's fou
 big:"ADHD is a neurodevelopmental syndrome of inattention and/or hyperactivity-impulsivity beyond what fits the child's developmental level, starting before 12, present in more than one setting and, above all, impairing function; it is diagnosed by history from several sources after excluding look-alikes, and treating it matters because the impairment follows people through life.",
 los:["Define ADHD and review how ADHD is diagnosed","Discuss the role of functional impairment in the diagnosis of ADHD","Summarize ADHD outcomes and the importance of diagnosis and treatment from a neurodevelopmental perspective"],
 secs:[
-{t:"What ADHD is", lo:[1], y:"M", h:`
+{t:"What ADHD is", lo:[1], y:"H", h:`
 <p class="why">ADHD is the course's first example of "abnormal" set against normal development; the definition already contains every criterion you'll use.</p>
 <p><b>ADHD</b> (DSM-5): <span class="k">a neurodevelopmental disorder defined by a persistent pattern of inattention and/or hyperactivity-impulsivity that interferes with functioning or development</span>.</p>
 <p>A <b>mental disorder</b> (DSM) is a syndrome of clinically significant disturbance in cognition, emotion regulation or behaviour reflecting a dysfunction in underlying psychological, biological or developmental processes, usually with <b>significant distress or disability</b>. An expectable or culturally approved response to a stressor or loss (such as grief) is not a mental disorder.</p>
@@ -2395,12 +2395,12 @@ secs:[
 <table class="tbl"><tr><th>Medical</th><th>Lifestyle</th><th>Living / social conditions</th></tr>
 <tr><td>Vision problem; learning disability; sleep problem; poor nutrition (iron deficiency)</td><td>Chooses not to read; shy, avoids other children; lets her sister read for her; Jay drinks to cope</td><td>Grandmother can't read English to help; just moved schools; Jay's longer shifts leave less time to read together; rushed mornings, expensive healthy snacks</td></tr></table>
 `},
-{t:"Latency, accumulation and pathways", lo:[3], y:"M", h:`
+{t:"Latency, accumulation and pathways", lo:[3], y:"H", h:`
 <p class="why">Explains why a child's early exposures still matter years later, and why the timing of help matters.</p>
 <ul><li>Three life-course mechanisms: <b>latency</b>, <b>accumulation</b>, <b>pathways</b>.</li>
 <li><b>Latency</b>: an exposure at one point has an effect <span class="k">years to decades later</span>, despite intervening experiences. Example: tobacco in pregnancy → low birth weight → more adverse health conditions.</li>
-<li><b>Accumulation</b>: social and material disadvantage adds up over the lifetime.</li>
-<li><b>Pathways</b>: one exposure sets a child on a trajectory that leads to later ones.</li></ul>
+<li><b>Accumulation</b>: social and material disadvantage <span class="k">adds up over the lifetime</span>.</li>
+<li><b>Pathways</b>: one exposure <span class="k">sets a child on a trajectory</span> that leads to later ones.</li></ul>
 <p>Children are especially susceptible because their brains are developing and they depend on adults for basic needs. They <b>start life at different levels of risk</b> depending on factors before birth. Why do some people with the same adversities do better? Partly biology, partly the <b>interventions, relationships and supports</b> they meet along the way: <span class="k">appropriately timed interventions are crucial</span> for changing the effects of ACEs.</p>
 <p class="small">Only the latency tab was visible in the module; accumulation and pathways are described here from the notes' wording ("effects that are latent, cumulative or pathway", "disadvantage... will accumulate over the lifetime").</p>
 `},
@@ -2505,7 +2505,7 @@ rr:["Well-child goals: growth, concerns, nutrition, safety advice, development, 
 cards:[["Six goals of the well-child assessment?","Assess growth, address concerns, nutrition, safety/injury advice, developmental milestones, normal physical development."],["Lecture's caveat about normal and abnormal?","You can't know what is abnormal until you know what is normal."],["Milk advice at 2–5 years?","Skim, 1% or 2% milk, about 500 mL per day."],["Medicine the Rourke form says to avoid in young children?","OTC cough and cold medicine."],["Social question built into the Rourke 'Family' section?","Difficulty making ends meet or food insecurity."],["What does a missing Rourke development item mean?","Consider further developmental assessment (items are set after typical acquisition)."],["Two Rourke items at 4 years?","Any of: 3-part directions, asks and answers many questions, stairs alternating feet, undoes buttons/zippers, comforts someone upset."],["Two Rourke items at 5 years?","Any of: counts to answer 'how many', clear sentences, throws and catches, hops on one foot, dresses with little help, retells a story, separates easily."],["Which growth charts are used in Canada?","WHO Growth Charts for Canada."],["Until when do you correct for prematurity on growth charts?","24–36 months, if born before 37 weeks."],["Best growth measure after age 10?","BMI (puberty timing varies; weight alone is not advised)."],["BMI formula on the chart?","Weight (kg) ÷ height (cm) ÷ height (cm) × 10,000."],["Two eye tests for strabismus at the 2–5 year visits?","Corneal light reflex and cover-uncover test."],["Why examine tonsil size?","Sleep-disordered breathing."],["Investigations done only if at risk at 2–5 years?","Anemia screening and blood lead."],["Ontario vaccines at 1 year?","MMR, Men-C-C, Pneu-C-13."],["Ontario vaccines at 4 years?","MMRV and Tdap-IPV."],["School-based grade 7 vaccines?","Hep B (2 doses), Men-C-ACYW, HPV-9 (2 doses)."],["Adolescent pertussis booster age?","14 years (Tdap)."],["Which oral vaccine is given at 2, 4 and 6 months?","Rotavirus (Rot-5)."],["Children 6 months–8 years getting influenza vaccine for the first time need?","2 doses at least 4 weeks apart."],["Five goals of the well-adolescent assessment?","Growth; patient concerns; sexual health; physical, social, mental and emotional health incl. risk behaviours; therapeutic relationship with confidentiality and its limits."],["When should sexual health be raised proactively?","By grade 9 (age 14–15), and any time it is appropriate."],["The 7 P's?","Partners, practices, protection from STIs, past STIs, prevention of pregnancy, permission (consent), personal (gender) identity."],["Why test for STIs without symptoms?","STIs are often asymptomatic."],["Can a 13-year-old consent to sex with a 16-year-old?","No: at 12–13 the age difference must not exceed 2 years."],["Age gap allowed for consent at 14–15?","Up to 5 years (non-exploitative)."],["What can no one under 18 consent to?","Exploitative sex: pornography, prostitution, sex with a person in a position of trust or authority."]]}
 ]},
 {name:"3 · Behaviour, disability and adolescence", lectures:[
-{id:"w4-behav", title:"Common Childhood Behaviours", who:"Dr. Farah Abdulsatar", y:2, mins:6,
+{id:"w4-behav", title:"Common Childhood Behaviours", who:"Dr. Farah Abdulsatar", y:3, mins:6,
 big:"The key question for any childhood behaviour is whether it is typical for the child's developmental age: if so, reassure and give anticipatory guidance; if not, assess further (OPQRSTAAA history, development, social and family history, full exam) and build a plan the family is ready and able to follow.",
 los:["Elicit the effect of behaviours on the function of a child and family","Describe the role of functional impairment in the diagnosis of neurodevelopmental disorders such as ADHD","Identify risk factors for developmental disability or mental health problems in the family, medical and social histories","Propose a management plan: anticipatory guidance, therapeutic and parenting referrals, community resources and follow-up"],
 secs:[
@@ -2541,7 +2541,7 @@ secs:[
 {t:"Infancy: colic, headbanging and self-stimulation", lo:[1,4], y:"H", h:`
 <p class="why">These are frequent, distressing reasons for parents to call; each has a short, specific answer.</p>
 <p><b>Infant colic</b></p>
-<ul><li>Affects <span class="k">up to 20%</span> of infants; a clinical diagnosis by <b>Rome IV</b>, <span class="k">all</span> of:
+<ul><li>Affects <span class="k">up to 20%</span> of infants; a clinical diagnosis by <b>Rome IV</b>, all of:
 <ol><li>Symptoms start and stop in an infant <span class="k">under 5 months</span></li>
 <li>Recurrent, prolonged crying, fussing or irritability, without obvious cause, that caregivers can't prevent or resolve</li>
 <li>No failure to thrive, fever or illness</li></ol></li>
@@ -2561,7 +2561,7 @@ secs:[
 <p>Points the lecture's material supports: tantrums with headbanging are common at 3 and typically used for attention or to avoid a request; giving in immediately rewards them; the uncle's disability was <span class="k">acquired from trauma, not inherited</span>, so it is not a family risk factor. Plan: anticipatory guidance, connect then redirect, a parenting program (Triple P, Incredible Years), check that he can see, hear and communicate.</p>
 <p class="small">The module's two case questions ("Is his behaviour typical?" and "What suggestions do you have?") were click-to-reveal and their answers were not captured; the points above are drawn from the handout.</p>
 `},
-{t:"Non-compliance and school avoidance", lo:[1,3,4], y:"M", h:`
+{t:"Non-compliance and school avoidance", lo:[1,3,4], y:"H", h:`
 <p class="why">Both look like defiance; the lecture's point is to look for a mismatch between demand and ability, or an anxiety driver.</p>
 <p><b>Non-compliance</b>: not following caregivers' or teachers' requests. First ask:</p>
 <ol class="steps"><li>Are the expectations <span class="k">appropriate for age and developmental stage</span>?</li><li>If yes, is there a <span class="k">skill deficit</span> keeping the child from meeting the request?</li></ol>
@@ -2775,14 +2775,14 @@ rr:["Well adolescent exam: medical, family, social (SSHADESS), allergies/meds/va
 cards:[["Five parts of the well adolescent exam framework?","Medical history; family history; social history (SSHADESS); allergies, medications, vaccines; physical exam with growth and BP."],["Vaccines to check in a teen?","Men C or ACYW-135, Hep B, HPV, varicella, dTap at 14–16, yearly flu, COVID."],["Growth measures in the teen exam?","Weight, height, BMI, BMI percentile, compared with earlier growth; plus blood pressure."],["Thinking style in early adolescence (11–14)?","Concrete, black-and-white; egocentric and self-conscious."],["Middle adolescence (14–17) caveat?","Can think abstractly but may lack the ability to apply it in the moment."],["Features of late adolescence?","More impulse control, better gauge of risks and rewards, values, stable relationships."],["By what age is cognitive development typically complete?","25 years."],["Define adolescent medicine.","A pediatric subspecialty managing complex health issues in the context of the biopsychosocial events of the transition to adulthood."],["SSHADESS stands for?","Strengths, School, Home, Activities, Drugs, Emotions/depression (and eating), Sexuality, Safety."],["Who created SSHADESS, and from what?","Kenneth Ginsburg, modifying the HEADSS interview."],["Why start with strengths?","Youth aren't viewed only through risk, and risk is set in a broader context, reducing shame."],["Why ask about school before home?","Home is intimate and may raise sensitive issues too early; school is safer and a marker of stress."],["Why screen a wider range of emotions?","Many teens who deny sadness or nervousness readily endorse stress."],["Under which SSHADESS letter is abuse asked?","Safety, not sexuality."],["Limits of teen confidentiality?","Suspected abuse in a youth under 16; serious concern for the health of the patient or another person; optionally driving under the influence."],["When are confidentiality limits usually explained?","At the start, with the parent present."],["Is disclosure the goal of SSHADESS?","No: you can come back later; the goal is a therapeutic relationship."],["Most-used substance in the 2023 Ontario student survey?","Alcohol (35%)."],["CRAFFT letters?","Car, Relax, Alone, Forget, Friends/family, Trouble."],["Counselling approach for substance use?","Motivational interviewing."],["Screens for mood, anxiety and suicide risk?","PHQ-9, GAD-7, C-SSRS."],["Why screen every teen visit for emotional health?","Youth in crisis may have a hidden agenda; 50% of youth who died by suicide saw primary care in the preceding month."],["SCOFF items and threshold?","Sick, Control, One stone in 3 months, Fat, Food dominates life; 2 or more suggests a possible eating disorder."],["Preferred language about weight?","Weight-neutral, body-positive (e.g. 'lives in a larger body'), focused on holistic health."],["Growth-chart red flag in the eating example?","Weight dropping across percentile lines (with periods stopping)."],["STI screening interval for sexually active teens?","Every year and with each new sexual partner."],["First contraception recommendation for egg-producing post-menarche teens?","IUD or contraceptive implant."],["14-year-old with unprotected sex with a 15-year-old: what to do?","STI screening, counsel on IUD, pregnancy test; no required disclosure to parents."],["Early sign of a controlling relationship?","Partner jealousy."],["Why praise the process, not the content?","Early praise is judgment and pushes teens toward prosocial answers."],["Why avoid yes/no questions?","They limit depth and invite a lie that is hard to take back."],["Does rapid full disclosure mean low risk?","No: isolated or vulnerable teens may over-disclose to bond."],["Three questions of the brief psychosocial screen?","How is school going? Pretty happy or stressed? When not happy, how do you handle it and who do you talk with?"]]}
 ]},
 {name:"4 · Immunity and vaccines", lectures:[
-{id:"w4-immuno", title:"Introduction to Immunology", who:"Dr. Ashley Geerlinks", y:2, mins:10,
+{id:"w4-immuno", title:"Introduction to Immunology", who:"Dr. Ashley Geerlinks", y:3, mins:10,
 big:"Innate immunity (barriers, phagocytes, complement, NK cells) acts within hours, the same way every time; adaptive immunity (T and B lymphocytes) takes days but is specific, diverse and remembers. T cells mature in the thymus and need antigen presented on MHC; B cells make antibodies, and help from CD4 T cells turns a weak IgM response into high-affinity IgG with memory, which is why conjugate vaccines beat polysaccharide ones.",
 los:["Describe the differences between innate and adaptive immune responses","Describe T cell production and responses","Describe antibody production and response"],
 secs:[
 {t:"Innate versus adaptive immunity", lo:[1], y:"H", h:`
 <p class="why">Every later idea in immunology and vaccination hangs on this split.</p>
 <p>The <b>immune response</b> is the coordinated response to anything perceived as foreign. Roles: defence against <b>infection</b> (deficiency → infections, e.g. AIDS; vaccination boosts defence) and <b>tumours</b>; control of tissue repair and scarring; but also <b>pathologic inflammation</b> (allergy, autoimmunity) and rejection of grafts and gene therapy.</p>
-<div class="cmp"><div><h5>Innate</h5><ul><li>Epithelial barriers, phagocytes, dendritic cells, complement, NK cells</li><li><span class="k">Always present</span>, acts in hours</li><li>Antigen-independent; relies on <b>patterns</b> (pattern-recognition receptors, e.g. Toll-like receptors)</li><li><span class="k">No memory</span>: same response each time</li><li>About 1000 molecular patterns; under 100 types of germline-encoded receptors; identical receptors on a whole lineage</li></ul></div>
+<div class="cmp"><div><h5>Innate</h5><ul><li>Epithelial barriers, phagocytes, dendritic cells, complement, NK cells</li><li><span class="k">Always present</span>, acts in hours</li><li>Antigen-independent; relies on <b>patterns</b> (<span class="k">pattern-recognition receptors</span>, e.g. Toll-like receptors)</li><li><span class="k">No memory</span>: same response each time</li><li>About 1000 molecular patterns; under 100 types of germline-encoded receptors; identical receptors on a whole lineage</li></ul></div>
 <div><h5>Adaptive</h5><ul><li>B and T lymphocytes</li><li><span class="k">Lag of days</span> to peak response</li><li>Antigen-dependent: <b>specificity, diversity, clonal expansion, memory, contraction, non-reactivity to self</b></li><li>Over 10<sup>7</sup> antigens; <span class="k">only 2 receptor types</span> (Ig and TCR), with millions of variants made by somatic recombination; clonal</li><li>Basis of immunization</li></ul></div></div>
 <p>Innate immunity uses cytokines to mobilize other defences and to <b>stimulate the adaptive response</b>; it has control mechanisms to limit damage.</p>
 `},
@@ -2850,9 +2850,9 @@ secs:[
 <p><b>T-dependent responses</b>: B cell responses to <b>protein</b> antigen need CD4 helper T cells (CD40L–CD40 plus cytokines), giving <span class="k">isotype switching, affinity maturation, plasma cells and memory cells</span>.</p>
 <div class="case"><b>Case 2</b>: a 30-year-old man with <b>asplenia</b> had pneumococcal polysaccharide Pneu-P-23 three years ago; now Pneu-C-20 is recommended. Why? Polysaccharide alone cross-links B cell receptors and gives a <b>T-cell-independent</b> IgM response with <span class="k">no memory</span> (and doesn't work under age 2). Linking the polysaccharide to a <b>protein carrier</b> (conjugate) brings in T cell help: <b>T-dependent</b> IgG and <span class="k">memory B cells</span>.</div>
 <table class="tbl"><tr><th>Ontario program (June 2024 transition)</th><th>Previous</th><th>Current</th></tr>
-<tr><td>Routine, 6 weeks to 4 years</td><td>Pneu-C-13</td><td><span class="k">Pneu-C-15</span></td></tr>
+<tr><td>Routine, 6 weeks to 4 years</td><td>Pneu-C-13</td><td>Pneu-C-15</td></tr>
 <tr><td>Routine, 65 and older</td><td>Pneu-P-23</td><td><span class="k">Pneu-C-20</span></td></tr>
-<tr><td>High risk, 6 weeks and older</td><td>Pneu-P-23 and Pneu-C-13</td><td><span class="k">Pneu-C-20</span></td></tr></table>
+<tr><td>High risk, 6 weeks and older</td><td>Pneu-P-23 and Pneu-C-13</td><td>Pneu-C-20</td></tr></table>
 `},
 {t:"When immunity goes wrong", lo:[1,2,3], y:"M", h:`
 <p class="why">Gives the map of immune disease the later blocks fill in.</p>
@@ -2922,11 +2922,11 @@ secs:[
 {t:"Measles and mumps", lo:[2,4], y:"H", h:`
 <p class="why">Measles is the most contagious disease in the course and Canada's current outbreak.</p>
 <p><b>Measles</b>: <span class="k">airborne</span>; one person infects up to <span class="k">18</span>; virus lives on surfaces for <b>2 hours</b>.</p>
-<ul><li>Prevention: <span class="k">2 doses, at 12–15 months and at 4 years</span>. Of 100 vaccinated people exposed, only 2–3 get measles; of 10 unvaccinated babies (too young for MMR before age 1) exposed, <span class="k">9</span> get it.</li>
+<ul><li>Prevention: <span class="k">2 doses, at 12–15 months and at 4 years</span>. Of 100 vaccinated people exposed, only 2–3 get measles; of 10 unvaccinated babies (too young for MMR before age 1) exposed, 9 get it.</li>
 <li>Course: 7–14 days after exposure, high fever, cough, runny nose, conjunctivitis; 2–3 days later <b>Koplik spots</b>; 3–5 days later rash starts on the face and spreads down.</li>
 <li>Complications in <b>3 of 10</b> (pneumonia, diarrhea, hearing loss); <b>1 in 4</b> hospitalized; <b>2 per 1000</b> die.</li></ul>
 <table class="tbl"><tr><th>Canada's outbreak</th><th>Figure</th></tr>
-<tr><td>2025 cases</td><td><span class="k">5,462</span></td></tr>
+<tr><td>2025 cases</td><td>5,462</td></tr>
 <tr><td>2026 cases (to Aug 22)</td><td>1,118</td></tr>
 <tr><td>Total in the outbreak</td><td>over 5,550</td></tr>
 <tr><td>Admitted to hospital</td><td>7%</td></tr>
@@ -2987,7 +2987,7 @@ secs:[
 `},
 {t:"Herd immunity and R0", lo:[1,4], y:"H", h:`
 <p class="why">R0 explains why measles needs near-universal coverage and why outbreaks follow small drops in uptake.</p>
-<ul><li><b>Vaccine efficacy</b> = protection in controlled studies; <b>effectiveness</b> = real-world protection.</li>
+<ul><li><b>Vaccine efficacy</b> = <span class="k">protection in controlled studies</span>; <b>effectiveness</b> = <span class="k">real-world protection</span>.</li>
 <li><b>Herd immunity</b>: a population's immunity to a disease, depending on the percentage immune and the chance an unprotected person is exposed. National programs give <b>indirect protection</b> to vulnerable people.</li>
 <li><span class="k">Transmissibility (R0) is the most important factor</span> in how much of the population must be immune. The threshold curve rises steeply then flattens (flu A ~50–75%; measles over 90%).</li>
 <li><b>Coverage</b> = the proportion of the population (overall or a risk group) immunized.</li>

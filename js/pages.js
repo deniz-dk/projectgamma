@@ -52,7 +52,7 @@ PAGES.home = () => {
     <div class="herotitle">${LOGO(44)}<h1>Project Gamma</h1><span class="ver">beta</span></div>
     <div class="herohead">
       <div><p class="gmtag">Learn it <span class="shine">once, properly</span></p>
-      <p class="lede dark">Foundations of Medicine, Blocks 1, 3 and 4. Every lecture comes as notes, a rapid review and flashcards, each week ends with a one-page study sheet, and every block has flowcharts that tie it together.</p></div>
+      <p class="lede dark">Foundations of Medicine, block by block. Every lecture comes as notes, a rapid review and flashcards, each week ends with a one-page study sheet, and every block has flowcharts that tie it together.</p></div>
       <div class="heroacts"><a class="btn big" href="#explore">Explore courses</a><a class="nvmore" href="#about">How it works</a></div>
     </div>
   </section>

@@ -5,7 +5,7 @@ const BK = {weeks:[],cal:{},story:{},gloss:[],sheets:{},charts:[],figs:{}}; cons
 // Week 9 · Red Cells & Anemia (Oct 26–29, 2026)
 BK.weeks.push({n:9, title:"Red Cells & Anemia", blurb:"How the marrow makes blood, how to read a CBC and film, and how to sort anemia by red cell size into iron, globin, marrow, vitamin and destruction problems, then treat it.", groups:[
 {name:"1 · Making blood and reading the CBC", lectures:[
-{id:"w9-hemato", title:"Introduction to Hematopoiesis", who:"Dr. Nikhil Sangle", y:2, mins:6,
+{id:"w9-hemato", title:"Introduction to Hematopoiesis", who:"Dr. Nikhil Sangle", y:3, mins:6,
 big:"One rare, self-renewing stem cell in the marrow makes every blood cell through stepwise maturation, so the marrow holds every stage while normal blood shows only the finished products.",
 los:["Describe the steps of normal hematopoiesis in the fetus, newborn and adult","List factors affecting differentiation, maturation and proliferation of all hematopoietic cell lines","Under normal conditions, compare and contrast hematopoietic cells in the peripheral blood and bone marrow","Explain why bone marrow samples are taken at specific sites"],
 secs:[
@@ -43,10 +43,10 @@ secs:[
 <tr><td><span class="k">Thrombopoietin (TPO)</span></td><td>Platelets; <span class="k">made in the liver</span></td></tr></table>
 <p><b>Stroma</b>: vascular sinuses (endothelium with a thin basement membrane; they control release of mature cells into blood), reticular/adventitial cells, fat (also promotes hematopoiesis), bone cells (osteoblasts make growth factors) and extracellular matrix (fibronectin, collagens, proteoglycans) that anchors developing cells.</p>
 `},
-{t:"Maturation sequences", lo:[1,3], y:"M", h:`
+{t:"Maturation sequences", lo:[1,3], y:"H", h:`
 <p class="why">You need the order of stages to read a smear: a stage that belongs in the marrow showing up in blood is abnormal.</p>
 <table class="tbl"><tr><th>Line</th><th>Stages (youngest → oldest)</th></tr>
-<tr><td>Granulocytes</td><td>Myeloblast → promyelocyte → myelocyte → metamyelocyte → band → <span class="k">segmented neutrophil</span></td></tr>
+<tr><td>Granulocytes</td><td>Myeloblast → promyelocyte → myelocyte → metamyelocyte → band → segmented neutrophil</td></tr>
 <tr><td>Red cells</td><td>Proerythroblast → basophilic → polychromatic → orthochromatic erythroblast (nucleated RBC) → <span class="k">reticulocyte</span> → mature RBC</td></tr>
 <tr><td>Platelets</td><td>Megakaryoblast → promegakaryocyte → megakaryocyte sheds platelets</td></tr>
 <tr><td>Monocytes</td><td>Monoblast → promonocyte → monocyte</td></tr></table>
@@ -54,7 +54,7 @@ secs:[
 <p><b>Leukemia as a stuck assembly line:</b></p>
 <ul><li>Arrest at the <span class="k">myeloblast</span> → acute myeloid leukemia (AML)</li>
 <li>Arrest at the <span class="k">promyelocyte</span> → acute promyelocytic leukemia (APL)</li>
-<li>No arrest, just far too many mature myeloid cells → chronic myeloid leukemia (CML)</li></ul>
+<li><span class="k">No arrest</span>, just far too many mature myeloid cells → chronic myeloid leukemia (CML)</li></ul>
 `},
 {t:"Marrow vs blood: what's normal where", lo:[3], y:"H", h:`
 <p class="why">If a "marrow-only" cell turns up on a blood film, something is pushing immature cells out (marrow infiltration, severe stress, leukemia).</p>
@@ -92,11 +92,11 @@ secs:[
 <tr><td>MCV</td><td>Mean cell volume: average red cell size</td><td>79.0–97.0 fL</td></tr>
 <tr><td>RDW</td><td>Red cell distribution width: spread of sizes</td><td>12.0–15.0</td></tr>
 <tr><td>MPV / Thrombocytes</td><td>Mean platelet volume / platelet count</td><td>7.1–11.1 fL / 150–400 ×10⁹/L</td></tr></table>
-<p><b>Reference ranges</b> are set by each lab from its own reagents and healthy people, as the <span class="k">mean ± 2 standard deviations</span> (covers 95% of the "normal" population). So 5% of healthy people fall outside, and ranges differ between labs and between men and women.</p>
+<p><b>Reference ranges</b> are set by each lab from its own reagents and healthy people, as the <span class="k">mean ± 2 standard deviations</span> (covers 95% of the "normal" population). So <span class="k">5% of healthy people fall outside</span>, and ranges differ between labs and between men and women.</p>
 <p>The CBC does <b>not</b> include kidney, liver or thyroid function, glucose, cholesterol, calcium or electrolytes.</p>
 <div class="case">The lab's example: WBC 0.9, Hb 83, MCV 86.2, platelets &lt;10, neutrophils 0.3. All three lines are low (<b>pancytopenia</b>) with a normal MCV.</div>
 `},
-{t:"The Coulter counter", lo:[2], y:"L", h:`
+{t:"The Coulter counter", lo:[2], y:"M", h:`
 <p class="why">Explains where the MCV and RDW come from: the machine measures each cell's volume one at a time.</p>
 <ol class="steps"><li><b>Setup</b>: a tube with a tiny aperture in its wall sits in a beaker of cells suspended in a weak electrolyte.</li>
 <li><b>Electrodes</b>: one inside the tube, one outside; a current flows through the electrolyte across the aperture.</li>
@@ -181,7 +181,7 @@ secs:[
 <tr><td>Film</td><td>Hypochromic microcytes, anisocytosis (size variation), poikilocytosis (shape variation: target cells, elliptocytes/"pencil" cells)</td></tr>
 <tr><td><span class="k">Ferritin</span> (best single test)</td><td><b>Low</b>. Cut-offs: &lt;15 is specific but misses many; <span class="k">&lt;30 µg/L: sensitivity 92%, specificity 98%</span>; &lt;41: sensitivity 98%, specificity 98%</td></tr>
 <tr><td>Serum iron</td><td>Low</td></tr>
-<tr><td>Transferrin / TIBC</td><td><b>High</b> (the body makes more carrier to grab scarce iron)</td></tr>
+<tr><td>Transferrin / TIBC</td><td><span class="k"><b>High</b></span> (the body makes more carrier to grab scarce iron)</td></tr>
 <tr><td>Transferrin saturation (iron ÷ TIBC × 100)</td><td>Low</td></tr>
 <tr><td>Soluble transferrin receptor</td><td>High (rises with more red cell production and with less tissue iron)</td></tr>
 <tr><td>Zinc protoporphyrin</td><td>High (zinc goes into the porphyrin ring when iron isn't there)</td></tr></table>
@@ -198,7 +198,7 @@ secs:[
 <p><b>Management:</b> treat the underlying disease; transfusion seldom needed; EPO in severe cases.</p>
 <table class="tbl"><tr><th></th><th>Iron deficiency</th><th>Chronic inflammation</th><th>Both</th></tr>
 <tr><td>Serum iron</td><td>↓</td><td>↓</td><td>↓</td></tr>
-<tr><td>Transferrin (TIBC)</td><td><span class="k">↑</span></td><td>↓ to normal</td><td>↓</td></tr>
+<tr><td>Transferrin (TIBC)</td><td>↑</td><td>↓ to normal</td><td>↓</td></tr>
 <tr><td>Transferrin saturation</td><td>↓</td><td>↓</td><td>↓</td></tr>
 <tr><td>Ferritin</td><td><span class="k">↓</span></td><td><span class="k">Normal to ↑</span></td><td>↓ to normal</td></tr>
 <tr><td>Soluble transferrin receptor</td><td>↑</td><td>Normal</td><td>Normal to ↑</td></tr>
@@ -206,14 +206,14 @@ secs:[
 <p>The slide's algorithm (anemia + inflammation + transferrin saturation &lt;16%): ferritin <b>&lt;30</b> → iron deficiency; <b>&gt;100</b> → anemia of chronic disease; <b>30–100</b> → check soluble transferrin receptor (ratio &gt;2 = chronic disease with true iron deficiency, &lt;1 = chronic disease alone).</p>
 <p class="small">Ferritin rises with inflammation (it's an acute phase reactant), so a "normal" ferritin in an inflamed patient doesn't exclude iron deficiency. The algorithm uses ng/mL, which equals µg/L.</p>
 `},
-{t:"Sideroblastic anemia and lead poisoning", lo:[4], y:"M", h:`
+{t:"Sideroblastic anemia and lead poisoning", lo:[4], y:"H", h:`
 <p class="why">Rare, but the film and marrow findings are classic recognition items.</p>
 <p>Heme synthesis happens partly in mitochondria. When it fails, iron that has been brought in can't be used and piles up in the mitochondria, which sit around the nucleus. On an iron stain this forms a ring: the <span class="k">ring sideroblast</span> (pathognomonic, seen in the marrow).</p>
 <table class="tbl"><tr><th>Type</th><th>Causes</th></tr>
 <tr><td>Congenital</td><td><span class="k">X-linked (most common)</span>, autosomal recessive</td></tr>
 <tr><td>Acquired</td><td>Myelodysplastic syndrome; toxins (<span class="k">alcohol, lead</span>); drugs (anti-TB drugs, prior alkylator chemotherapy); <span class="k">vitamin B6 (pyridoxine) deficiency</span></td></tr></table>
 <p><b>History:</b> family history (rare), alcohol, drugs, lead exposure (old house or paint, industrial work, ingestion, non-prescribed remedies). <b>Exam:</b> no severe effects of anemia; splenomegaly uncommon; signs of the cause.</p>
-<p><b>Labs:</b> mild to moderate microcytic, hypochromic anemia; <b>basophilic stippling</b> (blue dots of RNA precipitate in the red cell, classic in lead); <b>Pappenheimer bodies</b> (iron granules); ring sideroblasts in the marrow; iron stores normal (slide).</p>
+<p><b>Labs:</b> mild to moderate microcytic, hypochromic anemia; <b>basophilic stippling</b> (blue dots of RNA precipitate in the red cell, classic in lead); <span class="k"><b>Pappenheimer bodies</b></span> (iron granules); ring sideroblasts in the marrow; iron stores normal (slide).</p>
 <p><b>Management:</b> remove the toxin (<b>chelation for lead</b>, avoid the chemical); pyridoxine helps only occasionally; transfusion sometimes; marrow transplant rarely.</p>
 `},
 {t:"Thalassemias: too little globin", lo:[5], y:"H", h:`
@@ -231,7 +231,7 @@ secs:[
 <p class="small">The slide lists Hb Barts (γ₄) under β-thalassemia; standard teaching places Hb Barts in α-thalassemia, where excess fetal γ chains form tetramers (the hemoglobin of hydrops fetalis).</p>
 `}
 ],
-rr:["Anemia: Hb <135 g/L (men), <115 g/L (women). Microcytic: MCV <80 fL.","Microcytic = too little heme (iron deficiency, chronic inflammation, sideroblastic/lead) or too little globin (thalassemia): TAILS.","Iron deficiency: low RBC, high RDW, high platelets; hypochromic microcytes, pencil/target cells. Ferritin <30 = sens 92%, spec 98%.","Iron deficiency iron studies: ferritin ↓, iron ↓, TIBC ↑, saturation ↓, sTfR ↑, zinc protoporphyrin ↑. Treat iron AND find the cause (GI loss, menses, celiac).","Chronic inflammation: IL-6 → hepcidin → blocks ferroportin → functional iron deficiency. Ferritin normal/high, TIBC low-normal, MCV rarely <75.","Ferritin <30 → IDA; >100 → ACI; 30–100 → soluble transferrin receptor/log ferritin.","Sideroblastic: ring sideroblasts in marrow; X-linked congenital; acquired from MDS, alcohol, lead, drugs, B6 deficiency. Lead: basophilic stippling; chelate.","α-thal: 4 genes (chr 16), HbH = β4, 4 deleted = hydrops; HPLC normal. β-thal: 2 genes (chr 11), HbA2 high on HPLC.","Thal vs IDA: thal has higher RBC count, normal RDW, normal platelets."],
+rr:["Anemia: Hb <135 g/L (men), <115 g/L (women). Microcytic: MCV <80 fL.","Microcytic = too little heme (iron deficiency, chronic inflammation, sideroblastic/lead) or too little globin (thalassemia): TAILS.","Iron deficiency: low RBC, high RDW, high platelets; hypochromic microcytes, pencil/target cells. Ferritin <30 = sens 92%, spec 98%.","Iron deficiency iron studies: ferritin ↓, iron ↓, TIBC ↑, saturation ↓, sTfR ↑, zinc protoporphyrin ↑. Treat iron AND find the cause (GI loss, menses, celiac).","Chronic inflammation: IL-6 → hepcidin → blocks ferroportin → functional iron deficiency. Ferritin normal/high, TIBC low-normal, MCV rarely <75.","Ferritin <30 → IDA; >100 → ACI; 30–100 → soluble transferrin receptor/log ferritin.","Sideroblastic: ring sideroblasts in marrow; X-linked congenital; acquired from MDS, alcohol, lead, drugs, B6 deficiency. Film: basophilic stippling (classic in lead) and Pappenheimer bodies; chelate lead.","α-thal: 4 genes (chr 16), HbH = β4, 4 deleted = hydrops; HPLC normal. β-thal: 2 genes (chr 11), HbA2 high on HPLC.","Thal vs IDA: thal has higher RBC count, normal RDW, normal platelets."],
 cards:[["Hb cut-offs for anemia (men, women)?","<135 g/L in men, <115 g/L in women."],["MCV cut-off for microcytosis?","<80 fL (in a non-transfused person)."],["Why are red cells small when hemoglobin synthesis fails?","Precursors keep dividing on schedule while Hb lags, so extra divisions make smaller cells."],["TAILS?","Thalassemia, Anemia of chronic inflammation, Iron deficiency, Lead, Sideroblastic."],["Iron depletion vs iron deficiency anemia?","Depletion = low stores without anemia; stores empty before the Hb falls."],["During iron treatment, what normalises first: Hb or stores?","Hb; stores refill later."],["Where is iron absorbed, and what does absorption need?","Duodenum and jejunum; needs gastric acid."],["CBC pattern of iron deficiency?","Low RBC count, high RDW, high platelets, low MCV."],["Best first test to confirm iron deficiency?","Serum ferritin."],["Ferritin <30: sensitivity and specificity for iron deficiency?","92% sensitive, 98% specific."],["TIBC in iron deficiency vs chronic inflammation?","High in iron deficiency; low to normal in chronic inflammation."],["Key mediator of anemia of chronic inflammation?","Hepcidin (induced by IL-6), which blocks ferroportin."],["Ferritin in anemia of chronic inflammation?","Normal to high (iron trapped in macrophages)."],["How low does the MCV go in anemia of chronic inflammation?","Rarely below 75 fL."],["Pathognomonic marrow finding of sideroblastic anemia?","Ring sideroblasts (iron-laden mitochondria around the nucleus)."],["Most common congenital sideroblastic anemia inheritance?","X-linked."],["Vitamin deficiency causing sideroblastic anemia?","B6 (pyridoxine)."],["Blood film clue to lead poisoning?","Basophilic stippling."],["Number and location of α-globin genes?","4 genes, 2 on each chromosome 16."],["What is HbH?","A tetramer of β chains (β4), formed in α-thalassemia."],["Result of deleting all 4 α genes?","Hydrops fetalis (stillbirth)."],["HPLC finding in β-thalassemia trait?","Raised HbA2."],["Can a normal HPLC rule out α-thalassemia?","No; order α-globin gene studies or an HbH inclusion test."],["RBC count and RDW: thalassemia vs iron deficiency?","Thal: higher RBC count, normal RDW. IDA: low RBC count, high RDW."]]}
 ,
 {id:"w9-normo", title:"Approach to Normocytic Anemia", who:"Dr. Selay Lam", y:3, mins:8,
@@ -266,7 +266,7 @@ secs:[
 <tr><td>Treatment</td><td>Treat the cause</td><td>Blood products, antibiotics for neutropenic fever; <span class="k">immunosuppression (ATG, cyclosporine, steroids)</span>; <span class="k">marrow transplant</span> if eligible</td></tr></table>
 <p class="small">Why immunosuppression works in aplastic anemia: most acquired cases are thought to be T cells attacking the stem cells (standard context, not on the slide).</p>
 `},
-{t:"Abnormal or replaced marrow: MDS and myelophthisis", lo:[1,3,4], y:"M", h:`
+{t:"Abnormal or replaced marrow: MDS and myelophthisis", lo:[1,3,4], y:"H", h:`
 <p class="why">A blood film with immature cells points to a marrow being crowded out.</p>
 <p><b>Myelodysplastic syndrome (MDS)</b>: an abnormal clone makes too few, ineffective cells. Common in older people, often a slight <b>macrocytic</b> anemia early, later any cytopenia or pancytopenia. Ask about past radiation, toxins and chemotherapy. Details in Myelodysplastic Syndrome.</p>
 <p><b>Myelophthisis</b> = the marrow is <b>replaced</b> by something else:</p>
@@ -343,7 +343,7 @@ secs:[
 <tr><td><b>Liver disease</b></td><td>Extra cholesterol and phospholipid move from plasma lipoproteins into the membrane</td><td><span class="k">Target cells</span> (the cell's most efficient shape); short survival from hypersplenism. Treat the liver disease.</td></tr>
 <tr><td><b>Alcohol</b></td><td>Direct toxicity to the marrow</td><td><span class="k">MCV usually 100–110 fL</span>; may have low platelets. Often mixed with liver disease, nutritional deficiency, iron deficiency from GI bleeding, sideroblastic changes. Stop alcohol, replace nutrients.</td></tr>
 <tr><td><b>Reticulocytosis</b></td><td>Reticulocytes are larger than mature cells</td><td>Find the loss: bleeding vs hemolysis (↑ bilirubin, ↑ LDH, hemosiderinuria, ↓ haptoglobin)</td></tr>
-<tr><td><b>Pseudomacrocytosis</b></td><td>Clumped red cells counted as one big cell</td><td>Multiple myeloma, cold agglutinin disease</td></tr>
+<tr><td><b>Pseudomacrocytosis</b></td><td>Clumped red cells counted as one big cell</td><td><span class="k">Multiple myeloma, cold agglutinin disease</span></td></tr>
 <tr><td><b>MDS</b></td><td>Abnormal DNA synthesis</td><td>Older patient, slight macrocytic anemia, later any cytopenia; <b>pseudo-Pelger-Huët</b> (bilobed) neutrophils. Needs marrow morphology and cytogenetics. Transfusion, EPO, chemotherapy, transplant.</td></tr>
 <tr><td><b>Hypothyroidism</b></td><td>Not always macrocytic</td><td>Cold intolerance, depression, weight gain, hair loss, constipation, low BP and heart rate. Can coexist with <b>pernicious anemia</b> (both autoimmune). Treat with thyroid replacement.</td></tr></table>
 <p class="small">MDS appears in both columns: it is megaloblastic-looking in the marrow but isn't a vitamin problem. More in Myelodysplastic Syndrome.</p>
@@ -395,7 +395,7 @@ secs:[
 {t:"G6PD deficiency", lo:[1,4], y:"H", h:`
 <p class="why">The classic "hemolysis after a drug or infection" vignette, with bite cells on the film.</p>
 <p>Red cells have no nucleus and can't replace damaged proteins, so they rely on <b>glutathione (GSH)</b> to neutralise oxidants. G6PD makes the NADPH (via the hexose monophosphate shunt) that keeps glutathione working. Without it, oxidants damage hemoglobin.</p>
-<p class="flow">Oxidant stress → Hb sulfhydryl groups oxidised → Hb precipitates as <b>Heinz bodies</b> → spleen bites them out → <b>bite and blister cells</b></p>
+<p class="flow">Oxidant stress → Hb sulfhydryl groups oxidised → Hb precipitates as <span class="k"><b>Heinz bodies</b></span> → spleen bites them out → <b>bite and blister cells</b></p>
 <ul><li>The <span class="k">most common red cell enzyme defect</span>. <span class="k">X-linked recessive</span>, so mostly males; &gt;400 variants, most don't cause hemolysis. Common in Mediterranean, Asian and African ancestry.</li>
 <li><b>Triggers:</b> <span class="k">infections</span> (phagocytes release H₂O₂), <span class="k">drugs</span> (antimalarials such as primaquine, sulfonamides, high-dose ASA).</li>
 <li>Older red cells have less enzyme, so they lyse first. Hemolysis is both intra- and extravascular.</li>
@@ -424,8 +424,8 @@ secs:[
 <p class="small">A positive DAT doesn't always mean significant hemolysis. For cold antibodies, binding below 30 °C isn't clinically significant; titres and thermal amplitude are measured.</p>
 <p><b>Alloimmune hemolysis</b> (antibodies against someone else's red cells):</p>
 <ul><li><b>Hemolytic disease of the newborn</b>: an Rh− mother sensitised to Rh makes anti-Rh IgG, which crosses the placenta and lyses the Rh+ fetus's red cells.</li>
-<li><b>Immediate hemolytic transfusion reaction</b>: mismatch (ABO, Kell, Duffy) → pre-existing IgM fixes complement → <span class="k">intravascular</span> hemolysis.</li>
-<li><b>Delayed hemolytic transfusion reaction</b>: hemolysis <span class="k">5–10 days</span> after transfusion, from a memory (anamnestic) response in someone sensitised before; the antibody screen was negative because titres were low.</li></ul>
+<li><b>Immediate hemolytic transfusion reaction</b>: mismatch (ABO, Kell, Duffy) → pre-existing IgM fixes complement → intravascular hemolysis.</li>
+<li><b>Delayed hemolytic transfusion reaction</b>: hemolysis 5–10 days after transfusion, from a memory (anamnestic) response in someone sensitised before; the antibody screen was negative because titres were low.</li></ul>
 `},
 {t:"Infection, mechanical, thermal and PNH", lo:[1,4], y:"M", h:`
 <p class="why">The non-immune acquired causes, each with a tell-tale film or test.</p>
@@ -446,7 +446,7 @@ cards:[["Four lab markers of hemolysis?","↑ Reticulocytes, ↑ unconjugated bi
 big:"Hemoglobinopathies are either the wrong globin (sickle cell disease: HbS polymerises when deoxygenated and blocks vessels) or too little globin (thalassemia: the unpaired chains damage red cells); the number of genes hit sets the severity.",
 los:["Discuss a general overview of hemoglobinopathies","Discuss the pathophysiology, clinical features and management of sickle cell disease","Discuss the pathophysiology, clinical features and management of thalassemias"],
 secs:[
-{t:"Hemoglobin genes and the fetal-to-adult switch", lo:[1], y:"M", h:`
+{t:"Hemoglobin genes and the fetal-to-adult switch", lo:[1], y:"H", h:`
 <p class="why">Explains why β-chain diseases (sickle cell, β-thalassemia) only show up a few months after birth, and what an electrophoresis report is measuring.</p>
 <ul><li>Hemoglobin is a tetramer of two α-like and two β-like chains ("a dimer of dimers").</li>
 <li><b>α genes</b>: on <span class="k">chromosome 16</span>, two per chromosome, so <b>4 in total</b>. <b>β-like genes</b> (ε, γ, δ, β): on <span class="k">chromosome 11</span>, so 2 β genes in total.</li></ul>
@@ -459,7 +459,7 @@ secs:[
 `},
 {t:"Sickle cell disease: genetics and mechanism", lo:[2], y:"H", h:`
 <p class="why">The most common serious hemoglobinopathy in Canada. Everything that goes wrong flows from one event: HbS polymerising.</p>
-<ul><li>Autosomal recessive disorder of the β-globin gene. <span class="k">HbS: glutamate replaced by valine</span> (a single nucleotide substitution). <b>HbC</b>: glutamate replaced by lysine. Over 475 Hb variants exist.</li>
+<ul><li>Autosomal recessive disorder of the β-globin gene. <span class="k">HbS: glutamate replaced by valine</span> (a single nucleotide substitution). <b>HbC</b>: <span class="k">glutamate replaced by lysine</span>. Over 475 Hb variants exist.</li>
 <li><span class="k">Deoxygenated HbS polymerises</span> into long fibres that bend the cell into a sickle. That is the primary event; it drives inflammation and cells sticking to vessel walls, which blocks small vessels.</li></ul>
 <table class="tbl"><tr><th>Genotype</th><th>What it means</th></tr>
 <tr><td><b>SS</b> (homozygous)</td><td>Two HbS genes: sickle cell disease</td></tr>
@@ -585,8 +585,8 @@ secs:[
 <table class="tbl"><tr><th></th><th>Lower risk (lower IPSS)</th><th>Higher risk (higher IPSS)</th></tr>
 <tr><td>Goal</td><td>Quality of life, improve anemia and reduce transfusions, manage iron overload</td><td>Alter the course of disease, slow progression, improve survival or cure</td></tr>
 <tr><td>Options</td><td>Supportive transfusions and antibiotics; <span class="k">growth factors: EPO ± G-CSF</span>; iron chelation; <b>lenalidomide</b> for del(5q)</td><td>Supportive care; <span class="k">hypomethylating agents (azacitidine, decitabine)</span>; high-dose (AML-type) chemotherapy; <span class="k">stem cell transplant</span></td></tr></table>
-<p><b>Transfusion</b> is the backbone: anemia is the most frequent cytopenia, 60% develop severe anemia, and for <span class="k">40% of patients transfusion is the only treatment</span>. There is no single threshold; it depends on the patient and symptoms (most recently about Hb &lt;70 g/L). It relieves fatigue and improves quality of life.</p>
-<p><b>Iron overload</b>: suspect after <span class="k">&gt;20 units of red cells</span>. Iron damages liver, heart, pancreas, brain, joints and endocrine glands and raises mortality. Monitor <b>ferritin</b> (and liver MRI). Start chelation in transfusion-dependent patients with iron-related organ damage or <span class="k">ferritin &gt;1000 µg/L</span>: <b>deferoxamine</b> (Desferal, injection) or <b>deferasirox</b> (Exjade, oral).</p>
+<p><b>Transfusion</b> is the backbone: anemia is the most frequent cytopenia, 60% develop severe anemia, and for 40% of patients transfusion is the only treatment. There is no single threshold; it depends on the patient and symptoms (most recently about <span class="k">Hb &lt;70 g/L</span>). It relieves fatigue and improves quality of life.</p>
+<p><b>Iron overload</b>: suspect after &gt;20 units of red cells. Iron damages liver, heart, pancreas, brain, joints and endocrine glands and raises mortality. Monitor <b>ferritin</b> (and liver MRI). Start chelation in transfusion-dependent patients with iron-related organ damage or <span class="k">ferritin &gt;1000 µg/L</span>: <b>deferoxamine</b> (Desferal, injection) or <b>deferasirox</b> (Exjade, oral).</p>
 <p><b>MDS with isolated del(5q)</b>: &lt;10% of MDS, more often women, median age about 65, macrocytic anemia with <b>normal or high platelets</b>. Good survival (about 12 years) and responds to oral <span class="k">lenalidomide</span> (Revlimid).</p>
 <p><b>Azacitidine</b> improves survival and quality of life, reduces transfusions and delays transformation to AML. <b>Stem cell transplant</b> in selected younger, fit patients (generally up to 70) is the only potential cure. Despite these, most patients need ongoing supportive care and die of their disease.</p>
 <p class="small">The notes describe del(5q) as "loss of the short arm of chromosome 5"; 5q is the long arm (p = short, q = long). The azacitidine benefit list is marked "not specifically examined".</p>
@@ -621,12 +621,12 @@ secs:[
 <table class="tbl"><tr><th>Oral preparation</th><th>Tablet (mg)</th><th>Elemental iron (mg)</th></tr>
 <tr><td>Ferrous gluconate</td><td>300–325</td><td>30–36</td></tr>
 <tr><td>Ferrous sulfate</td><td>300–325</td><td>60–66</td></tr>
-<tr><td>Ferrous fumarate</td><td>300</td><td><span class="k">90–100</span></td></tr>
+<tr><td>Ferrous fumarate</td><td>300</td><td>90–100</td></tr>
 <tr><td>Iron polysaccharide (Niferex, Feramax)</td><td>150</td><td>150</td></tr>
 <tr><td>Heme iron polypeptide (Proferrin)</td><td>11</td><td>11 (heme iron)</td></tr></table>
 <p>About 50–100 mg of iron is incorporated into hemoglobin per day. <span class="k">Avoid sustained-release or enteric-coated iron</span> (it passes the duodenum before dissolving).</p>
 <p><b>Side effects:</b> <span class="k">common and dose-related, mostly GI</span>: nausea, epigastric pain, constipation or diarrhea. <span class="k">Overdose is acutely toxic and can be lethal</span>, especially in children: keep it in childproof containers.</p>
-<p><b>IV iron</b> when the patient <span class="k">can't tolerate oral iron, can't absorb it</span>, or is losing more than oral iron can replace.</p>
+<p><b>IV iron</b> when the patient can't tolerate oral iron, can't absorb it, or is losing more than oral iron can replace.</p>
 <p><b>What happens after iron starts (PB and marrow changes):</b></p>
 <ol class="steps"><li>Marrow red cell precursors take up the iron for erythropoiesis</li>
 <li><span class="k">Reticulocytosis in 5–7 days</span> (about 1 week)</li>
@@ -676,7 +676,7 @@ n:10, title:"Hemostasis, Bleeding & Clots",
 blurb:"How a clot forms and dissolves, how to work up and treat the bleeding patient, how to diagnose and treat a clot, and how to read the trials behind it.",
 groups:[
 {name:"1 · How blood clots", lectures:[
-{id:"w10-hemostasis", title:"Introduction to Hemostasis and Platelet Function", who:"Dr. Alejandro Lazo-Langner", y:2, mins:11,
+{id:"w10-hemostasis", title:"Introduction to Hemostasis and Platelet Function", who:"Dr. Alejandro Lazo-Langner", y:3, mins:11,
 big:"Hemostasis is a balance: platelets plug the hole (primary), coagulation factors build a fibrin mesh on top (secondary), natural anticoagulants keep it local, and plasmin removes it. Every bleeding or clotting disorder, and every antithrombotic drug, pushes on one part of that balance.",
 los:["Identify the changes in the hemostatic system that may lead to hemorrhagic complications","Identify the changes in the hemostatic system that may lead to thrombotic complications","Describe the mechanism of action of anticoagulant and thrombolytic drugs","Compare and contrast the intrinsic and extrinsic pathways in the classic coagulation cascade","Describe the structure of platelets","List the physiologic steps and key regulators of platelet activation","Describe the physiological targets of antiplatelet agents","List and describe defects in platelet function leading to hemorrhagic disorders","Summarize the management of patients with disorders of platelet function"],
 secs:[
@@ -736,7 +736,7 @@ secs:[
 <tr><td>Factors</td><td><span class="k">VII</span></td><td><span class="k">XII, XI, IX, VIII</span></td></tr>
 <tr><td>Its "Xase" (activates X)</td><td>Extrinsic Xase = TF + VIIa</td><td>Intrinsic Xase = IXa + VIIIa</td></tr>
 <tr><td>Lab test</td><td>PT / INR</td><td>aPTT</td></tr></table>
-<p><b>Common pathway</b>: both Xases make <b>Xa</b>. Xa + Va (+ Ca, PL) = the <b>prothrombinase</b> complex, which turns prothrombin (II) into thrombin (IIa). Thrombin cuts fibrinogen (I) into fibrin monomers, and <b>XIIIa</b> cross-links them into a stable fibrin polymer.</p>
+<p><b>Common pathway</b>: both Xases make <b>Xa</b>. Xa + Va (+ Ca, PL) = the <b>prothrombinase</b> complex, which turns prothrombin (II) into thrombin (IIa). Thrombin cuts fibrinogen (I) into fibrin monomers, and <span class="k"><b>XIIIa</b> cross-links them into a stable fibrin polymer</span>.</p>
 <p class="flow">X → Xa (+Va) → prothrombin → thrombin → fibrinogen → fibrin → (XIIIa) cross-linked fibrin</p>
 <p><b>The cascade isn't really a cascade.</b> In the body, TF–VIIa makes a small burst of thrombin (initiation). That thrombin activates V, VIII, XI and platelets (amplification), and the big thrombin burst then comes from the intrinsic Xase on the platelet surface (propagation). That's <b>why hemophiliacs bleed</b> even though their extrinsic pathway is intact: TF–VIIa is quickly shut off by TFPI, so sustained thrombin generation depends on IXa/VIIIa.</p>
 `},
@@ -791,7 +791,7 @@ secs:[
 {t:"Blood bank tests and informed consent", lo:[5,6], y:"H", h:`
 <p class="why">Three tests and a signature stand between the order and the bag. You'll be asked to define each one.</p>
 <table class="tbl"><tr><th>Test</th><th>What it does</th></tr>
-<tr><td><b>Blood group</b></td><td>Determines the patient's <b>ABO</b> and <b>RhD</b> type, to choose the donor group. Group O RhD-negative red cells are the "universal donor".</td></tr>
+<tr><td><b>Blood group</b></td><td>Determines the patient's <b>ABO</b> and <b>RhD</b> type, to choose the donor group. <span class="k">Group O RhD-negative red cells are the "universal donor"</span>.</td></tr>
 <tr><td><b>Antibody screen</b></td><td>Looks for antibodies in the patient's plasma against red cell antigens (formed after <b>transfusion or pregnancy</b>). They can cause acute or delayed hemolysis, so units must be matched to them.</td></tr>
 <tr><td><b>Crossmatch</b></td><td>Recipient–donor compatibility test: makes sure the <span class="k">patient's plasma doesn't agglutinate the donor red cells</span>.</td></tr></table>
 <p><b>Informed consent</b> before any transfusion: <span class="k">written</span>, after explaining the <span class="k">alternatives, risks and benefits</span>, from a <b>capable</b> patient (understands the reason, alternatives, risks and benefits, and appreciates the consequences of their decision), and <b>documented</b>.</p>
@@ -867,7 +867,7 @@ secs:[
 <li>Menstrual history: pad changes more often than every 2 h on heavy days, large clots, flooding</li>
 <li>Type (mucosal?), provoked vs spontaneous, <b>delayed bleeding (&gt;20 min after the injury)</b></li>
 <li>Family history and inheritance pattern; comorbidities (renal failure, DIC, vitamin K deficiency); medications (antiplatelets, anticoagulants)</li></ul>
-<p><b>Bleeding assessment tools (BATs)</b> such as the <span class="k">ISTH-BAT</span> score symptoms to improve diagnostic accuracy, describe severity and help communication. A <span class="k">normal bleeding score essentially rules out a mild bleeding disorder</span> (sensitivity and negative predictive value ≈99%). ISTH-BAT normal is <b>&lt;6</b>.</p>
+<p><b>Bleeding assessment tools (BATs)</b> such as the <span class="k">ISTH-BAT</span> (and the condensed MCMDM-1 VWD questionnaire) score symptoms to improve diagnostic accuracy, describe severity and help communication. A <span class="k">normal bleeding score essentially rules out a mild bleeding disorder</span> (sensitivity and negative predictive value ≈99%). ISTH-BAT normal is <b>&lt;6</b>.</p>
 <p class="small">Limitations: they don't describe severe disorders well, can't capture change over time, usually need an expert to administer, and were mostly studied in English.</p>
 <div class="case">32-year-old woman before hernia surgery: menorrhagia, post-partum bleed, bleeding after a dental extraction needing sutures, lifelong epistaxis affecting daily life, minor wounds bleeding &gt;20 min. ISTH-BAT = 8 → abnormal; investigate before surgery.</div>
 <p>At first presentation <b>as adults</b>, the likely causes are: mild–moderate congenital disorders (VWD, hemophilia, platelet disorders), congenital deficiencies whose lab results don't match the bleeding (FVII, FXI), and <b>acquired</b> disorders (acquired hemophilia A, acquired VWD, acquired platelet disorders).</p>
@@ -878,7 +878,7 @@ secs:[
 <tr><td>Site</td><td><span class="k">Mucocutaneous</span>: mouth, nose, uterus, skin</td><td><span class="k">Deep</span>: muscles, joints, excessive bleeding after trauma</td></tr>
 <tr><td>Lesions</td><td>Petechiae, wet purpura, ecchymoses</td><td>Hematomas, hemarthroses</td></tr>
 <tr><td>Onset after injury</td><td>Often immediate</td><td>Less immediate (delayed)</td></tr></table>
-<p><b>Petechiae</b> = pinpoint, non-blanching, &lt;2 mm. <b>Purpura</b> = 3–5 mm. <b>Ecchymoses</b> = common bruise, &gt;5 mm. <span class="k">"Wet" purpura</span> (blood blisters in the mouth) is a sinister sign associated with intracranial hemorrhage.</p>
+<p><span class="k"><b>Petechiae</b> = pinpoint, non-blanching, &lt;2 mm. <b>Purpura</b> = 3–5 mm. <b>Ecchymoses</b> = common bruise, &gt;5 mm.</span> <span class="k">"Wet" purpura</span> (blood blisters in the mouth) is a sinister sign associated with intracranial hemorrhage.</p>
 <p>Also look for: <b>temperature</b> (hypothermia worsens bleeding); localized (surgical cause?) vs systemic bleeding; signs of internal bleeding (peritoneal signs, flank hematoma = retroperitoneal bleed); hepatosplenomegaly (lymphoproliferative disorders).</p>
 `},
 {t:"Differential diagnosis of bleeding", lo:[4], y:"M", h:`
@@ -1083,10 +1083,10 @@ secs:[
 <p class="why">All three show <b>low platelets + hemolytic anemia with schistocytes</b>. What separates them: ADAMTS-13, the kidneys, and the coagulation tests.</p>
 <p>Thrombotic microangiopathies (TMAs, also called microangiopathic hemolytic anemias): tiny clots in small vessels use up platelets and shred red cells into fragments (<span class="k">schistocytes</span>).</p>
 <table class="tbl"><tr><th></th><th>TTP</th><th>HUS</th><th>DIC</th></tr>
-<tr><td>Cause</td><td><span class="k">Low ADAMTS-13</span> (autoimmune, congenital, pregnancy). Without it, ultra-large vWF multimers string platelets together. Secondary: drugs (quinine, ticlopidine, clopidogrel, cyclosporine, tacrolimus), pregnancy, infection, stem cell transplant</td><td><b>Shiga toxin</b> (e.g. <i>E. coli</i> O157:H7, "hamburger disease") damages glomerular endothelium → microthrombi in the kidney</td><td>Systemic activation of coagulation that <b>consumes</b> clotting factors and platelets. Triggers: <b>sepsis</b>, cancer (solid tumours, acute leukemia, especially <b>APL</b>), trauma, obstetric (abruption, amniotic fluid embolism)</td></tr>
+<tr><td>Cause</td><td><span class="k">Low ADAMTS-13</span> (autoimmune, congenital, pregnancy). Without it, ultra-large vWF multimers string platelets together. Secondary: drugs (quinine, ticlopidine, clopidogrel, cyclosporine, tacrolimus), pregnancy, infection, stem cell transplant</td><td><span class="k"><b>Shiga toxin</b></span> (e.g. <i>E. coli</i> O157:H7, "hamburger disease") damages glomerular endothelium → microthrombi in the kidney</td><td>Systemic activation of coagulation that <b>consumes</b> clotting factors and platelets. Triggers: <b>sepsis</b>, cancer (solid tumours, acute leukemia, especially <b>APL</b>), trauma, obstetric (abruption, amniotic fluid embolism)</td></tr>
 <tr><td>Who</td><td>4–5 per million per year</td><td>2.1 per 100,000 per year; peak age <b>6 months–4 years</b></td><td>Anyone with the trigger</td></tr>
 <tr><td>Picture</td><td>Very sick: thrombocytopenia, hemolysis, AKI ± neuro signs; platelets often &lt;10</td><td>Diarrheal illness then ↓ urine output, AKI; platelets moderate</td><td>Bleeding <b>and</b> thrombosis (arterial or venous)</td></tr>
-<tr><td>Key test</td><td>Schistocytes + clinical suspicion, confirmed by <span class="k">low ADAMTS-13</span></td><td>Schistocytes + AKI after diarrhea, <b>normal ADAMTS-13</b></td><td>ISTH score: underlying condition, platelets &lt;100, ↑ D-dimer, fibrinogen &lt;1 g/L, ↑ INR</td></tr>
+<tr><td>Key test</td><td>Schistocytes + clinical suspicion, confirmed by low ADAMTS-13</td><td>Schistocytes + AKI after diarrhea, <b>normal ADAMTS-13</b></td><td><span class="k">ISTH score: underlying condition, platelets &lt;100, ↑ D-dimer, fibrinogen &lt;1 g/L, ↑ INR</span></td></tr>
 <tr><td>Treatment</td><td><span class="k">Plasma exchange</span> (removes the antibody and big vWF multimers, replaces ADAMTS-13), steroids, rituximab. <b>No platelets</b></td><td>Supportive: monitoring, IV fluids; <b>avoid antibiotics</b> (some worsen it); avoid platelets; dialysis in some</td><td><b>Treat the cause</b>; supportive. If bleeding: cryo if fibrinogen &lt;1.0 g/L, platelets if &lt;50, FFP if INR &gt;1.5, RBC if Hb &lt;70–80 g/L</td></tr></table>
 <p class="small">The DIC plasma threshold here (INR &gt;1.5) differs from the massive bleeding lab's general plasma threshold (INR ≥1.8). Each is the lecturer's own rule for its setting.</p>
 `},
@@ -1124,9 +1124,9 @@ secs:[
 <li>Clinically important leg DVT is <b>proximal</b>: popliteal vein or higher (popliteal, femoral, iliac). Those clots travel through the right heart to the lungs.</li>
 <li><span class="k">&gt;50% of patients with PE have no DVT symptoms</span>.</li></ul>
 <table class="tbl"><tr><th>Virchow's triad</th><th>Examples</th></tr>
-<tr><td><b>Stasis</b></td><td>Immobility, bed rest, long travel</td></tr>
-<tr><td><b>Injury</b> (vessel wall)</td><td>Trauma, surgery, catheters, chemotherapy or contrast dye</td></tr>
-<tr><td><b>Hypercoagulability</b></td><td>Inherited (factor V Leiden, prothrombin gene, protein C/S/antithrombin deficiency), acquired (antiphospholipid antibodies), <b>cancer, pregnancy, hormones</b></td></tr></table>
+<tr><td><span class="k"><b>Stasis</b></span></td><td>Immobility, bed rest, long travel</td></tr>
+<tr><td><span class="k"><b>Injury</b></span> (vessel wall)</td><td>Trauma, surgery, catheters, chemotherapy or contrast dye</td></tr>
+<tr><td><span class="k"><b>Hypercoagulability</b></span></td><td>Inherited (factor V Leiden, prothrombin gene, protein C/S/antithrombin deficiency), acquired (antiphospholipid antibodies), <b>cancer, pregnancy, hormones</b></td></tr></table>
 `},
 {t:"Preventing VTE", lo:[2], y:"H", h:`
 <p class="why">Prophylaxis is ordered on nearly every admission; know who and with what.</p>
@@ -1284,10 +1284,10 @@ secs:[
 <tr><td>Bioavailability</td><td>100%</td><td>60–80%</td><td>60%</td><td>60–80%</td><td>6%</td></tr>
 <tr><td>Peak</td><td>4–5 days</td><td>2–4 h</td><td>1–2 h</td><td>1–3 h</td><td>1–3 h</td></tr>
 <tr><td>Half-life</td><td>40 h</td><td>7–11 h</td><td>12 h</td><td>7–11 h</td><td>8–15 h</td></tr>
-<tr><td>Renal clearance</td><td>0</td><td>33%</td><td>25%</td><td>50%</td><td><span class="k">80%</span></td></tr>
+<tr><td>Renal clearance</td><td>0</td><td>33%</td><td>25%</td><td>50%</td><td>80%</td></tr>
 <tr><td>Interactions</td><td>Numerous</td><td>3A4/P-gp</td><td>3A4/P-gp</td><td>3A4/P-gp</td><td>P-gp</td></tr></table>
 <div class="cmp"><div><h5>Pros</h5><ul><li>Rapid onset, predictable effect, fixed dose</li><li>Specific target, wide therapeutic window</li><li>No routine monitoring, few food/drug interactions</li><li>Short half-life</li></ul></div><div><h5>Cons</h5><ul><li>Renal elimination (dabigatran most)</li><li>Hard to monitor; potential overuse</li><li>High cost</li><li>Short half-life (missed doses matter)</li></ul></div></div>
-<p><b>Drug interactions</b>: <span class="k">P-gp or strong CYP3A4 inhibitors raise levels → bleeding</span> (amiodarone, verapamil, dronedarone, clarithromycin, azoles such as ketoconazole, ritonavir, cyclosporine, tacrolimus). <span class="k">Inducers lower levels → thrombosis</span> (rifampin, carbamazepine, phenytoin, phenobarbital, St. John's wort).</p>
+<p><b>Drug interactions</b>: <span class="k">P-gp or strong CYP3A4 inhibitors raise levels → bleeding</span> (amiodarone, verapamil, dronedarone, clarithromycin, azoles such as ketoconazole, ritonavir, cyclosporine, tacrolimus). Inducers lower levels → thrombosis (rifampin, carbamazepine, phenytoin, phenobarbital, St. John's wort).</p>
 <p><b>Antidotes</b>: <span class="k">idarucizumab</span> for dabigatran (IV, single 5 g dose as two 2.5 g vials, for uncontrollable bleeding or urgent surgery); <span class="k">andexanet alfa</span> (ANNEXA-A and ANNEXA-R trials, FDA approved) for Xa inhibitors. PCC is used where andexanet isn't available.</p>
 <p class="small">Dabigatran: GI upset, most renal accumulation, "least reversible" on the VTE lecture's slide (written before idarucizumab was widely available).</p>
 `},
@@ -1355,7 +1355,7 @@ secs:[
 <tr><td>Triple blind</td><td>Patient, investigators and analysts</td></tr>
 <tr><td>Unblinding</td><td>Allocation disclosed</td></tr></table>
 `},
-{t:"Trial phases, protocol and designs", lo:[2,3], y:"M", h:`
+{t:"Trial phases, protocol and designs", lo:[2,3], y:"H", h:`
 <table class="tbl"><tr><th>Phase</th><th>Objective</th><th>Usual number</th></tr>
 <tr><td>1</td><td>Safety (not efficacy); find a tolerated dose</td><td>10–30</td></tr>
 <tr><td>2</td><td>Efficacy and safety</td><td>50–100</td></tr>
@@ -1367,17 +1367,17 @@ secs:[
 <tr><td><b>Superiority</b></td><td>Better than the comparator</td></tr>
 <tr><td><b>Non-inferiority</b></td><td>Not worse by more than a pre-stated margin (<span class="k">delta</span>)</td></tr>
 <tr><td><b>Equivalence</b></td><td>Different only by a clinically unimportant amount: the true difference lies between a lower and upper margin</td></tr></table>
-<p>The <b>non-inferiority margin (delta)</b> must be <b>pre-specified</b>, based on clinical judgement and statistics. It is the most efficacy you are willing to give up. A positive non-inferiority trial means the new therapy is better than, or no worse than the control by more than delta.</p>
+<p>The <b>non-inferiority margin (delta)</b> must be <span class="k"><b>pre-specified</b></span>, based on clinical judgement and statistics. It is the most efficacy you are willing to give up. A positive non-inferiority trial means the new therapy is better than, or no worse than the control by more than delta.</p>
 `},
 {t:"Intention-to-treat vs per-protocol", lo:[3], y:"H", h:`
 <p class="why">"Analyse what you randomised" is the single most common appraisal question.</p>
 <div class="cmp"><div><h5>Intention-to-treat (ITT)</h5><ul><li>Analyse by the group <b>assigned</b>, not by treatment received (includes those who got the wrong drug, stopped, died or were lost)</li><li>De facto standard; required by most journals and regulators</li><li><b>Pros</b>: keeps the balance from randomisation; <span class="k">unbiased estimate</span> of effect; closer to the real world</li><li><b>Cons</b>: may be too conservative with non-adherence; hard to interpret if many cross over</li></ul></div>
 <div><h5>Per-protocol (PP)</h5><ul><li>Only patients who completed the assigned treatment</li><li>Usually gives a <b>larger</b> effect estimate</li><li><b>Concerns</b>: groups are no longer balanced (breaks randomisation); dropouts may differ (sicker patients excluded from the treated arm), making the drug look better; smaller sample, less power</li><li>Not real life: <span class="k">likely to exaggerate the effect</span></li></ul></div></div>
 `},
-{t:"Endpoints", lo:[4], y:"M", h:`
+{t:"Endpoints", lo:[4], y:"H", h:`
 <ul><li><b>Primary endpoint</b>: the main outcome. It drives the sample size and power. Ideally <b>one</b>, defined before the study starts; clinically relevant, biologically important and assessable without bias; frequent enough to give power; assessed over a sensible time frame.</li>
 <li>Usually <b>binary</b> ("success" or "failure"); groups are compared by the difference in event rates (P1 − P2). A superiority trial tests the <b>null hypothesis</b> H0: P1 − P2 = 0 against the alternative HA: P1 − P2 ≠ 0.</li>
-<li><b>Composite endpoint</b>: two or more binary events (common in cardiovascular trials); a patient with <b>any</b> component counts, and all components are weighted equally. Include the events of interest and "anything worse" such as death, to avoid competing-risk bias.</li></ul>
+<li><b>Composite endpoint</b>: two or more binary events (common in cardiovascular trials); a patient with <b>any</b> component counts, and <span class="k">all components are weighted equally</span>. Include the events of interest and "anything worse" such as death, to avoid competing-risk bias.</li></ul>
 <div class="cmp"><div><h5>Composite: advantage</h5><ul><li>More events → <b>smaller sample size</b> for the same power</li></ul></div><div><h5>Composite: disadvantages</h5><ul><li>Components treated as equal regardless of clinical importance</li><li><span class="k">Misleading if the effect is driven by a softer component</span></li><li>Hard to interpret if components move in opposite directions (bleeding vs ischemic)</li></ul></div></div>
 `},
 {t:"P-values, confidence intervals, error and power", lo:[4], y:"H", h:`
@@ -1483,7 +1483,7 @@ secs:[
 <ul><li><b>Viral infection is the commonest benign cause</b>, and <span class="k">EBV (infectious mononucleosis)</span> is most common in young people: sore throat, fever, night sweats, fatigue, sometimes weight loss; hepatosplenomegaly and lymphadenopathy. Diagnose with the <b>Monospot</b>. The film shows <b>reactive lymphocytes</b> with abundant cytoplasm that seems to wrap around neighbouring red cells.</li>
 <li><b>Persists after 4–6 weeks with no secondary cause</b> → likely a primary lymphoproliferative disorder or <b>CLL</b>. The cells look mature on the film, so <span class="k">clonality is proven by flow cytometry</span>.</li></ul>
 `},
-{t:"Eosinophils, basophils and monocytes", lo:[2], y:"M", h:`
+{t:"Eosinophils, basophils and monocytes", lo:[2], y:"H", h:`
 <table class="tbl"><tr><th>High cell</th><th>Benign causes on the slides</th></tr>
 <tr><td><b>Eosinophilia</b></td><td>Drug reaction, allergy (asthma, allergic skin disease), lung disease (Churg-Strauss, Löffler pneumonia), <span class="k">parasites</span>, collagen vascular disease and vasculitis. Also MPN/MDS and lymphomas (Hodgkin and non-Hodgkin).</td></tr>
 <tr><td><b>Basophilia</b></td><td>Drugs, hypersensitivity reactions, hypothyroidism. A high basophil count with neutrophilia points to <b>CML</b>.</td></tr>
@@ -1590,7 +1590,7 @@ secs:[
 <li><b>Are there complications?</b><ul><li>Leukocytosis and infiltration (leukostasis).</li><li><b>Tumour lysis syndrome</b>: high phosphate, low calcium, high uric acid, high potassium, acidosis → uric acid nephropathy, acute kidney injury.</li><li><b>DIC</b>: check <span class="k">PT, PTT, fibrinogen</span>. Strongly linked to <b>APL</b>. The slide calls this "highly important and the difference between life and death".</li></ul></li>
 <li><b>Can this patient be treated, and how?</b> History and physical, and tests of <span class="k">liver, heart and kidneys</span>, because the chemotherapy is brutal.</li></ol>
 `},
-{t:"Classifying acute leukemia", lo:[2], y:"M", h:`
+{t:"Classifying acute leukemia", lo:[2], y:"H", h:`
 <p class="why">Classification now runs on genetics because genetics predicts outcome and treatment.</p>
 <p><b>FAB (1982)</b> used morphology and special stains (myeloperoxidase/MPO for myeloid, TdT for lymphoblasts, non-specific esterase for monocytic). The lecturer says you only need two FAB names: <span class="k">M3 = acute promyelocytic leukemia (APL)</span> and <span class="k">M4/M5 = myelomonocytic/monocytic</span> (gum and skin infiltration).</p>
 <p><b>WHO (2002 onward)</b> asks how many blasts make a leukemia (the slide offers 1%, 20% or 30%). The WHO answer is <span class="k">≥20% blasts</span> in blood or marrow (FAB used 30%). But some recurrent genetic changes define <span class="k">AML whatever the blast count</span>: <b>t(8;21)</b>, <b>inv(16)/t(16;16)</b> and <b>t(15;17)</b> (APL).</p>
@@ -1604,8 +1604,8 @@ secs:[
 {t:"Treating AML, and APL", lo:[3], y:"H", h:`
 <p class="why">AML treatment is intense enough to kill, so fitness and genetics decide who gets what.</p>
 <p class="flow">Induction ("3+7": get remission) → consolidation (keep remission: more chemo, or stem cell transplant for some) · about 4–6 months</p>
-<ul><li>Patients stay in hospital <span class="k">4–6 weeks</span> for induction. Radiation and surgery are rarely used; supportive care (transfusions, antibiotics) for everyone.</li>
-<li><b>General toxicity</b>: nausea, vomiting, fatigue, anorexia; mucositis and GI damage "from top to bottom" (even perforation); <b>marrow toxicity</b>: no WBC → infections (<span class="k">10–30% mortality</span>), no RBC or platelets → constant transfusions.</li>
+<ul><li>Patients stay in hospital 4–6 weeks for induction. Radiation and surgery are rarely used; supportive care (transfusions, antibiotics) for everyone.</li>
+<li><b>General toxicity</b>: nausea, vomiting, fatigue, anorexia; mucositis and GI damage "from top to bottom" (even perforation); <b>marrow toxicity</b>: no WBC → infections (10–30% mortality), no RBC or platelets → constant transfusions.</li>
 <li><b>Drug-specific</b>: <span class="k">anthracycline → cardiac toxicity</span>; <span class="k">cytarabine → rash, cerebellar toxicity</span>.</li></ul>
 <p><b>Risk-adapted treatment.</b> Not everyone does the same. Likely to do well → aggressive chemo, and some are <b>cured with chemotherapy alone</b>. Young with poor-risk cytogenetics → <span class="k">bone marrow transplant is the only chance of cure</span>. Older or sicker → low-dose chemotherapy. Survival is much worse over age 55.</p>
 <div class="case"><b>Acute promyelocytic leukemia (APL, FAB M3)</b>: t(15;17) makes the <span class="k">PML-RARA</span> fusion, which blocks maturation at the promyelocyte. <span class="k">Prone to DIC</span>, which causes about 15% early deaths, but long-term survival is good. Treatment: <span class="k">ATRA</span> (all-trans retinoic acid, a vitamin A derivative that releases the block so cells mature) and <span class="k">arsenic</span>, ± chemotherapy. See Specialized Testing for the lab picture.</div>
@@ -1637,7 +1637,7 @@ secs:[
 <p class="why">The typical CLL patient feels fine and is found on a routine CBC.</p>
 <ul><li><b>Definition</b>: a chronic lymphoproliferative disorder, most often of <span class="k">B cells</span>.</li>
 <li><b>Epidemiology</b>: <span class="k">most common leukemia in the Western world</span> (30% of leukemias); male:female 2:1; elderly.</li>
-<li><b>Presentation</b>: most are asymptomatic early, found as an <span class="k">incidental lymphocytosis in an older person</span>. Median survival with lymphocytosis alone is 10–15 years.</li>
+<li><b>Presentation</b>: most are asymptomatic early, found as an incidental lymphocytosis in an older person. Median survival with lymphocytosis alone is 10–15 years.</li>
 <li><b>Film</b>: small mature lymphocytes with clumped chromatin and <span class="k">smudge cells</span> (fragile cells squashed when the film is made).</li></ul>
 <div class="case">65-year-old man, feels well, pre-op CBC: WBC 65, Hb 140, platelets 250; 80% lymphocytes; smudge cells → CLL. Confirm with flow cytometry.</div>
 <p><b>Symptoms, when they come</b>: lymph node enlargement (cosmetic, sometimes painful, rarely obstructive), splenomegaly, B symptoms in a few, marrow failure (late), <span class="k">hypogammaglobulinemia</span> (low IgG, IgA, IgM → recurrent infections), and <span class="k">autoimmune hemolytic anemia or ITP</span>.</p>
@@ -1720,7 +1720,7 @@ secs:[
 <p><b>CNS therapy.</b> Once chemo gave lasting remissions, the CNS became the <span class="k">most common site of relapse</span>. Cranial radiation in the 1970s cut CNS relapse but lowered verbal, perceptual and processing scores (to about 89–91 vs 100 in the population). Now: <span class="k">intrathecal chemotherapy</span>, dexamethasone (better CNS penetration than prednisone), high-dose methotrexate for high-risk patients. <b>Cranial radiation only</b> for florid CNS leukemia at diagnosis, relapse, or before transplant.</p>
 <p><b>Compliance, compliance, compliance</b>: children taking &lt;95% of their oral maintenance doses relapse more often.</p>
 `},
-{t:"Targeted and immune therapy", lo:[4], y:"M", h:`
+{t:"Targeted and immune therapy", lo:[4], y:"H", h:`
 <p class="why">Relapsed ALL is still the second most common cause of cancer death in children; new drugs aim at proteins on the blast surface.</p>
 <ul><li><b>Ph+ ALL</b>: <span class="k">imatinib added to intensive chemo</span> (COG AALL0031) clearly improved outcome over historical controls.</li>
 <li><span class="k">Blinatumomab</span>: a <b>bispecific T-cell engager (BiTE)</b> that binds <span class="k">CD19</span> on B-ALL cells and CD3 on T cells, so the child's T cells kill the blasts. Given as a 28-day continuous infusion (kids carry the pump in a backpack). 39% complete remission in heavily pre-treated children in the phase 1/2 study.</li>
@@ -1747,7 +1747,7 @@ secs:[
 rr:["Acute leukemia = 30–35% of childhood cancer: ALL 80% (80% pre-B, 20% pre-T), AML 15%, CML 5%.","Presentation: bruising/bleeding/pallor, fever/sepsis, nodes/spleen, bone pain/limp, headache.","Success from combination chemo, supportive care, cooperative trials, risk stratification.","NCI standard risk: age 1 to <10 and WBC <50. Everything else high risk. Plus CNS status (LP), testes, genetics, response.","Good: t(12;21) ETV6-RUNX1, hyperdiploid >50, trisomy 4/10/17. Bad: Ph t(9;22), MLL 11q23, hypodiploid <44, iAMP21.","Response: M1 marrow <5% blasts; MRD-negative (≤0.01%) = best predictor.","Phases: induction (steroid, asparaginase, CNS prophylaxis) → intensification → CNS therapy (IT chemo, dex, HD-MTX; CRT only for florid CNS/relapse/pre-transplant) → maintenance (MTX + 6-MP, VCR/steroid pulses). Compliance >95%.","Targeted: imatinib (Ph+), blinatumomab (CD19×CD3 BiTE), inotuzumab (CD22), CAR-T. CRS → tocilizumab.","Peds AML: bleeding, gum swelling; 6–9 months inpatient; worse prognosis; no transplant in CR1 for t(8;21)/inv(16)."],
 cards:[["Share of childhood leukemia that is ALL / AML / CML?","~80% / 15% / 5%."],["B vs T lineage split in pediatric ALL?","~80% precursor B, ~20% precursor T."],["Five classic presentations of childhood leukemia?","Bruising/bleeding/pallor, fever, lymphadenopathy/splenomegaly, bone pain/limp, headache."],["NCI standard-risk ALL?","Age ≥1 and <10 years and WBC <50 × 10⁹/L."],["Two favourable cytogenetic features in ALL?","t(12;21) ETV6-RUNX1 and hyperdiploidy (>50 chromosomes)."],["Four unfavourable cytogenetic features in ALL?","t(9;22) Ph+, MLL (11q23) rearrangement, hypodiploidy (<44), iAMP21."],["What is an M1 marrow?","<5% blasts on visual review."],["What is MRD and why does it matter?","Minimal residual disease: leukemia below microscopic detection (flow/PCR). The strongest predictor of relapse."],["Three drug types in ALL induction?","Corticosteroids, asparaginase, CNS prophylaxis (intrathecal chemo)."],["Backbone of ALL maintenance?","Methotrexate + 6-mercaptopurine (with vincristine and steroid pulses)."],["Why was cranial radiation largely abandoned?","Late neurocognitive effects (lower IQ scores) in developing brains."],["When is cranial radiation still used in ALL?","Florid CNS disease at diagnosis, relapse, or before transplant."],["Blinatumomab mechanism?","Bispecific T-cell engager binding CD19 on B-blasts and CD3 on T cells."],["Inotuzumab target?","CD22 (antibody-drug conjugate with calicheamicin)."],["Treatment of cytokine release syndrome?","IL-6 blockade with tocilizumab."],["Two ways pediatric AML differs from ALL?","Bleeding/gum swelling at presentation; more intense inpatient therapy (6–9 months) with poorer prognosis."],["Pediatric AML genetics where transplant in first remission is avoided?","t(8;21) and inv(16) (good risk)."]]},
 
-{id:"w11-testing", title:"Specialized Testing for Hematological Malignancies", who:"Drs. Chin-Yee, Sangle, Solh & Hsia", y:2, mins:10,
+{id:"w11-testing", title:"Specialized Testing for Hematological Malignancies", who:"Drs. Chin-Yee, Sangle, Solh & Hsia", y:3, mins:10,
 big:"When a patient has fever and pancytopenia, the bone marrow answers the question: empty (aplastic anemia), packed with one abnormal cell (leukemia, e.g. APL), or full but dysfunctional (MDS). Morphology, flow, cytogenetics and molecular tests each add a piece.",
 los:["Describe an approach to the patient with a fever","List differential diagnoses of pancytopenia","Describe bone marrow aspiration and core biopsy and its risks","List and describe appropriate testing for a suspected bone marrow disorder","Describe the epidemiology and presentation of aplastic anemia","List the management options for aplastic anemia","Compare and contrast Fanconi anemia and dyskeratosis congenita","Describe the laboratory abnormalities of acute promyelocytic leukemia","Describe the clinical relevance of genetic abnormalities in MDS and APL"],
 secs:[
@@ -1822,7 +1822,7 @@ secs:[
 <p><b>Management by risk</b>: lower risk → quality of life, transfusions, sometimes erythropoietin, manage iron overload. Higher risk → change the disease course, sometimes stem cell transplant. See the MDS module (week 9).</p>
 `}
 ],
-rr:["Fever >38°C. Fever + pancytopenia: rule out infection; production vs destruction vs sequestration.","Marrow: PSIS safest for aspirate and core. Sternum aspirate only (never core). Tibia aspirate in children only. Never skull or ribs.","Five tests: aspirate morphology (M:E 1:1–3:1), flow, cytogenetics (karyotype/FISH), molecular, core (cellularity ≈ 100 − age).","Aplastic anemia: hypocellular marrow, no precursors, normal flow and karyotype; not cancer; idiopathic most common; bimodal; ATG + cyclosporine, transplant.","Fanconi: short stature, thumb/radial defects, pigmentation. Dyskeratosis congenita: pigmentation, nail dystrophy, oral leukoplakia.","APL: DIC (high INR, D-dimer), many Auer rods, CD34−/HLA-DR−, t(15;17) PML-RARA by karyotype/FISH; early death from hemorrhage (ICH).","APL bleeding = DIC + hyperfibrinolysis (t-PA, u-PA, annexin II) + low platelets. M3 (WBC low, 75%) vs M3v (WBC >10, 25%).","MDS: older, ineffective hematopoiesis, macrocytic cytopenias, AML risk. del(5q); SF3B1 = ring sideroblasts."],
+rr:["Fever >38°C. Pancytopenia = anemia (fatigue) + thrombocytopenia (mucocutaneous bleeding) + leukopenia (infections); sort it into production vs destruction vs sequestration.","Marrow: PSIS safest for aspirate and core. Sternum aspirate only (never core). Tibia aspirate in children only. Never skull or ribs.","Five tests: aspirate morphology (M:E 1:1–3:1), flow, cytogenetics (karyotype/FISH), molecular, core (cellularity ≈ 100 − age).","Aplastic anemia: hypocellular marrow, no precursors, normal flow and karyotype; not cancer; idiopathic most common; bimodal; ATG + cyclosporine, transplant.","Fanconi: short stature, thumb/radial defects, pigmentation. Dyskeratosis congenita: pigmentation, nail dystrophy, oral leukoplakia.","APL: DIC (high INR, D-dimer), many Auer rods, CD34−/HLA-DR−, t(15;17) PML-RARA by karyotype/FISH; early death from hemorrhage (ICH).","APL bleeding = DIC + hyperfibrinolysis (t-PA, u-PA, annexin II) + low platelets. M3 (WBC low, 75%) vs M3v (WBC >10, 25%).","MDS: older, ineffective hematopoiesis, macrocytic cytopenias, AML risk. del(5q); SF3B1 = ring sideroblasts."],
 cards:[["Safest site for marrow aspirate and core?","Posterior superior iliac spine (PSIS)."],["Why never a core biopsy from the sternum?","Too close to the heart."],["Where can a tibial aspirate be taken?","Children only (never a core)."],["Normal marrow myeloid:erythroid ratio?","1:1 to 3:1"],["Rule of thumb for normal marrow cellularity?","100 − age (%)."],["Cytogenetics vs molecular genetics?","Cytogenetics = chromosome structure (karyotype, FISH). Molecular = mutations within genes (PCR, sequencing)."],["Cytogenetic and molecular examples in MDS?","del(5q); SF3B1 mutation (ring sideroblasts)."],["Marrow findings in aplastic anemia?","Markedly hypocellular, only lymphocytes and plasma cells, no precursors or megakaryocytes; normal flow and karyotype."],["Most common cause of acquired aplastic anemia?","Idiopathic."],["Age pattern of aplastic anemia?","Bimodal: children/young adults and >60."],["Immunosuppressive therapy for aplastic anemia?","Antithymocyte globulin (ATG) + cyclosporine."],["Triad of dyskeratosis congenita?","Skin hyperpigmentation, nail dystrophy, oral leukoplakia."],["Classic physical findings of Fanconi anemia?","Short stature, thumb/radial defects (triphalangeal thumb), skin pigmentation."],["Flow cytometry clue to APL?","CD33/CD13/CD117/MPO positive but CD34 and HLA-DR negative."],["Confirmatory test for APL?","Karyotype t(15;17) and FISH for PML-RARA."],["Main cause of early death in APL?","Hemorrhage, often intracranial, from DIC and hyperfibrinolysis."],["Three bleeding mechanisms in APL?","DIC, abnormal (excess) fibrinolysis, thrombocytopenia."],["Median age at APL diagnosis?","About 40 years."],["Median age at MDS diagnosis?","65–70 years."]]}
 ]},
 
@@ -1890,7 +1890,7 @@ secs:[
 <tr><td><b>CML</b></td><td>Philadelphia chromosome (<span class="k">BCR-ABL</span>)</td><td><span class="k">100%</span></td><td>Neutrophilia with left shift</td></tr>
 <tr><td><b>PV</b></td><td><span class="k">JAK2 V617F</span> (+ JAK2 exon 12)</td><td><span class="k">&gt;90–95%</span> V617F; ~97% with exon 12</td><td>Erythrocytosis</td></tr>
 <tr><td><b>ET</b></td><td>JAK2 V617F; else CALR or MPL</td><td><span class="k">50–60%</span> JAK2</td><td>Thrombocytosis</td></tr>
-<tr><td><b>MF</b></td><td>JAK2 V617F; else CALR or MPL</td><td><span class="k">50–60%</span> JAK2</td><td>Pancytopenia from marrow fibrosis</td></tr></table>
+<tr><td><b>MF</b></td><td>JAK2 V617F; else CALR or MPL</td><td>50–60% JAK2</td><td>Pancytopenia from marrow fibrosis</td></tr></table>
 <p><b>How JAK2 V617F works.</b> JAK2 is a cytoplasmic tyrosine kinase attached to the inside of cytokine receptors, including the <b>EPO receptor</b>. Normally it fires only when EPO binds. The V617F mutation (valine → phenylalanine at position 617) sits in the <span class="k">JH2 pseudokinase domain, which normally switches JAK2 off</span>. With that brake broken, JAK2 signals (STAT, PI3K, RAS-MAPK) <span class="k">without any cytokine</span>. The gene is on chromosome 9p.</p>
 <p>Because JAK2 also serves the thrombopoietin and G-CSF receptors, PV often raises <b>all three</b> lines, not just red cells.</p>
 `},
@@ -2144,7 +2144,7 @@ cards:[["In adults, which lymph nodes are normally palpable?","Inguinal nodes on
 big:"Locate the mass (anterior, middle or posterior), use age and speed of onset to rank the 5 Ts, look for compression (SVC, airway), then get tissue the least invasive way.",
 los:["List the differential diagnosis for an anterior mediastinal mass","List and interpret critical history and physical examination findings in a patient with a mediastinal mass","List and interpret relevant laboratory and imaging investigations, and the indication for a biopsy","Explain the possible complications of a large mediastinal mass","Construct an effective initial management plan"],
 secs:[
-{t:"Compartments and what lives in them", lo:[1], y:"M", h:`
+{t:"Compartments and what lives in them", lo:[1], y:"H", h:`
 <p class="why">The compartment gives you the differential, because each one holds different organs.</p>
 <p>The mediastinum is the space between the lungs: thoracic inlet above, diaphragm below, sternum in front, spine behind, pleura on each side. On CT it splits into three compartments (ITMIG model: prevascular, visceral, paravertebral).</p>
 <table class="tbl"><tr><th>Compartment</th><th>Contents</th></tr>
@@ -2213,7 +2213,7 @@ cards:[["Contents of the anterior mediastinum?","Thymus, lymph nodes, internal t
 big:"Lymphomas are sorted by cell type, maturity, size and pattern; Hodgkin is the odd one out (few malignant cells in a sea of inflammation, invisible to flow), and the right tissue sample plus IHC, flow and FISH pins down the subtype.",
 los:["Understand the concept of classifying lymphomas into different categories","Summarize the major differences between Hodgkin and non-Hodgkin lymphomas","Compare and contrast the three procedures used to sample a lymph node","Discuss the advantages and disadvantages of the lab tests used to diagnose lymphoma"],
 secs:[
-{t:"How lymphomas are classified", lo:[1], y:"M", h:`
+{t:"How lymphomas are classified", lo:[1], y:"H", h:`
 <p class="why">Every lymphoma name is shorthand for these features, so learn the axes, not the list.</p>
 <p>First split: <b>Hodgkin</b> vs <b>non-Hodgkin</b>. There are <span class="k">&gt;50 subtypes of NHL</span>, sorted by:</p>
 <table class="tbl"><tr><th>Axis</th><th>Options</th></tr>
@@ -2223,7 +2223,7 @@ secs:[
 <tr><td>Architecture</td><td><b>Follicular</b> (nodules) vs <b>diffuse</b> (sheets)</td></tr>
 <tr><td>Cell of origin</td><td>Germinal (follicle) centre, mantle zone, marginal zone</td></tr>
 <tr><td>Behaviour</td><td>Indolent, aggressive, very aggressive</td></tr>
-<tr><td>Cytogenetics</td><td>t(8;14), t(11;14), t(14;18)</td></tr></table>
+<tr><td>Cytogenetics</td><td><span class="k">t(8;14), t(11;14), t(14;18)</span></td></tr></table>
 <p class="small">Standard pairings (not spelled out on the slide): t(8;14) = Burkitt (<i>MYC</i>), t(11;14) = mantle cell (cyclin D1), t(14;18) = follicular (<i>BCL2</i>).</p>
 `},
 {t:"Hodgkin lymphoma: Reed-Sternberg cells and the subtypes", lo:[1,2], y:"H", h:`
@@ -2240,12 +2240,12 @@ secs:[
 <tr><td>Behaviour</td><td>Curable</td><td>Indolent, excellent prognosis, mostly early stage without B symptoms; rarely transforms to large B-cell lymphoma</td></tr></table>
 <p><b>Classical HL subtypes:</b> <span class="k">nodular sclerosis</span> (~70% of all HL: younger adults, <b>mediastinal mass</b>, mostly stage I–II, excellent prognosis; collagen bands divide the node into nodules), mixed cellularity, lymphocyte rich, lymphocyte depleted.</p>
 `},
-{t:"Three NHLs to know", lo:[1], y:"M", h:`
+{t:"Three NHLs to know", lo:[1], y:"H", h:`
 <table class="tbl"><tr><th>Lymphoma</th><th>Key facts</th></tr>
 <tr><td><b>Diffuse large B-cell (DLBCL)</b></td><td><span class="k">Most common NHL (~50%)</span>; <b>aggressive</b>; elderly but also children; nodal or extranodal. Painless, rapidly enlarging mass, often B symptoms; 25% present stage I–II. <span class="k">Rapidly fatal if untreated</span>. Histology: architecture lost, large nuclei with nucleoli, many mitoses, necrosis. Germinal centre B-cell-like (GCB) type has a better prognosis than activated B-cell-like (ABC)</td></tr>
 <tr><td><b>Small lymphocytic lymphoma / CLL</b></td><td>Same disease: SLL in nodes, CLL when in blood. 3–4% of adult lymphomas, 30% of leukemias. B-cell, older adults, nodes + marrow + spleen; <b>indolent</b>. Smudge cells on the smear</td></tr>
 <tr><td><b>Follicular lymphoma</b></td><td>Indolent; follicular pattern of small cells; CD10+ (see the table below and Approach to Lymphoma)</td></tr>
-<tr><td><b>Burkitt lymphoma</b></td><td>Very aggressive; "<b>starry sky</b>"; Ki-67 ~100%; <i>MYC</i> rearranged</td></tr></table>
+<tr><td><b>Burkitt lymphoma</b></td><td>Very aggressive; "<span class="k"><b>starry sky</b></span>"; Ki-67 ~100%; <i>MYC</i> rearranged</td></tr></table>
 `},
 {t:"HL vs NHL: the big comparison", lo:[2], y:"H", h:`
 <p class="why">Objective 2, and the most testable table in the lecture.</p>
@@ -2264,7 +2264,7 @@ secs:[
 <table class="tbl"><tr><th></th><th>Fine needle aspiration (FNA)</th><th>Core needle biopsy</th><th>Excisional biopsy</th></tr>
 <tr><td>Pros</td><td>Easy, no surgeon or OR, least invasive, cheapest, minimal prep, low complication risk, fast</td><td>Middle ground; done by radiologists; good with a 16–18 gauge needle plus flow cytometry</td><td><span class="k">Always representative</span>; shows architecture and cell size; detects transformation and focal disease; plenty of tissue for every test</td></tr>
 <tr><td>Cons</td><td>False negatives; too little for flow/cytogenetics/molecular; <span class="k">no architecture → can't subclassify</span>; misses transformation or composite lymphoma; can't separate benign from low-grade without flow</td><td>Limited to the tissue sampled; <span class="k">may be too small</span> for cytogenetics and molecular tests</td><td>Needs a surgeon, maybe OR and a bed; expensive; not for very sick patients; complications; impossible in some critical locations</td></tr></table>
-<p>Clinical rule (Approach to Lymphoma): <span class="k">excisional &gt; core &gt;&gt;&gt; needle</span>.</p>
+<p>Clinical rule (Approach to Lymphoma): excisional &gt; core &gt;&gt;&gt; needle.</p>
 `},
 {t:"Lab tests: IHC, flow and FISH", lo:[4], y:"H", h:`
 <p class="why">Each test answers a different question. Know what each can and can't do.</p>
@@ -2407,10 +2407,10 @@ secs:[
 <p class="flow">Normal plasma cell → (genetic hits) → abnormal plasma cell → MGUS → smoldering myeloma → active myeloma → plasma cell leukemia</p>
 <p><span class="k">All myeloma passes through MGUS, but not all MGUS becomes myeloma.</span></p>
 <table class="tbl"><tr><th></th><th>MGUS</th><th>Smoldering myeloma</th><th>Overt myeloma</th><th>Plasma cell leukemia</th></tr>
-<tr><td>Symptoms / CRAB</td><td>None</td><td>None</td><td><span class="k">Yes</span></td><td>Yes</td></tr>
+<tr><td>Symptoms / CRAB</td><td>None</td><td>None</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Marrow plasma cells</td><td><span class="k">&lt;10%</span></td><td><span class="k">≥10%</span></td><td>≥10%</td><td>Plasma cells in blood (20%)</td></tr>
 <tr><td>Risk of progression</td><td>~1%/year (0.5–2%)</td><td>10–20%/year (5–25%)</td><td>—</td><td>—</td></tr>
-<tr><td>Management</td><td><span class="k">Monitor 1–2 times a year</span></td><td>Close follow-up every 3–6 months</td><td><span class="k">Therapy</span></td><td>High-dose combination chemo; emergency</td></tr></table>
+<tr><td>Management</td><td><span class="k">Monitor 1–2 times a year</span></td><td>Close follow-up every 3–6 months</td><td>Therapy</td><td>High-dose combination chemo; emergency</td></tr></table>
 <p class="small">The progression rates differ between slides (MGUS 0.5–2%/yr vs 1%/yr; smoldering 5–25%/yr vs 10–20%/yr); the ranges in brackets are from the earlier slides. Current IMWG criteria define plasma cell leukemia at ≥5% circulating plasma cells; the slide uses 20%.</p>
 <table class="tbl"><tr><th>Other dyscrasia</th><th>Key point</th></tr>
 <tr><td><b>Plasmacytoma</b></td><td>A "solid" plasma cell tumour. <span class="k">Solitary = good prognosis</span>; multiple = end-stage disease</td></tr>
@@ -2454,7 +2454,7 @@ secs:[
 <li>Flow cytometry (myeloma markers on plasma cells)</li>
 <li>Cytogenetics / FISH (risk mutations)</li>
 <li>Pathology (plasma cell infiltrate, amyloid)</li>
-<li>Skeletal survey, CT, PET/CT or MRI for lytic lesions</li></ul></div></div>
+<li><span class="k">Skeletal survey</span>, CT, PET/CT or MRI for lytic lesions</li></ul></div></div>
 <p><b>Protein electrophoresis</b> separates serum proteins by charge. Normal antibodies make a broad gamma hump; a clone makes a narrow <b>M-spike</b> in the gamma region. Immunofixation then names it (e.g. IgG kappa).</p>
 <table class="tbl"><tr><th></th><th>Example 1</th><th>Example 2</th></tr>
 <tr><td>Patient</td><td>75M, well</td><td>75M, dyspnea, fatigue, new back pain</td></tr>
@@ -2550,7 +2550,7 @@ secs:[
 <p><b>Daratumumab</b> kills myeloma cells by complement, antibody-dependent phagocytosis, ADCC and apoptosis. It also kills CD38+ immune-suppressing cells (Tregs, myeloid-derived suppressor cells) and lowers adenosine in the tumour, which relieves local immune anergy.</p>
 <p>Quiz answer: the diseases that benefit from monoclonal antibodies are <b>multiple myeloma, B-cell lymphoma and CLL</b>.</p>
 `},
-{t:"Checkpoint inhibitors and CAR-T", lo:[4], y:"M", h:`
+{t:"Checkpoint inhibitors and CAR-T", lo:[4], y:"H", h:`
 <p><b>Immune checkpoint inhibitors.</b> When <b>PD-1</b> on a T cell binds <b>PD-L1</b> on a tumour cell, the T cell switches off and the cancer escapes. <span class="k">Pembrolizumab and nivolumab</span> block PD-1, which "takes the brakes off" the immune system. Used in melanoma, lung cancer and <b>Hodgkin lymphoma with few options left</b>.</p>
 <p><b>Toxicities are immune attacks on normal organs</b> (&lt;5% of patients): colitis, pneumonitis, rash, hepatitis, hypophysitis, nephritis, thyroiditis, diabetes.</p>
 <p><b>CAR-T cells.</b> The patient's own T cells are engineered to carry a receptor that recognises a B-cell antigen, then re-infused. <b>Tisagenlecleucel</b>: first approved for relapsed pediatric ALL (under age 26), then relapsed DLBCL after ≥2 lines of therapy. <b>Axicabtagene ciloleucel</b> also approved. About <b>$500,000 per person</b>; saves about half of patients who previously would have died.</p>
@@ -2566,8 +2566,8 @@ secs:[
 <tr><td><b>FLT3 inhibitors</b></td><td>FLT3</td><td><span class="k">AML</span> (improve survival)</td><td>—</td></tr>
 <tr><td><b>Bortezomib</b> (proteasome inhibitor)</td><td>Proteasome</td><td><span class="k">Multiple myeloma</span> (one of two staples)</td><td>—</td></tr>
 <tr><td><b>Lenalidomide</b> (immunomodulatory drug)</td><td>Immune modulation</td><td>Multiple myeloma</td><td>—</td></tr>
-<tr><td><b>ATRA</b> (all-trans retinoic acid)</td><td><span class="k">PML-RARα</span> from t(15;17)</td><td><span class="k">Acute promyelocytic leukemia</span></td><td>—</td></tr></table>
-<p><b>CML logic:</b> t(9;22) fuses <i>BCR</i> and <i>ABL</i>; the BCR-ABL tyrosine kinase is <b>always on</b> (constitutively active) and drives division. Imatinib blocks it: <span class="k">89% 5-year survival</span>, replacing bone marrow transplant as standard care in the early 2000s.</p>
+<tr><td><b>ATRA</b> (all-trans retinoic acid)</td><td><span class="k">PML-RARα</span> from t(15;17)</td><td>Acute promyelocytic leukemia</td><td>—</td></tr></table>
+<p><b>CML logic:</b> t(9;22) fuses <i>BCR</i> and <i>ABL</i>; the BCR-ABL tyrosine kinase is <b>always on</b> (constitutively active) and drives division. Imatinib blocks it: 89% 5-year survival, replacing bone marrow transplant as standard care in the early 2000s.</p>
 <p><b>APL logic:</b> PML-RARα arrests myeloid maturation at the promyelocyte. ATRA releases the block so the cells mature into granulocytes.</p>
 <p class="small">The imatinib toxicity slide also lists pneumonia and encephalitis. Drug names for the BTK and FLT3 inhibitors (e.g. ibrutinib, midostaurin) aren't on the slides.</p>
 `}
@@ -2579,7 +2579,7 @@ cards:[["Role of surgery in lymphoma?","Diagnosis (biopsy) only."],["Three toxic
 big:"Radiation breaks DNA; splitting the dose into daily fractions lets normal tissue repair between doses while tumour cells don't, which is why it cures (and palliates) so well, but in young Hodgkin survivors the price is late heart disease and second cancers.",
 los:["Describe how radiation causes cellular damage","Explain fractionation and its effect on therapeutic efficacy, and list the 4 Rs","Appreciate the role of radiation in curative and palliative cancer therapy","Appreciate the role of radiation in Hodgkin lymphoma and the risk of late toxicities"],
 secs:[
-{t:"What radiation therapy is", lo:[1,3], y:"M", h:`
+{t:"What radiation therapy is", lo:[1,3], y:"H", h:`
 <p class="why">Up to 60% of cancer patients get radiation at some point.</p>
 <p>Radiation therapy uses <b>ionizing radiation</b> to treat tumours.</p>
 <ul><li><b>External beam (EBRT)</b>: X-ray (photon) or electron beams from outside. <span class="k">Most EBRT uses photons from a linear accelerator</span> (electrons hit a target and make X-rays).</li>
@@ -2649,7 +2649,7 @@ secs:[
 <tr><td><b>Late</b></td><td><span class="k">Hypothyroidism</span> (subclinical in 50%; replace thyroid hormone); herpes zoster (10%, in the field); infertility if gonads in the field; coronary artery disease, lung fibrosis, carotid stenosis; <span class="k">second malignancies</span></td></tr></table>
 <p><b>Second cancers</b> are linked to large fields, doses &gt;40 Gy and older techniques: mostly solid tumours (breast, lung), occasionally lymphoma, rarely AML. In a Dutch study of 3905 long-term HL survivors, second cancer incidence was <span class="k">4.6 times the general population</span>, with a 48.5% cumulative risk at 40 years. Women at 30 years: breast cancer 16.6%, lung cancer 8.3%. Smaller fields than the old "mantle" field reduced breast cancer but not lung cancer.</p>
 `},
-{t:"Modern delivery and the team", lo:[3], y:"L", h:`
+{t:"Modern delivery and the team", lo:[3], y:"M", h:`
 <ul><li><b>IMRT</b> (intensity-modulated RT) and image guidance "dose paint" the target while sparing normal tissue, to maximise the therapeutic ratio.</li>
 <li><b>SABR / radiosurgery</b>: very high doses in 1–5 treatments (Gamma Knife, CyberKnife).</li>
 <li><b>Brachytherapy</b>: low dose rate permanent implants (e.g. iodine seeds for prostate, half-life 60 days) or high dose rate temporary implants delivered over minutes.</li></ul>
@@ -3441,7 +3441,7 @@ x:"Film shapes are listed under each cause below."},
 ["Iron deficiency","Commonest anemia. Usually <span class='k'>blood loss</span> (menses; in men and postmenopausal women, GI loss until proven otherwise). High RDW, pencil cells, often high platelets. <span class='k'>Ferritin &lt;30 µg/L</span> = iron deficient."],
 ["Chronic inflammation","IL-6 → <span class='k'>hepcidin</span> → blocks ferroportin → iron trapped. Ferritin normal/high, TIBC low. Ferritin 30–100: need further tests; &gt;100 rules out iron deficiency."],
 ["Thalassemia trait","Microcytosis out of proportion to anemia, high RBC count, normal iron. Normal RDW. β-trait: <span class='k'>HbA2 &gt;3.5%</span>. α-trait: normal HPLC, needs gene studies. Don't give iron."],
-["Sideroblastic / lead","Heme synthesis defects. <span class='k'>Ring sideroblasts</span> in marrow; lead: <span class='k'>basophilic stippling</span>."]],
+["Sideroblastic / lead","Heme synthesis defects. <span class='k'>Ring sideroblasts</span> in marrow; lead: <span class='k'>basophilic stippling</span> and Pappenheimer bodies."]],
 x:"Treatment: oral vs IV iron, see 'Treating anemia'."},
 {t:"Normal-sized cells: is the marrow trying?",q:"With a normal MCV, does the reticulocyte count point to loss or to a failing factory?",img:"img/w9-normo-04-17.jpg",cap:"Normocytic anemia by reticulocyte response",n:[
 ["High retics","Marrow is fine: <span class='k'>bleeding or hemolysis</span> (high LDH, unconjugated bilirubin, low haptoglobin)."],

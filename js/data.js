@@ -4,7 +4,7 @@
      subject  >  course  >  unit  >  lesson  >  steps
    The courses so far are MedNotes' Foundations of Medicine blocks, mapped like this:
      subject = a MedNotes course (Foundations of Medicine)
-     course  = a block (Block 1, 3, 4)
+     course  = a block (Blocks 1 to 4)
      unit    = a week (Week 9), ending in that week's study sheet
      lesson  = a lecture, with its steps: Notes, Flowcharts (if any), Rapid review, Flashcards
    and each course has its flowcharts (in place of Khan's course challenge) and a glossary.

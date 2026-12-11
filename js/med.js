@@ -1,5 +1,5 @@
 /* ============================================================
-   PROJECT GAMMA: the study notes, copied in from MedNotes (Foundations of Medicine, Blocks 1, 3 and 4).
+   PROJECT GAMMA: the study notes, copied in from MedNotes (Foundations of Medicine, every live block).
    The menus come from GM_MED_CATALOG (built into the page). The notes themselves are heavy, so each
    block's notes, flashcards, study sheets, flowcharts and visuals sit in med/<block>/bundle.js and are
    fetched the first time someone opens that block. tools/import_mednotes.js writes both.

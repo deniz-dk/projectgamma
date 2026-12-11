@@ -135,7 +135,7 @@
            "id": "w1-culture",
            "title": "Introduction to Cultural Competence and Refugee Health",
            "who": "Dr. Bhooma Bhayana, Dr. Shiva Ahanchian & Dr. Allison Henderson",
-           "y": 2,
+           "y": 3,
            "mins": 10,
            "big": "Culture is mostly below the waterline, so good care needs competence (skills), safety (a spiritually, socially and physically safe space), humility (knowing you'll never master another culture) and attention to your own implicit bias; refugees add trauma, access barriers and specific health problems.",
            "nlos": 5,
@@ -390,7 +390,7 @@
            "id": "w2-ebm",
            "title": "Introduction to Evidence-Based Medicine",
            "who": "Katie Holmes, Maren Goodman (Western Libraries) and Ashley McKeown",
-           "y": 2,
+           "y": 3,
            "mins": 12,
            "big": "EBM integrates research evidence, clinical expertise and patient values through five steps (Ask, Acquire, Appraise, Apply, Assess); you ask with PICO, acquire with databases and Boolean search strings, and appraise for validity and bias, remembering that the evidence pyramid itself leaves out some people and some ways of knowing.",
            "nlos": 9,
@@ -528,7 +528,7 @@
            "id": "w3-nutrition",
            "title": "Introduction to Nutrition",
            "who": "",
-           "y": 1,
+           "y": 2,
            "mins": 6,
            "big": "Macronutrients (carbohydrate, protein, fat) give energy at 4, 4 and 9 kcal/g; micronutrients (16 minerals, 13 vitamins) give none but run the chemistry; population needs are set as DRIs (EAR for half the population, RDA = EAR + 2 SD for 97.5%), and Canada's 2019 Food Guide gives principles rather than servings.",
            "nlos": 4,
@@ -660,7 +660,7 @@
            "id": "w4-behav",
            "title": "Common Childhood Behaviours",
            "who": "Dr. Farah Abdulsatar",
-           "y": 2,
+           "y": 3,
            "mins": 6,
            "big": "The key question for any childhood behaviour is whether it is typical for the child's developmental age: if so, reassure and give anticipatory guidance; if not, assess further (OPQRSTAAA history, development, social and family history, full exam) and build a plan the family is ready and able to follow.",
            "nlos": 4,
@@ -714,7 +714,7 @@
            "id": "w4-immuno",
            "title": "Introduction to Immunology",
            "who": "Dr. Ashley Geerlinks",
-           "y": 2,
+           "y": 3,
            "mins": 10,
            "big": "Innate immunity (barriers, phagocytes, complement, NK cells) acts within hours, the same way every time; adaptive immunity (T and B lymphocytes) takes days but is specific, diverse and remembers. T cells mature in the thymus and need antigen presented on MHC; B cells make antibodies, and help from CD4 T cells turns a weak IgM response into high-affinity IgG with memory, which is why conjugate vaccines beat polysaccharide ones.",
            "nlos": 3,
@@ -810,11 +810,791 @@
      "gloss": 610
     },
     {
+     "id": "fom-block-2",
+     "title": "Block 2",
+     "sub": "Adult Health, Cancer, Aging & Pharmacology",
+     "weeks": "Weeks 5–8",
+     "icon": 2,
+     "units": [
+      {
+       "n": 1,
+       "wk": 5,
+       "title": "The well adult: physiology, screening and tests",
+       "blurb": "How the body holds blood pressure and volume steady, how cells cope with injury, and how to screen a healthy adult: whom to test, how to read and explain the result, and why more testing is not always better.",
+       "groups": [
+        {
+         "name": "1 · Physiology and body systems",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "w5-fluids",
+           "title": "Body Fluids Regulation",
+           "who": "Christine Bell",
+           "y": 2,
+           "mins": 8,
+           "big": "Two sensors guard body water: brain osmoreceptors watch concentration (and call on ADH and thirst), while stretch receptors and the kidney watch volume (and call on sodium handling through RAAS and natriuretic peptides).",
+           "nlos": 3,
+           "ncards": 21,
+           "nsecs": 4,
+           "charts": [
+            "falls"
+           ]
+          },
+          {
+           "n": 2,
+           "id": "w5-bp",
+           "title": "Blood Pressure Regulation",
+           "who": "Christine Bell",
+           "y": 3,
+           "mins": 10,
+           "big": "Mean arterial pressure is cardiac output times total peripheral resistance, and the body tunes both within seconds through the baroreflex and sympathetic tone, and over longer periods through hormones.",
+           "nlos": 8,
+           "ncards": 22,
+           "nsecs": 5,
+           "charts": [
+            "wellvisit",
+            "falls"
+           ]
+          },
+          {
+           "n": 3,
+           "id": "w5-systems",
+           "title": "Body Systems Integration",
+           "who": "Charys Martin",
+           "y": 2,
+           "mins": 11,
+           "big": "The cardiovascular system is the delivery service for every other system: it brings oxygen and nutrients, takes away waste, carries hormones, and relies on the lymphatics, liver, kidney and spleen to return fluid, process blood and recycle old red cells.",
+           "nlos": 2,
+           "ncards": 24,
+           "nsecs": 5,
+           "charts": [
+            "prescribe"
+           ]
+          },
+          {
+           "n": 4,
+           "id": "w5-nervous",
+           "title": "Introduction to the Nervous System",
+           "who": "Charys Martin",
+           "y": 3,
+           "mins": 14,
+           "big": "Spinal nerves carry somatic and autonomic fibres; the sympathetic system leaves the cord only at T1-L2 and reaches every target by four pathways, the parasympathetic leaves only from the brainstem and S2-S4, and visceral pain rides back along these paths, which is why it is felt as referred pain on the body wall.",
+           "nlos": 4,
+           "ncards": 26,
+           "nsecs": 5,
+           "charts": [
+            "falls"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · Cell injury, inflammation and repair",
+         "lessons": [
+          {
+           "n": 5,
+           "id": "w5-injury",
+           "title": "Cellular Stress, Inflammation and Repair",
+           "who": "Joanna Walsh",
+           "y": 3,
+           "mins": 15,
+           "big": "Cells first adapt to stress; if they cannot, they are injured, reversibly or to the point of necrosis or apoptosis, and the body answers with inflammation, then heals by regeneration if the tissue can divide and the scaffold survives, or by scar if not; the same response to injury in the vessel wall builds atherosclerosis.",
+           "nlos": 3,
+           "ncards": 30,
+           "nsecs": 7,
+           "charts": [
+            "wellvisit",
+            "lump"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · Screening the well adult, mental health and equity",
+         "lessons": [
+          {
+           "n": 6,
+           "id": "w5-phe",
+           "title": "Adult Screening: Diagnostic Pathway",
+           "who": "Jessica Howard",
+           "y": 3,
+           "mins": 11,
+           "big": "There is no one-size-fits-all physical: a periodic health encounter targets screening to the patient's risk factors, using history, a few vital signs and guideline-based tests that would actually change management.",
+           "nlos": 4,
+           "ncards": 25,
+           "nsecs": 5,
+           "charts": [
+            "wellvisit",
+            "abnormal"
+           ]
+          },
+          {
+           "n": 7,
+           "id": "w5-anxiety",
+           "title": "Approach to Anxiety and Stress",
+           "who": "Mark Watling",
+           "y": 3,
+           "mins": 13,
+           "big": "Stress makes us ill when it overwhelms our supports; every doctor should screen for mood, anxiety, substances and safety with a few open questions and validated tools, and judge disorder from normal stress by duration, distress and interference.",
+           "nlos": 4,
+           "ncards": 29,
+           "nsecs": 5,
+           "charts": [
+            "wellvisit",
+            "confusion"
+           ]
+          },
+          {
+           "n": 8,
+           "id": "w5-sdoh",
+           "title": "Social Determinants of Health and Health Equity",
+           "who": "Shehzad Ali",
+           "y": 2,
+           "mins": 9,
+           "big": "Most of what makes people healthy or sick happens outside the clinic, in income, education, work and housing; these conditions are unfairly distributed, and the health system can either narrow or widen the resulting gaps.",
+           "nlos": 4,
+           "ncards": 16,
+           "nsecs": 4,
+           "charts": [
+            "wellvisit"
+           ]
+          },
+          {
+           "n": 9,
+           "id": "w5-prevention",
+           "title": "Adult Screening and Preventative Care Principles",
+           "who": "Shehzad Ali, Jessica Howard",
+           "y": 2,
+           "mins": 11,
+           "big": "Screening finds risk or early disease in people who feel well, but it only helps if it changes management at a cost worth paying; and because poverty is itself a risk factor, screen everyone for it and help them claim the income supports they are owed.",
+           "nlos": 6,
+           "ncards": 23,
+           "nsecs": 4,
+           "charts": [
+            "wellvisit",
+            "abnormal"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "4 · Lab tests: performance, stewardship and results",
+         "lessons": [
+          {
+           "n": 10,
+           "id": "w5-labmed",
+           "title": "Introduction to Laboratory Medicine",
+           "who": "Michael Knauer",
+           "y": 3,
+           "mins": 14,
+           "big": "A lab result is only as good as the sample, the test's accuracy and the population it is applied to: most errors happen before the analyser, the same test's predictive value swings with prevalence, and a 'normal' range is just the middle 95% of healthy people.",
+           "nlos": 10,
+           "ncards": 29,
+           "nsecs": 6,
+           "charts": [
+            "abnormal"
+           ]
+          },
+          {
+           "n": 11,
+           "id": "w5-wisely",
+           "title": "Diagnostics and Choosing Wisely",
+           "who": "Ivan Stevic",
+           "y": 2,
+           "mins": 10,
+           "big": "Unnecessary tests and treatments harm patients and waste resources; Choosing Wisely is a clinician-led, evidence-based campaign to do less of what doesn't help, not a way of rationing care.",
+           "nlos": 3,
+           "ncards": 18,
+           "nsecs": 4,
+           "charts": [
+            "wellvisit",
+            "abnormal"
+           ]
+          },
+          {
+           "n": 12,
+           "id": "w5-results",
+           "title": "Approach to Abnormal Tests: Clinical",
+           "who": "Jessica Howard",
+           "y": 2,
+           "mins": 6,
+           "big": "Before a test the patient must give informed consent; afterwards the result belongs to the patient and stays confidential; and abnormal results are shared with preparation, clear words and room for emotion.",
+           "nlos": 4,
+           "ncards": 15,
+           "nsecs": 3,
+           "charts": [
+            "abnormal"
+           ]
+          },
+          {
+           "n": 13,
+           "id": "w5-labresults",
+           "title": "Approach to Abnormal Tests: Lab",
+           "who": "Ola Ismail",
+           "y": 2,
+           "mins": 9,
+           "big": "When a result doesn't fit, suspect the testing cycle before the patient: most errors are pre-analytical, so work through seven steps from confirming the discrepancy to calling the lab, and never diagnose from a single test.",
+           "nlos": 4,
+           "ncards": 15,
+           "nsecs": 4,
+           "charts": [
+            "wellvisit",
+            "abnormal"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      },
+      {
+       "n": 2,
+       "wk": 6,
+       "title": "Cancer: from a lump to a diagnosis",
+       "blurb": "Kiaria, 34, finds a breast lump. Follow her from history and differential to imaging and biopsy, learn what cancer is and how it starts, spot inherited risk and read a genetics report, screen the people who have no symptoms yet, and turn a pathology report into a plan and plain words.",
+       "groups": [
+        {
+         "name": "1 · Working up a lump",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "w6-pathway",
+           "title": "Approach to Diagnostic Pathway (breast mass)",
+           "who": "Drs. Michele Weir, Jessica Howard & Phillip Blanchette",
+           "y": 3,
+           "mins": 10,
+           "big": "A mass is worked up the same way every time: check stability, take a focused history and exam, build a differential with a template (VITAMIN C & D) filtered by age, sex, commonness and danger, then let the clues narrow it before choosing tests.",
+           "nlos": 9,
+           "ncards": 22,
+           "nsecs": 5,
+           "charts": [
+            "lump"
+           ]
+          },
+          {
+           "n": 2,
+           "id": "w6-lumps",
+           "title": "Introduction to Lumps and Bumps",
+           "who": "Dr. Joanna Walsh",
+           "y": 1,
+           "mins": 3,
+           "big": "Call a lump by a neutral, descriptive name and describe it with a fixed framework (size, shape, surface/borders, colour, consistency), so your note or referral paints the picture without alarming the patient.",
+           "nlos": 2,
+           "ncards": 8,
+           "nsecs": 2,
+           "charts": [
+            "lump"
+           ]
+          },
+          {
+           "n": 3,
+           "id": "w6-diag2",
+           "title": "Approach to Diagnostics Part 2",
+           "who": "Drs. Michele Weir & Fabio Andrea Accorsi",
+           "y": 3,
+           "mins": 10,
+           "big": "Pick the least invasive, safest test that will change management: for a palpable breast lump that's ultrasound first (then mammography), and for tissue it's a needle core biopsy of the breast mass and an FNAB (or core) of the node; CT only stages a proven cancer.",
+           "nlos": 1,
+           "ncards": 23,
+           "nsecs": 7,
+           "charts": [
+            "wellvisit",
+            "abnormal",
+            "lump"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · What cancer is and how it's treated",
+         "lessons": [
+          {
+           "n": 4,
+           "id": "w6-neoplasia",
+           "title": "Approach to Neoplasia",
+           "who": "Dr. Michele Weir",
+           "y": 3,
+           "mins": 8,
+           "big": "Neoplasia vocabulary is a ladder (metaplasia, dysplasia, carcinoma in situ, invasive carcinoma) plus two scales (grade = how abnormal the cells look; stage = how far it has spread); the one thing that makes a neoplasm malignant is invasion and spread.",
+           "nlos": 5,
+           "ncards": 19,
+           "nsecs": 6,
+           "charts": [
+            "lump"
+           ]
+          },
+          {
+           "n": 5,
+           "id": "w6-macro",
+           "title": "Cancer: From Macro to Molecular",
+           "who": "Drs. Vikram Velker & Cady Zeman",
+           "y": 3,
+           "mins": 13,
+           "big": "Cancer is common (1 in 2 Canadians), driven by inherited and acquired risks and carcinogens, usually passes through a precursor stage, and needs several genetic hits that give the six hallmarks; treatment is local (cut, burn), systemic (chemo, endocrine, targeted, immune) or both, chosen by stage and molecular features.",
+           "nlos": 13,
+           "ncards": 30,
+           "nsecs": 7,
+           "charts": [
+            "lump"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · Who is at risk: genes and screening",
+         "lessons": [
+          {
+           "n": 6,
+           "id": "w6-genetics",
+           "title": "Cancer Genetics",
+           "who": "Dr. Maha Saleh",
+           "y": 3,
+           "mins": 13,
+           "big": "About 10% of common cancers are hereditary: a germline mutation (usually in a tumour suppressor such as BRCA1/2) gives every cell its first hit, so cancers come early, multiply and cluster on one side of the family; a counselled genetic test confirms it and lets relatives choose surveillance or risk-reducing surgery.",
+           "nlos": 7,
+           "ncards": 30,
+           "nsecs": 7,
+           "charts": [
+            "wellvisit",
+            "lump"
+           ]
+          },
+          {
+           "n": 7,
+           "id": "w6-screen",
+           "title": "Well Person Care and Screening for Cancer",
+           "who": "Dr. Theodosios Karaouzas",
+           "y": 3,
+           "mins": 12,
+           "big": "Screening looks for early cancer or precancer in people with no symptoms; Ontario screens breast (mammogram q2y 40–74, annual with MRI if high risk 30–69), colon (FIT q2y 45–74), and cervix (HPV test q5y from 25), but does not run a PSA program for prostate.",
+           "nlos": 3,
+           "ncards": 28,
+           "nsecs": 6,
+           "charts": [
+            "wellvisit",
+            "abnormal"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "4 · Reading and sharing the pathology report",
+         "lessons": [
+          {
+           "n": 8,
+           "id": "w6-pathrep",
+           "title": "Communication of Pathology Report to Patient",
+           "who": "Drs. Cady Zeman & Phillip Blanchette",
+           "y": 2,
+           "mins": 10,
+           "big": "The requisition is your consult to the pathologist (good in, good out), the report speaks in a graded code of certainty, unusual results need a phone call or tumour board, and for the patient you translate stage, grade, margins and receptors into plain words and a plan.",
+           "nlos": 3,
+           "ncards": 27,
+           "nsecs": 6,
+           "charts": [
+            "lump"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      },
+      {
+       "n": 3,
+       "wk": 7,
+       "title": "The Older Adult: Aging, Mind and Function",
+       "blurb": "How to tell normal aging from disease, how to take a geriatric history, how to screen mood and cognition and sort normal aging from MCI, dementia, delirium and depression, why frailty and falls matter, who on the team helps, and a first approach to localizing a lesion in the nervous system.",
+       "groups": [
+        {
+         "name": "1 · Aging and the geriatric assessment",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "w7-aging",
+           "title": "Growing Older: Normal Aging to Disease",
+           "who": "Dr. Alishya Burrell",
+           "y": 3,
+           "mins": 9,
+           "big": "Normal aging shrinks every system's reserve (homeostenosis) but does not by itself cause disease; a change only counts as aging if it is cumulative, progressive, universal, intrinsic and deleterious, so incontinence, hypertension or memory loss must never be written off as 'just getting old'.",
+           "nlos": 7,
+           "ncards": 22,
+           "nsecs": 6,
+           "charts": [
+            "falls"
+           ]
+          },
+          {
+           "n": 2,
+           "id": "w7-cga",
+           "title": "Comprehensive Geriatric History Explained",
+           "who": "Dr. Alishya Burrell",
+           "y": 3,
+           "mins": 11,
+           "big": "A geriatric history adds what the usual history misses, organized by the 5Ms (Mind, Mobility, Medications, Multicomplexity, Matters most): who supports the patient, what they can still do (BADLs and IADLs), whether they actually take their pills, and the symptoms older adults don't volunteer.",
+           "nlos": 5,
+           "ncards": 21,
+           "nsecs": 6,
+           "charts": [
+            "confusion",
+            "falls",
+            "adverse"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · Mood, cognition and delirium",
+         "lessons": [
+          {
+           "n": 3,
+           "id": "w7-mood",
+           "title": "Mental Health Through Aging",
+           "who": "Dr. Israel Spivak",
+           "y": 3,
+           "mins": 13,
+           "big": "Mental illness is not more common with age (except dementia and delirium), but late-life depression hides: it shows up as cognitive, somatic or functional complaints without sadness, so you need high suspicion, knowledge of the risk factors and the right screen (PHQ-9 or GDS, or Cornell if the patient has dementia).",
+           "nlos": 5,
+           "ncards": 25,
+           "nsecs": 7,
+           "charts": [
+            "confusion"
+           ]
+          },
+          {
+           "n": 4,
+           "id": "w7-cogtest",
+           "title": "Approach to Cognitive Testing",
+           "who": "Dr. Alishya Burrell",
+           "y": 3,
+           "mins": 10,
+           "big": "Cognitive tests are screens for an objective change, not diagnoses: pick the test that fits the patient (MoCA for mild impairment, MMSE quick, Mini-Cog quickest, RUDAS across cultures and languages), then score the MoCA exactly by its rules, out of 30, with a point added for ≤12 years of education and 26 or more as normal.",
+           "nlos": 2,
+           "ncards": 20,
+           "nsecs": 4,
+           "charts": [
+            "confusion"
+           ]
+          },
+          {
+           "n": 5,
+           "id": "w7-cogdecline",
+           "title": "Approach to Cognitive Decline",
+           "who": "Dr. Alishya Burrell",
+           "y": 3,
+           "mins": 14,
+           "big": "A 'memory' concern is first a 3 Ds question (delirium, depression, dementia); then three questions (subjective change? objective change? change in function?) place the patient as normal aging, MCI or dementia, after labs and, when BRAIN says so, imaging rule out mimics.",
+           "nlos": 6,
+           "ncards": 27,
+           "nsecs": 7,
+           "charts": [
+            "confusion"
+           ]
+          },
+          {
+           "n": 6,
+           "id": "w7-delirium",
+           "title": "Introduction to Delirium",
+           "who": "Drs. Alishya Burrell & Laura Diachun",
+           "y": 3,
+           "mins": 8,
+           "big": "Delirium is an acute, fluctuating disturbance of attention and awareness caused by a medical trigger; it is common, often quiet (hypoactive), easily missed without a screen like the 4-AT, and dangerous, so find and treat every trigger and lean on non-drug care.",
+           "nlos": 4,
+           "ncards": 16,
+           "nsecs": 5,
+           "charts": [
+            "confusion"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · Frailty, falls and the care team",
+         "lessons": [
+          {
+           "n": 7,
+           "id": "w7-frailty",
+           "title": "Frailty and Falls",
+           "who": "Dr. Alishya Burrell",
+           "y": 3,
+           "mins": 11,
+           "big": "Frailty is a syndrome of low reserve and poor resistance to stressors (not the same as age, comorbidity or disability); frail older adults present atypically, often as a 'geriatric syndrome' like a fall, and a fall is almost always multifactorial, so search for intrinsic and extrinsic causes.",
+           "nlos": 8,
+           "ncards": 22,
+           "nsecs": 7,
+           "charts": [
+            "falls"
+           ]
+          },
+          {
+           "n": 8,
+           "id": "w7-teams",
+           "title": "Interdisciplinary Teams and Community Resources for Older Adults",
+           "who": "Dr. Alishya Burrell",
+           "y": 1,
+           "mins": 9,
+           "big": "Keeping an older adult safely at home takes a team: OT (function, safety, driving), PT (falls, gait aids), pharmacist (medication review, aids), dietitian (nutrition), social worker (caregiver burden, planning, levels of care) and SLP (communication, swallowing), plus community services such as Home Care, the Alzheimer Society, day programs and driving assessment.",
+           "nlos": 3,
+           "ncards": 17,
+           "nsecs": 4,
+           "charts": [
+            "confusion",
+            "falls"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "4 · Localizing in the nervous system",
+         "lessons": [
+          {
+           "n": 9,
+           "id": "w7-neuro",
+           "title": "Introduction to Neurofunction",
+           "who": "Dr. Christen Shoesmith",
+           "y": 3,
+           "mins": 14,
+           "big": "Neurology runs in four steps: describe, localize, build a differential, then investigate; UMN signs mean the brain or cord, LMN signs mean the anterior horn cell outward, the pattern of weakness narrows the level, and the speed of onset points to the cause.",
+           "nlos": 5,
+           "ncards": 27,
+           "nsecs": 8,
+           "charts": [
+            "falls"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      },
+      {
+       "n": 4,
+       "wk": 8,
+       "title": "Pharmacology & Prescribing",
+       "blurb": "How drugs bind their targets and why dose and response are curved, how the body absorbs, spreads, changes and removes them, how half-life sets dosing, and how to prescribe safely for real patients: adverse reactions, interactions, genes, age and adherence.",
+       "groups": [
+        {
+         "name": "1 · What a drug is and how to prescribe one",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "w8-intro",
+           "title": "Introduction to Basic and Clinical Pharmacology",
+           "who": "Dr. Fabiana Caetano Crowley",
+           "y": 1,
+           "mins": 35,
+           "big": "Prescribing errors are common and mostly preventable; pharmacology (how drugs act and move) and clinical pharmacology (drug action in people) are the science that makes prescribing rational, starting with the right words: drug vs medicine, generic vs trade names, and abbreviations that can't be misread.",
+           "nlos": 5,
+           "ncards": 16,
+           "nsecs": 5,
+           "charts": [
+            "prescribe"
+           ]
+          },
+          {
+           "n": 2,
+           "id": "w8-rx1",
+           "title": "Prescribing 1: Patient-Centered Management Planning",
+           "who": "Dr. Cody Jackson",
+           "y": 2,
+           "mins": 60,
+           "big": "Rational prescribing follows the WHO six steps (define the problem, set an objective with the patient, choose a standard treatment and check it suits this patient, start, inform, monitor), and almost everything that makes a choice safe comes from a good history, especially the medication history.",
+           "nlos": 5,
+           "ncards": 19,
+           "nsecs": 6,
+           "charts": [
+            "prescribe"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · Pharmacodynamics: what the drug does to the body",
+         "lessons": [
+          {
+           "n": 3,
+           "id": "w8-pd",
+           "title": "Pharmacodynamics: How Drugs Work",
+           "who": "Dr. Fabiana Caetano Crowley",
+           "y": 3,
+           "mins": 135,
+           "big": "Most drugs bind a target; affinity decides how little drug you need (potency, EC50) and intrinsic activity decides how big the effect can get (efficacy, Emax). Agonists activate, antagonists block (competitive ones shift the curve right, non-competitive ones lower its ceiling), and the receptor family sets how fast the response comes and how it fades.",
+           "nlos": 9,
+           "ncards": 35,
+           "nsecs": 9,
+           "charts": [
+            "prescribe",
+            "adverse"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · Pharmacokinetics: what the body does to the drug",
+         "lessons": [
+          {
+           "n": 4,
+           "id": "w8-pk",
+           "title": "Pharmacokinetics: How Our Body Deals with Drugs",
+           "who": "Dr. Fabiana Caetano Crowley",
+           "y": 3,
+           "mins": 90,
+           "big": "Four processes (ADME) set how much free drug reaches its target and for how long: route and first-pass set bioavailability, perfusion and protein binding set where the drug goes, liver enzymes make it water-soluble, and the kidney filters, secretes and reabsorbs it.",
+           "nlos": 3,
+           "ncards": 44,
+           "nsecs": 8,
+           "charts": [
+            "prescribe",
+            "adverse"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "4 · Clinical pharmacology: dosing in time",
+         "lessons": [
+          {
+           "n": 5,
+           "id": "w8-clinpk",
+           "title": "Principles of Clinical Pharmacology",
+           "who": "Dr. Fabiana Caetano Crowley",
+           "y": 3,
+           "mins": 68,
+           "big": "Four parameters (bioavailability, volume of distribution, clearance and half-life) turn a dose into a plasma concentration over time: half-life sets how long to steady state (3 to 5) and how often to dose, a loading dose gets there sooner, and the width of the therapeutic window decides whether you can start at a standard dose or must titrate and monitor.",
+           "nlos": 5,
+           "ncards": 31,
+           "nsecs": 6,
+           "charts": [
+            "prescribe"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "5 · Safety, variability and adherence",
+         "lessons": [
+          {
+           "n": 6,
+           "id": "w8-rx2",
+           "title": "Prescribing 2: Adverse Drug Events and Patient Safety",
+           "who": "Dr. Fabiana Caetano Crowley",
+           "y": 3,
+           "mins": 75,
+           "big": "Most adverse drug reactions (Type A, 85 to 90%) are predictable extensions of known pharmacology and are dose-dependent, while Type B reactions are unpredictable and usually immunologic; interactions are a major cause of Type A reactions and act either on concentration (pharmacokinetic) or on effect (pharmacodynamic).",
+           "nlos": 8,
+           "ncards": 25,
+           "nsecs": 6,
+           "charts": [
+            "adverse"
+           ]
+          },
+          {
+           "n": 7,
+           "id": "w8-rx3",
+           "title": "Prescribing 3: Individual Variability in Drug Response",
+           "who": "Dr. Rommel Tirona",
+           "y": 3,
+           "mins": 39,
+           "big": "Patients differ in response because of genetics, race (an imprecise proxy for genotype), sex, age, kidney and liver disease and drug interactions, and most of those differences act through pharmacokinetics; warfarin is the prototype, with 16-fold dose variation explained partly by VKORC1 and CYP2C9.",
+           "nlos": 6,
+           "ncards": 38,
+           "nsecs": 6,
+           "charts": [
+            "prescribe",
+            "adverse"
+           ]
+          },
+          {
+           "n": 8,
+           "id": "w8-life",
+           "title": "Therapeutics Across the Lifespan",
+           "who": "Drs. Alishya Burrell & Facundo Garcia-Bournissen",
+           "y": 3,
+           "mins": 78,
+           "big": "At both ends of life the body handles drugs differently: older adults accumulate drugs and sensitivity while carrying polypharmacy, and children are not small adults, because absorption, body composition and the maturation of metabolising enzymes and kidneys all change with age.",
+           "nlos": 3,
+           "ncards": 27,
+           "nsecs": 6,
+           "charts": [
+            "falls",
+            "prescribe",
+            "adverse"
+           ]
+          },
+          {
+           "n": 9,
+           "id": "w8-rx4",
+           "title": "Prescribing 4: Putting it Together, Cost and Adherence",
+           "who": "Dr. Alishya Burrell",
+           "y": 3,
+           "mins": 60,
+           "big": "Good prescribing is a repeatable process: define the problem, pick a personal drug you know well, check it against this patient, write it unambiguously, explain the risk in absolute numbers, consider cost, and then follow up, because about half of medication is not taken as prescribed.",
+           "nlos": 6,
+           "ncards": 25,
+           "nsecs": 6,
+           "charts": [
+            "prescribe",
+            "adverse"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      }
+     ],
+     "charts": [
+      {
+       "id": "wellvisit",
+       "title": "A well adult at a periodic health visit",
+       "q": "What does this person's risk call for, which tests would change management, and is the screen worth doing?",
+       "n": 7
+      },
+      {
+       "id": "abnormal",
+       "title": "A test result comes back abnormal",
+       "q": "Was the test right to order, is the result real, and how do you tell the patient?",
+       "n": 5
+      },
+      {
+       "id": "lump",
+       "title": "A lump that might be cancer",
+       "q": "What could it be, which test first, what does the report say, and how do you tell her?",
+       "n": 7
+      },
+      {
+       "id": "confusion",
+       "title": "An older adult with confusion or memory change",
+       "q": "Is it delirium, depression or dementia, and what do you do while you find out?",
+       "n": 5
+      },
+      {
+       "id": "falls",
+       "title": "An older adult who falls or is frail",
+       "q": "Is it aging or disease, why did they fall, and what keeps them safely at home?",
+       "n": 7
+      },
+      {
+       "id": "prescribe",
+       "title": "Choosing and dosing a drug",
+       "q": "What's the problem, which drug suits this patient, how much, how often, and how will you know it works?",
+       "n": 6
+      },
+      {
+       "id": "adverse",
+       "title": "A drug problem: harm, interaction or not taking it",
+       "q": "Was the harm predictable, did another drug cause it, is the list itself the problem, or is the patient not taking it?",
+       "n": 5
+      }
+     ],
+     "gloss": 561
+    },
+    {
      "id": "fom-block-3",
      "title": "Block 3",
      "sub": "Hematology",
      "weeks": "Weeks 9–12",
-     "icon": 2,
+     "icon": 3,
      "units": [
       {
        "n": 1,
@@ -830,7 +1610,7 @@
            "id": "w9-hemato",
            "title": "Introduction to Hematopoiesis",
            "who": "Dr. Nikhil Sangle",
-           "y": 2,
+           "y": 3,
            "mins": 6,
            "big": "One rare, self-renewing stem cell in the marrow makes every blood cell through stepwise maturation, so the marrow holds every stage while normal blood shows only the finished products.",
            "nlos": 4,
@@ -994,7 +1774,7 @@
            "id": "w10-hemostasis",
            "title": "Introduction to Hemostasis and Platelet Function",
            "who": "Dr. Alejandro Lazo-Langner",
-           "y": 2,
+           "y": 3,
            "mins": 11,
            "big": "Hemostasis is a balance: platelets plug the hole (primary), coagulation factors build a fibrin mesh on top (secondary), natural anticoagulants keep it local, and plasmin removes it. Every bleeding or clotting disorder, and every antithrombotic drug, pushes on one part of that balance.",
            "nlos": 9,
@@ -1213,7 +1993,7 @@
            "id": "w11-testing",
            "title": "Specialized Testing for Hematological Malignancies",
            "who": "Drs. Chin-Yee, Sangle, Solh & Hsia",
-           "y": 2,
+           "y": 3,
            "mins": 10,
            "big": "When a patient has fever and pancytopenia, the bone marrow answers the question: empty (aplastic anemia), packed with one abnormal cell (leukemia, e.g. APL), or full but dysfunctional (MDS). Morphology, flow, cytogenetics and molecular tests each add a piece.",
            "nlos": 9,
@@ -1467,7 +2247,7 @@
      "title": "Block 4",
      "sub": "Immunity & Infection",
      "weeks": "Weeks 13–15",
-     "icon": 3,
+     "icon": 4,
      "units": [
       {
        "n": 1,
@@ -1619,7 +2399,7 @@
            "id": "w13-afav",
            "title": "Antifungals & Antivirals",
            "who": "Dr. Mahshid Mohammadi",
-           "y": 2,
+           "y": 3,
            "mins": 3,
            "big": "Antifungals hit what humans lack: ergosterol (azoles, polyenes, terbinafine) and β-glucan (echinocandins). Antivirals hit viral enzymes: DNA polymerase (acyclovir) and neuraminidase (oseltamivir).",
            "nlos": 5,
@@ -1662,7 +2442,7 @@
            "id": "w14-chronic",
            "title": "Pathology of Chronic Inflammation",
            "who": "Dr. Joanna Walsh",
-           "y": 2,
+           "y": 3,
            "mins": 3,
            "big": "Chronic = weeks–months with macrophages, lymphocytes, plasma cells (± eosinophils) and repair. Granuloma = activated macrophages walled by T cells — think TB first.",
            "nlos": 4,
@@ -1682,7 +2462,7 @@
            "id": "w14-thermo",
            "title": "Thermoregulation",
            "who": "Physiology module",
-           "y": 1,
+           "y": 2,
            "mins": 3,
            "big": "Set point (37 °C) → thermoreceptors → hypothalamus → effectors (vessels, muscle, brown fat, sweat glands) — a classic negative-feedback loop.",
            "nlos": 3,
@@ -1853,7 +2633,7 @@
            "id": "w15-testing",
            "title": "Understanding Allergy Testing",
            "who": "Dr. Mark Kuprowski",
-           "y": 2,
+           "y": 3,
            "mins": 3,
            "big": "History is the best allergy test. Skin prick and serum IgE only confirm or refute IgE (type I) allergy and must be read against pre-test probability; challenges are the gold standard.",
            "nlos": 4,
