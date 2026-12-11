@@ -1,7 +1,7 @@
 /* ============================================================
-   PROJECT GAMMA: core. Helpers, the sidebar, the router and the
+   PROJECT GAMMA: core. Helpers, the top bar, the course map, the router and the
    touches shared with Project Infrared and Project UltraViolet
-   (tap-to-raise buttons, the phone menu, the sticky tab bar).
+   (tap-to-raise buttons, the sticky tab bar).
    ============================================================ */
 const $ = (s) => document.querySelector(s);
 let TABPEEK = null; // the tab bar's swipe uses this to draw the next tab before it opens
@@ -57,63 +57,158 @@ function go(h) {
   location.hash = h;
 }
 
-/* ---------- sidebar ----------
-   Away from a course it lists every subject and course. Inside a course it turns into Khan Academy's course
-   menu: the course card, every unit, and the course challenge. Inside a lesson it lists that lesson's items. */
-function buildNav() {
-  const nav = $("#nav"), [page, cid, unit, lesson, item] = hashParts();
-  const q = ($("#q").value || "").trim().toLowerCase();
+/* ---------- getting around ----------
+   There is no always-on sidebar. Three things move you through the site:
+   1. the top bar: Explore opens a two-pane menu (subjects on the left, that subject's courses on the right),
+      Search opens a finder over every course, unit and lesson, and Resume jumps back to the last lesson you opened;
+   2. subject pages (#subject/<id>) that list each course with its units, the way Khan Academy's subject pages do;
+   3. inside a course only, a course map: the units drawn as a track you move down, the unit you're in opened up
+      to its lessons. Inside a lesson the map turns into that lesson's steps. On a phone the map becomes a strip of
+      stops you swipe along under the top bar. */
+const SIDE_ICON = { lesson: "book", quiz: "quiz", test: "test" };
+function buildSide() {
+  const side = $("#side"), [page, cid, unit, lesson, item] = hashParts();
   const c = page === "course" && courseById(cid);
-  let h = "";
-  if (c && !q && lesson) h = lessonNav(c, +unit.slice(5), +lesson.slice(7), +item || 1);
-  else if (c && !q) h = courseNav(c, unit ? +unit.slice(5) : 0, cid);
-  else {
-    const it = (href, label, sub, on) => `<a class="navitem" href="${href}"${on ? ' aria-current="true"' : ""}><span>${label}${sub ? `<span class="navsub">${sub}</span>` : ""}</span></a>`;
-    if (!q) h += it("#home", "Home", "", page === "home") + it("#explore", "Explore all courses", "", page === "explore");
-    GM_SUBJECTS.forEach((s) => {
-      const list = s.courses.filter((x) => !q || (x.title + " " + s.title).toLowerCase().includes(q));
-      if (!list.length) return;
-      h += `<div class="navgroup">${esc(s.title)}</div>` + list.map((x) => it("#course/" + x.id, esc(x.title), `${x.units.length} units`)).join("");
-    });
-    if (!h) h = `<p class="note navnote">Nothing matches “${esc(q)}” yet. Courses show up here once they have content.</p>`;
+  document.body.classList.toggle("has-side", !!c);
+  side.hidden = !c;
+  if (!c) return (side.innerHTML = "");
+  const un = unit && unit.startsWith("unit-") ? +unit.slice(5) : 0;
+  side.innerHTML = lesson && lesson.startsWith("lesson-") ? lessonMap(c, un, +lesson.slice(7), +item || 1) : courseMap(c, un, unit === "challenge");
+  const cur = side.querySelector('[aria-current="true"]');
+  if (cur && cur.scrollIntoView) {
+    const strip = side.querySelector(".track, .steps");
+    if (strip && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = Math.max(0, cur.offsetLeft - 24);
   }
-  nav.innerHTML = h;
-  buildSelect();
 }
-function courseNav(c, cur) {
-  const units = c.units.map((u) => `<a class="unitrow" href="${unitHref(c, u)}"${u.n === cur ? ' aria-current="true"' : ""}><span class="ulabel">Unit ${u.n}</span><span class="utitle">${esc(u.title)}</span></a>`).join("");
-  return `<a class="navback" href="#explore">${ico("back")}All courses</a>
-    <a class="coursecard" href="#course/${c.id}"${cur ? "" : ' aria-current="true"'}>${courseIcon(c)}<span><b>${esc(c.title)}</b><span>${c.units.length} units</span></span></a>
-    <div class="unitlist">${units}</div>
-    <div class="chalcard">${ico("challenge", "chalico")}<b>Course challenge</b><span>Test your knowledge of the skills in this course.</span><a class="btn sm" href="#course/${c.id}/challenge">Start course challenge</a></div>`;
+function courseMap(c, cur, onChal) {
+  const s = subjectById(c.subject);
+  const stops = c.units.map((u) => {
+    const open = u.n === cur;
+    const inner = open ? `<ol class="tlessons">${u.lessons.map((l) => {
+      let r = `<li><a href="${itemHref(c, u, l, 0)}">${ico("book")}<span>Lesson ${l.n}: ${esc(l.title)}</span></a></li>`;
+      u.quizzes.filter((q) => q.after === l.n).forEach((q) => (r += `<li class="tq"><a href="${unitHref(c, u)}/quiz-${q.n}">${ico("quiz")}<span>Quiz ${q.n}</span></a></li>`));
+      return r;
+    }).join("")}<li class="tq tt"><a href="${unitHref(c, u)}/test">${ico("test")}<span>Unit test</span></a></li></ol>` : "";
+    return `<li class="tstop${open ? " open" : ""}"><a class="tnode" href="${unitHref(c, u)}"${open ? ' aria-current="true"' : ""}><span class="tnum">${u.n}</span><span class="ttxt"><span class="tlab">Unit ${u.n}</span><span class="ttl">${esc(u.title)}</span></span></a>${inner}</li>`;
+  }).join("");
+  return `<div class="maphead"><a class="mapsub" href="#subject/${s.id}">${ico("back")}${esc(s.title)}</a>
+      <a class="mapcourse" href="#course/${c.id}"${!cur && !onChal ? ' aria-current="true"' : ""}>${courseIcon(c)}<span><b>${esc(c.title)}</b><span>${c.units.length} units · ${courseSkills(c)} skills</span></span></a></div>
+    <p class="maplab">Course map</p>
+    <ol class="track">${stops}<li class="tstop tend"><a class="tnode" href="#course/${c.id}/challenge"${onChal ? ' aria-current="true"' : ""}><span class="tnum">${ico("challenge")}</span><span class="ttxt"><span class="tlab">Finish line</span><span class="ttl">Course challenge</span></span></a></li></ol>`;
 }
-function lessonNav(c, un, ln, k) {
+function lessonMap(c, un, ln, k) {
   const u = c.units[un - 1], l = u && u.lessons[ln - 1];
-  if (!l) return courseNav(c, un);
+  if (!l) return courseMap(c, un);
   const prev = u.lessons[ln - 2] || (c.units[un - 2] && c.units[un - 2].lessons.slice(-1)[0]);
   const next = u.lessons[ln] || (c.units[un] && c.units[un].lessons[0]);
   const pu = u.lessons[ln - 2] ? u : c.units[un - 2], nu = u.lessons[ln] ? u : c.units[un];
-  return `<a class="coursecard slim" href="#course/${c.id}">${courseIcon(c)}<span><b>${esc(c.title)}</b></span></a>
+  return `<div class="maphead"><a class="mapsub" href="${unitHref(c, u)}">${ico("back")}${esc(c.title)} · Unit ${un}</a></div>
     <div class="lessonhead">
       ${prev ? `<a class="lnav" href="${itemHref(c, pu, prev, 0)}" aria-label="Previous lesson">${ico("back")}</a>` : '<span class="lnav off"></span>'}
-      <div><p class="crumbcap"><a href="#course/${c.id}">Course: ${esc(c.title)}</a> › <a href="${unitHref(c, u)}">Unit ${un}</a></p><p class="ltitle">Lesson ${ln}: ${esc(l.title)}</p></div>
+      <div><p class="crumbcap">Lesson ${ln} of ${u.lessons.length}</p><p class="ltitle">${esc(l.title)}</p></div>
       ${next ? `<a class="lnav" href="${itemHref(c, nu, next, 0)}" aria-label="Next lesson">${ico("chev")}</a>` : '<span class="lnav off"></span>'}
     </div>
-    <div class="itemlist">${l.items.map((it, i) => `<a class="itemrow" href="${itemHref(c, u, l, i)}"${i + 1 === k ? ' aria-current="true"' : ""}>${ico(it.kind)}<span>${esc(it.title)}</span></a>`).join("")}</div>`;
+    <ol class="steps">${l.items.map((it, i) => `<li${i + 1 < k ? ' class="done"' : ""}><a href="${itemHref(c, u, l, i)}"${i + 1 === k ? ' aria-current="true"' : ""}><span class="sdot">${ico(it.kind)}</span><span class="stxt"><span class="skind">${KIND[it.kind]}</span><span>${esc(it.title)}</span></span></a></li>`).join("")}</ol>`;
 }
-function buildSelect() {
-  const sel = $("#msel");
-  const [page, cid] = hashParts();
-  sel.innerHTML = `<option value="home">Home</option><option value="explore">Explore all courses</option>` +
-    GM_SUBJECTS.map((s) => `<optgroup label="${esc(s.title)}">${s.courses.map((c) => `<option value="course/${c.id}">${esc(c.title)}</option>`).join("")}</optgroup>`).join("");
-  const want = page === "course" ? "course/" + cid : page;
-  if ([...sel.options].some((o) => o.value === want)) sel.value = want;
-  else {
-    const h1 = $("#main h1");
-    sel.insertAdjacentHTML("afterbegin", `<option value="" disabled>${esc(h1 ? h1.textContent.trim() : "Project Gamma")}</option>`);
-    sel.value = "";
-  }
-  sel.onchange = (e) => e.target.value && go(e.target.value);
+
+/* ---------- Explore menu: subjects on the left, the chosen subject's courses on the right ---------- */
+function megaHTML(sid) {
+  const s = subjectById(sid) || GM_SUBJECTS[0];
+  return `<div class="megain">
+    <div class="mcats" role="menu" aria-label="Subjects">${GM_SUBJECTS.map((x) => `<button type="button" role="menuitem" data-sid="${x.id}"${x.id === s.id ? ' aria-current="true"' : ""}><span>${esc(x.title)}</span><small>${x.courses.length} courses</small>${ico("chev")}</button>`).join("")}
+      <a class="mall" href="#explore">Every subject and course ${ico("chev")}</a></div>
+    <div class="mcourses"><button type="button" class="mback">${ico("back")}Subjects</button>
+      <a class="mhead" href="#subject/${s.id}"><b>${esc(s.title)}</b><span>See the subject page ${ico("chev")}</span></a>
+      <div class="mlist">${s.courses.map((c) => `<a class="mcourse" href="#course/${c.id}">${courseIcon(c)}<span><b>${esc(c.title)}</b><span>${c.units.length} units · ${courseSkills(c)} skills</span></span></a>`).join("")}</div></div>
+  </div>`;
+}
+function openMega(sid) {
+  const m = $("#mega"), b = $("#explorebtn");
+  m.innerHTML = megaHTML(sid || (hashParts()[0] === "subject" && hashParts()[1]) || (courseById(hashParts()[1]) || {}).subject);
+  m.hidden = false;
+  b.setAttribute("aria-expanded", "true");
+  document.documentElement.classList.add("menu-open");
+  m.querySelectorAll(".mcats button").forEach((x) => {
+    const pick = () => { if (x.getAttribute("aria-current") !== "true") { const keep = m.classList.contains("drill"); openMega(x.dataset.sid); if (keep) m.classList.add("drill"); } };
+    x.onmouseenter = () => matchMedia("(hover: hover)").matches && pick();
+    x.onfocus = pick;
+    x.onclick = () => { openMega(x.dataset.sid); $("#mega").classList.add("drill"); };
+  });
+  m.querySelector(".mback").onclick = () => m.classList.remove("drill");
+}
+function closeMega() {
+  const m = $("#mega");
+  if (m.hidden) return;
+  m.hidden = true;
+  m.classList.remove("drill");
+  $("#explorebtn").setAttribute("aria-expanded", "false");
+  document.documentElement.classList.remove("menu-open");
+}
+
+/* ---------- Search: a finder over every course, unit and lesson ---------- */
+function searchIndex() {
+  const out = [];
+  GM_SUBJECTS.forEach((s) => {
+    out.push({ k: "Subject", t: s.title, ctx: `${s.courses.length} courses`, h: "#subject/" + s.id });
+    s.courses.forEach((c) => {
+      out.push({ k: "Course", t: c.title, ctx: s.title, h: "#course/" + c.id });
+      c.units.forEach((u) => {
+        out.push({ k: "Unit", t: `Unit ${u.n}: ${u.title}`, ctx: `${c.title}`, h: unitHref(c, u) });
+        u.lessons.forEach((l) => out.push({ k: "Lesson", t: `Lesson ${l.n}: ${l.title}`, ctx: `${c.title} › Unit ${u.n}`, h: itemHref(c, u, l, 0) }));
+      });
+    });
+  });
+  return out;
+}
+let PSEL = 0;
+function runSearch() {
+  const q = $("#pq").value.trim().toLowerCase();
+  const all = searchIndex();
+  const hits = q ? all.filter((x) => (x.t + " " + x.ctx + " " + x.k).toLowerCase().includes(q)) : all.filter((x) => x.k === "Subject" || x.k === "Course");
+  PSEL = 0;
+  $("#pres").innerHTML = hits.length
+    ? `<p class="plab">${q ? `${hits.length} match${hits.length === 1 ? "" : "es"}` : "Jump to"}</p>` + hits.slice(0, 40).map((x, i) => `<a class="pitem" href="${x.h}"${i === 0 ? ' aria-selected="true"' : ""}><span class="pk">${x.k}</span><span class="pt">${esc(x.t)}</span><span class="pc">${esc(x.ctx)}</span></a>`).join("")
+    : `<p class="pnone">Nothing matches “${esc(q)}” yet. Courses show up here once they have content.</p>`;
+}
+function openSearch() {
+  closeMega();
+  const p = $("#palette");
+  p.hidden = false;
+  document.documentElement.classList.add("menu-open");
+  $("#pq").value = "";
+  runSearch();
+  setTimeout(() => $("#pq").focus(), 20);
+}
+function closeSearch() {
+  const p = $("#palette");
+  if (p.hidden) return;
+  p.hidden = true;
+  document.documentElement.classList.remove("menu-open");
+}
+function moveSel(d) {
+  const items = [...document.querySelectorAll("#pres .pitem")];
+  if (!items.length) return;
+  PSEL = (PSEL + d + items.length) % items.length;
+  items.forEach((x, i) => x.setAttribute("aria-selected", i === PSEL ? "true" : "false"));
+  items[PSEL].scrollIntoView({ block: "nearest" });
+}
+
+/* ---------- Resume: the last lesson you opened, one tap away from anywhere ---------- */
+function rememberPlace() {
+  const [page, cid, unit, lesson] = hashParts();
+  if (page !== "course" || !lesson || !lesson.startsWith("lesson-")) return;
+  const c = courseById(cid);
+  if (!c) return;
+  try { localStorage.setItem("gm-last", JSON.stringify({ h: location.hash, t: `${c.title} · Unit ${unit.slice(5)}, lesson ${lesson.slice(7)}` })); } catch (e) {}
+}
+function lastPlace() {
+  try { return JSON.parse(localStorage.getItem("gm-last") || "null"); } catch (e) { return null; }
+}
+function showResume() {
+  const r = $("#resume"), p = lastPlace();
+  if (!r) return;
+  r.hidden = !p || location.hash === p.h;
+  if (p) { r.href = p.h; r.title = "Resume: " + p.t; }
 }
 
 /* ---------- router ---------- */
@@ -128,13 +223,16 @@ function render() {
   document.body.classList.toggle("is-home", page === "home");
   document.body.dataset.page = page;
   PAGES[page](...parts.slice(1));
-  buildNav();
+  buildSide();
+  rememberPlace();
+  showResume();
   afterRender();
   if (!samePage) window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", () => {
+  closeMega();
+  closeSearch();
   render();
-  document.documentElement.classList.remove("drawer");
 });
 function afterRender() {
   document.querySelectorAll("#main .path").forEach((p) => {
@@ -158,13 +256,11 @@ function addSiteFoot() {
 
 /* ---------- phone menu bar and the sticky tab bar ---------- */
 function navH() {
-  const m = $(".mobile-nav");
-  return m && getComputedStyle(m).display !== "none" ? m.getBoundingClientRect().height : 0;
+  const m = $(".topbar");
+  return m ? m.getBoundingClientRect().height : 0;
 }
 function setNavH() {
-  const m = $(".mobile-nav");
-  const extra = m && navH() ? Math.max(0, parseFloat(getComputedStyle(m).paddingTop) - 10) : 0;
-  const h = navH() - extra;
+  const h = navH();
   document.documentElement.style.setProperty("--navh", (h > 0 ? h - 1 : 0) + "px");
 }
 function tabsStuck() {
@@ -180,7 +276,7 @@ window.addEventListener("scroll", markStuck, { passive: true });
 window.addEventListener("resize", setNavH);
 
 /* ---------- touch screens have no hover: a tap raises a button or card, the next tap lowers it ---------- */
-const RAISABLE = ".btn, .gc, .brandrow, .homelink, .unitcard, .pcard";
+const RAISABLE = ".btn, .gc, .tbbrand, .unitcard, .pcard, .subjtile, .mcourse";
 document.addEventListener("click", (e) => {
   if (!matchMedia("(hover: none)").matches) return;
   const el = e.target.closest && e.target.closest(RAISABLE);
@@ -195,5 +291,5 @@ function setTheme(t) {
   else delete document.documentElement.dataset.theme;
   try { t === "auto" ? localStorage.removeItem("gm-theme") : localStorage.setItem("gm-theme", t); } catch (e) {}
   const b = $("#themebtn");
-  if (b) b.textContent = "Theme: " + t;
+  if (b) { b.dataset.t = t; b.setAttribute("aria-label", "Colour theme: " + t + ". Change it"); b.title = "Theme: " + t; }
 }

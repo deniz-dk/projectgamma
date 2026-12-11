@@ -9,7 +9,7 @@ import hashlib, json, pathlib, re, shutil, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SITE = 'https://projectgamma.netlify.app'  # change to the custom domain once one is attached
-CSS = ['base.css', 'gamma.css']
+CSS = ['base.css', 'nav.css', 'gamma.css']
 JS = ['data.js', 'core.js', 'pages.js', 'tabs.js', 'boot.js']
 
 # The logo gradient: neon yellow-green, to green, to teal (top left to bottom right)
@@ -67,7 +67,7 @@ def main():
         tmp.unlink(missing_ok=True)
     rep = {'{{CSS}}': css, '{{JS}}': js, '{{SITE}}': SITE,
            '{{BGLOGO}}': logo_svg(path, 980, 'gmbg', 'bglogo', ''),
-           '{{LOGO36}}': logo_svg(path, 36, 'gms1'), '{{LOGO38}}': logo_svg(path, 38, 'gms2')}
+           '{{LOGO36}}': logo_svg(path, 36, 'gms1')}
     for k, v in rep.items():
         if k not in s:
             sys.exit(f'build: {k} is missing from src/template.html')

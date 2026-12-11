@@ -40,17 +40,30 @@
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="bgwrap" aria-hidden="true">{{BGLOGO}}</div>
-<div class="mobile-nav"><a class="homelink" href="#home" aria-label="Project Gamma home">{{LOGO36}}</a><select id="msel" aria-label="Choose a page or course"></select><button type="button" class="drawerbtn" aria-label="Open the course menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="profbtn" href="#login">Log in</a></div>
+<header class="topbar">
+  <div class="tbin">
+    <div class="tbl">
+      <button type="button" id="explorebtn" class="tbbtn" aria-expanded="false" aria-controls="mega"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span>Explore</span><svg class="caret" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" id="searchbtn" class="tbsearch" aria-label="Search courses, units and lessons"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button>
+    </div>
+    <a class="tbbrand" href="#home" aria-label="Project Gamma home">{{LOGO36}}<span>Project Gamma</span></a>
+    <div class="tbr">
+      <a class="tbresume" id="resume" href="#home" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Resume</span></a>
+      <button type="button" id="themebtn" class="tbicon" aria-label="Change the colour theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <a class="tblogin" href="#login">Log in</a>
+    </div>
+  </div>
+  <div id="mega" class="mega" hidden></div>
+</header>
 <div class="app">
-<aside>
-  <button type="button" class="drawerclose" aria-label="Close">✕</button>
-  <a class="brandrow" href="#home">{{LOGO38}}<p class="brand">Project Gamma</p></a>
-  <p class="brand-sub">Courses, units and lessons, one step at a time.</p>
-  <input class="search" id="q" type="search" placeholder="Search courses, units and lessons" aria-label="Search">
-  <nav id="nav" aria-label="Courses"></nav>
-  <div class="sidefoot"><button type="button" class="themebtn" id="themebtn" aria-label="Change the colour theme">Theme: auto</button></div>
-</aside>
+<aside id="side" aria-label="Course map" hidden></aside>
 <main id="main" tabindex="-1"></main>
+</div>
+<div id="palette" class="palette" hidden>
+  <div class="pbox" role="dialog" aria-label="Search">
+    <div class="pin"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="pq" type="search" placeholder="Search subjects, courses, units and lessons" aria-label="Search" autocomplete="off"><button type="button" id="pclose" class="pclose">Esc</button></div>
+    <div id="pres" class="pres"></div>
+  </div>
 </div>
 <script>
 {{JS}}

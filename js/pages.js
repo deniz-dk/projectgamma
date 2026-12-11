@@ -1,7 +1,10 @@
 /* ============================================================
    PROJECT GAMMA: the pages. Each page is laid out the way Khan Academy
    lays out the same page, and styled like Project Infrared.
-     #home                                    home: hero, continue learning, every course
+   Getting around: the top bar's Explore menu (subject, then course), search, and
+   Resume. The side panel only appears inside a course, as that course's map.
+     #home                                    home: hero, pick up where you left off, subject tiles
+     #subject/<id>                            subject: dark band, then each course with its units
      #explore[/subject]                       every subject and course, one tab per subject
      #course/<id>                             course: mastery grid, course challenge, unit cards
      #course/<id>/unit-<n>                    unit: about, lessons (learn + practice), quizzes, unit test
@@ -41,9 +44,24 @@ PAGES.home = () => {
       <div class="heroacts"><a class="btn big" href="#explore">Explore courses</a><a class="nvmore" href="#about">How it works</a></div>
     </div>
   </section>
-  <h2 class="sech">Continue learning</h2>
-  <div class="empty"><b>You haven’t started a course yet.</b><span>Courses you start show up here, with the next lesson waiting.</span></div>
-  ${GM_SUBJECTS.map((s) => `<h2 class="sech">${esc(s.title)}</h2><div class="grid">${s.courses.map(courseCard).join("")}</div>`).join("")}`;
+  <h2 class="sech">Pick up where you left off</h2>
+  ${resumeBlock()}
+  <h2 class="sech">Subjects</h2>
+  <div class="subjtiles">${GM_SUBJECTS.map((x, i) => `<a class="subjtile" href="#subject/${x.id}"><span class="snum">Subject ${i + 1}</span><b>${esc(x.title)}</b><em>${x.courses.length} courses · ${x.courses.reduce((n, c) => n + c.units.length, 0)} units</em><span class="sclist">${x.courses.slice(0, 4).map((c) => `<span>${esc(c.title)}</span>`).join("")}</span></a>`).join("")}</div>`;
+};
+function resumeBlock() {
+  const p = lastPlace();
+  if (!p) return `<div class="empty"><b>You haven’t started a course yet.</b><span>Pick a subject below, or open Explore at the top. The last lesson you open waits here, and behind Resume in the top bar.</span></div>`;
+  return `<div class="resumecard">${ico("video")}<div><b>${esc(p.t)}</b><span>Your last lesson</span></div><a class="btn" href="${esc(p.h)}">Resume</a></div>`;
+}
+
+/* ---------- Subject: a dark band, then every course with its units in columns (Khan's subject page) ---------- */
+PAGES.subject = (sid) => {
+  const s = subjectById(sid);
+  if (!s) return PAGES.missing();
+  $("#main").innerHTML = `<section class="subjband">${crumbs([["#subject/" + s.id, s.title]])}<h1>${esc(s.title)}</h1><p>${s.courses.length} courses · ${s.courses.reduce((n, c) => n + c.units.length, 0)} units</p></section>
+  ${s.courses.map((c) => `<section class="subjcourse"><h2>${courseIcon(c)}<a href="#course/${c.id}">${esc(c.title)}</a><small>${c.units.length} units · ${courseSkills(c)} skills</small></h2>
+    <ul class="ucols">${c.units.map((u) => `<li><a href="${unitHref(c, u)}"><b>Unit ${u.n}</b>${esc(u.title)}</a></li>`).join("")}<li><a href="#course/${c.id}/challenge"><b>${ico("challenge")}</b>Course challenge</a></li></ul></section>`).join("")}`;
 };
 // The faint radar rings behind the home hero, the same instrument look as Project Infrared's neon logo
 function radar() {
@@ -92,7 +110,7 @@ PAGES.course = (cid, part, sub, item) => {
 };
 function coursePage(c) {
   const s = subjectById(c.subject);
-  $("#main").innerHTML = `${crumbs([["#explore/" + s.id, s.title]])}
+  $("#main").innerHTML = `${crumbs([["#subject/" + s.id, s.title]])}
     <h1>${esc(c.title)}</h1>${skillsLine(courseSkills(c))}
     <section class="mastery">${legend()}
       <div class="mgrid">${c.units.map((u, i) => `<div class="mrow${i ? "" : " next"}">${i ? "" : '<span class="nexttag">Up next for you</span>'}<a class="mlabel" href="${unitHref(c, u)}">Unit ${u.n}</a><span class="sqs">${squares(c, u)}</span></div>`).join("")}</div>
@@ -120,7 +138,7 @@ function unitPage(c, u) {
     u.quizzes.filter((q) => q.after === l.n).forEach((q) => (body += testCard(c, u, "quiz", q.n)));
   });
   body += testCard(c, u, "test");
-  $("#main").innerHTML = `${crumbs([["#explore/" + s.id, s.title], ["#course/" + c.id, c.title]])}
+  $("#main").innerHTML = `${crumbs([["#subject/" + s.id, s.title], ["#course/" + c.id, c.title]])}
     <h1>Unit ${u.n}: ${esc(u.title)}</h1>${skillsLine(skillsIn(u))}
     <section class="mastery">${legend()}<div class="mgrid"><div class="mrow solo"><span class="sqs">${squares(c, u)}</span></div></div></section>
     <section class="about"><h2>About this unit</h2>${skp(98, 95, 70)}</section>${body}`;
@@ -176,7 +194,7 @@ function testPage(c, u, kind, n) {
   const s = subjectById(c.subject);
   const name = kind === "quiz" ? `Quiz ${n}` : kind === "test" ? "Unit test" : "Course challenge";
   const where = kind === "challenge" ? c.title : `Unit ${u.n}: ${u.title}`;
-  const trail = [["#explore/" + s.id, s.title], ["#course/" + c.id, c.title]];
+  const trail = [["#subject/" + s.id, s.title], ["#course/" + c.id, c.title]];
   if (u) trail.push([unitHref(c, u), `Unit ${u.n}`]);
   $("#main").innerHTML = `${crumbs(trail)}
     <section class="testhero ${kind}">${ico(kind === "challenge" ? "challenge" : kind, "tico big")}

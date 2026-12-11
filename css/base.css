@@ -79,30 +79,9 @@ h3 { font-size: 1.02rem; font-weight: 700; margin: 0 0 8px; }
 .lede { font-size: 1.12rem; color: var(--muted); max-width: 70ch; margin: 0 0 20px; }
 .note { color: var(--muted); font-size: 0.92rem; }
 
-/* ---------- the frame: sidebar on the left, page on the right ---------- */
-.app { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100%; position: relative; z-index: 1; }
-aside { position: sticky; top: 0; height: 100vh; height: 100dvh; background: var(--surface); border-right: 1px solid var(--line); padding: 20px 16px 0; display: flex; flex-direction: column; overflow: hidden; }
-aside > * { flex: 0 0 auto; }
-aside #nav { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0 -16px; padding: 12px 16px 24px; border-top: 1px solid var(--line); }
-main { max-width: 1080px; width: 100%; padding: 28px clamp(16px, 4vw, 56px) 80px; position: relative; }
-.brandrow { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; text-decoration: none; color: var(--ink); }
-.brand { font-family: var(--serif); font-stretch: 70%; font-weight: 800; text-transform: uppercase; letter-spacing: 0.005em; font-size: 1.42rem; line-height: 1.1; margin: 0; }
-.brand-sub { color: var(--muted); font-size: 0.85rem; margin: 0 0 16px; }
-.search { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; font-size: 0.93rem; margin-bottom: 14px; }
-.sidefoot { border-top: 1px solid var(--line); margin: 0 -16px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px)); }
-.themebtn { border: 0; background: none; color: var(--muted); font-size: 0.84rem; padding: 4px 6px; border-radius: 6px; cursor: pointer; }
-.themebtn:hover { color: var(--ink); background: var(--bg); }
-
-/* sidebar items (every course, away from a course) */
-.navgroup { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 16px 8px 6px; }
-.navitem { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; border: 0; border-radius: 6px; padding: 6px 8px; font-size: 0.93rem; color: var(--ink); text-decoration: none; background: none; transition: background 0.18s ease, box-shadow 0.18s ease, color 0.18s ease; }
-.navsub { display: block; font-size: 0.78rem; color: var(--muted); }
-.navitem[aria-current="true"] { background: var(--gm-grad-soft); box-shadow: inset 3px 0 0 var(--gm-green); color: var(--scrub); font-weight: 600; }
-.navnote { padding: 8px 12px; }
-@media (hover: hover) {
-  .navitem:hover { background: var(--gm-fill); color: var(--gm-on); box-shadow: var(--gm-glow-up); }
-  .navitem:hover .navsub { color: rgba(6, 34, 15, 0.75); }
-}
+/* ---------- the frame: no standing sidebar. A course map sits on the left only inside a course (nav.css) ---------- */
+.app { display: block; min-height: 100%; position: relative; z-index: 1; }
+main { max-width: 1160px; width: 100%; margin: 0 auto; padding: 32px clamp(16px, 4vw, 56px) 80px; position: relative; }
 
 /* ---------- buttons ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; font-weight: 700; font-size: 0.93rem; text-decoration: none; color: var(--gm-on); background: var(--gm-fill); box-shadow: var(--gm-glow); transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease, background 0.18s ease; }
@@ -118,10 +97,10 @@ main { max-width: 1080px; width: 100%; padding: 28px clamp(16px, 4vw, 56px) 80px
   .btn.ghost:hover { background: var(--gm-fill); color: var(--gm-on); }
 }
 /* The logo grows a little and glows when you point at it */
-.brandrow .logo, .homelink .logo { transition: transform 0.18s ease, filter 0.18s ease; }
-.brandrow:focus-visible .logo, .homelink:focus-visible .logo, .brandrow.raised .logo, .homelink.raised .logo { transform: scale(1.07); filter: drop-shadow(0 4px 8px rgba(34, 197, 94, 0.45)); }
+.tbbrand .logo { transition: transform 0.18s ease, filter 0.18s ease; }
+.tbbrand:focus-visible .logo, .tbbrand.raised .logo { transform: scale(1.07); filter: drop-shadow(0 4px 8px rgba(34, 197, 94, 0.45)); }
 @media (hover: hover) {
-  .brandrow:hover .logo, .homelink:hover .logo { transform: scale(1.07); filter: drop-shadow(0 4px 8px rgba(34, 197, 94, 0.45)); }
+  .tbbrand:hover .logo { transform: scale(1.07); filter: drop-shadow(0 4px 8px rgba(34, 197, 94, 0.45)); }
 }
 /* small tool buttons (share link) */
 .ptool { display: inline-flex; align-items: center; gap: 6px; border: 1px solid transparent; background: transparent; color: var(--scrub); padding: 7px 10px; border-radius: 9px; font: 600 0.88rem var(--sans); cursor: pointer; text-decoration: none; transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease; }
@@ -195,28 +174,14 @@ body.is-home .bgwrap { display: block; position: fixed; inset: 0; overflow: hidd
 .sitefoot a { color: var(--muted); }
 .sitefoot a:hover { color: var(--scrub); }
 
-/* ---------- phones: menu bar on top, sidebar opens full screen ---------- */
-.mobile-nav, .drawerclose { display: none; }
+/* ---------- phones ---------- */
 @media (max-width: 860px) {
-  .app { grid-template-columns: minmax(0, 1fr); }
-  aside { display: none; }
-  .mobile-nav { display: flex; align-items: center; gap: 10px; position: sticky; top: env(safe-area-inset-top, 0); z-index: 50; background: var(--surface); border-bottom: 1px solid var(--line); padding: 10px 14px; }
-  .mobile-nav .homelink { display: flex; flex: 0 0 auto; }
-  .mobile-nav select { flex: 1; min-width: 0; appearance: none; -webkit-appearance: none; padding: 10px 36px 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center; color: var(--ink); font: inherit; font-size: 0.95rem; }
-  .drawerbtn, html.drawer .drawerclose { display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
-  .drawerbtn { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 8px; transition: background 0.18s ease, box-shadow 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease; }
-  .drawerbtn:active { background: var(--gm-fill); color: var(--gm-on); border-color: transparent; box-shadow: var(--gm-glow-up); }
-  .profbtn { flex: 0 0 auto; padding: 10px 12px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; text-decoration: none; color: var(--gm-on); background: var(--gm-fill); box-shadow: var(--gm-glow); }
-  html.drawer aside { display: flex; position: fixed; inset: 0; z-index: 70; height: auto; padding: calc(18px + env(safe-area-inset-top, 0px)) 18px 0; overscroll-behavior: contain; }
-  html.drawer, html.drawer body { overflow: hidden; }
-  html.drawer .drawerclose { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); right: 14px; width: 38px; height: 38px; border-radius: 50%; font-size: 1rem; }
   main { padding: 20px 16px 64px; }
   .pathwrap { top: calc(env(safe-area-inset-top, 0px) + var(--navh, 0px) + 8px); }
   .grid.three { grid-template-columns: 1fr; }
 }
-@media (hover: hover) and (max-width: 860px) { .drawerbtn:hover { background: var(--gm-fill); color: var(--gm-on); border-color: transparent; box-shadow: var(--gm-glow-up); transform: translateY(-1px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn:hover, .btn.raised, .btn:focus-visible, .gc:hover, .gc.raised, .brandrow:hover .logo, .homelink:hover .logo, .brandrow.raised .logo, .homelink.raised .logo { transform: none !important; }
+  .btn:hover, .btn.raised, .btn:focus-visible, .gc:hover, .gc.raised, .tbbrand:hover .logo, .tbbrand.raised .logo { transform: none !important; }
   .shine { animation: none; }
 }
