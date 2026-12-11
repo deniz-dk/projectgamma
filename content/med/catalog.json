@@ -1,0 +1,2021 @@
+{
+ "source": "MedNotes",
+ "subjects": [
+  {
+   "id": "foundations-of-medicine",
+   "title": "Foundations of Medicine",
+   "short": "FoM",
+   "blurb": "Year 1 foundations: the science behind health and disease, block by block.",
+   "courses": [
+    {
+     "id": "fom-block-1",
+     "title": "Block 1",
+     "sub": "Foundations & Child Health",
+     "weeks": "Weeks 1–4",
+     "icon": 1,
+     "units": [
+      {
+       "n": 1,
+       "wk": 1,
+       "title": "The Physician's Tasks & the Practice of Medicine",
+       "blurb": "How a clinical presentation is sorted, how a patient-centred doctor moves from history to differential to tests to a plan, and the wider lenses (populations, social determinants, ethics, culture and history) that shape every one of those steps.",
+       "groups": [
+        {
+         "name": "1 · From presentation to diagnosis",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "w1-mcc",
+           "title": "Introduction to MCC Clinical Presentations",
+           "who": "Dr. D. Van Dam & Dr. M. Weir",
+           "y": 2,
+           "mins": 8,
+           "big": "Every patient problem is an MCC clinical presentation that can be named (symptom/sign, test abnormality or diagnosis), timed (life threatening, acute or chronic) and typed (one of five kinds), and that label decides how fast you act and how you work it up.",
+           "nlos": 3,
+           "ncards": 22,
+           "nsecs": 5,
+           "charts": [
+            "approach",
+            "ethics"
+           ]
+          },
+          {
+           "n": 2,
+           "id": "w1-pccm",
+           "title": "Tasks of a Physician 1: Patient Centered Approach",
+           "who": "Dr. Darren Van Dam",
+           "y": 3,
+           "mins": 10,
+           "big": "Doctors treat people, not just disease or illness: the diagnostic pathway handles the disease (stability, history, exam, tests, differential), while the patient-centred clinical method adds the illness experience (FIFE) and the person's proximal and distal context.",
+           "nlos": 2,
+           "ncards": 22,
+           "nsecs": 7,
+           "charts": [
+            "approach",
+            "ethics"
+           ]
+          },
+          {
+           "n": 3,
+           "id": "w1-dx",
+           "title": "Tasks of a Physician 2: Approach to Diagnostics",
+           "who": "Dr. J. Chong, J. Wihlidal & Dr. M. Weir",
+           "y": 3,
+           "mins": 13,
+           "big": "Use the history and exam clues to build a VITAMIN C&D differential, then choose the least invasive test that will change management, because a test on a patient with a low pre-test probability mostly produces false positives, cost and anxiety.",
+           "nlos": 8,
+           "ncards": 27,
+           "nsecs": 7,
+           "charts": [
+            "approach",
+            "ethics"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · The whole patient and the plan",
+         "lessons": [
+          {
+           "n": 4,
+           "id": "w1-bps",
+           "title": "Tasks of a Physician 3: Psychological and Socioeconomic Factors",
+           "who": "Dr. Sujata Ojha",
+           "y": 3,
+           "mins": 9,
+           "big": "Illness has biological, psychological and social causes, and the 4P grid (predisposing, precipitating, perpetuating, protective) sorts them into why me, why now, why does it continue and what can I rely on; ADLs and IADLs measure what it does to daily life.",
+           "nlos": 4,
+           "ncards": 21,
+           "nsecs": 5,
+           "charts": [
+            "approach"
+           ]
+          },
+          {
+           "n": 5,
+           "id": "w1-mgmt",
+           "title": "Tasks of a Physician 4: Rational, Effective and Evidence-based Management Planning",
+           "who": "Dr. Michael Rieder",
+           "y": 2,
+           "mins": 7,
+           "big": "Treatment means weighing benefit against harm for this patient: know the diagnosis, its natural history, the person and the options, follow the WHO 6 steps from problem to monitoring, use the best evidence that fits your patient, and remember who is the most important person in the room.",
+           "nlos": 6,
+           "ncards": 21,
+           "nsecs": 6,
+           "charts": [
+            "approach",
+            "ethics"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · Populations, equity and culture",
+         "lessons": [
+          {
+           "n": 6,
+           "id": "w1-pophealth",
+           "title": "Introduction to Population Health and Social Determinants of Health",
+           "who": "Dr. Saverio Stranges",
+           "y": 3,
+           "mins": 16,
+           "big": "As countries develop, deaths shift from infections in the young to chronic disease in the old; preventing that chronic disease means acting on shared risk factors, either by treating high-risk individuals or by shifting the whole population's risk, and both sit inside the social determinants that decide who gets sick.",
+           "nlos": 4,
+           "ncards": 35,
+           "nsecs": 8,
+           "charts": [
+            "approach",
+            "wellchild",
+            "ethics",
+            "vaccine"
+           ]
+          },
+          {
+           "n": 7,
+           "id": "w1-culture",
+           "title": "Introduction to Cultural Competence and Refugee Health",
+           "who": "Dr. Bhooma Bhayana, Dr. Shiva Ahanchian & Dr. Allison Henderson",
+           "y": 2,
+           "mins": 10,
+           "big": "Culture is mostly below the waterline, so good care needs competence (skills), safety (a spiritually, socially and physically safe space), humility (knowing you'll never master another culture) and attention to your own implicit bias; refugees add trauma, access barriers and specific health problems.",
+           "nlos": 5,
+           "ncards": 26,
+           "nsecs": 7,
+           "charts": [
+            "approach",
+            "ethics"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "4 · Ethics and history: how doctors decide",
+         "lessons": [
+          {
+           "n": 8,
+           "id": "w1-ethics",
+           "title": "Introduction to Ethics: Decision-Making Tools and Frameworks",
+           "who": "Launa Elliott, RN, MHSc (Bioethics)",
+           "y": 3,
+           "mins": 11,
+           "big": "Ethics is deliberate, reasoned decision-making about what ought to be done (not personal moral intuition): theories give different lenses (consequences, duties, principles, cases, relationships, character), the four relationship models set who decides, and a six-step framework turns a dilemma into an action.",
+           "nlos": 8,
+           "ncards": 26,
+           "nsecs": 6,
+           "charts": [
+            "ethics"
+           ]
+          },
+          {
+           "n": 9,
+           "id": "w1-history",
+           "title": "Physicians and the Practice of Medicine: Challenges and Changes in History",
+           "who": "Prof. Shelley McKellar",
+           "y": 1,
+           "mins": 9,
+           "big": "What doctors believe and do depends on time and place: disease theory moved from supernatural causes to humoral imbalance to specific germs, and the ideal doctor moved from Hippocrates' careful observer to Osler's calm, humane bedside physician.",
+           "nlos": 4,
+           "ncards": 26,
+           "nsecs": 6,
+           "charts": []
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      },
+      {
+       "n": 2,
+       "wk": 2,
+       "title": "Building Blocks: Molecules to Body Systems",
+       "blurb": "The molecules a cell is built from, how the membrane keeps the inside steady, the four basic tissues under the microscope, how a nerve signal makes muscle contract, the language and landmarks of anatomy, how imaging shows the body, and how to find and judge the evidence behind care.",
+       "groups": [
+        {
+         "name": "1 · Molecules, membranes and homeostasis",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "w2-biochem",
+           "title": "Biochemistry: Introduction to Micro and Macromolecules",
+           "who": "Dr. Ilka Heinemann",
+           "y": 2,
+           "mins": 9,
+           "big": "Small molecules (micromolecules) link up into four classes of macromolecules (carbohydrates, lipids, proteins, nucleic acids); a single DNA change can wreck one protein, and knowing which enzyme or transporter failed can point straight to a treatment.",
+           "nlos": 4,
+           "ncards": 24,
+           "nsecs": 6,
+           "charts": []
+          },
+          {
+           "n": 2,
+           "id": "w2-homeo",
+           "title": "Homeostasis",
+           "who": "",
+           "y": 3,
+           "mins": 10,
+           "big": "Homeostasis keeps the internal environment (blood, interstitial fluid, cells) steady whatever happens outside, and it depends on a lipid membrane that lets some things through freely, makes others use channels and carriers, and spends ATP to push the rest uphill.",
+           "nlos": 4,
+           "ncards": 22,
+           "nsecs": 5,
+           "charts": []
+          }
+         ]
+        },
+        {
+         "name": "2 · The four basic tissues",
+         "lessons": [
+          {
+           "n": 3,
+           "id": "w2-epith",
+           "title": "Histology of Cells and Epithelia",
+           "who": "Dr. Dale W. Laird",
+           "y": 3,
+           "mins": 10,
+           "big": "A cell's shape, organelles and surface are built for its job, and epithelial cells are tied together by four junctions (tight, adherens, desmosome, gap) into sheets that are named by layers and top-cell shape.",
+           "nlos": 5,
+           "ncards": 24,
+           "nsecs": 6,
+           "charts": [
+            "tissue"
+           ]
+          },
+          {
+           "n": 4,
+           "id": "w2-ct",
+           "title": "Histology of Connective Tissue",
+           "who": "Dr. Dale W. Laird",
+           "y": 3,
+           "mins": 10,
+           "big": "Connective tissue is cells (mostly fibroblasts) sitting in matrix they make (collagen and elastic fibres plus a gel of ground substance); the fibres' type and arrangement decide its strength, and faults in making them cause scurvy-like weakness, Ehlers-Danlos and Marfan syndrome.",
+           "nlos": 5,
+           "ncards": 25,
+           "nsecs": 6,
+           "charts": [
+            "tissue"
+           ]
+          },
+          {
+           "n": 5,
+           "id": "w2-bone",
+           "title": "Histology of Cartilage and Bone",
+           "who": "Dr. Dale W. Laird",
+           "y": 3,
+           "mins": 10,
+           "big": "Cartilage is avascular, water-rich matrix with chondrocytes in lacunae (hyaline, elastic, fibrocartilage); bone is mineralized matrix built in osteons, laid down by osteoblasts, sensed by osteocytes and eaten by osteoclasts in a constant remodeling balance.",
+           "nlos": 4,
+           "ncards": 24,
+           "nsecs": 6,
+           "charts": [
+            "tissue"
+           ]
+          },
+          {
+           "n": 6,
+           "id": "w2-muscle",
+           "title": "Histology of Muscle Tissue",
+           "who": "Dr. Dale W. Laird",
+           "y": 3,
+           "mins": 11,
+           "big": "Skeletal, cardiac and smooth muscle share actin and myosin but differ in striations, nuclei, junctions and how the signal reaches the inside: skeletal fibres use triads, cardiac cells are coupled by intercalated discs, and smooth muscle uses dense bodies and caveolae.",
+           "nlos": 5,
+           "ncards": 23,
+           "nsecs": 6,
+           "charts": [
+            "tissue"
+           ]
+          },
+          {
+           "n": 7,
+           "id": "w2-nerve",
+           "title": "Histology of Nerves and Supporting Cells",
+           "who": "Dr. Dale W. Laird",
+           "y": 3,
+           "mins": 10,
+           "big": "Neurons carry the signal and never divide; Schwann cells (PNS, one axon segment each) and oligodendrocytes (CNS, many axons each) wrap them in myelin with gaps at the nodes of Ranvier, astrocytes, microglia and ependymal cells support the CNS, and only peripheral nerves can regrow because Schwann cells guide the new axon.",
+           "nlos": 5,
+           "ncards": 29,
+           "nsecs": 7,
+           "charts": [
+            "tissue"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · Cell communication: nerve to muscle",
+         "lessons": [
+          {
+           "n": 8,
+           "id": "w2-cc1",
+           "title": "Cellular Communication 1: Propagating the Action Potential",
+           "who": "",
+           "y": 2,
+           "mins": 7,
+           "big": "An action potential moves down the axon because the depolarized patch pulls positive charge into the next patch of membrane, it cannot go backwards because the membrane behind it is refractory (Na⁺ channels inactivated, extra K⁺ channels open), and myelin makes it leap from node to node.",
+           "nlos": 1,
+           "ncards": 15,
+           "nsecs": 3,
+           "charts": [
+            "tissue"
+           ]
+          },
+          {
+           "n": 9,
+           "id": "w2-cc2",
+           "title": "Cellular Communication 2: The NMJ and Muscle Contraction",
+           "who": "",
+           "y": 3,
+           "mins": 10,
+           "big": "Weakness and fatigue can come from anywhere along the chain from brain to sarcomere; at the end of the chain, an action potential crosses the NMJ, runs down the T-tubules, makes the SR release Ca²⁺ onto troponin, and myosin heads pull the thin filaments toward the M line until Ca²⁺ is pumped back.",
+           "nlos": 5,
+           "ncards": 18,
+           "nsecs": 4,
+           "charts": [
+            "tissue"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "4 · Anatomy, body systems and imaging",
+         "lessons": [
+          {
+           "n": 10,
+           "id": "w2-anat",
+           "title": "Foundations in Anatomy",
+           "who": "Dr. Charys M. Martin",
+           "y": 3,
+           "mins": 10,
+           "big": "Every anatomical description assumes the anatomical position; from there, three planes, paired terms of relationship and laterality, named movements and a handful of surface landmarks let you say exactly where something is and how it moves.",
+           "nlos": 3,
+           "ncards": 28,
+           "nsecs": 6,
+           "charts": []
+          },
+          {
+           "n": 11,
+           "id": "w2-systems",
+           "title": "Introduction to the Body Systems",
+           "who": "Dr. Charys M. Martin",
+           "y": 2,
+           "mins": 12,
+           "big": "The body can be mapped two ways, by region (head, thorax, abdomen, pelvis and perineum, limbs) and by system (nine systems, each with a job, major organs and associated structures); surface landmarks divide the abdomen into 4 quadrants or 9 regions so you can say where each organ lies.",
+           "nlos": 5,
+           "ncards": 33,
+           "nsecs": 7,
+           "charts": []
+          },
+          {
+           "n": 12,
+           "id": "w2-imaging",
+           "title": "Introduction to Reading Radiologic Images and Ultrasound",
+           "who": "Leigh Gass (lesson notes)",
+           "y": 3,
+           "mins": 11,
+           "big": "X-ray and CT show how much each tissue blocks ionizing X-rays (air black, bone and metal white), MRI shows radio signals from tissue in a magnet (T1, T2 or PD weighting decides what is bright), and ultrasound shows sound echoes (fluid black); each trades detail against cost, time and risk, and each has fixed reading conventions.",
+           "nlos": 4,
+           "ncards": 25,
+           "nsecs": 6,
+           "charts": [
+            "approach"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "5 · Evidence-based medicine",
+         "lessons": [
+          {
+           "n": 13,
+           "id": "w2-ebm",
+           "title": "Introduction to Evidence-Based Medicine",
+           "who": "Katie Holmes, Maren Goodman (Western Libraries) and Ashley McKeown",
+           "y": 2,
+           "mins": 12,
+           "big": "EBM integrates research evidence, clinical expertise and patient values through five steps (Ask, Acquire, Appraise, Apply, Assess); you ask with PICO, acquire with databases and Boolean search strings, and appraise for validity and bias, remembering that the evidence pyramid itself leaves out some people and some ways of knowing.",
+           "nlos": 9,
+           "ncards": 30,
+           "nsecs": 7,
+           "charts": [
+            "approach"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      },
+      {
+       "n": 3,
+       "wk": 3,
+       "title": "Genes, Growth & Nutrition",
+       "blurb": "How to tell whether a child is developing and growing normally, how genetic disease is inherited, screened for and tested, and how infants should be fed and what happens when nutrients run short.",
+       "groups": [
+        {
+         "name": "1 · Is this child developing normally?",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "w3-nurture",
+           "title": "Nurturing Futures: A Physician's Guide to Childhood Development",
+           "who": "Dr. Farah Abdulsatar",
+           "y": 2,
+           "mins": 8,
+           "big": "Development comes from nature and nurture together; the physician watches it over time (surveillance), checks higher-risk children with parent-completed tools (screening), corrects for prematurity, and refers to early intervention as soon as a delay is suspected, without waiting for a diagnosis.",
+           "nlos": 10,
+           "ncards": 24,
+           "nsecs": 6,
+           "charts": [
+            "wellchild",
+            "delay",
+            "genetic"
+           ]
+          },
+          {
+           "n": 2,
+           "id": "w3-milestones",
+           "title": "Developmental Milestones",
+           "who": "Dr. Michelle Danby",
+           "y": 3,
+           "mins": 12,
+           "big": "Learn the big milestones and the age by which they must appear (red flags), watch the trajectory rather than single points, and turn observations into a developmental age and a DQ (DA ÷ CA, or ÷ corrected age if preterm), where below 0.7 is worrying.",
+           "nlos": 5,
+           "ncards": 29,
+           "nsecs": 7,
+           "charts": [
+            "wellchild",
+            "delay"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · Genes and inheritance",
+         "lessons": [
+          {
+           "n": 3,
+           "id": "w3-genetics",
+           "title": "Introduction to Medical Genetics",
+           "who": "Dr. Maha Saleh",
+           "y": 2,
+           "mins": 7,
+           "big": "Genetic disease can be chromosomal, single-gene, multifactorial or non-mendelian; suspect it from delay, dysmorphism, malformations, family history, recurrent losses or consanguinity, and expect the same gene to give different pictures (allelic heterogeneity, expressivity, penetrance) and different genes to give the same picture (locus heterogeneity).",
+           "nlos": 3,
+           "ncards": 23,
+           "nsecs": 5,
+           "charts": [
+            "genetic"
+           ]
+          },
+          {
+           "n": 4,
+           "id": "w3-pedigree",
+           "title": "Family History and Drawing a Pedigree",
+           "who": "",
+           "y": 3,
+           "mins": 7,
+           "big": "A three-generation pedigree drawn with standard symbols turns a family history into a picture of inheritance: affected people in every generation with male-to-male transmission means autosomal dominant, one affected sibship (often with consanguinity) means autosomal recessive, and affected males linked through unaffected females means X-linked.",
+           "nlos": 4,
+           "ncards": 19,
+           "nsecs": 5,
+           "charts": [
+            "genetic"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · Screening and testing",
+         "lessons": [
+          {
+           "n": 5,
+           "id": "w3-screening",
+           "title": "Genetic Screening (Newborn, Carrier and Prenatal)",
+           "who": "Dr. Maha Saleh",
+           "y": 3,
+           "mins": 14,
+           "big": "Screening finds people at risk, not people with disease: Ontario screens every newborn for treatable conditions, offers carrier screening by ancestry, and offers every pregnancy non-invasive screening (eFTS, anatomy scan, NIPT for higher risk), with CVS or amniocentesis giving the definitive diagnosis.",
+           "nlos": 5,
+           "ncards": 35,
+           "nsecs": 7,
+           "charts": [
+            "genetic"
+           ]
+          },
+          {
+           "n": 6,
+           "id": "w3-testing",
+           "title": "Approach to Genetic Testing",
+           "who": "Dr. Maha Saleh",
+           "y": 3,
+           "mins": 16,
+           "big": "Pick the test by the size of change you're looking for: karyotype sees whole chromosomes and big rearrangements (>5 Mb), FISH checks one region you already suspect, microarray finds hidden deletions and duplications (first test in developmental delay), QF-PCR gives a fast aneuploidy answer, and sequencing finds single-base changes in one gene, a panel or the exome.",
+           "nlos": 4,
+           "ncards": 33,
+           "nsecs": 8,
+           "charts": [
+            "delay",
+            "genetic"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "4 · Feeding and nutrition",
+         "lessons": [
+          {
+           "n": 7,
+           "id": "w3-nutrition",
+           "title": "Introduction to Nutrition",
+           "who": "",
+           "y": 1,
+           "mins": 6,
+           "big": "Macronutrients (carbohydrate, protein, fat) give energy at 4, 4 and 9 kcal/g; micronutrients (16 minerals, 13 vitamins) give none but run the chemistry; population needs are set as DRIs (EAR for half the population, RDA = EAR + 2 SD for 97.5%), and Canada's 2019 Food Guide gives principles rather than servings.",
+           "nlos": 4,
+           "ncards": 19,
+           "nsecs": 4,
+           "charts": []
+          },
+          {
+           "n": 8,
+           "id": "w3-feeding",
+           "title": "Fundamentals of Infant Feeding",
+           "who": "",
+           "y": 3,
+           "mins": 12,
+           "big": "Breastfeed exclusively to 6 months and continue to 2 years (but fed is best), give every breastfed baby vitamin D and add iron-rich foods at 6 months, mix formula exactly, plot growth on WHO charts (corrected age if preterm) and judge the trend, and start solids when the baby shows readiness at about 6 months.",
+           "nlos": 5,
+           "ncards": 28,
+           "nsecs": 6,
+           "charts": [
+            "wellchild"
+           ]
+          },
+          {
+           "n": 9,
+           "id": "w3-deficiency",
+           "title": "Common Nutritional Deficiencies",
+           "who": "Dr. Melanie Schmidt",
+           "y": 3,
+           "mins": 14,
+           "big": "Most infants who don't grow aren't getting enough in, but the history sorts the rest into higher needs, losses or malabsorption, and altered growth potential; measure properly, read weight-for-length and velocity, remember wasting is reversible and stunting isn't, and look for the usual hidden culprits: iron and vitamin D.",
+           "nlos": 4,
+           "ncards": 35,
+           "nsecs": 8,
+           "charts": [
+            "vaccine"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      },
+      {
+       "n": 4,
+       "wk": 4,
+       "title": "Children, Teens & Immunity",
+       "blurb": "How school-age children think and learn, how to tell a disorder (ADHD, autism, intellectual disability) from normal variation by its effect on function, how to run well-child and teen visits with the social context in view, and then how the immune system works and how vaccines and immunoglobulin use it.",
+       "groups": [
+        {
+         "name": "1 · The school-age child: thinking, learning and attention",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "w4-school",
+           "title": "School Age Development",
+           "who": "",
+           "y": 2,
+           "mins": 7,
+           "big": "Between 6 and 12 years children move from Piaget's preoperational to concrete operational thinking, turn toward peers and rule-based play, and meet steadily harder school demands; the physician's jobs are to explain illness in terms they can grasp, to spot neurodevelopmental problems as demands outgrow skills, and to judge readiness for school so failure can be prevented.",
+           "nlos": 3,
+           "ncards": 24,
+           "nsecs": 6,
+           "charts": [
+            "wellchild",
+            "delay"
+           ]
+          },
+          {
+           "n": 2,
+           "id": "w4-adhd",
+           "title": "The ABCs of ADHD",
+           "who": "Dr. Jonathan Gregory",
+           "y": 3,
+           "mins": 8,
+           "big": "ADHD is a neurodevelopmental syndrome of inattention and/or hyperactivity-impulsivity beyond what fits the child's developmental level, starting before 12, present in more than one setting and, above all, impairing function; it is diagnosed by history from several sources after excluding look-alikes, and treating it matters because the impairment follows people through life.",
+           "nlos": 3,
+           "ncards": 25,
+           "nsecs": 6,
+           "charts": [
+            "wellchild",
+            "delay"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · The child in context: social determinants and well visits",
+         "lessons": [
+          {
+           "n": 3,
+           "id": "w4-socped",
+           "title": "Social Pediatrics and the Social Determinants of Health",
+           "who": "Dr. Mariano Macias",
+           "y": 2,
+           "mins": 8,
+           "big": "Health Canada's 12 social determinants of health shape children's health through concrete mechanisms; they are associations, not destinies, so the clinician looks at each problem through medical, lifestyle and living-conditions lenses, remembers that early adversity acts across the life course, and thinks upstream to the drivers of a family's situation.",
+           "nlos": 3,
+           "ncards": 24,
+           "nsecs": 6,
+           "charts": [
+            "wellchild",
+            "ethics"
+           ]
+          },
+          {
+           "n": 4,
+           "id": "w4-periodic",
+           "title": "Periodic Health Encounter: The Well Child and Adolescent",
+           "who": "Dr. Darren Van Dam",
+           "y": 2,
+           "mins": 8,
+           "big": "A well-child visit follows the Rourke Baby Record: growth on WHO charts, concerns, nutrition, injury-prevention and family advice, developmental checks set after the usual age, a targeted exam and the Ontario immunization schedule; the well-adolescent visit adds confidentiality and a proactive sexual-health history.",
+           "nlos": 3,
+           "ncards": 28,
+           "nsecs": 6,
+           "charts": [
+            "wellchild",
+            "ethics",
+            "vaccine"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · Behaviour, disability and adolescence",
+         "lessons": [
+          {
+           "n": 5,
+           "id": "w4-behav",
+           "title": "Common Childhood Behaviours",
+           "who": "Dr. Farah Abdulsatar",
+           "y": 2,
+           "mins": 6,
+           "big": "The key question for any childhood behaviour is whether it is typical for the child's developmental age: if so, reassure and give anticipatory guidance; if not, assess further (OPQRSTAAA history, development, social and family history, full exam) and build a plan the family is ready and able to follow.",
+           "nlos": 4,
+           "ncards": 27,
+           "nsecs": 5,
+           "charts": [
+            "wellchild",
+            "delay"
+           ]
+          },
+          {
+           "n": 6,
+           "id": "w4-disab",
+           "title": "The Child with a (Dis)Ability",
+           "who": "Dr. Michelle Danby",
+           "y": 2,
+           "mins": 10,
+           "big": "Delay in more than one domain in a young child is early developmental impairment (formerly global developmental delay); hearing, vision and genetic testing come first, early referral to speech, a children's treatment centre and peer settings shouldn't wait for a label, and only a psychoeducational assessment around age 8 can diagnose intellectual or learning disability; families need direct, compassionate news and lifelong support.",
+           "nlos": 10,
+           "ncards": 37,
+           "nsecs": 8,
+           "charts": [
+            "wellchild",
+            "delay",
+            "genetic"
+           ]
+          },
+          {
+           "n": 7,
+           "id": "w4-adol",
+           "title": "Adolescent Health (SSHADESS) Assessment",
+           "who": "Dr. Lisette Yorke",
+           "y": 2,
+           "mins": 9,
+           "big": "The well adolescent exam adds a psychosocial history to the usual history and growth check: adolescents move from concrete to abstract thinking through early, middle and late stages (cognitive development completes around 25), and SSHADESS (strengths, school, home, activities, drugs, emotions and eating, sexuality, safety) asked in private, with confidentiality limits stated, finds risk early while building a relationship.",
+           "nlos": 4,
+           "ncards": 33,
+           "nsecs": 9,
+           "charts": [
+            "wellchild",
+            "ethics"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "4 · Immunity and vaccines",
+         "lessons": [
+          {
+           "n": 8,
+           "id": "w4-immuno",
+           "title": "Introduction to Immunology",
+           "who": "Dr. Ashley Geerlinks",
+           "y": 2,
+           "mins": 10,
+           "big": "Innate immunity (barriers, phagocytes, complement, NK cells) acts within hours, the same way every time; adaptive immunity (T and B lymphocytes) takes days but is specific, diverse and remembers. T cells mature in the thymus and need antigen presented on MHC; B cells make antibodies, and help from CD4 T cells turns a weak IgM response into high-affinity IgG with memory, which is why conjugate vaccines beat polysaccharide ones.",
+           "nlos": 3,
+           "ncards": 45,
+           "nsecs": 7,
+           "charts": [
+            "genetic",
+            "vaccine"
+           ]
+          },
+          {
+           "n": 9,
+           "id": "w4-vpd",
+           "title": "Vaccine-Preventable Diseases in Canada",
+           "who": "Dr. Michelle Barton",
+           "y": 2,
+           "mins": 8,
+           "big": "Vaccines eradicated or nearly eliminated polio, diphtheria, measles and Hib in Canada, but refusal, incomplete immunization, travel, waning immunity and a growing immunocompromised population keep varicella, measles, mumps, pertussis, influenza, RSV and the encapsulated bacteria in circulation; measles' 2025 outbreak cost Canada its elimination status.",
+           "nlos": 4,
+           "ncards": 34,
+           "nsecs": 8,
+           "charts": [
+            "ethics",
+            "vaccine"
+           ]
+          },
+          {
+           "n": 10,
+           "id": "w4-vacc",
+           "title": "Introduction to Vaccines",
+           "who": "Dr. Michelle Barton",
+           "y": 3,
+           "mins": 12,
+           "big": "Vaccines give active, long-lasting adaptive immunity; immunoglobulin gives immediate but short passive protection. Coverage needed for herd immunity rises with R0 (measles needs at least 95%). Live vaccines are the most immunogenic but are contraindicated in immunocompromised, pregnant and neonatal hosts; conjugating a polysaccharide to protein brings in T cell help so infants respond and memory forms. Before and after exposures, choose vaccine or immunoglobulin by host, age and the time window.",
+           "nlos": 5,
+           "ncards": 50,
+           "nsecs": 9,
+           "charts": [
+            "ethics",
+            "vaccine"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      }
+     ],
+     "charts": [
+      {
+       "id": "approach",
+       "title": "A patient walks in with a problem",
+       "q": "How urgent is it, what kind of problem is it, and what's the plan?",
+       "n": 6
+      },
+      {
+       "id": "wellchild",
+       "title": "A well-child or adolescent visit",
+       "q": "What do you check at this age, and which finding makes you act?",
+       "n": 5
+      },
+      {
+       "id": "delay",
+       "title": "Development seems off",
+       "q": "Is it normal variation, a specific delay or more, and what do you do before you know?",
+       "n": 6
+      },
+      {
+       "id": "genetic",
+       "title": "Could this be genetic?",
+       "q": "What points to a genetic cause, and which screen or test answers the question?",
+       "n": 6
+      },
+      {
+       "id": "tissue",
+       "title": "A tissue under the microscope",
+       "q": "Which of the four basic tissues is it, and which subtype?",
+       "n": 6
+      },
+      {
+       "id": "ethics",
+       "title": "A hard decision with a patient or family",
+       "q": "Is it a question of fact or value, whose values count, and how do you reach a decision you can defend?",
+       "n": 6
+      },
+      {
+       "id": "vaccine",
+       "title": "A vaccine or exposure question",
+       "q": "Which arm of immunity is at work, is the vaccine live, and does this person need a vaccine, immunoglobulin or nothing?",
+       "n": 6
+      }
+     ],
+     "gloss": 610
+    },
+    {
+     "id": "fom-block-3",
+     "title": "Block 3",
+     "sub": "Hematology",
+     "weeks": "Weeks 9–12",
+     "icon": 2,
+     "units": [
+      {
+       "n": 1,
+       "wk": 9,
+       "title": "Red Cells & Anemia",
+       "blurb": "How the marrow makes blood, how to read a CBC and film, and how to sort anemia by red cell size into iron, globin, marrow, vitamin and destruction problems, then treat it.",
+       "groups": [
+        {
+         "name": "1 · Making blood and reading the CBC",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "w9-hemato",
+           "title": "Introduction to Hematopoiesis",
+           "who": "Dr. Nikhil Sangle",
+           "y": 2,
+           "mins": 6,
+           "big": "One rare, self-renewing stem cell in the marrow makes every blood cell through stepwise maturation, so the marrow holds every stage while normal blood shows only the finished products.",
+           "nlos": 4,
+           "ncards": 17,
+           "nsecs": 6,
+           "charts": []
+          },
+          {
+           "n": 2,
+           "id": "w9-fatigue",
+           "title": "Approach to Fatigue: Bloody Online Lab",
+           "who": "Drs. Cyrus Hsia, Nikhil Sangle, Ian H. Chin-Yee & Ziad Solh",
+           "y": 3,
+           "mins": 10,
+           "big": "The CBC gives the numbers (Hb, MCV, RDW, platelets, white cells) and the blood film gives the shapes; anemia is a low Hb, the MCV sorts its causes into three bins, and each odd red cell shape points to a short list of diseases.",
+           "nlos": 6,
+           "ncards": 18,
+           "nsecs": 6,
+           "charts": []
+          }
+         ]
+        },
+        {
+         "name": "2 · Anemia sorted by cell size",
+         "lessons": [
+          {
+           "n": 3,
+           "id": "w9-micro",
+           "title": "Approach to Microcytic Anemia",
+           "who": "Dr. Selay Lam",
+           "y": 3,
+           "mins": 12,
+           "big": "Small red cells mean the cell couldn't make enough hemoglobin, either because heme is short (iron deficiency, inflammation, sideroblastic/lead) or globin is short (thalassemia); ferritin, RDW and the RBC count sort them.",
+           "nlos": 5,
+           "ncards": 24,
+           "nsecs": 6,
+           "charts": [
+            "anemia"
+           ]
+          },
+          {
+           "n": 4,
+           "id": "w9-normo",
+           "title": "Approach to Normocytic Anemia",
+           "who": "Dr. Selay Lam",
+           "y": 3,
+           "mins": 8,
+           "big": "With normal-sized cells, the reticulocyte count asks one question: is the marrow trying? High retics mean cells are being lost or destroyed; low retics mean the marrow can't make them.",
+           "nlos": 5,
+           "ncards": 15,
+           "nsecs": 6,
+           "charts": [
+            "anemia",
+            "lowplt",
+            "lowwbc"
+           ]
+          },
+          {
+           "n": 5,
+           "id": "w9-macro",
+           "title": "Approach to Macrocytic Anemia",
+           "who": "Dr. Selay Lam",
+           "y": 3,
+           "mins": 10,
+           "big": "Big red cells come either from slowed DNA synthesis (megaloblastic: B12, folate, drugs, MDS), where the nucleus lags behind the cytoplasm, or from extra membrane or young cells (non-megaloblastic: alcohol, liver, retics, thyroid).",
+           "nlos": 5,
+           "ncards": 20,
+           "nsecs": 5,
+           "charts": [
+            "anemia"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · Destruction and marrow failure",
+         "lessons": [
+          {
+           "n": 6,
+           "id": "w9-hemolytic",
+           "title": "Approach to Hemolytic Anemia",
+           "who": "Dr. Selay Lam",
+           "y": 3,
+           "mins": 13,
+           "big": "Prove hemolysis with the breakdown labs, then sort it with two tests: the DAT (is it antibody-mediated?) and the blood film (what shape are the damaged cells?).",
+           "nlos": 4,
+           "ncards": 25,
+           "nsecs": 7,
+           "charts": [
+            "anemia"
+           ]
+          },
+          {
+           "n": 7,
+           "id": "w9-hgbopathy",
+           "title": "Hemoglobinopathy",
+           "who": "Drs. Indryas Woldie & Ziad Solh",
+           "y": 3,
+           "mins": 12,
+           "big": "Hemoglobinopathies are either the wrong globin (sickle cell disease: HbS polymerises when deoxygenated and blocks vessels) or too little globin (thalassemia: the unpaired chains damage red cells); the number of genes hit sets the severity.",
+           "nlos": 3,
+           "ncards": 25,
+           "nsecs": 7,
+           "charts": [
+            "anemia"
+           ]
+          },
+          {
+           "n": 8,
+           "id": "w9-mds",
+           "title": "Myelodysplastic Syndrome",
+           "who": "Dr. Uday Deotare",
+           "y": 2,
+           "mins": 8,
+           "big": "MDS is a clonal stem cell cancer whose marrow is full but makes broken cells that die before release, so an older patient has cytopenias (often macrocytic anemia) and a risk of AML; treatment is matched to risk.",
+           "nlos": 5,
+           "ncards": 19,
+           "nsecs": 5,
+           "charts": [
+            "anemia",
+            "lowplt",
+            "lowwbc"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "4 · Treating anemia",
+         "lessons": [
+          {
+           "n": 9,
+           "id": "w9-pharm",
+           "title": "Pharmacological Treatment of Anemias",
+           "who": "Dr. Cyrus C. Hsia",
+           "y": 3,
+           "mins": 9,
+           "big": "Replace what the marrow is missing (iron, B12, folate or the EPO signal), always find and fix the cause, and transfuse only for brisk bleeding, symptoms or very low hemoglobin.",
+           "nlos": 6,
+           "ncards": 24,
+           "nsecs": 6,
+           "charts": [
+            "anemia"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      },
+      {
+       "n": 2,
+       "wk": 10,
+       "title": "Hemostasis, Bleeding & Clots",
+       "blurb": "How a clot forms and dissolves, how to work up and treat the bleeding patient, how to diagnose and treat a clot, and how to read the trials behind it.",
+       "groups": [
+        {
+         "name": "1 · How blood clots",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "w10-hemostasis",
+           "title": "Introduction to Hemostasis and Platelet Function",
+           "who": "Dr. Alejandro Lazo-Langner",
+           "y": 2,
+           "mins": 11,
+           "big": "Hemostasis is a balance: platelets plug the hole (primary), coagulation factors build a fibrin mesh on top (secondary), natural anticoagulants keep it local, and plasmin removes it. Every bleeding or clotting disorder, and every antithrombotic drug, pushes on one part of that balance.",
+           "nlos": 9,
+           "ncards": 25,
+           "nsecs": 8,
+           "charts": [
+            "bleed"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · The bleeding patient",
+         "lessons": [
+          {
+           "n": 2,
+           "id": "w10-massive",
+           "title": "Approach to the Massively Bleeding Patient (Online Lab)",
+           "who": "Drs. Ziad Solh, Ian Chin-Yee, Cyrus Hsia & Nikhil Sangle",
+           "y": 3,
+           "mins": 12,
+           "big": "Stabilise first, then stop the bleeding while replacing what's being lost: each blood product carries specific components, with its own storage, indications and risks, and a massive transfusion protocol delivers them fast while you reverse anticoagulants and fix the source.",
+           "nlos": 9,
+           "ncards": 24,
+           "nsecs": 6,
+           "charts": [
+            "bleed",
+            "clot"
+           ]
+          },
+          {
+           "n": 3,
+           "id": "w10-coagadult",
+           "title": "Approach to Coagulopathy in Adults",
+           "who": "Dr. Chai W. Phua",
+           "y": 3,
+           "mins": 11,
+           "big": "The bleeding history decides whether to investigate; the type of bleeding says platelet versus factor problem; and the pattern of INR, aPTT, TT and fibrinogen (plus a mixing study) narrows the factor problem to a short list.",
+           "nlos": 4,
+           "ncards": 24,
+           "nsecs": 7,
+           "charts": [
+            "bleed"
+           ]
+          },
+          {
+           "n": 4,
+           "id": "w10-coagpeds",
+           "title": "Approach to Coagulopathy in Pediatrics",
+           "who": "Dr. Soumitra Tole",
+           "y": 3,
+           "mins": 11,
+           "big": "In children, the bleeding pattern names the disorder (bruising = platelets, nosebleeds and heavy periods = VWD, joints = hemophilia, umbilical stump or brain = rare factor deficiencies), but the PT/aPTT must be read against the newborn's immature normal values.",
+           "nlos": 4,
+           "ncards": 25,
+           "nsecs": 7,
+           "charts": [
+            "bleed",
+            "lowplt"
+           ]
+          },
+          {
+           "n": 5,
+           "id": "w10-thrombocytopenia",
+           "title": "Approach to Thrombocytopenia",
+           "who": "Dr. Cyrus C. Hsia",
+           "y": 3,
+           "mins": 12,
+           "big": "Confirm the low count is real, judge how dangerous it is, then sort the cause by mechanism (not made, destroyed, pooled in the spleen, or artefact); among the 'destroyed' group, ITP bleeds while TTP, HUS, DIC and HIT can clot, and you must never give platelets in TTP or HIT.",
+           "nlos": 5,
+           "ncards": 25,
+           "nsecs": 6,
+           "charts": [
+            "bleed",
+            "lowplt"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · The clotting patient",
+         "lessons": [
+          {
+           "n": 6,
+           "id": "w10-thrombosis",
+           "title": "Management of Venous Thromboembolism",
+           "who": "Dr. Michael J. Kovacs",
+           "y": 3,
+           "mins": 13,
+           "big": "You can't diagnose VTE clinically: you estimate the pre-test probability (Wells), use a negative D-dimer to rule out the 'unlikely' patients, image the rest, then anticoagulate for at least 3 months, longer when the clot was unprovoked or cancer is active.",
+           "nlos": 4,
+           "ncards": 25,
+           "nsecs": 7,
+           "charts": [
+            "clot"
+           ]
+          },
+          {
+           "n": 7,
+           "id": "w10-anticoag",
+           "title": "Pharmacology and Reversal of Anticoagulants",
+           "who": "Dr. Martha Louzada",
+           "y": 3,
+           "mins": 12,
+           "big": "Each anticoagulant hits a known spot in the cascade, and that target predicts everything else: heparins need antithrombin, warfarin starves the vitamin K–dependent factors, DOACs block Xa or thrombin directly. How it's cleared and how it's measured tell you who can take it, and the target tells you the antidote.",
+           "nlos": 6,
+           "ncards": 25,
+           "nsecs": 7,
+           "charts": [
+            "bleed",
+            "lowplt",
+            "clot"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "4 · Reading the evidence",
+         "lessons": [
+          {
+           "n": 8,
+           "id": "w10-appraisal",
+           "title": "Critical Appraisal: Clinical Trial Design",
+           "who": "Dr. Pallav Garg",
+           "y": 2,
+           "mins": 9,
+           "big": "A trial result is only as good as its design: randomisation and blinding protect against bias and confounding, the analysis must follow what was randomised, and the numbers (p-value, confidence interval, ARR, NNT) tell you whether a difference is real and whether it matters.",
+           "nlos": 6,
+           "ncards": 25,
+           "nsecs": 9,
+           "charts": []
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      },
+      {
+       "n": 3,
+       "wk": 11,
+       "title": "White Cells, Leukemia & MPNs",
+       "blurb": "Too many or too few white cells, the acute and chronic leukemias, the marrow tests that sort them, and the clonal disorders that push platelets and red cells up.",
+       "groups": [
+        {
+         "name": "1 · Too many or too few white cells",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "w11-leukocytosis",
+           "title": "Approach to Leukocytosis",
+           "who": "Dr. Selay Lam",
+           "y": 3,
+           "mins": 10,
+           "big": "Ask two questions of a high white count: which cell is high (myeloid or lymphoid) and is it mature or immature. Immature cells (blasts) mean acute leukemia and a same-day call; mature cells mean look for a reactive cause first, then prove clonality.",
+           "nlos": 3,
+           "ncards": 18,
+           "nsecs": 7,
+           "charts": [
+            "high"
+           ]
+          },
+          {
+           "n": 2,
+           "id": "w11-leukopenia",
+           "title": "Approach to Leukopenia",
+           "who": "Lecture slides",
+           "y": 2,
+           "mins": 6,
+           "big": "Leukopenia is almost always neutropenia, and the danger of neutropenia is infection: once the ANC is under 0.5 a fever is an oncologic emergency that gets broad-spectrum IV antibiotics within the hour.",
+           "nlos": 4,
+           "ncards": 14,
+           "nsecs": 4,
+           "charts": [
+            "lowwbc"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · Leukemia",
+         "lessons": [
+          {
+           "n": 3,
+           "id": "w11-leukemia",
+           "title": "Approach to Leukemia",
+           "who": "Dr. Lalit Saini",
+           "y": 3,
+           "mins": 14,
+           "big": "Leukemia is a clone that won't listen to normal controls. Acute leukemias (blasts) crowd out the marrow and kill fast but some are curable; chronic leukemias (mature cells) smoulder for years, and CML became a one-pill disease once we found its single broken kinase.",
+           "nlos": 5,
+           "ncards": 28,
+           "nsecs": 8,
+           "charts": [
+            "lowplt",
+            "high",
+            "lowwbc"
+           ]
+          },
+          {
+           "n": 4,
+           "id": "w11-pedsleuk",
+           "title": "Leukemia in Pediatrics",
+           "who": "Dr. Alexandra Zorzi",
+           "y": 2,
+           "mins": 8,
+           "big": "Childhood ALL went from almost always fatal to almost always cured by combining drugs, protecting the CNS and tailoring intensity to each child's risk; the next gains come from measuring invisible disease (MRD) and targeted immune therapies.",
+           "nlos": 5,
+           "ncards": 17,
+           "nsecs": 6,
+           "charts": [
+            "high"
+           ]
+          },
+          {
+           "n": 5,
+           "id": "w11-testing",
+           "title": "Specialized Testing for Hematological Malignancies",
+           "who": "Drs. Chin-Yee, Sangle, Solh & Hsia",
+           "y": 2,
+           "mins": 10,
+           "big": "When a patient has fever and pancytopenia, the bone marrow answers the question: empty (aplastic anemia), packed with one abnormal cell (leukemia, e.g. APL), or full but dysfunctional (MDS). Morphology, flow, cytogenetics and molecular tests each add a piece.",
+           "nlos": 9,
+           "ncards": 19,
+           "nsecs": 6,
+           "charts": [
+            "anemia",
+            "bleed",
+            "lowplt",
+            "lowwbc"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · High platelets, high red cells and MPNs",
+         "lessons": [
+          {
+           "n": 6,
+           "id": "w11-thrombocytosis",
+           "title": "Approach to Thrombocytosis",
+           "who": "Lecture slides",
+           "y": 2,
+           "mins": 5,
+           "big": "A high platelet count is usually reactive (infection, inflammation, iron deficiency, bleeding), even when it's over 1000. Look for the secondary cause first; only if you can't find one, test for an MPN, which is the kind that clots.",
+           "nlos": 4,
+           "ncards": 10,
+           "nsecs": 4,
+           "charts": [
+            "high"
+           ]
+          },
+          {
+           "n": 7,
+           "id": "w11-mpn",
+           "title": "Myeloproliferative Neoplasms: PV, ET, MF",
+           "who": "Dr. Cyrus Hsia",
+           "y": 3,
+           "mins": 11,
+           "big": "MPNs are stem-cell cancers in which one acquired mutation (BCR-ABL in CML; JAK2, CALR or MPL in the others) switches growth signalling on permanently. Which cell line overflows names the disease; thrombosis, bleeding and progression to myelofibrosis or AML are what harm patients.",
+           "nlos": 5,
+           "ncards": 20,
+           "nsecs": 7,
+           "charts": [
+            "high"
+           ]
+          },
+          {
+           "n": 8,
+           "id": "w11-erythrocytosis",
+           "title": "Approach to Erythrocytosis",
+           "who": "Dr. Selay Lam",
+           "y": 3,
+           "mins": 9,
+           "big": "Red cell production is set by EPO, which the kidney makes when it senses low oxygen. So check the EPO level: low EPO means the marrow is running on its own (PV, check JAK2); normal or high EPO means something is telling a normal marrow to make more (hypoxia, a tumour, drugs).",
+           "nlos": 3,
+           "ncards": 18,
+           "nsecs": 7,
+           "charts": [
+            "high"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      },
+      {
+       "n": 4,
+       "wk": 12,
+       "title": "Lymphoma, Myeloma & Cancer Treatment",
+       "blurb": "Work up a lump or a mediastinal mass, get tissue and read it, stage and treat lymphoma, recognise myeloma, and learn how chemo, targeted drugs and radiation kill cancer.",
+       "groups": [
+        {
+         "name": "1 · A lump or a mass",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "w12-lad",
+           "title": "Approach to Lymphadenopathy",
+           "who": "Dr. Cheryl Foster",
+           "y": 3,
+           "mins": 8,
+           "big": "Most enlarged nodes are reactive and go away; your job is to find the cause from the site, the story and the feel of the node, and to biopsy the ones with red flags or that won't settle.",
+           "nlos": 4,
+           "ncards": 17,
+           "nsecs": 8,
+           "charts": [
+            "lump"
+           ]
+          },
+          {
+           "n": 2,
+           "id": "w12-mediastinal",
+           "title": "Approach to Mediastinal Mass",
+           "who": "Dr. Hyra Sapru",
+           "y": 3,
+           "mins": 7,
+           "big": "Locate the mass (anterior, middle or posterior), use age and speed of onset to rank the 5 Ts, look for compression (SVC, airway), then get tissue the least invasive way.",
+           "nlos": 5,
+           "ncards": 16,
+           "nsecs": 6,
+           "charts": [
+            "lump"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · Lymphoma",
+         "lessons": [
+          {
+           "n": 3,
+           "id": "w12-lymphclass",
+           "title": "Classification and Diagnostic Testing for Lymphoma",
+           "who": "Dr. Nikhil Sangle",
+           "y": 3,
+           "mins": 10,
+           "big": "Lymphomas are sorted by cell type, maturity, size and pattern; Hodgkin is the odd one out (few malignant cells in a sea of inflammation, invisible to flow), and the right tissue sample plus IHC, flow and FISH pins down the subtype.",
+           "nlos": 4,
+           "ncards": 22,
+           "nsecs": 7,
+           "charts": [
+            "lump"
+           ]
+          },
+          {
+           "n": 4,
+           "id": "w12-lymphoma",
+           "title": "Approach to Lymphoma",
+           "who": "Dr. Joy Mangel",
+           "y": 3,
+           "mins": 12,
+           "big": "Biopsy to name the subtype, stage it with PET/CT (Ann Arbor), score the risk, then decide: curable lymphomas (HL, DLBCL) get treated now with cure as the goal; indolent ones (follicular) are watched until they cause symptoms.",
+           "nlos": 5,
+           "ncards": 25,
+           "nsecs": 7,
+           "charts": [
+            "lump"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · Plasma cells",
+         "lessons": [
+          {
+           "n": 5,
+           "id": "w12-myeloma",
+           "title": "Multiple Myeloma and Other Plasma Cell Dyscrasias",
+           "who": "Dr. Martha L. Louzada",
+           "y": 3,
+           "mins": 11,
+           "big": "One plasma cell clone fills the marrow and pours out a single antibody (the M-protein); myeloma is diagnosed when that clone causes organ damage (CRAB), and everything before that (MGUS, smoldering) is watched.",
+           "nlos": 5,
+           "ncards": 25,
+           "nsecs": 7,
+           "charts": [
+            "lump"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "4 · Treating blood cancers",
+         "lessons": [
+          {
+           "n": 6,
+           "id": "w12-chemo",
+           "title": "Pharmacological Treatment of Hematological Cancer",
+           "who": "Dr. Caroline Hamm",
+           "y": 3,
+           "mins": 11,
+           "big": "Classic chemo kills anything that divides (hence hair loss, mucositis, low counts); targeted drugs and antibodies hit something only the cancer has (CD20, CD38, BCR-ABL, PML-RARα), so learn each drug as a target-disease pair.",
+           "nlos": 5,
+           "ncards": 26,
+           "nsecs": 7,
+           "charts": [
+            "lump"
+           ]
+          },
+          {
+           "n": 7,
+           "id": "w12-radonc",
+           "title": "Principles of Radiation Oncology",
+           "who": "Dr. Vikram Velker",
+           "y": 2,
+           "mins": 9,
+           "big": "Radiation breaks DNA; splitting the dose into daily fractions lets normal tissue repair between doses while tumour cells don't, which is why it cures (and palliates) so well, but in young Hodgkin survivors the price is late heart disease and second cancers.",
+           "nlos": 4,
+           "ncards": 21,
+           "nsecs": 7,
+           "charts": [
+            "lump"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      }
+     ],
+     "charts": [
+      {
+       "id": "anemia",
+       "title": "The hemoglobin is low",
+       "q": "How big are the red cells, and is the marrow keeping up?",
+       "n": 5
+      },
+      {
+       "id": "bleed",
+       "title": "A patient is bleeding",
+       "q": "Platelet plug or fibrin clot, and which test is long?",
+       "n": 5
+      },
+      {
+       "id": "lowplt",
+       "title": "The platelets are low",
+       "q": "Is it real, and is the marrow failing, or are platelets being used up?",
+       "n": 6
+      },
+      {
+       "id": "clot",
+       "title": "Could this be a clot?",
+       "q": "How likely is it, what proves it, and what do you treat with and for how long?",
+       "n": 5
+      },
+      {
+       "id": "high",
+       "title": "A count is too high",
+       "q": "Which line is up, and is it reactive or a clone?",
+       "n": 6
+      },
+      {
+       "id": "lowwbc",
+       "title": "The white count is low or the patient is febrile on chemo",
+       "q": "How low are the neutrophils, why, and is this an emergency?",
+       "n": 3
+      },
+      {
+       "id": "lump",
+       "title": "A lump, a mass or a bone lesion",
+       "q": "Benign node, lymphoma, or a plasma cell disorder?",
+       "n": 5
+      }
+     ],
+     "gloss": 499
+    },
+    {
+     "id": "fom-block-4",
+     "title": "Block 4",
+     "sub": "Immunity & Infection",
+     "weeks": "Weeks 13–15",
+     "icon": 3,
+     "units": [
+      {
+       "n": 1,
+       "wk": 13,
+       "title": "Microbes, Transmission & Antimicrobials",
+       "blurb": "Who the bugs are, how they spread, how the lab finds them, and what kills them.",
+       "groups": [
+        {
+         "name": "1 · The microbes",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "w13-class",
+           "title": "Classifying Microbes",
+           "who": "Drs. AlMutawa, Troyer & Devlin",
+           "y": 3,
+           "mins": 13,
+           "big": "Classify the bug (bacteria → Gram/shape/O₂; virus → genome; fungus → yeast/mould) and you already know how to test for it and treat it.",
+           "nlos": 4,
+           "ncards": 24,
+           "nsecs": 13,
+           "charts": [
+            "rash",
+            "bugdrug"
+           ]
+          },
+          {
+           "n": 2,
+           "id": "w13-microbiome",
+           "title": "The Human Microbiome",
+           "who": "Dr. Megan Devlin",
+           "y": 2,
+           "mins": 4,
+           "big": "Each body compartment has its own normal flora. Disease = a microbe in the wrong place (breach), an outsider invading, or the community shifting (dysbiosis).",
+           "nlos": 4,
+           "ncards": 8,
+           "nsecs": 4,
+           "charts": []
+          }
+         ]
+        },
+        {
+         "name": "2 · Transmission & prevention",
+         "lessons": [
+          {
+           "n": 3,
+           "id": "w13-transmission",
+           "title": "Principles of Transmission",
+           "who": "Dr. Fatimah AlMutawa",
+           "y": 3,
+           "mins": 4,
+           "big": "Infection needs all 6 links of the chain. Break any one link (usually the mode of transmission) and you stop spread.",
+           "nlos": 3,
+           "ncards": 10,
+           "nsecs": 3,
+           "charts": [
+            "spread"
+           ]
+          },
+          {
+           "n": 4,
+           "id": "w13-ipac",
+           "title": "Introduction to Infection Control",
+           "who": "Dr. Michael Payne",
+           "y": 3,
+           "mins": 6,
+           "big": "Routine practices for everyone (risk assessment + hand hygiene), additional precautions matched to the route, and a hospital IPAC team that watches for outbreaks.",
+           "nlos": 3,
+           "ncards": 14,
+           "nsecs": 8,
+           "charts": [
+            "bugdrug",
+            "spread"
+           ]
+          },
+          {
+           "n": 5,
+           "id": "w13-outbreak",
+           "title": "Outbreak Management & Epi Terms",
+           "who": "Dr. Alex Summers (MLHU)",
+           "y": 2,
+           "mins": 4,
+           "big": "Know the words (endemic vs epidemic, isolation vs quarantine), the 10-step outbreak approach, why reportable diseases matter, and how to read an epi curve.",
+           "nlos": 4,
+           "ncards": 12,
+           "nsecs": 6,
+           "charts": [
+            "spread"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · Diagnosis: the micro lab",
+         "lessons": [
+          {
+           "n": 6,
+           "id": "w13-lab",
+           "title": "Utilizing the Microbiology Lab",
+           "who": "Dr. Fatimah AlMutawa",
+           "y": 2,
+           "mins": 4,
+           "big": "The right specimen, collected before antibiotics, decides the result. Choose microscopy, culture, molecular or serology by what each can and can't tell you.",
+           "nlos": 6,
+           "ncards": 9,
+           "nsecs": 4,
+           "charts": [
+            "bugdrug"
+           ]
+          },
+          {
+           "n": 7,
+           "id": "w13-interp",
+           "title": "Interpreting Micro Test Results",
+           "who": "Dr. Fatimah AlMutawa",
+           "y": 3,
+           "mins": 7,
+           "big": "Every result is interpreted against normal flora and the clinical picture: is this a true pathogen, a contaminant, or a coloniser?",
+           "nlos": 9,
+           "ncards": 21,
+           "nsecs": 9,
+           "charts": [
+            "bugdrug"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "4 · Treatment",
+         "lessons": [
+          {
+           "n": 8,
+           "id": "w13-abx",
+           "title": "Choosing Antibiotics Wisely",
+           "who": "Dr. Mahshid Mohammadi",
+           "y": 3,
+           "mins": 7,
+           "big": "Is it bacterial? → start empiric therapy aimed at the likely bug → culture → de-escalate to the narrowest drug. Know each class by target, spectrum and signature toxicity.",
+           "nlos": 5,
+           "ncards": 18,
+           "nsecs": 8,
+           "charts": [
+            "rash",
+            "bugdrug"
+           ]
+          },
+          {
+           "n": 9,
+           "id": "w13-afav",
+           "title": "Antifungals & Antivirals",
+           "who": "Dr. Mahshid Mohammadi",
+           "y": 2,
+           "mins": 3,
+           "big": "Antifungals hit what humans lack: ergosterol (azoles, polyenes, terbinafine) and β-glucan (echinocandins). Antivirals hit viral enzymes: DNA polymerase (acyclovir) and neuraminidase (oseltamivir).",
+           "nlos": 5,
+           "ncards": 10,
+           "nsecs": 2,
+           "charts": [
+            "rash",
+            "bugdrug"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      },
+      {
+       "n": 2,
+       "wk": 14,
+       "title": "Inflammation, Fever, Sepsis & the Host",
+       "blurb": "How the body responds (inflammation, fever), when it goes wrong (sepsis, immunodeficiency), and how to describe what you see on skin.",
+       "groups": [
+        {
+         "name": "1 · Inflammation",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "w14-acute",
+           "title": "Pathology of Acute Inflammation",
+           "who": "Dr. Joanna Walsh",
+           "y": 2,
+           "mins": 3,
+           "big": "Acute inflammation = neutrophils + edema + vasodilation. Name the pattern: purulent, fibrinous, serous, or ulcer.",
+           "nlos": 2,
+           "ncards": 8,
+           "nsecs": 2,
+           "charts": []
+          },
+          {
+           "n": 2,
+           "id": "w14-chronic",
+           "title": "Pathology of Chronic Inflammation",
+           "who": "Dr. Joanna Walsh",
+           "y": 2,
+           "mins": 3,
+           "big": "Chronic = weeks–months with macrophages, lymphocytes, plasma cells (± eosinophils) and repair. Granuloma = activated macrophages walled by T cells — think TB first.",
+           "nlos": 4,
+           "ncards": 10,
+           "nsecs": 4,
+           "charts": [
+            "immune"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · Fever",
+         "lessons": [
+          {
+           "n": 3,
+           "id": "w14-thermo",
+           "title": "Thermoregulation",
+           "who": "Physiology module",
+           "y": 1,
+           "mins": 3,
+           "big": "Set point (37 °C) → thermoreceptors → hypothalamus → effectors (vessels, muscle, brown fat, sweat glands) — a classic negative-feedback loop.",
+           "nlos": 3,
+           "ncards": 6,
+           "nsecs": 2,
+           "charts": [
+            "fever"
+           ]
+          },
+          {
+           "n": 4,
+           "id": "w14-fever",
+           "title": "Fever & Hyperthermia: Approach",
+           "who": "Dr. Mahshid Mohammadi",
+           "y": 3,
+           "mins": 4,
+           "big": "Fever = raised hypothalamic set point (PGE₂); hyperthermia = set point unchanged but heat overwhelms loss. Approach every febrile patient: safety → stable? (sepsis screen) → focused history/exam → targeted tests → treat.",
+           "nlos": 6,
+           "ncards": 12,
+           "nsecs": 5,
+           "charts": [
+            "fever",
+            "rash"
+           ]
+          },
+          {
+           "n": 5,
+           "id": "w14-peds",
+           "title": "Paediatric Fever",
+           "who": "Dr. Natalie Sirizzotti",
+           "y": 3,
+           "mins": 5,
+           "big": "Kids are not little adults: safety check, age-based vitals, a history that includes birth and vaccines, and a low threshold for a full septic work-up in infants (think LEG: Listeria, E. coli, GBS).",
+           "nlos": 4,
+           "ncards": 13,
+           "nsecs": 6,
+           "charts": [
+            "fever",
+            "rash"
+           ]
+          },
+          {
+           "n": 6,
+           "id": "w14-older",
+           "title": "Fever in Older Adults",
+           "who": "Drs. Diachun & Burrell",
+           "y": 1,
+           "mins": 3,
+           "big": "Older adults get more infections and show fewer signs — a ‘normal’ temperature does not rule out serious infection.",
+           "nlos": 2,
+           "ncards": 3,
+           "nsecs": 2,
+           "charts": [
+            "fever"
+           ]
+          },
+          {
+           "n": 7,
+           "id": "w14-immcomp",
+           "title": "Fever in the Immunocompromised Host",
+           "who": "Dr. Mahshid Mohammadi",
+           "y": 3,
+           "mins": 3,
+           "big": "Neutropenic fever is an emergency: draw cultures and give broad IV antipseudomonal antibiotics immediately. The immune defect predicts the bugs.",
+           "nlos": 5,
+           "ncards": 9,
+           "nsecs": 2,
+           "charts": [
+            "fever",
+            "immune"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · Sepsis",
+         "lessons": [
+          {
+           "n": 8,
+           "id": "w14-sepsis",
+           "title": "The Basics of Sepsis",
+           "who": "Drs. Lois Champion & Rob Leeper",
+           "y": 3,
+           "mins": 4,
+           "big": "Sepsis = life-threatening organ dysfunction from a dysregulated host response to infection. Save lives with 4 links: early recognition, early antibiotics, source control, life support.",
+           "nlos": 4,
+           "ncards": 12,
+           "nsecs": 4,
+           "charts": [
+            "fever",
+            "rash"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "4 · The host: immunodeficiency",
+         "lessons": [
+          {
+           "n": 9,
+           "id": "w14-immdef",
+           "title": "Approach to Immunodeficiency",
+           "who": "Dr. Mark Kuprowski",
+           "y": 3,
+           "mins": 5,
+           "big": "Too many infections for age? Use the 10 warning signs, then let the bug and age of onset point to the broken arm of immunity: phagocyte, complement, T cell, or B cell. Secondary causes are far more common.",
+           "nlos": 5,
+           "ncards": 20,
+           "nsecs": 6,
+           "charts": [
+            "fever",
+            "bugdrug",
+            "immune"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "5 · Skin",
+         "lessons": [
+          {
+           "n": 10,
+           "id": "w14-rash",
+           "title": "Describing the Rash",
+           "who": "Dr. Isabel Bustamante",
+           "y": 2,
+           "mins": 4,
+           "big": "Describe before you diagnose, in one sentence: NOUN (primary/secondary lesion) → ADJECTIVES → ARRANGEMENT → DISTRIBUTION. Always check mucosae, palms and soles.",
+           "nlos": 4,
+           "ncards": 16,
+           "nsecs": 7,
+           "charts": [
+            "rash"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      },
+      {
+       "n": 3,
+       "wk": 15,
+       "title": "Allergy, Autoimmunity & Vaccines",
+       "blurb": "When the immune system over-reacts (allergy), attacks self (autoimmunity), and how we handle vaccine reactions and hesitancy.",
+       "groups": [
+        {
+         "name": "1 · Allergy",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "w15-allergy",
+           "title": "Approach to Allergy",
+           "who": "Dr. Mark Kuprowski",
+           "y": 3,
+           "mins": 9,
+           "big": "Classify every reaction by timing (immediate vs delayed) and Gell-Coombs type. Anaphylaxis = IM epinephrine first, always. Then: rhinitis, food, drug and venom each have their own approach.",
+           "nlos": 5,
+           "ncards": 26,
+           "nsecs": 8,
+           "charts": [
+            "rash",
+            "allergy"
+           ]
+          },
+          {
+           "n": 2,
+           "id": "w15-testing",
+           "title": "Understanding Allergy Testing",
+           "who": "Dr. Mark Kuprowski",
+           "y": 2,
+           "mins": 3,
+           "big": "History is the best allergy test. Skin prick and serum IgE only confirm or refute IgE (type I) allergy and must be read against pre-test probability; challenges are the gold standard.",
+           "nlos": 4,
+           "ncards": 13,
+           "nsecs": 5,
+           "charts": [
+            "allergy"
+           ]
+          },
+          {
+           "n": 3,
+           "id": "w15-lenses",
+           "title": "Allergy Through Different Lenses",
+           "who": "Dr. Mark Kuprowski",
+           "y": 1,
+           "mins": 3,
+           "big": "Pharmacist (advice & OTC treatment, no diagnosis) → family physician (presumptive diagnosis, plan, referral) → allergist (testing, confirmation, challenges, immunotherapy).",
+           "nlos": 2,
+           "ncards": 5,
+           "nsecs": 2,
+           "charts": [
+            "allergy"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · Autoimmunity",
+         "lessons": [
+          {
+           "n": 4,
+           "id": "w15-autoimm",
+           "title": "Mechanisms of Autoimmunity & Clinical Autoimmunity",
+           "who": "Dr. Lillian Barra",
+           "y": 3,
+           "mins": 4,
+           "big": "Tolerance is enforced centrally (deletion in thymus/marrow) and peripherally (anergy, deletion, Treg suppression). Autoimmunity = tolerance breaks — via genes (HLA class II), infections (mimicry, superantigens), injury, modified self-antigens, or dysregulation.",
+           "nlos": 5,
+           "ncards": 19,
+           "nsecs": 6,
+           "charts": [
+            "immune"
+           ]
+          },
+          {
+           "n": 5,
+           "id": "w15-autoapproach",
+           "title": "Approach to Autoimmune Disease",
+           "who": "Dr. Mark Kuprowski",
+           "y": 1,
+           "mins": 3,
+           "big": "Autoimmunity appears in every specialty. Keep it on your differential, look for the pattern (joints, duration, serology, response), confirm with antibodies/biopsy, then replace what's lost or suppress the immune response.",
+           "nlos": 3,
+           "ncards": 3,
+           "nsecs": 1,
+           "charts": [
+            "immune"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · Vaccines",
+         "lessons": [
+          {
+           "n": 6,
+           "id": "w15-aefi",
+           "title": "Vaccine Side Effects & AEFIs",
+           "who": "Dr. Mahshid Mohammadi",
+           "y": 3,
+           "mins": 3,
+           "big": "Most post-vaccine symptoms are expected and mild. Know the timing of the dangerous ones (minutes = anaphylaxis; days = myocarditis; week = intussusception, febrile seizure), treat first, then report serious/unexpected events.",
+           "nlos": 5,
+           "ncards": 11,
+           "nsecs": 5,
+           "charts": [
+            "spread"
+           ]
+          },
+          {
+           "n": 7,
+           "id": "w15-hesitancy",
+           "title": "Vaccine Hesitancy: Case Application",
+           "who": "Dr. Michelle Barton",
+           "y": 2,
+           "mins": 3,
+           "big": "Hesitancy ≠ refusal. Prepare, LISTEN to every concern, then answer honestly (never hide known adverse effects) with relatable risk comparisons, culturally appropriate language, and teach-back.",
+           "nlos": 2,
+           "ncards": 10,
+           "nsecs": 4,
+           "charts": [
+            "spread"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      }
+     ],
+     "charts": [
+      {
+       "id": "fever",
+       "title": "A patient has a fever",
+       "q": "Is it really fever, how sick are they, and who is the host?",
+       "n": 6
+      },
+      {
+       "id": "rash",
+       "title": "Describe the rash, then find the emergency",
+       "q": "What do you see, and is it dangerous?",
+       "n": 6
+      },
+      {
+       "id": "bugdrug",
+       "title": "Which bug, which test, which drug?",
+       "q": "From the lab result to the narrowest drug that works",
+       "n": 6
+      },
+      {
+       "id": "spread",
+       "title": "Stop the spread",
+       "q": "How does it travel, and what blocks it?",
+       "n": 6
+      },
+      {
+       "id": "immune",
+       "title": "The immune system: too weak, too long, or against self",
+       "q": "Which part is broken, and what does it let in?",
+       "n": 6
+      },
+      {
+       "id": "allergy",
+       "title": "An allergic reaction",
+       "q": "How fast, how bad, and what next?",
+       "n": 5
+      }
+     ],
+     "gloss": 402
+    }
+   ]
+  },
+  {
+   "id": "principles-of-medicine-1",
+   "title": "Principles of Medicine 1",
+   "short": "PoM 1",
+   "blurb": "Placeholder — blocks will be added as the course runs.",
+   "courses": []
+  },
+  {
+   "id": "principles-of-medicine-2",
+   "title": "Principles of Medicine 2",
+   "short": "PoM 2",
+   "blurb": "Placeholder — blocks will be added as the course runs.",
+   "courses": []
+  },
+  {
+   "id": "transition-to-clerkship",
+   "title": "Transition to Clerkship",
+   "short": "TtC",
+   "blurb": "Placeholder — content will be added later.",
+   "courses": []
+  }
+ ]
+}

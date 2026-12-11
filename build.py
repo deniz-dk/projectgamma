@@ -3,14 +3,14 @@
     python3 build.py
 
 src/template.html is the page shell. Every file in css/ and js/ is joined into it, in the order listed below.
-The Gm logo is drawn from brand/gm-path.txt (the letters as outlines), so it never depends on the web font loading.
+The Ga logo is drawn from brand/logo-path.txt (the letters as outlines), so it never depends on the web font loading.
 """
 import hashlib, json, pathlib, re, shutil, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SITE = 'https://projectgamma.netlify.app'  # change to the custom domain once one is attached
-CSS = ['base.css', 'nav.css', 'gamma.css']
-JS = ['data.js', 'core.js', 'pages.js', 'tabs.js', 'boot.js']
+CSS = ['base.css', 'nav.css', 'gamma.css', 'med.css']
+JS = ['data.js', 'core.js', 'med.js', 'pages.js', 'tabs.js', 'boot.js']
 
 # The logo gradient: neon yellow-green, to green, to teal (top left to bottom right)
 GRAD = [('0', '#d4ff3a'), ('.55', '#22c55e'), ('1', '#14b8a6')]
@@ -22,7 +22,7 @@ def grad(gid):
 
 
 def logo_svg(path, size, gid, cls='logo', label='Project Gamma'):
-    """The ring and Gm, same geometry as the iR and uV logos (ring r=28, stroke 5, 64-unit box)."""
+    """The ring and Ga, same geometry as the iR and uV logos (ring r=28, stroke 5, 64-unit box)."""
     return (f'<svg class="{cls}" width="{size}" height="{size}" viewBox="0 0 64 64" role="img" aria-label="{label}" xmlns="http://www.w3.org/2000/svg">'
             f'<defs>{grad(gid)}</defs><circle cx="32" cy="32" r="28" fill="none" stroke="url(#{gid})" stroke-width="5"/>'
             f'<path d="{path}" fill="url(#{gid})"/></svg>')
@@ -50,10 +50,14 @@ def og_svg(path):
 
 
 def main():
-    path = (HERE / 'brand' / 'gm-path.txt').read_text(encoding='utf-8').strip()
+    path = (HERE / 'brand' / 'logo-path.txt').read_text(encoding='utf-8').strip()
     s = (HERE / 'src' / 'template.html').read_text(encoding='utf-8')
     css = '\n'.join((HERE / 'css' / n).read_text(encoding='utf-8') for n in CSS)
     js = f'const GM_PATH = {json.dumps(path)};\nconst GM_GRAD = {json.dumps(GRAD)};\n'
+    # The light index of the notes (subjects, blocks, weeks, lectures); each block's notes load on their own from med/<block>/
+    med = HERE / 'content' / 'med'
+    cat = json.loads((med / 'catalog.json').read_text(encoding='utf-8')) if (med / 'catalog.json').exists() else {'subjects': []}
+    js += 'const GM_MED_CATALOG = ' + json.dumps(cat, ensure_ascii=False, separators=(',', ':')) + ';\n'
     js += '\n'.join((HERE / 'js' / n).read_text(encoding='utf-8') for n in JS)
     # Catch a broken script before it goes live
     tmp = HERE / 'deploy' / '.check.js'
@@ -75,6 +79,16 @@ def main():
     out = HERE / 'deploy'
     out.mkdir(exist_ok=True)
     (out / 'index.html').write_text(s, encoding='utf-8')
+    # Each block's notes bundle and slide pictures
+    shutil.rmtree(out / 'med', ignore_errors=True)
+    for sub in cat['subjects']:
+        for c in sub['courses']:
+            src = med / c['id']
+            try:
+                subprocess.run(['node', '--check', str(src / 'bundle.js')], check=True)
+            except FileNotFoundError:
+                pass
+            shutil.copytree(src, out / 'med' / c['id'])
 
     # One inline script, allowed by its hash. The policy starts as Report-Only, as on the sister sites:
     # once the browser console shows no Content-Security-Policy reports, rename the header to Content-Security-Policy.

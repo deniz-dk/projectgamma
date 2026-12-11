@@ -7,7 +7,7 @@ const $ = (s) => document.querySelector(s);
 let TABPEEK = null; // the tab bar's swipe uses this to draw the next tab before it opens
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-/* ---------- the Gm logo (each copy needs its own gradient id) ---------- */
+/* ---------- the Ga logo (each copy needs its own gradient id) ---------- */
 let LOGO_N = 0;
 const LOGO = (sz, n = ++LOGO_N) =>
   `<svg class="logo" width="${sz}" height="${sz}" viewBox="0 0 64 64" role="img" aria-label="Project Gamma"><defs><linearGradient id="gmlg${n}" x1="0" y1="0" x2="1" y2="1">${GM_GRAD.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("")}</linearGradient></defs><circle cx="32" cy="32" r="28" fill="none" stroke="url(#gmlg${n})" stroke-width="5"/><path d="${GM_PATH}" fill="url(#gmlg${n})"/></svg>`;
@@ -26,10 +26,16 @@ const ICO = {
   info: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5M12 7.6v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   play: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
+  notes: '<path d="M6 3.5h8l4 4v13H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 11h6M9 14.5h6M9 18h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  review: '<path d="M4 7l1.6 1.6L8.5 5.7M4 13l1.6 1.6 2.9-2.9M4 19l1.6 1.6 2.9-2.9M11.5 7.5H20M11.5 13.5H20M11.5 19.5H20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  cards: '<rect x="3.5" y="7.5" width="13" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 7.5V5.8a2.3 2.3 0 0 1 2.3-2.3h8.4a2.3 2.3 0 0 1 2.3 2.3v8.4a2.3 2.3 0 0 1-2.3 2.3h-1.7" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  sheet: '<circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5" cy="5.5" r="2" fill="currentColor"/><circle cx="19" cy="5.5" r="2" fill="currentColor"/><circle cx="5" cy="18.5" r="2" fill="currentColor"/><circle cx="19" cy="18.5" r="2" fill="currentColor"/><path d="M6.5 7l3.4 3M17.5 7l-3.4 3M6.5 17l3.4-3M17.5 17l-3.4-3" stroke="currentColor" stroke-width="1.6"/>',
+  flow: '<rect x="8" y="2.8" width="8" height="5.4" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="2.8" y="15.8" width="7.4" height="5.4" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.8" y="15.8" width="7.4" height="5.4" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.2v3.6M6.5 15.8v-4h11v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  gloss: '<path d="M3 19.5 8 5.5l5 14M4.9 14.5h6.2M15.5 12.2c.6-1 1.6-1.5 2.8-1.5 1.7 0 2.7 1 2.7 2.7v6.1M21 15.6c-3.4-.2-5.8.6-5.8 2.3 0 1.1.9 1.8 2.2 1.8 1.9 0 3.6-1.3 3.6-3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
   book: '<path d="M4 5.5c3-1.3 5.7-1.3 8 .5 2.3-1.8 5-1.8 8-.5v13c-3-1.3-5.7-1.3-8 .5-2.3-1.8-5-1.8-8-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v13" stroke="currentColor" stroke-width="1.8"/>',
 };
 const ico = (k, cls = "") => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICO[k] || ""}</svg>`;
-const KIND = { video: "Video", article: "Article", practice: "Practice" };
+const KIND = { video: "Video", article: "Article", practice: "Practice", notes: "Notes", flow: "Flowcharts", review: "Rapid review", cards: "Flashcards" };
 
 /* ---------- skeleton lines: grey bars where text will go ---------- */
 const sk = (w = 100, cls = "") => `<span class="sk ${cls}" style="width:${w}%"></span>`;
@@ -39,7 +45,15 @@ const skp = (...ws) => `<div class="skp">${ws.map((w) => sk(w)).join("")}</div>`
 const ALL_COURSES = () => GM_SUBJECTS.flatMap((s) => s.courses);
 const courseById = (id) => ALL_COURSES().find((c) => c.id === id);
 const subjectById = (id) => GM_SUBJECTS.find((s) => s.id === id);
-const skillsIn = (unit) => unit.lessons.filter((l) => l.items.some((i) => i.kind === "practice")).length;
+const PRACTICE = (i) => i.kind === "practice" || i.kind === "cards"; // the step that sets a lesson's mastery
+const skillsIn = (unit) => unit.lessons.filter((l) => l.items.some(PRACTICE)).length;
+const isMed = (c) => c && c.kind === "med";
+// "Week 9" for the notes, "Unit 2" otherwise
+const unitName = (c, u) => u.label || `Unit ${u.n}`;
+const lessonName = (c, l) => (isMed(c) ? l.title : `Lesson ${l.n}: ${l.title}`);
+const lectureCount = (c) => c.units.reduce((n, u) => n + u.lessons.length, 0);
+// One line under a course's name in menus and lists
+const courseLine = (c) => (isMed(c) ? `${c.sub} · ${c.units.length} weeks · ${lectureCount(c)} lectures` : `${c.units.length} units · ${courseSkills(c)} skills`);
 const courseSkills = (c) => c.units.reduce((a, u) => a + skillsIn(u), 0);
 const unitHref = (c, u) => `#course/${c.id}/unit-${u.n}`;
 const itemHref = (c, u, l, k) => `#course/${c.id}/unit-${u.n}/lesson-${l.n}/${k + 1}`;
@@ -73,28 +87,36 @@ function buildSide() {
   side.hidden = !c;
   if (!c) return (side.innerHTML = "");
   const un = unit && unit.startsWith("unit-") ? +unit.slice(5) : 0;
-  side.innerHTML = lesson && lesson.startsWith("lesson-") ? lessonMap(c, un, +lesson.slice(7), +item || 1) : courseMap(c, un, unit === "challenge");
+  side.innerHTML = lesson && lesson.startsWith("lesson-") ? lessonMap(c, un, +lesson.slice(7), +item || 1) : courseMap(c, un, unit, lesson);
   const cur = side.querySelector('[aria-current="true"]');
   if (cur && cur.scrollIntoView) {
     const strip = side.querySelector(".track, .steps");
     if (strip && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = Math.max(0, cur.offsetLeft - 24);
   }
 }
-function courseMap(c, cur, onChal) {
-  const s = subjectById(c.subject);
+function courseMap(c, cur, where, sub) {
+  const s = subjectById(c.subject), med = isMed(c);
+  const end = med ? (where === "flowcharts" || where === "glossary" ? where : "") : where === "challenge" ? "challenge" : "";
   const stops = c.units.map((u) => {
     const open = u.n === cur;
-    const inner = open ? `<ol class="tlessons">${u.lessons.map((l) => {
-      let r = `<li><a href="${itemHref(c, u, l, 0)}">${ico("book")}<span>Lesson ${l.n}: ${esc(l.title)}</span></a></li>`;
-      u.quizzes.filter((q) => q.after === l.n).forEach((q) => (r += `<li class="tq"><a href="${unitHref(c, u)}/quiz-${q.n}">${ico("quiz")}<span>Quiz ${q.n}</span></a></li>`));
-      return r;
-    }).join("")}<li class="tq tt"><a href="${unitHref(c, u)}/test">${ico("test")}<span>Unit test</span></a></li></ol>` : "";
-    return `<li class="tstop${open ? " open" : ""}"><a class="tnode" href="${unitHref(c, u)}"${open ? ' aria-current="true"' : ""}><span class="tnum">${u.n}</span><span class="ttxt"><span class="tlab">Unit ${u.n}</span><span class="ttl">${esc(u.title)}</span></span></a>${inner}</li>`;
+    let inner = "";
+    if (open) {
+      inner = `<ol class="tlessons">${u.lessons.map((l) => {
+        let r = `<li><a href="${itemHref(c, u, l, 0)}">${ico(med ? "notes" : "book")}<span>${esc(lessonName(c, l))}</span></a></li>`;
+        u.quizzes.filter((q) => q.after === l.n).forEach((q) => (r += `<li class="tq"><a href="${unitHref(c, u)}/quiz-${q.n}">${ico("quiz")}<span>Quiz ${q.n}</span></a></li>`));
+        return r;
+      }).join("")}${med ? (u.sheet ? `<li class="tq tt"><a href="${unitHref(c, u)}/sheet"${sub === "sheet" ? ' aria-current="true"' : ""}>${ico("sheet")}<span>Study sheet</span></a></li>` : "") : `<li class="tq tt"><a href="${unitHref(c, u)}/test">${ico("test")}<span>Unit test</span></a></li>`}</ol>`;
+    }
+    return `<li class="tstop${open ? " open" : ""}"><a class="tnode" href="${unitHref(c, u)}"${open && sub !== "sheet" ? ' aria-current="true"' : ""}><span class="tnum">${med ? u.wk : u.n}</span><span class="ttxt"><span class="tlab">${esc(unitName(c, u))}</span><span class="ttl">${esc(u.title)}</span></span></a>${inner}</li>`;
   }).join("");
+  const finish = med
+    ? `<li class="tstop tend"><a class="tnode" href="#course/${c.id}/flowcharts"${end === "flowcharts" ? ' aria-current="true"' : ""}><span class="tnum">${ico("flow")}</span><span class="ttxt"><span class="tlab">The whole block</span><span class="ttl">Flowcharts</span></span></a></li>
+       <li class="tstop tend"><a class="tnode" href="#course/${c.id}/glossary"${end === "glossary" ? ' aria-current="true"' : ""}><span class="tnum">${ico("gloss")}</span><span class="ttxt"><span class="tlab">Every term</span><span class="ttl">Glossary</span></span></a></li>`
+    : `<li class="tstop tend"><a class="tnode" href="#course/${c.id}/challenge"${end ? ' aria-current="true"' : ""}><span class="tnum">${ico("challenge")}</span><span class="ttxt"><span class="tlab">Finish line</span><span class="ttl">Course challenge</span></span></a></li>`;
   return `<div class="maphead"><a class="mapsub" href="#subject/${s.id}">${ico("back")}${esc(s.title)}</a>
-      <a class="mapcourse" href="#course/${c.id}"${!cur && !onChal ? ' aria-current="true"' : ""}>${courseIcon(c)}<span><b>${esc(c.title)}</b><span>${c.units.length} units · ${courseSkills(c)} skills</span></span></a></div>
-    <p class="maplab">Course map</p>
-    <ol class="track">${stops}<li class="tstop tend"><a class="tnode" href="#course/${c.id}/challenge"${onChal ? ' aria-current="true"' : ""}><span class="tnum">${ico("challenge")}</span><span class="ttxt"><span class="tlab">Finish line</span><span class="ttl">Course challenge</span></span></a></li></ol>`;
+      <a class="mapcourse" href="#course/${c.id}"${!cur && !end ? ' aria-current="true"' : ""}>${courseIcon(c)}<span><b>${esc(c.title)}</b><span>${esc(med ? c.sub : courseLine(c))}</span></span></a></div>
+    <p class="maplab">${med ? "Block map" : "Course map"}</p>
+    <ol class="track">${stops}${finish}</ol>`;
 }
 function lessonMap(c, un, ln, k) {
   const u = c.units[un - 1], l = u && u.lessons[ln - 1];
@@ -102,42 +124,78 @@ function lessonMap(c, un, ln, k) {
   const prev = u.lessons[ln - 2] || (c.units[un - 2] && c.units[un - 2].lessons.slice(-1)[0]);
   const next = u.lessons[ln] || (c.units[un] && c.units[un].lessons[0]);
   const pu = u.lessons[ln - 2] ? u : c.units[un - 2], nu = u.lessons[ln] ? u : c.units[un];
-  return `<div class="maphead"><a class="mapsub" href="${unitHref(c, u)}">${ico("back")}${esc(c.title)} · Unit ${un}</a></div>
+  return `<div class="maphead"><a class="mapsub" href="${unitHref(c, u)}">${ico("back")}${esc(c.title)} · ${esc(unitName(c, u))}</a></div>
     <div class="lessonhead">
-      ${prev ? `<a class="lnav" href="${itemHref(c, pu, prev, 0)}" aria-label="Previous lesson">${ico("back")}</a>` : '<span class="lnav off"></span>'}
-      <div><p class="crumbcap">Lesson ${ln} of ${u.lessons.length}</p><p class="ltitle">${esc(l.title)}</p></div>
-      ${next ? `<a class="lnav" href="${itemHref(c, nu, next, 0)}" aria-label="Next lesson">${ico("chev")}</a>` : '<span class="lnav off"></span>'}
+      ${prev ? `<a class="lnav" href="${itemHref(c, pu, prev, 0)}" aria-label="Previous ${isMed(c) ? "lecture" : "lesson"}">${ico("back")}</a>` : '<span class="lnav off"></span>'}
+      <div><p class="crumbcap">${isMed(c) ? `Lecture ${ln} of ${u.lessons.length}${l.group ? " · " + esc(l.group.replace(/^\d+\s*·\s*/, "")) : ""}` : `Lesson ${ln} of ${u.lessons.length}`}</p><p class="ltitle">${esc(l.title)}</p></div>
+      ${next ? `<a class="lnav" href="${itemHref(c, nu, next, 0)}" aria-label="Next ${isMed(c) ? "lecture" : "lesson"}">${ico("chev")}</a>` : '<span class="lnav off"></span>'}
     </div>
     <ol class="steps">${l.items.map((it, i) => `<li${i + 1 < k ? ' class="done"' : ""}><a href="${itemHref(c, u, l, i)}"${i + 1 === k ? ' aria-current="true"' : ""}><span class="sdot">${ico(it.kind)}</span><span class="stxt"><span class="skind">${KIND[it.kind]}</span><span>${esc(it.title)}</span></span></a></li>`).join("")}</ol>`;
 }
 
-/* ---------- Explore menu: subjects on the left, the chosen subject's courses on the right ---------- */
+/* ---------- Explore menu: subjects on the left, the chosen subject's courses on the right ----------
+   The menu is drawn once when it opens. Moving between subjects only swaps the right-hand pane, and a
+   move that is heading for the courses (down and to the right) waits a moment, so sliding the mouse
+   across other subjects on the way does not flip the pane. */
+function megaCourses(s) {
+  return `<button type="button" class="mback">${ico("back")}Subjects</button>
+      <a class="mhead" href="#subject/${s.id}"><b>${esc(s.title)}</b><span>See the subject page ${ico("chev")}</span></a>
+      <div class="mlist">${s.courses.length ? s.courses.map((c) => `<a class="mcourse" href="#course/${c.id}">${courseIcon(c)}<span><b>${esc(c.title)}</b><span>${esc(courseLine(c))}</span></span></a>`).join("") : `<p class="mnone">No courses here yet.</p>`}</div>`;
+}
 function megaHTML(sid) {
   const s = subjectById(sid) || GM_SUBJECTS[0];
   return `<div class="megain">
-    <div class="mcats" role="menu" aria-label="Subjects">${GM_SUBJECTS.map((x) => `<button type="button" role="menuitem" data-sid="${x.id}"${x.id === s.id ? ' aria-current="true"' : ""}><span>${esc(x.title)}</span><small>${x.courses.length} courses</small>${ico("chev")}</button>`).join("")}
+    <div class="mcats" role="menu" aria-label="Subjects">${GM_SUBJECTS.map((x) => `<button type="button" role="menuitem" data-sid="${x.id}"${x.id === s.id ? ' aria-current="true"' : ""}><span>${esc(x.title)}</span><small>${x.courses.length ? x.courses.length + " " + (isMed(x.courses[0]) ? "block" : "course") + (x.courses.length === 1 ? "" : "s") : "Coming soon"}</small>${ico("chev")}</button>`).join("")}
       <a class="mall" href="#explore">Every subject and course ${ico("chev")}</a></div>
-    <div class="mcourses"><button type="button" class="mback">${ico("back")}Subjects</button>
-      <a class="mhead" href="#subject/${s.id}"><b>${esc(s.title)}</b><span>See the subject page ${ico("chev")}</span></a>
-      <div class="mlist">${s.courses.map((c) => `<a class="mcourse" href="#course/${c.id}">${courseIcon(c)}<span><b>${esc(c.title)}</b><span>${c.units.length} units · ${courseSkills(c)} skills</span></span></a>`).join("")}</div></div>
+    <div class="mcourses">${megaCourses(s)}</div>
   </div>`;
+}
+function megaShow(sid) {
+  const m = $("#mega"), s = subjectById(sid);
+  if (!s) return;
+  m.querySelectorAll(".mcats button").forEach((x) => x.setAttribute("aria-current", x.dataset.sid === sid ? "true" : "false"));
+  const pane = m.querySelector(".mcourses");
+  if (pane.dataset.sid === sid) return;
+  pane.dataset.sid = sid;
+  pane.innerHTML = megaCourses(s);
+  pane.querySelector(".mback").onclick = () => m.classList.remove("drill");
+}
+let megaTrail = [], megaWait = null;
+function headingForCourses(m) {
+  // True while the pointer is travelling toward the courses pane: it moved right since the last few points,
+  // and more right than up or down. Then a subject it crosses on the way is not a choice.
+  const pane = m.querySelector(".mcourses");
+  if (megaTrail.length < 2 || !pane) return false;
+  const a = megaTrail[0], z = megaTrail[megaTrail.length - 1], r = pane.getBoundingClientRect();
+  const dx = z.x - a.x, dy = z.y - a.y;
+  return dx > 2 && Math.abs(dy) < dx * 1.8 && z.x < r.left && z.y > r.top - 20 && z.y < r.bottom + 20;
 }
 function openMega(sid) {
   const m = $("#mega"), b = $("#explorebtn");
   m.innerHTML = megaHTML(sid || (hashParts()[0] === "subject" && hashParts()[1]) || (courseById(hashParts()[1]) || {}).subject);
+  m.querySelector(".mcourses").dataset.sid = (m.querySelector('.mcats [aria-current="true"]') || {}).dataset?.sid || "";
   m.hidden = false;
   b.setAttribute("aria-expanded", "true");
   document.documentElement.classList.add("menu-open");
+  megaTrail = [];
+  m.onmousemove = (e) => { megaTrail.push({ x: e.clientX, y: e.clientY }); if (megaTrail.length > 4) megaTrail.shift(); };
   m.querySelectorAll(".mcats button").forEach((x) => {
-    const pick = () => { if (x.getAttribute("aria-current") !== "true") { const keep = m.classList.contains("drill"); openMega(x.dataset.sid); if (keep) m.classList.add("drill"); } };
-    x.onmouseenter = () => matchMedia("(hover: hover)").matches && pick();
+    const pick = () => { clearTimeout(megaWait); megaShow(x.dataset.sid); };
+    x.onmouseenter = () => {
+      if (!matchMedia("(hover: hover)").matches) return;
+      clearTimeout(megaWait);
+      const settle = () => { if (x.matches(":hover")) { if (headingForCourses(m)) megaWait = setTimeout(settle, 120); else pick(); } };
+      megaWait = setTimeout(settle, headingForCourses(m) ? 160 : 40);
+    };
     x.onfocus = pick;
-    x.onclick = () => { openMega(x.dataset.sid); $("#mega").classList.add("drill"); };
+    x.onclick = () => { pick(); m.classList.add("drill"); };
   });
+  m.querySelector(".mcats").onmouseleave = () => clearTimeout(megaWait);
   m.querySelector(".mback").onclick = () => m.classList.remove("drill");
 }
 function closeMega() {
   const m = $("#mega");
+  clearTimeout(megaWait);
   if (m.hidden) return;
   m.hidden = true;
   m.classList.remove("drill");
@@ -149,12 +207,14 @@ function closeMega() {
 function searchIndex() {
   const out = [];
   GM_SUBJECTS.forEach((s) => {
-    out.push({ k: "Subject", t: s.title, ctx: `${s.courses.length} courses`, h: "#subject/" + s.id });
+    out.push({ k: "Subject", t: s.title, ctx: s.courses.length ? `${s.courses.length} ${s.courses.length === 1 ? "block" : "blocks"}` : "Coming soon", h: "#subject/" + s.id });
     s.courses.forEach((c) => {
-      out.push({ k: "Course", t: c.title, ctx: s.title, h: "#course/" + c.id });
+      out.push({ k: isMed(c) ? "Block" : "Course", t: c.title + (c.sub ? ": " + c.sub : ""), ctx: s.title, h: "#course/" + c.id });
+      (c.charts || []).forEach((x) => out.push({ k: "Flowchart", t: x.title, ctx: `${c.title} · ${x.q}`, h: `#course/${c.id}/flowcharts/${x.id}` }));
       c.units.forEach((u) => {
-        out.push({ k: "Unit", t: `Unit ${u.n}: ${u.title}`, ctx: `${c.title}`, h: unitHref(c, u) });
-        u.lessons.forEach((l) => out.push({ k: "Lesson", t: `Lesson ${l.n}: ${l.title}`, ctx: `${c.title} › Unit ${u.n}`, h: itemHref(c, u, l, 0) }));
+        out.push({ k: isMed(c) ? "Week" : "Unit", t: `${unitName(c, u)}: ${u.title}`, ctx: `${c.title}`, h: unitHref(c, u) });
+        u.lessons.forEach((l) => out.push({ k: isMed(c) ? "Lecture" : "Lesson", t: lessonName(c, l), ctx: `${c.title} › ${unitName(c, u)}${l.who ? " · " + l.who : ""}`, h: itemHref(c, u, l, 0) }));
+        if (u.sheet) out.push({ k: "Sheet", t: `${unitName(c, u)} study sheet`, ctx: `${c.title} · ${u.title}`, h: unitHref(c, u) + "/sheet" });
       });
     });
   });
@@ -164,7 +224,7 @@ let PSEL = 0;
 function runSearch() {
   const q = $("#pq").value.trim().toLowerCase();
   const all = searchIndex();
-  const hits = q ? all.filter((x) => (x.t + " " + x.ctx + " " + x.k).toLowerCase().includes(q)) : all.filter((x) => x.k === "Subject" || x.k === "Course");
+  const hits = q ? all.filter((x) => (x.t + " " + x.ctx + " " + x.k).toLowerCase().includes(q)) : all.filter((x) => x.k === "Subject" || x.k === "Course" || x.k === "Block");
   PSEL = 0;
   $("#pres").innerHTML = hits.length
     ? `<p class="plab">${q ? `${hits.length} match${hits.length === 1 ? "" : "es"}` : "Jump to"}</p>` + hits.slice(0, 40).map((x, i) => `<a class="pitem" href="${x.h}"${i === 0 ? ' aria-selected="true"' : ""}><span class="pk">${x.k}</span><span class="pt">${esc(x.t)}</span><span class="pc">${esc(x.ctx)}</span></a>`).join("")
@@ -197,9 +257,9 @@ function moveSel(d) {
 function rememberPlace() {
   const [page, cid, unit, lesson] = hashParts();
   if (page !== "course" || !lesson || !lesson.startsWith("lesson-")) return;
-  const c = courseById(cid);
-  if (!c) return;
-  try { localStorage.setItem("gm-last", JSON.stringify({ h: location.hash, t: `${c.title} · Unit ${unit.slice(5)}, lesson ${lesson.slice(7)}` })); } catch (e) {}
+  const c = courseById(cid), u = c && c.units[+unit.slice(5) - 1], l = u && u.lessons[+lesson.slice(7) - 1];
+  if (!l) return;
+  try { localStorage.setItem("gm-last", JSON.stringify({ h: location.hash, t: isMed(c) ? `${c.title} · ${unitName(c, u)}: ${l.title}` : `${c.title} · Unit ${u.n}, lesson ${l.n}` })); } catch (e) {}
 }
 function lastPlace() {
   try { return JSON.parse(localStorage.getItem("gm-last") || "null"); } catch (e) { return null; }
@@ -216,6 +276,7 @@ const PAGES = {};
 let LAST = "";
 function render() {
   TABPEEK = null;
+  if (typeof medStop === "function") medStop();
   const parts = hashParts(), key = parts.join("/");
   const page = Object.prototype.hasOwnProperty.call(PAGES, parts[0]) ? parts[0] : "missing";
   const samePage = LAST.split("/").slice(0, 2).join("/") === parts.slice(0, 2).join("/") && parts[0] === "explore";
@@ -276,7 +337,7 @@ window.addEventListener("scroll", markStuck, { passive: true });
 window.addEventListener("resize", setNavH);
 
 /* ---------- touch screens have no hover: a tap raises a button or card, the next tap lowers it ---------- */
-const RAISABLE = ".btn, .gc, .tbbrand, .unitcard, .pcard, .subjtile, .mcourse";
+const RAISABLE = ".btn, .gc, .tbbrand, .unitcard, .pcard, .subjtile, .mcourse, .chc";
 document.addEventListener("click", (e) => {
   if (!matchMedia("(hover: none)").matches) return;
   const el = e.target.closest && e.target.closest(RAISABLE);

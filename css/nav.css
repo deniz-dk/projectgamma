@@ -32,7 +32,8 @@
 
 /* ---------- Explore menu: two panes ---------- */
 .mega { position: absolute; left: 0; right: 0; top: 100%; padding: 0 clamp(12px, 3vw, 32px); }
-.megain { display: grid; grid-template-columns: 300px minmax(0, 1fr); max-width: 1000px; margin: 10px auto 0 0; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.45); max-height: calc(100vh - 100px); }
+.megain { display: grid; grid-template-columns: 300px minmax(0, 1fr); max-width: 1000px; margin: 10px auto 0 0; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.45); height: min(400px, calc(100vh - 100px)); }
+/* The menu keeps one height whichever subject is chosen, so moving down the subjects never makes it jump */
 @media (prefers-reduced-motion: no-preference) { .mega:not([hidden]) .megain { animation: drop 0.18s ease; } @keyframes drop { from { opacity: 0; transform: translateY(-6px); } } }
 .mcats { display: flex; flex-direction: column; padding: 10px; border-right: 1px solid var(--line); overflow-y: auto; }
 .mcats button { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; align-items: center; column-gap: 8px; text-align: left; border: 0; background: none; color: var(--ink); font: 600 0.98rem var(--sans); padding: 10px 12px; border-radius: 10px; cursor: pointer; transition: background 0.15s ease, box-shadow 0.15s ease, color 0.15s ease; }
@@ -44,6 +45,7 @@
 .mall .ico { width: 16px; height: 16px; }
 .mcourses { padding: 16px 20px 20px; overflow-y: auto; }
 .mback { display: none; }
+.mnone { margin: 10px 4px; color: var(--muted); }
 .mhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 4px 4px 12px; margin-bottom: 8px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
 .mhead b { font: 800 1.5rem/1 var(--serif); font-stretch: 70%; text-transform: uppercase; }
 .mhead span { display: inline-flex; align-items: center; gap: 2px; font-size: 0.86rem; font-weight: 600; color: var(--scrub); }
@@ -64,7 +66,7 @@
 .pclose { border: 1px solid var(--line); background: none; color: var(--muted); border-radius: 6px; font: 600 0.75rem var(--sans); padding: 3px 7px; cursor: pointer; }
 .pres { overflow-y: auto; padding: 6px; }
 .plab { margin: 6px 10px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.pitem { display: grid; grid-template-columns: 70px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 10px; padding: 9px 10px; border-radius: 10px; color: var(--ink); text-decoration: none; }
+.pitem { display: grid; grid-template-columns: 88px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 10px; padding: 9px 10px; border-radius: 10px; color: var(--ink); text-decoration: none; }
 .pk { grid-row: 1 / span 2; align-self: center; justify-self: start; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--scrub); background: var(--scrub-soft); padding: 3px 7px; border-radius: 999px; }
 .pt { font-weight: 600; }
 .pc { font-size: 0.82rem; color: var(--muted); }
