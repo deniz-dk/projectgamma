@@ -1,7 +1,7 @@
 # Project Gamma: notes for Claude
 
 Single-page static site, built by `python3 build.py` into `deploy/`. No framework, no npm.
-For now it lives on GitHub only: don't link or deploy it to Netlify until Nali says so.
+Live on GitHub Pages (public repo, deniz-dk.github.io/projectgamma), published by .github/workflows/pages.yml on every push to main. Not on Netlify.
 
 ## Layout
 - `src/template.html`: page shell. `{{CSS}}`, `{{JS}}`, `{{SITE}}`, `{{LOGO..}}` are filled by build.py.

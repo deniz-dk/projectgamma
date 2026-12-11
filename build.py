@@ -8,7 +8,7 @@ The Ga logo is drawn from brand/logo-path.txt (the letters as outlines), so it n
 import hashlib, json, pathlib, re, shutil, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-SITE = 'https://projectgamma.netlify.app'  # change to the custom domain once one is attached
+SITE = 'https://deniz-dk.github.io/projectgamma'  # GitHub Pages; change to the custom domain once one is attached
 CSS = ['base.css', 'nav.css', 'gamma.css', 'med.css']
 JS = ['data.js', 'core.js', 'med.js', 'pages.js', 'tabs.js', 'boot.js']
 
@@ -108,10 +108,10 @@ def main():
         if (HERE / 'brand' / n).exists():
             shutil.copy(HERE / 'brand' / n, out / n)
     (out / 'site.webmanifest').write_text(json.dumps({
-        'name': 'Project Gamma', 'short_name': 'Gamma', 'start_url': '/', 'display': 'standalone',
+        'name': 'Project Gamma', 'short_name': 'Gamma', 'start_url': './', 'display': 'standalone',
         'background_color': '#0D0D0F', 'theme_color': '#0D0D0F',
-        'icons': [{'src': '/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
-                  {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]}, indent=2))
+        'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
+                  {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]}, indent=2))
     try:
         sha = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True, cwd=HERE).stdout.strip()
     except Exception:
