@@ -52,10 +52,14 @@ PAGES.home = () => {
     <svg class="radar" viewBox="0 0 64 64" aria-hidden="true">${radar()}</svg>
     <div class="herotitle">${LOGO(44)}<h1>Project Gamma</h1><span class="ver">beta</span></div>
     <div class="herohead">
-      <div><p class="gmtag">Learn it <span class="shine">once, properly</span></p>
-      <p class="lede dark">Foundations of Medicine, block by block. Learn from the notes, lecture by lecture, and tick off each section as you review it. Each week ends with a one-page study sheet, and every block has flowcharts that tie it together.</p></div>
-      <div class="heroacts"><a class="btn big" href="#explore">Explore courses</a><a class="nvmore" href="#about">How it works</a></div>
+      <div><p class="gmtag">Schulich <span class="shine">MD notes</span></p>
+      <p class="lede dark">Every lecture as clear, readable notes, block by block and week by week. Tick off each section as you review it and watch the block fill up.</p></div>
+      <div class="heroacts"><a class="btn big" href="#explore">Browse the blocks</a></div>
     </div>
+  </section>
+  <section class="why"><h2 class="sech">Why read these instead of the modules</h2>
+    <p class="whylede">The online modules take too long. You sit through every slide and voice-over at the same pace, whether it's tested or not, and an hour later it's hard to say what mattered.</p>
+    <div class="grid three">${[["Built on the learning objectives", "Each lecture's notes are organised around what its objectives say you need to know."], ["Shaped by past questions", "High-yield content is marked, so you can see at a glance what tends to get tested."], ["Nothing you don't need", "Low-yield parts stay folded, and Must-know only hides them, so your time goes where it counts."]].map(([t, d]) => `<div class="gc static"><b>${t}</b><span>${d}</span></div>`).join("")}</div>
   </section>
   <h2 class="sech">Pick up where you left off</h2>
   ${resumeBlock()}
@@ -247,65 +251,68 @@ PAGES.missing = () => {
    ============================================================ */
 const wi = (u) => ((u.n - 1) % 4) + 1; // each week takes the next colour along the logo's gradient
 const groupName = (g) => String(g || "").replace(/^\d+\s*·\s*/, "");
-function medCoursePage(c) {
-  const s = subjectById(c.subject), up = c.units.find((u) => medUnitPct(c, u) < 100) || c.units[0];
+/* A block is one page: every week, every lecture, in reading order. Tap a week to jump to it. */
+function medCoursePage(c, focus) {
+  const s = subjectById(c.subject), pc = medCoursePct(c), seq = medSeq(c);
+  const nxt = seq.find((x) => x.l && medPct(c.id, x.l) < 100) || seq[0];
   $("#main").innerHTML = `${crumbs([["#subject/" + s.id, s.title]])}
-    <p class="kicker">${esc(c.weeks)}</p><h1>${esc(c.title)}: ${esc(c.sub)}</h1>${skillsLine(lectureCount(c), c)}
-    <section class="mastery">${legend(c)}
-      <div class="mgrid">${c.units.map((u) => `<div class="mrow${u === up ? " next" : ""}">${u === up ? '<span class="nexttag">Up next for you</span>' : ""}<a class="mlabel" href="${unitHref(c, u)}">${esc(unitName(c, u))}</a><span class="sqs">${squares(c, u)}</span></div>`).join("")}</div>
-    </section>
-    <section class="chalband">${ico("flow", "chalico")}<div><b>Flowcharts</b><span>${c.charts.length} charts that tie the whole block together, organised by the question you’d ask about a patient.</span></div><a class="btn" href="#course/${c.id}/flowcharts">Open the flowcharts</a></section>
-    <section class="welcome"><h2>Welcome to ${esc(c.title)}!</h2><p>Each week is a unit, and each lecture is its notes. Tick each section as you review it: a lecture's square above fills in once every section is ticked, and the week and the block reach 100% once everything is. Start a week with its study sheet for the big picture. Dotted words open a plain-English definition, and the <a href="#course/${c.id}/glossary">glossary</a> has all ${c.gloss} of them.</p></section>
-    ${c.units.map((u) => `<section class="unitcard">
-      ${u === up ? '<p class="upnext">Up next for you:</p>' : ""}
-      <h2><a href="${unitHref(c, u)}">${esc(unitName(c, u))}: ${esc(u.title)}</a></h2>
-      <p class="umast">Week reviewed: ${medUnitPct(c, u)}%</p>
-      <div class="lgroups">${u.groups.map((g) => `<div><h3>${esc(groupName(g))}</h3><ul class="items">${u.lessons.filter((l) => l.group === g).map((l) => `<li><a href="${itemHref(c, u, l, 0)}">${ico("notes")}<span>${esc(l.title)}</span></a></li>`).join("")}</ul></div>`).join("")}
-      ${u.sheet ? `<div><h3>The whole week</h3><ul class="items"><li><a href="${unitHref(c, u)}/sheet">${ico("sheet")}<span>Study sheet</span></a></li></ul></div>` : ""}</div>
-    </section>`).join("")}`;
+    <header class="bhead"><h1>${esc(c.title)}<span>${esc(c.sub)}</span></h1>
+      <p class="bstat"><span class="meter" aria-hidden="true"><i style="width:${pc}%"></i></span><span>${pc}% reviewed · ${lectureCount(c)} lectures · ${esc(c.weeks)}</span></p>
+      <p class="bacts">${nxt ? `<a class="btn" href="${nxt.h}">${pc ? "Continue" : "Start"}: ${esc(nxt.t)}${ico("chev")}</a>` : ""}<a class="chip" href="#course/${c.id}/flowcharts">${ico("flow")}Flowcharts</a><a class="chip" href="#course/${c.id}/glossary">${ico("gloss")}Glossary</a></p></header>
+    <nav class="wkjump" aria-label="Weeks">${c.units.map((u) => `<a href="${unitHref(c, u)}" data-wk="${u.n}"${focus === u ? ' aria-current="true"' : ""}>${esc(unitName(c, u))}<em>${medUnitPct(c, u)}%</em></a>`).join("")}</nav>
+    ${c.units.map((u) => `<section class="wk" id="wk-${u.n}"><h2 class="wkh"><span>${esc(unitName(c, u))}</span>${esc(u.title)}<em>${medUnitPct(c, u)}%</em></h2>
+      <ol class="lecs">${u.lessons.map((l) => {
+        const v = medPct(c.id, l), d = medDone(c.id, l);
+        return `<li><a class="lec" href="${itemHref(c, u, l, 0)}">${ring(v)}<span class="lt">${esc(l.title)}</span><span class="lm">${d && v < 100 ? `${d}/${l.nsecs}` : `${l.mins} min`}</span></a></li>`;
+      }).join("")}${u.sheet ? `<li><a class="lec sheet" href="${unitHref(c, u)}/sheet">${ico("sheet")}<span class="lt">Study sheet: the week on one page</span><span class="lm"></span></a></li>` : ""}</ol></section>`).join("")}`;
+  document.body.dataset.page = "block";
+  // The week chips jump within this page and keep the address, so Back and shared links land on the week
+  $("#main").querySelectorAll(".wkjump a").forEach((a) => (a.onclick = (e) => {
+    e.preventDefault();
+    try { history.replaceState(null, "", a.getAttribute("href")); } catch (err) {} // some frames refuse; the jump still works
+    jumpWeek(+a.dataset.wk);
+  }));
+  if (focus) setTimeout(() => jumpWeek(focus.n, true), 0);
+}
+function jumpWeek(n, instant) {
+  const el = document.getElementById("wk-" + n), bar = document.querySelector(".wkjump");
+  document.querySelectorAll(".wkjump a").forEach((a) => a.setAttribute("aria-current", +a.dataset.wk === n));
+  if (!el) return;
+  const off = (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--navh")) || 62) + (bar ? bar.offsetHeight : 0) + 6;
+  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: instant ? "auto" : "smooth" });
 }
 function medUnitPage(c, u) {
-  const s = subjectById(c.subject);
-  let body = "";
-  u.groups.forEach((g) => {
-    body += `<h2 class="sech grouph">${esc(groupName(g))}</h2>`;
-    u.lessons.filter((l) => l.group === g).forEach((l) => {
-      const d = medDone(c.id, l), v = medPct(c.id, l), lv = medLevel(v);
-      body += `<section class="lesson">
-      <h2><a href="${itemHref(c, u, l, 0)}">${esc(l.title)}</a></h2><p class="lmeta">${esc(l.who)} · about ${l.mins} min · exam priority ${["", "low", "medium", "high"][l.y] || "medium"}</p><p class="lbig">${esc(l.big)}</p>
-      <div class="lcols">
-        <div><h3>Learn</h3><ul class="items"><li><a href="${itemHref(c, u, l, 0)}">${ico("notes")}<span>Notes · ${l.nsecs} sections</span></a></li></ul></div>
-        <div><h3>Your progress</h3><div class="pcard"><a class="ptitle" href="${itemHref(c, u, l, 0)}">${d} of ${l.nsecs} sections reviewed</a><span class="meter wide" aria-hidden="true"><i style="width:${v}%"></i></span><span class="pfoot"><span class="pstat"><i class="sq ${lv}"></i>${LEVEL[lv]}</span><a class="btn sm" href="${itemHref(c, u, l, 0)}">${!d ? "Start" : v < 100 ? "Continue" : "Read again"}</a></span></div></div>
-      </div></section>`;
-    });
-  });
-  if (u.sheet) body += `<section class="testcard test">${ico("sheet", "tico")}<div><h4><a href="${unitHref(c, u)}/sheet">${esc(unitName(c, u))} study sheet</a></h4><span>The whole week on one page, organised by idea.</span></div><a class="btn" href="${unitHref(c, u)}/sheet">Open the sheet</a></section>`;
-  $("#main").innerHTML = `${crumbs([["#subject/" + s.id, s.title], ["#course/" + c.id, c.title]])}
-    <h1>${esc(unitName(c, u))}: ${esc(u.title)}</h1>${skillsLine(u.lessons.length, c)}
-    <section class="mastery">${legend(c)}<div class="mgrid"><div class="mrow solo"><span class="sqs">${squares(c, u)}</span></div></div></section>
-    <section class="about"><h2>About this week</h2><p>${esc(u.blurb)}</p></section>${body}`;
+  medCoursePage(c, u);
 }
-function medItemPage(c, u, l, k, prev, next) {
-  const it = l.items[k], nextIt = next && next[1].items[next[2]];
-  $("#main").innerHTML = `<div class="player">
-    <header class="phead"><h1>${esc(l.title)}</h1>
-      <div class="pmeta"><span>${KIND[it.kind]} · ${esc(unitName(c, u))} · ${esc(l.who)}</span><button type="button" class="ptool" id="sharebtn">${ico("link")}Share link</button></div></header>
-    ${l.items.length < 2 ? "" : `<nav class="steptabs" aria-label="Steps">${l.items.map((x, j) => `<a href="${itemHref(c, u, l, j)}"${j === k ? ' aria-current="true"' : ""}>${ico(x.kind)}${esc(x.title)}</a>`).join("")}</nav>`}
+/* The bar at the top of a lecture or study sheet: previous and next go straight through the whole block,
+   and on a phone the middle opens the block's outline. */
+function lbar(c, here) {
+  const seq = medSeq(c), i = seq.findIndex((x) => x.h === here), p = seq[i - 1], n = seq[i + 1], x = seq[i];
+  return `<div class="lbar">
+    ${p ? `<a class="lnav" href="${p.h}" aria-label="Previous: ${esc(p.t)}" title="${esc(p.t)}">${ico("back")}</a>` : '<span class="lnav off"></span>'}
+    <button type="button" class="obtn" aria-expanded="false" aria-label="Open the block outline">${ico("list")}<span><small>${esc(x ? x.cap : "")}${x && x.l ? ` · <span id="lbart"></span>` : ""}</small><b>${esc(x ? x.t : "")}</b></span></button>
+    ${n ? `<a class="lnav" href="${n.h}" aria-label="Next: ${esc(n.t)}" title="${esc(n.t)}">${ico("chev")}</a>` : '<span class="lnav off"></span>'}
+    <span class="lbarm" aria-hidden="true"><i id="lbarm"></i></span></div>`;
+}
+const endbar = (c, here) => {
+  const seq = medSeq(c), i = seq.findIndex((x) => x.h === here), p = seq[i - 1], n = seq[i + 1];
+  return `<div class="nextbar">${p ? `<a class="btn ghost" href="${p.h}">${ico("back")}<span>${esc(p.t)}</span></a>` : "<span></span>"}${n ? `<a class="btn" href="${n.h}"><span>Next: ${esc(n.t)}</span>${ico("chev")}</a>` : `<a class="btn" href="#course/${c.id}">Back to ${esc(c.title)}</a>`}</div>`;
+};
+function medItemPage(c, u, l, k) {
+  const it = l.items[k], h = itemHref(c, u, l, 0);
+  $("#main").innerHTML = `${lbar(c, h)}<div class="player">
+    <header class="phead"><h1>${esc(l.title)}</h1><p class="pmeta">${esc(l.who)} · about ${l.mins} min</p></header>
     <div class="med" data-cid="${c.id}" data-wi="${wi(u)}" id="medbody"></div>
-    <div class="nextbar">${prev ? `<a class="btn ghost" href="${itemHref(c, prev[0], prev[1], prev[2])}">${ico("back")}Previous</a>` : "<span></span>"}${next ? `<a class="btn" href="${itemHref(c, next[0], next[1], next[2])}">Up next: ${next[1] === l ? KIND[nextIt.kind].toLowerCase() : "next lecture"}${ico("chev")}</a>` : `<a class="btn" href="#course/${c.id}">Back to the block</a>`}</div>
+    ${endbar(c, h)}
   </div>`;
   medStep(c, u, l, it.kind, $("#medbody"));
-  $("#sharebtn").onclick = (e) => {
-    const b = e.currentTarget;
-    (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(() => (b.lastChild.textContent = "Link copied"), () => (b.lastChild.textContent = "Copy the address bar"));
-  };
 }
 function sheetPage(c, u) {
-  const s = subjectById(c.subject), i = c.units.indexOf(u), pu = c.units[i - 1], nu = c.units[i + 1];
-  $("#main").innerHTML = `${crumbs([["#subject/" + s.id, s.title], ["#course/" + c.id, c.title], [unitHref(c, u), unitName(c, u)]])}
-    <h1>${esc(unitName(c, u))} study sheet</h1><p class="lede">The week on one page, organised by idea. Highlighted text is what the objectives and summary slides call key.</p>
+  const h = unitHref(c, u) + "/sheet";
+  $("#main").innerHTML = `${lbar(c, h)}
+    <h1 class="sheeth">${esc(unitName(c, u))} study sheet</h1><p class="lede">${esc(u.title)}: the week on one page, organised by idea.</p>
     <div class="med" data-cid="${c.id}" data-wi="${wi(u)}" id="medbody"></div>
-    <div class="nextbar">${pu && pu.sheet ? `<a class="btn ghost" href="${unitHref(c, pu)}/sheet">${ico("back")}${esc(unitName(c, pu))} sheet</a>` : "<span></span>"}${nu && nu.sheet ? `<a class="btn" href="${unitHref(c, nu)}/sheet">${esc(unitName(c, nu))} sheet${ico("chev")}</a>` : `<a class="btn" href="#course/${c.id}/flowcharts">The block’s flowcharts${ico("chev")}</a>`}</div>`;
+    ${endbar(c, h)}`;
   document.body.dataset.page = "wide";
   medInto($("#medbody"), c.id, (M) => medSheet(M, u, $("#medbody")));
 }

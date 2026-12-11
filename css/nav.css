@@ -234,3 +234,69 @@ body.has-side main { margin: 0; }
 .lsec.done .lchk { background: var(--gm-fill); color: var(--gm-on); border-color: transparent; }
 .lsec.done span { color: var(--muted); }
 @media (hover: hover) { .lsec a:hover { background: var(--gm-grad-soft); } }
+
+/* ---------- inside a block: the outline (side panel; a drawer on phones) ---------- */
+body.in-block #side { padding: 16px 12px 40px 14px; }
+.ohead { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 6px; margin-bottom: 8px; }
+.obk { display: flex; align-items: center; gap: 6px; color: var(--ink); text-decoration: none; border-radius: 10px; padding: 4px 6px 4px 2px; transition: background 0.18s ease; }
+.obk > .ico { width: 18px; height: 18px; color: var(--muted); flex: none; }
+.obk b { display: block; font-size: 1rem; }
+.obk span span { display: block; font-size: 0.78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ohead .meter { grid-column: 1 / -1; margin: 2px 4px 0; }
+.oclose { display: none; border: 0; background: none; color: var(--muted); width: 36px; height: 36px; border-radius: 10px; cursor: pointer; align-items: center; justify-content: center; }
+.owk { border-top: 1px solid var(--line); }
+.owk > summary { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; padding: 9px 6px; cursor: pointer; border-radius: 10px; }
+.owk > summary::-webkit-details-marker { display: none; }
+.owkn { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--scrub); }
+.owkt { grid-column: 1; font-size: 0.86rem; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.owk > summary em { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.owk > ol { list-style: none; margin: 0 0 8px; padding: 0; }
+.olec { display: flex; align-items: flex-start; gap: 9px; padding: 6px 6px; border-radius: 9px; color: var(--ink); text-decoration: none; font-size: 0.87rem; line-height: 1.32; transition: background 0.18s ease; }
+.olec .ring { margin-top: 1px; }
+.olec.osheet .ico { width: 18px; height: 18px; flex: none; color: var(--scrub); }
+.olec[aria-current="true"] { background: var(--gm-grad-soft); font-weight: 700; }
+.owk .lsecs { margin: 2px 0 6px 18px; padding-left: 9px; border-left: 2px solid var(--line); }
+.owk .lsec a { font-size: 0.8rem; padding: 4px 6px; gap: 8px; }
+.owk .lchk { width: 16px; height: 16px; padding: 1px; }
+.oends { display: flex; gap: 6px; margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line); }
+.oend { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; border-radius: 10px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 0.84rem; font-weight: 600; transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease; }
+.oend .ico { width: 16px; height: 16px; }
+.oend[aria-current="true"] { background: var(--gm-fill); color: var(--gm-on); border-color: transparent; }
+@media (hover: hover) {
+  .obk:hover, .olec:hover, .owk > summary:hover { background: var(--gm-grad-soft); }
+  .oend:hover { transform: scale(1.04); background: var(--gm-fill); color: var(--gm-on); border-color: transparent; }
+}
+/* progress ring: empty, part-filled, or full with a tick */
+.ring { flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: conic-gradient(var(--gm-green) calc(var(--p) * 1%), var(--line) 0); -webkit-mask: radial-gradient(circle, transparent 5.2px, #000 5.8px); mask: radial-gradient(circle, transparent 5.2px, #000 5.8px); }
+.ring.full { background: var(--gm-fill); color: var(--gm-on); -webkit-mask: none; mask: none; }
+.ring .ico { width: 12px; height: 12px; }
+
+/* ---------- the lecture bar: previous / where you are / next, with this lecture's progress underneath ---------- */
+.lbar { position: sticky; top: calc(var(--navh, 62px) + 1px); z-index: 20; display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; gap: 6px; margin: -32px calc(-1 * clamp(16px, 4vw, 56px)) 14px; padding: 6px clamp(16px, 4vw, 56px); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.lbar .lnav { width: 40px; height: 40px; border-radius: 10px; color: var(--ink); transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease; }
+.lbar .lnav .ico { width: 22px; height: 22px; }
+.lbar .lnav.off { visibility: hidden; }
+.obtn { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: center; padding: 2px 4px; border-radius: 10px; cursor: default; }
+.obtn > .ico { display: none; width: 20px; height: 20px; flex: none; color: var(--scrub); }
+.obtn > span { display: flex; flex-direction: column; min-width: 0; }
+.obtn small { font-size: 0.74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.obtn b { font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lbarm { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: transparent; }
+.lbarm i { display: block; height: 100%; width: 0; background: var(--gm-grad); transition: width 0.3s ease; }
+@media (hover: hover) { .lbar .lnav:hover { transform: scale(1.04); background: var(--gm-fill); color: var(--gm-on); } }
+
+@media (max-width: 860px) {
+  /* in a block the side panel is a drawer, opened from the lecture bar, instead of a strip above the page */
+  body.in-block #side { position: fixed; top: 0; bottom: 0; left: 0; z-index: 90; width: min(88vw, 360px); max-height: none; overflow-y: auto; padding: calc(12px + env(safe-area-inset-top, 0px)) 12px 40px; border: 0; border-right: 1px solid var(--line); background: var(--surface); transform: translateX(-105%); transition: transform 0.22s ease; box-shadow: 0 0 40px rgba(0, 0, 0, 0.3); }
+  body.in-block.outline-open #side { transform: none; }
+  body.in-block.outline-open::after { content: ""; position: fixed; inset: 0; z-index: 89; background: rgba(0, 0, 0, 0.45); }
+  body.in-block.outline-open { overflow: hidden; }
+  body.in-block .oclose { display: inline-flex; }
+  .owk > summary, .olec { min-height: 40px; }
+  .olec { font-size: 0.92rem; padding: 8px 6px; }
+  .lbar { top: 56px; margin: -20px -16px 12px; padding: 4px 10px; grid-template-columns: 40px minmax(0, 1fr) 40px; }
+  .obtn { cursor: pointer; }
+  .obtn > .ico { display: block; }
+  .obtn > span { align-items: flex-start; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { body.in-block #side { transition: none; } }

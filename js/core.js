@@ -31,6 +31,8 @@ const ICO = {
   sheet: '<circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5" cy="5.5" r="2" fill="currentColor"/><circle cx="19" cy="5.5" r="2" fill="currentColor"/><circle cx="5" cy="18.5" r="2" fill="currentColor"/><circle cx="19" cy="18.5" r="2" fill="currentColor"/><path d="M6.5 7l3.4 3M17.5 7l-3.4 3M6.5 17l3.4-3M17.5 17l-3.4-3" stroke="currentColor" stroke-width="1.6"/>',
   flow: '<rect x="8" y="2.8" width="8" height="5.4" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="2.8" y="15.8" width="7.4" height="5.4" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.8" y="15.8" width="7.4" height="5.4" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.2v3.6M6.5 15.8v-4h11v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   gloss: '<path d="M3 19.5 8 5.5l5 14M4.9 14.5h6.2M15.5 12.2c.6-1 1.6-1.5 2.8-1.5 1.7 0 2.7 1 2.7 2.7v6.1M21 15.6c-3.4-.2-5.8.6-5.8 2.3 0 1.1.9 1.8 2.2 1.8 1.9 0 3.6-1.3 3.6-3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  close: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  list: '<path d="M9 6.5h11M9 12h11M9 17.5h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.5" cy="6.5" r="1.4" fill="currentColor"/><circle cx="4.5" cy="12" r="1.4" fill="currentColor"/><circle cx="4.5" cy="17.5" r="1.4" fill="currentColor"/>',
   book: '<path d="M4 5.5c3-1.3 5.7-1.3 8 .5 2.3-1.8 5-1.8 8-.5v13c-3-1.3-5.7-1.3-8 .5-2.3-1.8-5-1.8-8-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v13" stroke="currentColor" stroke-width="1.8"/>',
 };
 const ico = (k, cls = "") => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICO[k] || ""}</svg>`;
@@ -84,14 +86,62 @@ function buildSide() {
   const c = page === "course" && courseById(cid);
   document.body.classList.toggle("has-side", !!c);
   side.hidden = !c;
-  if (!c) return (side.innerHTML = "");
+  if (!c) { document.body.classList.remove("in-block", "outline-open"); return (side.innerHTML = ""); }
   const un = unit && unit.startsWith("unit-") ? +unit.slice(5) : 0;
+  document.body.classList.toggle("in-block", isMed(c));
+  if (isMed(c)) {
+    // A block's own page already lists every week and lecture, so it gets no side panel. Everywhere else in
+    // the block the side panel is that same outline, kept to hand (a drawer on phones, opened from the lecture bar).
+    const inBlock = unit && (unit.startsWith("unit-") ? lesson : true);
+    document.body.classList.toggle("has-side", !!inBlock);
+    side.hidden = !inBlock;
+    document.body.classList.remove("outline-open");
+    if (!inBlock) return (side.innerHTML = "");
+    side.innerHTML = blockOutline(c, un, lesson && lesson.startsWith("lesson-") ? +lesson.slice(7) : 0, un ? lesson : unit, un ? "" : unit);
+    const cur = side.querySelector('.olec[aria-current="true"], .oend[aria-current="true"]');
+    if (cur && cur.scrollIntoView) setTimeout(() => { const r = cur.getBoundingClientRect(), sr = side.getBoundingClientRect(); if (r.top < sr.top || r.bottom > sr.bottom) side.scrollTop += r.top - sr.top - 120; }, 0);
+    return;
+  }
   side.innerHTML = lesson && lesson.startsWith("lesson-") ? lessonMap(c, un, +lesson.slice(7), +item || 1) : courseMap(c, un, unit, lesson);
   const cur = side.querySelector('[aria-current="true"]');
   if (cur && cur.scrollIntoView) {
     const strip = side.querySelector(".track, .steps");
     if (strip && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = Math.max(0, cur.offsetLeft - 24);
   }
+}
+/* ---------- inside a block: one outline of every week and lecture ----------
+   Used for the side panel on every page in a block except the block page itself. The week you're in is
+   open; the lecture you're on is highlighted and opens to its sections, which tick as you review them. */
+const ring = (v) => `<span class="ring${v >= 100 ? " full" : v ? " part" : ""}" style="--p:${v}" aria-hidden="true">${v >= 100 ? ico("check") : ""}</span>`;
+function medSeq(c) {
+  // Every stop in a block in reading order: each week's lectures, then that week's study sheet.
+  const out = [];
+  c.units.forEach((u) => {
+    u.lessons.forEach((l, i) => out.push({ h: itemHref(c, u, l, 0), t: l.title, cap: `${unitName(c, u)} · ${i + 1} of ${u.lessons.length}`, u, l }));
+    if (u.sheet) out.push({ h: unitHref(c, u) + "/sheet", t: `${unitName(c, u)} study sheet`, cap: `${unitName(c, u)} · the whole week`, u, l: null });
+  });
+  return out;
+}
+function blockOutline(c, un, ln, sub, end) {
+  const s = subjectById(c.subject), pc = medCoursePct(c);
+  const wk = c.units.map((u) => {
+    const open = u.n === un || (!un && !end && u.n === 1);
+    const lecs = u.lessons.map((l) => {
+      const here = u.n === un && l.n === ln, v = medPct(c.id, l);
+      return `<li><a class="olec${here ? " here" : ""}" href="${itemHref(c, u, l, 0)}"${here ? ' aria-current="true"' : ""}>${ring(v)}<span>${esc(l.title)}</span></a>${here ? `<div class="lsecs"><ol>${Array.from({ length: l.nsecs || 0 }, () => `<li class="lsec">${sk(70)}</li>`).join("")}</ol></div>` : ""}</li>`;
+    }).join("");
+    const sh = u.sheet ? `<li><a class="olec osheet" href="${unitHref(c, u)}/sheet"${u.n === un && sub === "sheet" ? ' aria-current="true"' : ""}>${ico("sheet")}<span>Study sheet</span></a></li>` : "";
+    return `<details class="owk"${open ? " open" : ""}><summary><span class="owkn">${esc(unitName(c, u))}</span><span class="owkt">${esc(u.title)}</span><em>${medUnitPct(c, u)}%</em></summary><ol>${lecs}${sh}</ol></details>`;
+  }).join("");
+  return `<div class="ohead"><a class="obk" href="#course/${c.id}">${ico("back")}<span><b>${esc(c.title)}</b><span>${esc(c.sub)}</span></span></a>
+      <span class="meter" aria-label="${pc}% reviewed"><i style="width:${pc}%"></i></span><button type="button" class="oclose" aria-label="Close the outline">${ico("close")}</button></div>
+    <div class="owks">${wk}</div>
+    <p class="oends"><a class="oend" href="#course/${c.id}/flowcharts"${end === "flowcharts" ? ' aria-current="true"' : ""}>${ico("flow")}Flowcharts</a><a class="oend" href="#course/${c.id}/glossary"${end === "glossary" ? ' aria-current="true"' : ""}>${ico("gloss")}Glossary</a></p>`;
+}
+function openOutline(on) {
+  document.body.classList.toggle("outline-open", on);
+  const b = document.querySelector(".lbar .obtn");
+  if (b) b.setAttribute("aria-expanded", on);
 }
 function courseMap(c, cur, where, sub) {
   const s = subjectById(c.subject), med = isMed(c);

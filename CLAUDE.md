@@ -13,12 +13,13 @@ For now it lives on GitHub only: don't link or deploy it to Netlify until Nali s
 - `js/med.js`: loads a block's notes on demand (`med/<block>/bundle.js`), and draws notes, flowcharts, study sheets, glossary popovers and the picture viewer. Each section of the notes has a Review tick; progress is the share of sections ticked (lecture, week and block), kept in localStorage (`gm-med-<block>`, `{rev: {lectureId: [bool...]}}`).
 - `content/med/`: written by `node tools/import_mednotes.js /path/to/mednotes` from the MedNotes repo (every live block). Re-run it when MedNotes changes; never edit these files by hand. build.py copies each block folder to `deploy/med/`.
 - `js/core.js`: helpers, icons, top bar (Explore menu, search finder, Resume), course map, router (hash routes `#course/<id>/unit-<n>/lesson-<n>/<item>`), theme.
-- `js/pages.js`: one renderer per page (home, subject, explore, course, unit, item player, study sheet, flowcharts, glossary, about, login). Courses that aren't MedNotes blocks still get Khan's quiz/test/challenge pages.
+- `js/pages.js`: one renderer per page (home, subject, explore, course, unit, item player, study sheet, flowcharts, glossary, about, login). The home page pitches it as Schulich MD notes.. Courses that aren't MedNotes blocks still get Khan's quiz/test/challenge pages.
 - `js/tabs.js`: sliding tab indicator + swipe, same code as Infrared/UltraViolet.
 - `tools/make_brand.py`: regenerates the Ga logo path and PNG icons (`python3 tools/make_brand.py [Archivo-SemiExpanded-800.ttf]`).
 
 ## Rules
-- No always-on sidebar. Site-wide navigation lives in the top bar; the side panel appears only inside a course and changes with where you are (course map, then a lesson's steps).
+- No always-on sidebar. Site-wide navigation lives in the top bar; the side panel appears only inside a course and changes with where you are.
+- For the notes, reading speed comes first. A block is one compact page: every week and lecture in order, with week chips that jump down the page (a week's own address opens the same page at that week). Inside a block the side panel is the block outline (current lecture opens to its sections); on phones it is a drawer opened from the lecture bar. The lecture bar's previous/next run straight through the whole block, lectures then each week's study sheet (`medSeq` in core.js). Keep extras off these pages.
 - Keep the hierarchy Khan-like: Subject › Course › Unit › Lesson (for the notes: Subject › Block › Week › Lecture).
 - The Explore menu is drawn once per open; hovering a subject only swaps the courses pane, and keeps a fixed height. Don't re-render the whole menu on hover.
 - Text on neon fills uses `--gm-on` (dark), never white.

@@ -876,3 +876,8 @@
 .med .lchs a{padding:6px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font:600 14px var(--sans);transition:transform .18s ease,background .18s ease,color .18s ease}
 @media (hover:hover){.med .lchs a:hover{transform:scale(1.04);background:var(--gm-fill);color:var(--gm-on);border-color:transparent}}
 @media (max-width:560px){.med .revbar{grid-template-columns:1fr auto}.med .revbar .meter{grid-column:1/-1;grid-row:2}}
+.med .medtools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.med .medtools .mtx{margin-left:auto;display:inline-flex;gap:14px}
+.med .medtools .lnk{font:600 13.5px var(--sans)}
+.med .revbar{grid-template-columns:minmax(0,1fr) auto;margin:18px 0 6px;padding:14px 16px;border:1px solid var(--line);border-top:1px solid var(--line);border-radius:14px;background:var(--panel)}
+@media (max-width:560px){.med .revbar{grid-template-columns:1fr auto}}

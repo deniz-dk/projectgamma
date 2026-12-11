@@ -215,16 +215,16 @@ const revBtn = (on, t) => `<button type="button" class="rvw" aria-pressed="${on}
 function medNotes(M, l, el) {
   const S = medS(M.id), vm = M.VM[l.id] || {}, e = l.exam, ok = (x) => x && x !== "—";
   const hidden = l.secs.filter((s) => s.y !== "H").length, rev = () => S.rev[l.id] || [];
-  let h = `<div class="medtools">${tog("hyT", MEDSET.hy, "Must-know only")}${tog("rcT", MEDSET.rc, "Recall mode")}</div>
+  let h = `<div class="medtools">${tog("hyT", MEDSET.hy, "Must-know only")}${tog("rcT", MEDSET.rc, "Recall mode")}<span class="mtx"><button type="button" class="lnk" data-ex="1">Expand all</button><button type="button" class="lnk" data-ex="0">Collapse all</button></span></div>
   <section class="lhd card"><p class="big"><span>The big idea</span>${esc(l.big)}</p>
   ${e ? `<p class="hw"><b>How it’s likely tested</b><span>${esc(e.ask)}</span></p>` : ""}
   ${e && ok(e.skip) ? `<p class="hs"><b>Don’t spend time on</b><span>${esc(e.skip)}</span></p>` : ""}${e && e.note ? `<p class="hn"><b>Heads-up</b><span>${esc(e.note)}</span></p>` : ""}
   <details class="lx"><summary><b>Learning objectives</b><span class="lxs">${l.los.length} for this lecture</span></summary><ol class="los plain">${l.los.map((o) => `<li>${esc(o)}</li>`).join("")}</ol></details>
   ${l.story ? `<details class="lx"><summary><b>New to this? 2-minute primer</b><span class="lxs">the same ideas in plain English</span></summary><div class="stb">${l.story}</div></details>` : ""}
-  <div class="revbar"><span class="revtxt" id="revtxt"></span><span class="meter" aria-hidden="true"><i id="revm"></i></span><button type="button" class="btn ghost sm" id="revall"></button></div>
-  <div class="lft"><span><span class="kd">Highlighted</span> key fact · <span class="gl-demo">dotted</span> tap to define</span><span><button type="button" class="lnk" data-ex="1">Expand all</button> · <button type="button" class="lnk" data-ex="0">Collapse all</button></span></div></section>`;
+</section>`;
   if (MEDSET.hy && hidden) h += `<p class="note">Showing the <b>must-know</b> sections only (${hidden} hidden). Turn off Must-know only to see everything.</p>`;
   h += l.secs.map((s, k) => `<details class="sec y${s.y}${rev()[k] ? " rvd" : ""}" id="${l.id}-s${k}" data-k="${k}" ${s.y !== "L" ? "open" : ""}><summary><h3>${esc(s.t)}</h3><span class="yl y${s.y}">${YL[s.y]}</span>${revBtn(!!rev()[k], s.t)}</summary><div class="sb">${s.h}${(vm[s.t] || []).map((v) => `<div data-v="${esc(v)}"></div>`).join("")}${figHTML(M, l.id, s.t)}</div></details>`).join("");
+  h += `<div class="revbar"><span class="revtxt" id="revtxt"></span><button type="button" class="btn ghost sm" id="revall"></button></div>`;
   if (l.charts && l.charts.length) h += `<section class="lchs"><h3>${ico("flow")}In the block's flowcharts</h3><p>${l.charts.map((c) => `<a href="#course/${M.id}/flowcharts/${esc(c.id)}">${esc(c.title)}</a>`).join("")}</p></section>`;
   el.innerHTML = `<div class="medin${MEDSET.hy ? " hy-only" : ""}${MEDSET.rc ? " recall" : ""}">${h}</div>`;
   const p = el.firstElementChild;
@@ -245,8 +245,12 @@ function medNotes(M, l, el) {
   const n = l.secs.length;
   const paint = () => {
     const r = rev(), d = r.slice(0, n).filter(Boolean).length, all = d === n;
+    const pc = Math.round((d / (n || 1)) * 100);
     p.querySelector("#revtxt").innerHTML = all ? `<b>All ${n} sections reviewed</b>` : `<b>${d} of ${n}</b> sections reviewed`;
-    p.querySelector("#revm").style.width = Math.round((d / (n || 1)) * 100) + "%";
+    // The lecture bar at the top carries the same count and a thin meter, so progress shows while you read
+    const lm = document.querySelector("#lbarm"), lt = document.querySelector("#lbart");
+    if (lm) lm.style.width = pc + "%";
+    if (lt) lt.textContent = all ? "all reviewed" : `${d}/${n} reviewed`;
     p.querySelector("#revall").textContent = all ? "Untick all" : "Mark all reviewed";
     p.querySelectorAll(".sec").forEach((x) => {
       const on = !!r[+x.dataset.k], b = x.querySelector(".rvw");
@@ -257,8 +261,10 @@ function medNotes(M, l, el) {
       b.lastChild.textContent = on ? "Reviewed" : "Review";
     });
     document.querySelectorAll("#side .lsec").forEach((x) => x.classList.toggle("done", !!r[+x.dataset.k]));
-    const sp = document.querySelector("#side .lsecs .meter i");
-    if (sp) sp.style.width = Math.round((d / (n || 1)) * 100) + "%";
+    const hr = document.querySelector("#side .olec.here .ring");
+    if (hr) hr.outerHTML = ring(pc);
+    const ow = document.querySelector("#side .owk[open] em"), u = typeof courseById === "function" && courseById(M.id);
+    if (ow && u) { const uu = u.units.find((x) => x.lessons.some((y) => y.id === l.id)); if (uu) ow.textContent = medUnitPct(u, uu) + "%"; }
   };
   const set = (k, on) => { const r = Array.from({ length: n }, (_, i) => !!rev()[i]); if (k < 0) r.fill(on); else r[k] = on; S.rev[l.id] = r; medSave(M.id); paint(); };
   p.querySelectorAll(".rvw").forEach((b) => (b.onclick = (ev) => {
@@ -277,6 +283,7 @@ function medNotes(M, l, el) {
       const d = p.querySelector(`.sec[data-k="${a.dataset.go}"]`);
       if (!d) return;
       d.open = true;
+      if (typeof openOutline === "function") openOutline(false);
       d.scrollIntoView({ behavior: "smooth", block: "start" });
     }));
   }
