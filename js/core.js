@@ -27,15 +27,14 @@ const ICO = {
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   play: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
   notes: '<path d="M6 3.5h8l4 4v13H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 11h6M9 14.5h6M9 18h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
-  review: '<path d="M4 7l1.6 1.6L8.5 5.7M4 13l1.6 1.6 2.9-2.9M4 19l1.6 1.6 2.9-2.9M11.5 7.5H20M11.5 13.5H20M11.5 19.5H20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
-  cards: '<rect x="3.5" y="7.5" width="13" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 7.5V5.8a2.3 2.3 0 0 1 2.3-2.3h8.4a2.3 2.3 0 0 1 2.3 2.3v8.4a2.3 2.3 0 0 1-2.3 2.3h-1.7" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  check: '<path d="M5.5 12.5l4 4 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
   sheet: '<circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5" cy="5.5" r="2" fill="currentColor"/><circle cx="19" cy="5.5" r="2" fill="currentColor"/><circle cx="5" cy="18.5" r="2" fill="currentColor"/><circle cx="19" cy="18.5" r="2" fill="currentColor"/><path d="M6.5 7l3.4 3M17.5 7l-3.4 3M6.5 17l3.4-3M17.5 17l-3.4-3" stroke="currentColor" stroke-width="1.6"/>',
   flow: '<rect x="8" y="2.8" width="8" height="5.4" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="2.8" y="15.8" width="7.4" height="5.4" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.8" y="15.8" width="7.4" height="5.4" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.2v3.6M6.5 15.8v-4h11v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   gloss: '<path d="M3 19.5 8 5.5l5 14M4.9 14.5h6.2M15.5 12.2c.6-1 1.6-1.5 2.8-1.5 1.7 0 2.7 1 2.7 2.7v6.1M21 15.6c-3.4-.2-5.8.6-5.8 2.3 0 1.1.9 1.8 2.2 1.8 1.9 0 3.6-1.3 3.6-3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
   book: '<path d="M4 5.5c3-1.3 5.7-1.3 8 .5 2.3-1.8 5-1.8 8-.5v13c-3-1.3-5.7-1.3-8 .5-2.3-1.8-5-1.8-8-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v13" stroke="currentColor" stroke-width="1.8"/>',
 };
 const ico = (k, cls = "") => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICO[k] || ""}</svg>`;
-const KIND = { video: "Video", article: "Article", practice: "Practice", notes: "Notes", flow: "Flowcharts", review: "Rapid review", cards: "Flashcards" };
+const KIND = { video: "Video", article: "Article", practice: "Practice", notes: "Notes", flow: "Flowcharts" };
 
 /* ---------- skeleton lines: grey bars where text will go ---------- */
 const sk = (w = 100, cls = "") => `<span class="sk ${cls}" style="width:${w}%"></span>`;
@@ -45,7 +44,7 @@ const skp = (...ws) => `<div class="skp">${ws.map((w) => sk(w)).join("")}</div>`
 const ALL_COURSES = () => GM_SUBJECTS.flatMap((s) => s.courses);
 const courseById = (id) => ALL_COURSES().find((c) => c.id === id);
 const subjectById = (id) => GM_SUBJECTS.find((s) => s.id === id);
-const PRACTICE = (i) => i.kind === "practice" || i.kind === "cards"; // the step that sets a lesson's mastery
+const PRACTICE = (i) => i.kind === "practice"; // the step that sets a lesson's mastery (courses without notes)
 const skillsIn = (unit) => unit.lessons.filter((l) => l.items.some(PRACTICE)).length;
 const isMed = (c) => c && c.kind === "med";
 // "Week 9" for the notes, "Unit 2" otherwise
@@ -130,7 +129,7 @@ function lessonMap(c, un, ln, k) {
       <div><p class="crumbcap">${isMed(c) ? `Lecture ${ln} of ${u.lessons.length}${l.group ? " · " + esc(l.group.replace(/^\d+\s*·\s*/, "")) : ""}` : `Lesson ${ln} of ${u.lessons.length}`}</p><p class="ltitle">${esc(l.title)}</p></div>
       ${next ? `<a class="lnav" href="${itemHref(c, nu, next, 0)}" aria-label="Next ${isMed(c) ? "lecture" : "lesson"}">${ico("chev")}</a>` : '<span class="lnav off"></span>'}
     </div>
-    <ol class="steps">${l.items.map((it, i) => `<li${i + 1 < k ? ' class="done"' : ""}><a href="${itemHref(c, u, l, i)}"${i + 1 === k ? ' aria-current="true"' : ""}><span class="sdot">${ico(it.kind)}</span><span class="stxt"><span class="skind">${KIND[it.kind]}</span><span>${esc(it.title)}</span></span></a></li>`).join("")}</ol>`;
+    ${isMed(c) ? `<div class="lsecs"><p class="maplab">In this lecture <span class="small">tick each section as you review it</span></p><span class="meter" aria-hidden="true"><i style="width:${medPct(c.id, l)}%"></i></span><ol>${Array.from({ length: l.nsecs || 0 }, () => `<li class="lsec">${sk(70)}</li>`).join("")}</ol></div>` : `<ol class="steps">${l.items.map((it, i) => `<li${i + 1 < k ? ' class="done"' : ""}><a href="${itemHref(c, u, l, i)}"${i + 1 === k ? ' aria-current="true"' : ""}><span class="sdot">${ico(it.kind)}</span><span class="stxt"><span class="skind">${KIND[it.kind]}</span><span>${esc(it.title)}</span></span></a></li>`).join("")}</ol>`}`;
 }
 
 /* ---------- Explore menu: subjects on the left, the chosen subject's courses on the right ----------

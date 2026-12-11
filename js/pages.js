@@ -7,7 +7,7 @@
      #subject/<id>                            subject: dark band, then each course (block) with its units (weeks)
      #explore[/subject]                       every subject and course, one tab per subject
      #course/<id>                             course: mastery grid, flowcharts band, week cards
-     #course/<id>/unit-<n>                    week: about, each lecture (learn + flashcards), the study sheet
+     #course/<id>/unit-<n>                    week: about, each lecture with how much of it you've reviewed, the study sheet
      #course/<id>/unit-<n>/lesson-<n>/<k>     lesson player: one step of a lecture at a time
      #course/<id>/unit-<n>/sheet              the week's study sheet (a mind map)
      #course/<id>/flowcharts[/<chart>]        the block's flowcharts, and one flowchart
@@ -18,14 +18,15 @@
 /* ---------- pieces shared by several pages ---------- */
 const crumbs = (list) => `<nav class="crumbs" aria-label="Breadcrumbs"><a href="#home" aria-label="Home">${ico("home")}</a>${list.map(([h, t]) => `${ico("chev", "sep")}<a href="${h}">${esc(t)}</a>`).join("")}</nav>`;
 const LEGEND = [["mastered", "Mastered"], ["proficient", "Proficient"], ["familiar", "Familiar"], ["attempted", "Attempted"], ["notstarted", "Not started"], ["quiz", "Quiz"], ["test", "Unit test"]];
-const legend = (c) => `<div class="legend">${(isMed(c) ? [...LEGEND.slice(0, 5), ["sheet", "Study sheet"]] : LEGEND).map(([k, t]) => `<span>${k === "quiz" ? ico("quiz", "lq") : k === "test" ? ico("test", "lt") : k === "sheet" ? ico("sheet", "lt") : `<i class="sq ${k}"></i>`}${t}</span>`).join("")}</div>`;
+const MLEGEND = [["mastered", "Reviewed"], ["familiar", "In progress"], ["notstarted", "Not started"], ["sheet", "Study sheet"]];
+const legend = (c) => `<div class="legend">${(isMed(c) ? MLEGEND : LEGEND).map(([k, t]) => `<span>${k === "quiz" ? ico("quiz", "lq") : k === "test" ? ico("test", "lt") : k === "sheet" ? ico("sheet", "lt") : `<i class="sq ${k}"></i>`}${t}</span>`).join("")}</div>`;
 // One square per skill (a lesson's practice), a lightning bolt where each quiz falls and a star for the unit test
 function squares(c, u) {
   if (isMed(c)) {
-    // One square per lecture, coloured by its last flashcard run, then the week's study sheet
+    // One square per lecture: empty, part-filled once you start ticking its sections, full when all are ticked
     return u.lessons.map((l) => {
-      const k = l.items.findIndex(PRACTICE), lv = medLevel(medScore(c.id, l.id));
-      return `<a class="sq ${lv}" href="${itemHref(c, u, l, k)}" aria-label="${esc(l.title)}: ${LEVEL[lv].toLowerCase()}" title="${esc(l.title)}"></a>`;
+      const v = medPct(c.id, l), lv = medLevel(v);
+      return `<a class="sq ${lv}" href="${itemHref(c, u, l, 0)}" aria-label="${esc(l.title)}: ${LEVEL[lv].toLowerCase()}" title="${esc(l.title)}${v && v < 100 ? ` (${v}% reviewed)` : ""}"></a>`;
     }).join("") + (u.sheet ? `<a class="mq" href="${unitHref(c, u)}/sheet" aria-label="${esc(unitName(c, u))} study sheet">${ico("sheet")}</a>` : "");
   }
   let h = "";
@@ -37,12 +38,12 @@ function squares(c, u) {
   return h + `<a class="mq" href="${unitHref(c, u)}/test" aria-label="Unit test">${ico("test")}</a>`;
 }
 const skillsLine = (n, c) => (isMed(c)
-  ? `<p class="skillcount">${n} lectures <span class="tipdot" title="Each lecture has a flashcard deck. The share you know on the first try sets its mastery square.">${ico("info")}</span></p>`
+  ? `<p class="skillcount">${n} lectures <span class="tipdot" title="Tick each section of a lecture's notes as you review it. Its square fills in once every section is ticked.">${ico("info")}</span></p>`
   : `<p class="skillcount">${n} skills <span class="tipdot" title="Each skill is one practice set. Practise it to raise its mastery level.">${ico("info")}</span></p>`);
 const itemList = (c, u, l) => `<ul class="items">${l.items.map((it, k) => `<li><a href="${itemHref(c, u, l, k)}">${ico(it.kind)}<span>${esc(it.title)}</span></a></li>`).join("")}</ul>`;
 function courseCard(c) {
   const pc = isMed(c) ? medCoursePct(c) : 0;
-  return `<a class="gc course" href="#course/${c.id}">${courseIcon(c)}<b>${esc(c.title)}</b><span>${esc(courseLine(c))}</span><span class="meter wide" aria-label="${pc}% mastered"><i style="width:${pc}%"></i></span><em>${pc ? "Keep going" : "Start course"}</em></a>`;
+  return `<a class="gc course" href="#course/${c.id}">${courseIcon(c)}<b>${esc(c.title)}</b><span>${esc(courseLine(c))}</span><span class="meter wide" aria-label="${pc}% ${isMed(c) ? "reviewed" : "mastered"}"><i style="width:${pc}%"></i></span><em>${pc >= 100 ? "All reviewed" : pc ? "Keep going" : "Start course"}</em></a>`;
 }
 
 /* ---------- Home ---------- */
@@ -52,7 +53,7 @@ PAGES.home = () => {
     <div class="herotitle">${LOGO(44)}<h1>Project Gamma</h1><span class="ver">beta</span></div>
     <div class="herohead">
       <div><p class="gmtag">Learn it <span class="shine">once, properly</span></p>
-      <p class="lede dark">Foundations of Medicine, block by block. Every lecture comes as notes, a rapid review and flashcards, each week ends with a one-page study sheet, and every block has flowcharts that tie it together.</p></div>
+      <p class="lede dark">Foundations of Medicine, block by block. Learn from the notes, lecture by lecture, and tick off each section as you review it. Each week ends with a one-page study sheet, and every block has flowcharts that tie it together.</p></div>
       <div class="heroacts"><a class="btn big" href="#explore">Explore courses</a><a class="nvmore" href="#about">How it works</a></div>
     </div>
   </section>
@@ -231,7 +232,7 @@ function testPage(c, u, kind, n) {
 PAGES.about = () => {
   $("#main").innerHTML = `${crumbs([["#about", "About"]])}<h1>About Project Gamma</h1><div class="lede">${skp(90, 76)}</div>
     <h2 class="sech">How it works</h2>
-    <div class="grid three">${[["Courses", "Each course is split into units."], ["Lessons", "Each unit is a run of short lessons: videos and articles, then practice."], ["Mastery", "Quizzes, unit tests and the course challenge level your skills up."]].map(([t, d]) => `<div class="gc static"><b>${t}</b><span>${d}</span></div>`).join("")}</div>`;
+    <div class="grid three">${[["Blocks", "Each subject is split into blocks, and each block into weeks."], ["Lectures", "Each week is a run of lectures, and each lecture is its notes."], ["Progress", "Tick each section of the notes as you review it. Everything ticked is 100%."]].map(([t, d]) => `<div class="gc static"><b>${t}</b><span>${d}</span></div>`).join("")}</div>`;
 };
 PAGES.login = () => {
   $("#main").innerHTML = `<section class="logincard">${LOGO(52)}<h1>Log in</h1><p class="note">Accounts aren’t set up on Project Gamma yet. Once they are, you’ll sign in here to save your progress.</p><button type="button" class="btn big" disabled>Log in</button></section>`;
@@ -247,18 +248,18 @@ PAGES.missing = () => {
 const wi = (u) => ((u.n - 1) % 4) + 1; // each week takes the next colour along the logo's gradient
 const groupName = (g) => String(g || "").replace(/^\d+\s*·\s*/, "");
 function medCoursePage(c) {
-  const s = subjectById(c.subject), up = c.units.find((u) => medUnitPct(c, u) < 90) || c.units[0];
+  const s = subjectById(c.subject), up = c.units.find((u) => medUnitPct(c, u) < 100) || c.units[0];
   $("#main").innerHTML = `${crumbs([["#subject/" + s.id, s.title]])}
     <p class="kicker">${esc(c.weeks)}</p><h1>${esc(c.title)}: ${esc(c.sub)}</h1>${skillsLine(lectureCount(c), c)}
     <section class="mastery">${legend(c)}
       <div class="mgrid">${c.units.map((u) => `<div class="mrow${u === up ? " next" : ""}">${u === up ? '<span class="nexttag">Up next for you</span>' : ""}<a class="mlabel" href="${unitHref(c, u)}">${esc(unitName(c, u))}</a><span class="sqs">${squares(c, u)}</span></div>`).join("")}</div>
     </section>
     <section class="chalband">${ico("flow", "chalico")}<div><b>Flowcharts</b><span>${c.charts.length} charts that tie the whole block together, organised by the question you’d ask about a patient.</span></div><a class="btn" href="#course/${c.id}/flowcharts">Open the flowcharts</a></section>
-    <section class="welcome"><h2>Welcome to ${esc(c.title)}!</h2><p>Each week is a unit. Each lecture has notes, a rapid review and a flashcard deck, and how much of the deck you know on the first try sets its square above. Start a week with its study sheet for the big picture. Dotted words open a plain-English definition, and the <a href="#course/${c.id}/glossary">glossary</a> has all ${c.gloss} of them.</p></section>
+    <section class="welcome"><h2>Welcome to ${esc(c.title)}!</h2><p>Each week is a unit, and each lecture is its notes. Tick each section as you review it: a lecture's square above fills in once every section is ticked, and the week and the block reach 100% once everything is. Start a week with its study sheet for the big picture. Dotted words open a plain-English definition, and the <a href="#course/${c.id}/glossary">glossary</a> has all ${c.gloss} of them.</p></section>
     ${c.units.map((u) => `<section class="unitcard">
       ${u === up ? '<p class="upnext">Up next for you:</p>' : ""}
       <h2><a href="${unitHref(c, u)}">${esc(unitName(c, u))}: ${esc(u.title)}</a></h2>
-      <p class="umast">Week mastery: ${medUnitPct(c, u)}%</p>
+      <p class="umast">Week reviewed: ${medUnitPct(c, u)}%</p>
       <div class="lgroups">${u.groups.map((g) => `<div><h3>${esc(groupName(g))}</h3><ul class="items">${u.lessons.filter((l) => l.group === g).map((l) => `<li><a href="${itemHref(c, u, l, 0)}">${ico("notes")}<span>${esc(l.title)}</span></a></li>`).join("")}</ul></div>`).join("")}
       ${u.sheet ? `<div><h3>The whole week</h3><ul class="items"><li><a href="${unitHref(c, u)}/sheet">${ico("sheet")}<span>Study sheet</span></a></li></ul></div>` : ""}</div>
     </section>`).join("")}`;
@@ -269,12 +270,12 @@ function medUnitPage(c, u) {
   u.groups.forEach((g) => {
     body += `<h2 class="sech grouph">${esc(groupName(g))}</h2>`;
     u.lessons.filter((l) => l.group === g).forEach((l) => {
-      const k = l.items.findIndex(PRACTICE), v = medScore(c.id, l.id), lv = medLevel(v);
+      const d = medDone(c.id, l), v = medPct(c.id, l), lv = medLevel(v);
       body += `<section class="lesson">
       <h2><a href="${itemHref(c, u, l, 0)}">${esc(l.title)}</a></h2><p class="lmeta">${esc(l.who)} · about ${l.mins} min · exam priority ${["", "low", "medium", "high"][l.y] || "medium"}</p><p class="lbig">${esc(l.big)}</p>
       <div class="lcols">
-        <div><h3>Learn</h3><ul class="items">${l.items.map((it, j) => (PRACTICE(it) ? "" : `<li><a href="${itemHref(c, u, l, j)}">${ico(it.kind)}<span>${esc(it.title)}</span></a></li>`)).join("")}</ul></div>
-        <div><h3>Practice</h3><div class="pcard"><a class="ptitle" href="${itemHref(c, u, l, k)}">${esc(l.items[k].title)}</a><span class="pnote">${v == null ? "Know a card on the first try to count it." : `Last run: ${v}% known on the first try.`}</span><span class="pfoot"><span class="pstat"><i class="sq ${lv}"></i>${LEVEL[lv]}</span><a class="btn sm" href="${itemHref(c, u, l, k)}">${v == null ? "Start" : "Practise"}</a></span></div></div>
+        <div><h3>Learn</h3><ul class="items"><li><a href="${itemHref(c, u, l, 0)}">${ico("notes")}<span>Notes · ${l.nsecs} sections</span></a></li></ul></div>
+        <div><h3>Your progress</h3><div class="pcard"><a class="ptitle" href="${itemHref(c, u, l, 0)}">${d} of ${l.nsecs} sections reviewed</a><span class="meter wide" aria-hidden="true"><i style="width:${v}%"></i></span><span class="pfoot"><span class="pstat"><i class="sq ${lv}"></i>${LEVEL[lv]}</span><a class="btn sm" href="${itemHref(c, u, l, 0)}">${!d ? "Start" : v < 100 ? "Continue" : "Read again"}</a></span></div></div>
       </div></section>`;
     });
   });
@@ -289,7 +290,7 @@ function medItemPage(c, u, l, k, prev, next) {
   $("#main").innerHTML = `<div class="player">
     <header class="phead"><h1>${esc(l.title)}</h1>
       <div class="pmeta"><span>${KIND[it.kind]} · ${esc(unitName(c, u))} · ${esc(l.who)}</span><button type="button" class="ptool" id="sharebtn">${ico("link")}Share link</button></div></header>
-    <nav class="steptabs" aria-label="Steps">${l.items.map((x, j) => `<a href="${itemHref(c, u, l, j)}"${j === k ? ' aria-current="true"' : ""}>${ico(x.kind)}${esc(x.title)}</a>`).join("")}</nav>
+    ${l.items.length < 2 ? "" : `<nav class="steptabs" aria-label="Steps">${l.items.map((x, j) => `<a href="${itemHref(c, u, l, j)}"${j === k ? ' aria-current="true"' : ""}>${ico(x.kind)}${esc(x.title)}</a>`).join("")}</nav>`}
     <div class="med" data-cid="${c.id}" data-wi="${wi(u)}" id="medbody"></div>
     <div class="nextbar">${prev ? `<a class="btn ghost" href="${itemHref(c, prev[0], prev[1], prev[2])}">${ico("back")}Previous</a>` : "<span></span>"}${next ? `<a class="btn" href="${itemHref(c, next[0], next[1], next[2])}">Up next: ${next[1] === l ? KIND[nextIt.kind].toLowerCase() : "next lecture"}${ico("chev")}</a>` : `<a class="btn" href="#course/${c.id}">Back to the block</a>`}</div>
   </div>`;

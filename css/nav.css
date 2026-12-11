@@ -223,3 +223,14 @@ body.has-side main { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .subjtile:hover, .subjtile.raised, .mcourse:hover, .mapcourse:hover, .tblogin:hover { transform: none; } }
 .ucols a b .ico { width: 16px; height: 16px; vertical-align: -3px; color: var(--scrub); }
 .resumecard > .ico { width: 30px; height: 30px; color: var(--scrub); }
+
+/* ---------- side panel inside a lecture: its sections, ticked as you review them ---------- */
+.lsecs .maplab .small { display: block; margin-top: 2px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.lsecs > .meter { margin: 6px 4px 8px; }
+.lsecs > .meter i { transition: width 0.3s ease; }
+.lsecs ol { list-style: none; margin: 0; padding: 0; }
+.lsec a { display: flex; align-items: flex-start; gap: 10px; padding: 7px 8px 7px 4px; border-radius: 10px; color: var(--ink); text-decoration: none; font-size: 0.9rem; line-height: 1.35; transition: background 0.18s ease; }
+.lchk { flex: none; width: 20px; height: 20px; padding: 2px; border-radius: 50%; border: 2px solid var(--line); color: transparent; transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease; }
+.lsec.done .lchk { background: var(--gm-fill); color: var(--gm-on); border-color: transparent; }
+.lsec.done span { color: var(--muted); }
+@media (hover: hover) { .lsec a:hover { background: var(--gm-grad-soft); } }

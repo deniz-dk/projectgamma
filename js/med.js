@@ -1,22 +1,19 @@
 /* ============================================================
    PROJECT GAMMA: the study notes, copied in from MedNotes (Foundations of Medicine, every live block).
    The menus come from GM_MED_CATALOG (built into the page). The notes themselves are heavy, so each
-   block's notes, flashcards, study sheets, flowcharts and visuals sit in med/<block>/bundle.js and are
+   block's notes, study sheets, flowcharts and visuals sit in med/<block>/bundle.js and are
    fetched the first time someone opens that block. tools/import_mednotes.js writes both.
 
-   Each lecture is a lesson with three or four steps:
-     Notes          the big idea, how it's tested, objectives, primer, then the sections (must know first)
-     Flowcharts     the block's flowcharts that use this lecture (only where there are some)
-     Rapid review   the lines to know cold
-     Flashcards     the deck; your first-try score sets the lesson's mastery square
-   Each week (unit) ends with its study sheet, and each block (course) has its flowcharts and a glossary.
-   Progress is kept in this browser only (localStorage "gm-med-<block>").
+   For now each lecture is one thing: its notes (the big idea, how it's tested, objectives, primer, then
+   the sections). Every section has a "Reviewed" check. A lecture's progress is the share of its sections
+   ticked, and a week's or a block's is the share of all their sections, so it reaches 100% once
+   everything has been reviewed. Each week ends with its study sheet, and each block has its flowcharts
+   and a glossary. Progress is kept in this browser only (localStorage "gm-med-<block>").
    ============================================================ */
 const MED = {}, MED_Q = {};
 const YL = { H: "Must know", M: "Good to know", L: "Background" };
 const KL = { tell: "Clue", bug: "Bugs", test: "Test", do: "Do", watch: "Watch", trap: "Trap" };
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const medShuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 /* ---------- loading a block ---------- */
 // Each bundle calls this when it has loaded.
@@ -85,21 +82,21 @@ function medS(cid) {
   if (MEDS[cid]) return MEDS[cid];
   let s = null;
   try { s = JSON.parse(localStorage.getItem("gm-med-" + cid) || "null"); } catch (e) {}
-  return (MEDS[cid] = Object.assign({ los: {}, cards: {}, rr: {} }, s || {}));
+  return (MEDS[cid] = Object.assign({ rev: {} }, s || {}));
 }
 function medSave(cid) { try { localStorage.setItem("gm-med-" + cid, JSON.stringify(MEDS[cid])); } catch (e) {} }
 let MEDSET = { hy: false, rc: false };
 try { MEDSET = Object.assign(MEDSET, JSON.parse(localStorage.getItem("gm-med-set") || "{}")); } catch (e) {}
 const medSetSave = () => { try { localStorage.setItem("gm-med-set", JSON.stringify(MEDSET)); } catch (e) {} };
-// A lesson's mastery square comes from its flashcards: the share of cards known on the first try, last run
-const medScore = (cid, lid) => medS(cid).cards[lid];
-function medLevel(v) {
-  if (v == null) return "notstarted";
-  return v < 50 ? "attempted" : v < 70 ? "familiar" : v < 90 ? "proficient" : "mastered";
-}
-const LEVEL = { notstarted: "Not started", attempted: "Attempted", familiar: "Familiar", proficient: "Proficient", mastered: "Mastered" };
-const medUnitPct = (c, u) => (u.lessons.length ? Math.round(u.lessons.reduce((n, l) => n + (medScore(c.id, l.id) || 0), 0) / u.lessons.length) : 0);
-const medCoursePct = (c) => { const ls = c.units.flatMap((u) => u.lessons); return ls.length ? Math.round(ls.reduce((n, l) => n + (medScore(c.id, l.id) || 0), 0) / ls.length) : 0; };
+// Progress is what you've ticked as reviewed: one check per section of a lecture's notes.
+// nsecs comes from the catalogue, so the menus can show progress without loading the notes.
+const medDone = (cid, l) => (medS(cid).rev[l.id] || []).slice(0, l.nsecs).filter(Boolean).length;
+const medPct = (cid, l) => (l.nsecs ? Math.round((medDone(cid, l) / l.nsecs) * 100) : 0);
+function medLevel(v) { return !v ? "notstarted" : v < 100 ? "familiar" : "mastered"; }
+const LEVEL = { notstarted: "Not started", familiar: "In progress", mastered: "Reviewed" };
+const medSum = (cid, ls) => { const t = ls.reduce((n, l) => n + (l.nsecs || 0), 0); return t ? Math.floor((ls.reduce((n, l) => n + medDone(cid, l), 0) / t) * 100) : 0; };
+const medUnitPct = (c, u) => medSum(c.id, u.lessons);
+const medCoursePct = (c) => medSum(c.id, c.units.flatMap((u) => u.lessons));
 function medLessonHref(cid, lid, kind = "notes") {
   const c = courseById(cid);
   for (const u of (c ? c.units : [])) for (const l of u.lessons) if (l.id === lid) { const k = l.items.findIndex((i) => i.kind === kind); return itemHref(c, u, l, Math.max(0, k)); }
@@ -214,18 +211,21 @@ function stackTable(t) {
 const tog = (id, on, label) => `<button type="button" class="tog" id="${id}" aria-pressed="${on}"><i></i>${label}</button>`;
 
 /* ---------- Notes ---------- */
+const revBtn = (on, t) => `<button type="button" class="rvw" aria-pressed="${on}" aria-label="${on ? "Reviewed" : "Mark as reviewed"}: ${esc(t)}" title="${on ? "Reviewed. Tap to untick." : "Tick once you've reviewed this section"}">${ico("check")}<span>${on ? "Reviewed" : "Review"}</span></button>`;
 function medNotes(M, l, el) {
-  const S = medS(M.id), done = S.los[l.id] || [], vm = M.VM[l.id] || {}, e = l.exam, ok = (x) => x && x !== "—";
-  const nd = done.filter(Boolean).length, hidden = l.secs.filter((s) => s.y !== "H").length;
+  const S = medS(M.id), vm = M.VM[l.id] || {}, e = l.exam, ok = (x) => x && x !== "—";
+  const hidden = l.secs.filter((s) => s.y !== "H").length, rev = () => S.rev[l.id] || [];
   let h = `<div class="medtools">${tog("hyT", MEDSET.hy, "Must-know only")}${tog("rcT", MEDSET.rc, "Recall mode")}</div>
   <section class="lhd card"><p class="big"><span>The big idea</span>${esc(l.big)}</p>
   ${e ? `<p class="hw"><b>How it’s likely tested</b><span>${esc(e.ask)}</span></p>` : ""}
   ${e && ok(e.skip) ? `<p class="hs"><b>Don’t spend time on</b><span>${esc(e.skip)}</span></p>` : ""}${e && e.note ? `<p class="hn"><b>Heads-up</b><span>${esc(e.note)}</span></p>` : ""}
-  <details class="lx"><summary><b>Learning objectives</b><span class="lxs" id="ndone">${nd} of ${l.los.length} ticked</span></summary><ol class="los">${l.los.map((o, k) => `<li><label><input type="checkbox" data-i="${k}" ${done[k] ? "checked" : ""}><span>${esc(o)}</span></label></li>`).join("")}</ol><p class="small">Tick an objective once you can explain it without looking.</p></details>
+  <details class="lx"><summary><b>Learning objectives</b><span class="lxs">${l.los.length} for this lecture</span></summary><ol class="los plain">${l.los.map((o) => `<li>${esc(o)}</li>`).join("")}</ol></details>
   ${l.story ? `<details class="lx"><summary><b>New to this? 2-minute primer</b><span class="lxs">the same ideas in plain English</span></summary><div class="stb">${l.story}</div></details>` : ""}
+  <div class="revbar"><span class="revtxt" id="revtxt"></span><span class="meter" aria-hidden="true"><i id="revm"></i></span><button type="button" class="btn ghost sm" id="revall"></button></div>
   <div class="lft"><span><span class="kd">Highlighted</span> key fact · <span class="gl-demo">dotted</span> tap to define</span><span><button type="button" class="lnk" data-ex="1">Expand all</button> · <button type="button" class="lnk" data-ex="0">Collapse all</button></span></div></section>`;
   if (MEDSET.hy && hidden) h += `<p class="note">Showing the <b>must-know</b> sections only (${hidden} hidden). Turn off Must-know only to see everything.</p>`;
-  h += l.secs.map((s, k) => `<details class="sec y${s.y}" id="${l.id}-s${k}" ${s.y !== "L" ? "open" : ""}><summary><h3>${esc(s.t)}</h3><span class="yl y${s.y}">${YL[s.y]}</span></summary><div class="sb">${s.h}${(vm[s.t] || []).map((v) => `<div data-v="${esc(v)}"></div>`).join("")}${figHTML(M, l.id, s.t)}</div></details>`).join("");
+  h += l.secs.map((s, k) => `<details class="sec y${s.y}${rev()[k] ? " rvd" : ""}" id="${l.id}-s${k}" data-k="${k}" ${s.y !== "L" ? "open" : ""}><summary><h3>${esc(s.t)}</h3><span class="yl y${s.y}">${YL[s.y]}</span>${revBtn(!!rev()[k], s.t)}</summary><div class="sb">${s.h}${(vm[s.t] || []).map((v) => `<div data-v="${esc(v)}"></div>`).join("")}${figHTML(M, l.id, s.t)}</div></details>`).join("");
+  if (l.charts && l.charts.length) h += `<section class="lchs"><h3>${ico("flow")}In the block's flowcharts</h3><p>${l.charts.map((c) => `<a href="#course/${M.id}/flowcharts/${esc(c.id)}">${esc(c.title)}</a>`).join("")}</p></section>`;
   el.innerHTML = `<div class="medin${MEDSET.hy ? " hy-only" : ""}${MEDSET.rc ? " recall" : ""}">${h}</div>`;
   const p = el.firstElementChild;
   // Bold inside a sentence is MedNotes' old emphasis; the highlighter does that job now
@@ -241,78 +241,48 @@ function medNotes(M, l, el) {
   try { M.stopAllViz(); M.mountViz(p); } catch (err) {}
   glossify(M, p, ".sb, .stb, .hw");
   p.querySelectorAll("[data-ex]").forEach((x) => (x.onclick = () => p.querySelectorAll(".sec").forEach((d) => (d.open = x.dataset.ex === "1"))));
-  p.querySelectorAll(".los input").forEach((c) => (c.onchange = () => {
-    const a = S.los[l.id] || Array(l.los.length).fill(false);
-    a[+c.dataset.i] = c.checked;
-    S.los[l.id] = a;
-    medSave(M.id);
-    p.querySelector("#ndone").textContent = `${a.filter(Boolean).length} of ${l.los.length} ticked`;
+  // Ticking a section: the count, the meter, the side panel and the page's progress all follow
+  const n = l.secs.length;
+  const paint = () => {
+    const r = rev(), d = r.slice(0, n).filter(Boolean).length, all = d === n;
+    p.querySelector("#revtxt").innerHTML = all ? `<b>All ${n} sections reviewed</b>` : `<b>${d} of ${n}</b> sections reviewed`;
+    p.querySelector("#revm").style.width = Math.round((d / (n || 1)) * 100) + "%";
+    p.querySelector("#revall").textContent = all ? "Untick all" : "Mark all reviewed";
+    p.querySelectorAll(".sec").forEach((x) => {
+      const on = !!r[+x.dataset.k], b = x.querySelector(".rvw");
+      x.classList.toggle("rvd", on);
+      b.setAttribute("aria-pressed", on);
+      b.setAttribute("aria-label", `${on ? "Reviewed" : "Mark as reviewed"}: ${x.querySelector("h3").textContent}`);
+      b.title = on ? "Reviewed. Tap to untick." : "Tick once you've reviewed this section";
+      b.lastChild.textContent = on ? "Reviewed" : "Review";
+    });
+    document.querySelectorAll("#side .lsec").forEach((x) => x.classList.toggle("done", !!r[+x.dataset.k]));
+    const sp = document.querySelector("#side .lsecs .meter i");
+    if (sp) sp.style.width = Math.round((d / (n || 1)) * 100) + "%";
+  };
+  const set = (k, on) => { const r = Array.from({ length: n }, (_, i) => !!rev()[i]); if (k < 0) r.fill(on); else r[k] = on; S.rev[l.id] = r; medSave(M.id); paint(); };
+  p.querySelectorAll(".rvw").forEach((b) => (b.onclick = (ev) => {
+    ev.preventDefault(); // a press here ticks the section and leaves it open or shut as it was
+    ev.stopPropagation();
+    const k = +b.closest(".sec").dataset.k;
+    set(k, !rev()[k]);
   }));
+  p.querySelector("#revall").onclick = () => set(-1, rev().slice(0, n).filter(Boolean).length !== n);
+  // The side panel lists this lecture's sections, so you can jump to one and see what's left
+  const side = document.querySelector("#side .lsecs ol");
+  if (side) {
+    side.innerHTML = l.secs.map((s, k) => `<li class="lsec y${s.y}" data-k="${k}"><a href="#" data-go="${k}">${ico("check", "lchk")}<span>${esc(s.t)}</span></a></li>`).join("");
+    side.querySelectorAll("[data-go]").forEach((a) => (a.onclick = (ev) => {
+      ev.preventDefault();
+      const d = p.querySelector(`.sec[data-k="${a.dataset.go}"]`);
+      if (!d) return;
+      d.open = true;
+      d.scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+  }
+  paint();
   p.querySelector("#hyT").onclick = () => { MEDSET.hy = !MEDSET.hy; medSetSave(); medNotes(M, l, el); };
   p.querySelector("#rcT").onclick = (ev) => { MEDSET.rc = !MEDSET.rc; medSetSave(); p.classList.toggle("recall", MEDSET.rc); ev.currentTarget.setAttribute("aria-pressed", MEDSET.rc); };
-}
-
-/* ---------- Rapid review ---------- */
-const words = (s) => new Set(s.toLowerCase().replace(/<[^>]+>/g, " ").match(/[a-z0-9₂]{3,}/g) || []);
-const overlap = (a, b) => { let n = 0; a.forEach((x) => { if (b.has(x)) n++; }); return n / Math.min(a.size, b.size || 1); };
-function medReview(M, l, el, c, u) {
-  const S = medS(M.id), know = (l.exam && l.exam.know) || [], K = know.map(words);
-  const rest = l.rr.filter((r) => { const w = words(r); return !K.some((k) => overlap(w, k) > 0.55); });
-  const sheet = u.sheet ? `For the whole week on one page, open the <a href="${unitHref(c, u)}/sheet">${esc(unitName(c, u))} study sheet</a>.` : "";
-  el.innerHTML = `<div class="medin"><div class="card rrc">${know.length ? `<h3>Know cold <span class="small">from the objectives and summary slides</span></h3><ul class="rr rrk">${know.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}${rest.length ? `<h3>${know.length ? "Also on the must-know list" : "Must-know list"}</h3><ul class="rr">${rest.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}</div>
-  <p class="small">Read it once, then cover each line and say it out loud. ${sheet}</p>
-  <div class="row"><button type="button" class="btn${S.rr[l.id] ? " ghost" : ""}" id="rrd">${S.rr[l.id] ? "Reviewed ✓" : "Mark as reviewed"}</button></div></div>`;
-  el.querySelector("#rrd").onclick = (e) => {
-    S.rr[l.id] = !S.rr[l.id];
-    medSave(M.id);
-    e.currentTarget.textContent = S.rr[l.id] ? "Reviewed ✓" : "Mark as reviewed";
-    e.currentTarget.classList.toggle("ghost", !!S.rr[l.id]);
-  };
-}
-
-/* ---------- Flashcards ---------- */
-function medCards(M, l, el, list) {
-  list = (list || l.cards.map((x) => ({ q: x[0], a: x[1] }))).map((x) => Object.assign({}, x, { _miss: false }));
-  const total = list.length;
-  let deck = list.map((_, i) => i), known = 0, again = 0, flipped = false;
-  const draw = () => {
-    if (!deck.length) {
-      const S = medS(M.id);
-      S.cards[l.id] = Math.round((known / total) * 100);
-      medSave(M.id);
-      const lv = medLevel(S.cards[l.id]);
-      el.innerHTML = `<div class="medin"><div class="card qz" style="text-align:center"><div class="score">${known}/${total}</div><p>known on the first try. ${again ? `You marked ${again} card${again > 1 ? "s" : ""} Again, and they came back until you got them.` : "A perfect run."}</p><p class="small"><i class="sq ${lv}" style="display:inline-block;vertical-align:-2px"></i> This lecture is now <b>${LEVEL[lv].toLowerCase()}</b>.</p><div class="row" style="justify-content:center"><button type="button" class="btn" id="re">Go again, shuffled</button></div></div></div>`;
-      el.querySelector("#re").onclick = () => medCards(M, l, el, medShuffle(list));
-      MED_KEY = null;
-      return;
-    }
-    const x = list[deck[0]];
-    flipped = false;
-    el.innerHTML = `<div class="medin"><div class="prog"><span>Left: <b>${deck.length}</b></span><span>Known: <b>${known}</b></span><span>Again: <b>${again}</b></span></div>
-    <div class="fc" id="fc"><div class="fci"><div class="face front">${x.t ? `<span class="tag">${esc(x.t)}</span>` : ""}<div class="q">${esc(x.q)}</div><span class="hint">Tap or press Space to flip</span></div><div class="face back"><div class="a">${esc(x.a)}</div><span class="hint">1 = Again · 2 = Got it</span></div></div></div>
-    <div class="fcbar"><button type="button" class="btn ghost" id="fA">↺ Again</button><button type="button" class="btn ghost" id="fF">Flip</button><button type="button" class="btn" id="fK">✓ Got it</button><button type="button" class="btn ghost" id="fS" title="Shuffle the cards that are left">Shuffle</button></div></div>`;
-    const fc = el.querySelector("#fc");
-    const flip = () => { flipped = !flipped; fc.classList.toggle("fl", flipped); };
-    const rate = (good) => {
-      const i = deck.shift();
-      if (good) { if (!list[i]._miss) known++; }
-      else { again += list[i]._miss ? 0 : 1; list[i]._miss = true; deck.splice(Math.min(deck.length, 3), 0, i); }
-      draw();
-    };
-    fc.onclick = flip;
-    el.querySelector("#fF").onclick = flip;
-    el.querySelector("#fA").onclick = () => rate(false);
-    el.querySelector("#fK").onclick = () => rate(true);
-    el.querySelector("#fS").onclick = () => { deck = medShuffle(deck); draw(); };
-    MED_KEY = (e) => {
-      if (e.target.closest && e.target.closest("input, textarea")) return;
-      if (e.code === "Space") { e.preventDefault(); flip(); }
-      else if (e.key === "1") rate(false);
-      else if (e.key === "2") rate(true);
-    };
-  };
-  if (!total) { el.innerHTML = `<div class="empty"><b>No flashcards for this lecture.</b></div>`; return; }
-  draw();
 }
 
 /* ---------- Flowcharts: organised by clinical question, not by lecture ---------- */
@@ -334,11 +304,6 @@ function wireCharts(M, root) {
     d.classList.remove("flash"); void d.offsetWidth; d.classList.add("flash");
   }));
 }
-function medLecCharts(M, l, el) {
-  el.innerHTML = `<div class="medin"><p class="lead">The flowcharts are organised by clinical question, not by lecture. Branches that use <b>this lecture</b> are outlined.</p>${l.charts.map((c) => `<div class="chw"><div class="chth"><h2>${esc(c.title)}</h2><a class="btn ghost sm" href="#course/${M.id}/flowcharts/${esc(c.id)}">Open on its own page</a></div>${chartHTML(M, c, l.id)}</div>`).join("")}</div>`;
-  wireCharts(M, el);
-}
-
 /* ---------- Week study sheet: a mind map of the week ---------- */
 function medSheet(M, u, el) {
   const s = M.BK.sheets && M.BK.sheets[u.wk];
@@ -390,9 +355,6 @@ function medStep(c, u, gl, kind, el) {
   medInto(el, c.id, (M) => {
     const l = M.BY[gl.id];
     if (!l) { el.innerHTML = `<div class="empty"><b>This lecture isn’t in the notes any more.</b></div>`; return; }
-    if (kind === "notes") medNotes(M, l, el);
-    else if (kind === "review") medReview(M, l, el, c, u);
-    else if (kind === "flow") medLecCharts(M, l, el);
-    else medCards(M, l, el);
+    medNotes(M, l, el);
   });
 }

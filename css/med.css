@@ -854,3 +854,25 @@
 .med .row .btn, .med .fcbar .btn { margin: 0; }
 .med .fcbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .medlayer { position: static; }
+
+/* ---------- review ticks: notes only, progress from what you've ticked ---------- */
+.med .rvw{order:3;flex:none;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--panel);color:var(--mute);border-radius:999px;padding:6px 13px 6px 10px;font:700 13px/1 var(--sans);cursor:pointer;min-height:34px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease,border-color .18s ease}
+.med .rvw .ico{width:16px;height:16px}
+.med .rvw[aria-pressed="true"]{background:var(--gm-fill);color:var(--gm-on);border-color:transparent;box-shadow:var(--gm-glow)}
+@media (hover:hover){.med .rvw:hover{transform:scale(1.04);border-color:var(--gm-green);color:var(--ink)}.med .rvw[aria-pressed="true"]:hover{color:var(--gm-on)}}
+.med .rvw:active{transform:scale(.97)}
+.med .rvw:focus-visible{outline:2px solid var(--gm-green);outline-offset:2px}
+.med .sec.rvd{border-color:color-mix(in srgb,var(--gm-green) 45%,var(--line))}
+.med .sec.rvd>summary h3{color:var(--mute)}
+.med .revbar{display:grid;grid-template-columns:auto minmax(80px,1fr) auto;align-items:center;gap:12px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font:500 14.5px var(--sans)}
+.med .revbar .meter{margin:0;height:8px;border-radius:4px}
+.med .revbar .meter i{transition:width .3s ease}
+.med .los.plain{list-style:decimal;padding-left:22px;margin:0 0 6px}
+.med .los.plain li{border:0;padding:4px 0;font-size:15px;line-height:1.45}
+.med .los.plain li::marker{color:var(--mute);font-weight:700}
+.med .lchs{margin:22px 0 10px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.med .lchs h3{display:flex;align-items:center;gap:8px;font-size:16px;margin:0 0 8px}
+.med .lchs p{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.med .lchs a{padding:6px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font:600 14px var(--sans);transition:transform .18s ease,background .18s ease,color .18s ease}
+@media (hover:hover){.med .lchs a:hover{transform:scale(1.04);background:var(--gm-fill);color:var(--gm-on);border-color:transparent}}
+@media (max-width:560px){.med .revbar{grid-template-columns:1fr auto}.med .revbar .meter{grid-column:1/-1;grid-row:2}}

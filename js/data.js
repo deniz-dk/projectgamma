@@ -6,7 +6,8 @@
      subject = a MedNotes course (Foundations of Medicine)
      course  = a block (Blocks 1 to 4)
      unit    = a week (Week 9), ending in that week's study sheet
-     lesson  = a lecture, with its steps: Notes, Flowcharts (if any), Rapid review, Flashcards
+     lesson  = a lecture. For now that is just its notes: each section has a Reviewed check, and the
+               share ticked is the lecture's progress (flashcards and the rest can come back later)
    and each course has its flowcharts (in place of Khan's course challenge) and a glossary.
 
    GM_MED_CATALOG is written into the page by build.py from content/med/catalog.json,
@@ -39,12 +40,7 @@ const GM_SUBJECTS = (typeof GM_MED_CATALOG !== "undefined" ? GM_MED_CATALOG.subj
       lessons: u.groups.flatMap((g) => g.lessons.map((l) => ({
         ...l,
         group: g.name,
-        items: [
-          { kind: "notes", title: "Notes" },
-          ...(l.charts.length ? [{ kind: "flow", title: l.charts.length === 1 ? "Flowchart" : `Flowcharts (${l.charts.length})` }] : []),
-          { kind: "review", title: "Rapid review" },
-          { kind: "cards", title: `Flashcards (${l.ncards})` },
-        ],
+        items: [{ kind: "notes", title: "Notes" }],
       }))).map((l, i) => ({ ...l, n: i + 1 })),
     })),
   })),
