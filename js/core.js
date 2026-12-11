@@ -192,9 +192,44 @@ function megaCourses(s) {
       <a class="mhead" href="#subject/${s.id}"><b>${esc(s.title)}</b><span>See the course page ${ico("chev")}</span></a>
       <div class="mlist">${s.courses.length ? s.courses.map((c) => `<a class="mcourse" href="#course/${c.id}">${courseIcon(c)}<span class="mtx"><b>${esc(c.title)}</b>${isMed(c) ? `<span class="msub">${esc(c.sub)}</span><span class="mmeta">${c.units.length} weeks · ${lectureCount(c)} lectures</span>` : `<span class="mmeta">${esc(courseLine(c))}</span>`}</span></a>`).join("") : `<p class="mnone">No blocks here yet.</p>`}</div>`;
 }
+/* On phones the menu is one scrolling list, as on Infrared: every course with its blocks under it, and a row of
+   course chips at the top that jumps down the list. One tap on Explore shows all of it. */
+const megaRow = (c) => `<a class="mcourse" href="#course/${c.id}">${courseIcon(c)}<span class="mtx"><b>${esc(c.title)}</b>${isMed(c) ? `<span class="msub">${esc(c.sub)}</span><span class="mmeta">${c.units.length} weeks · ${lectureCount(c)} lectures</span>` : `<span class="mmeta">${esc(courseLine(c))}</span>`}</span></a>`;
+function megaPhone(sid) {
+  return `<div class="mphone">
+    <nav class="mpjump" aria-label="Courses">${GM_SUBJECTS.map((x) => `<button type="button" data-sid="${x.id}"${x.id === sid ? ' aria-current="true"' : ""}>${esc(x.title)}</button>`).join("")}</nav>
+    <div class="mpscroll">${GM_SUBJECTS.map((x) => `<section class="mpsec" data-sid="${x.id}">
+      <a class="mphead" href="#subject/${x.id}"><b>${esc(x.title)}</b><span>${x.courses.length ? `${x.courses.length} block${x.courses.length === 1 ? "" : "s"} · See the course` : "Coming soon"} ${ico("chev")}</span></a>
+      ${x.courses.length ? `<div class="mplist">${x.courses.map(megaRow).join("")}</div>` : ""}</section>`).join("")}
+      <a class="mall" href="#explore">Every course and block ${ico("chev")}</a></div>
+  </div>`;
+}
+function megaPhoneWire(m) {
+  const sc = m.querySelector(".mpscroll"), chips = [...m.querySelectorAll(".mpjump button")];
+  if (!sc) return;
+  const mark = (sid) => chips.forEach((b) => { const on = b.dataset.sid === sid; b.setAttribute("aria-current", on ? "true" : "false"); if (on) b.parentElement.scrollLeft = Math.max(0, b.offsetLeft - 12); });
+  let jumping = false;
+  chips.forEach((b) => (b.onclick = () => {
+    const sec = sc.querySelector(`.mpsec[data-sid="${b.dataset.sid}"]`);
+    if (!sec) return;
+    mark(b.dataset.sid); jumping = true;
+    sc.scrollTo({ top: sec.offsetTop - sc.offsetTop, behavior: "smooth" });
+    setTimeout(() => (jumping = false), 500);
+  }));
+  sc.onscroll = () => {
+    if (jumping) return;
+    const secs = [...sc.querySelectorAll(".mpsec")], top = sc.scrollTop + 24;
+    let cur = secs[0];
+    secs.forEach((x) => { if (x.offsetTop - sc.offsetTop <= top) cur = x; });
+    if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4) cur = secs[secs.length - 1];
+    if (cur) mark(cur.dataset.sid);
+  };
+  const first = m.querySelector('.mpjump [aria-current="true"]');
+  if (first && first !== chips[0]) { const sec = sc.querySelector(`.mpsec[data-sid="${first.dataset.sid}"]`); if (sec) sc.scrollTop = sec.offsetTop - sc.offsetTop; }
+}
 function megaHTML(sid) {
   const s = subjectById(sid) || GM_SUBJECTS[0];
-  return `<div class="megain">
+  return `<div class="megain">${megaPhone(s.id)}
     <div class="mcats" role="menu" aria-label="Courses">${GM_SUBJECTS.map((x) => `<button type="button" role="menuitem" data-sid="${x.id}"${x.id === s.id ? ' aria-current="true"' : ""}><span>${esc(x.title)}</span><small>${x.courses.length ? x.courses.length + " block" + (x.courses.length === 1 ? "" : "s") : "Coming soon"}</small>${ico("chev")}</button>`).join("")}
       <a class="mall" href="#explore">Every course and block ${ico("chev")}</a></div>
     <div class="mcourses">${megaCourses(s)}</div>
@@ -242,6 +277,7 @@ function openMega(sid) {
   });
   m.querySelector(".mcats").onmouseleave = () => clearTimeout(megaWait);
   m.querySelector(".mback").onclick = () => m.classList.remove("drill");
+  megaPhoneWire(m);
 }
 function closeMega() {
   const m = $("#mega");
