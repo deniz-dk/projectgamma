@@ -255,16 +255,21 @@ const groupName = (g) => String(g || "").replace(/^\d+\s*·\s*/, "");
 function medCoursePage(c, focus) {
   const s = subjectById(c.subject), pc = medCoursePct(c), seq = medSeq(c);
   const nxt = seq.find((x) => x.l && medPct(c.id, x.l) < 100) || seq[0];
-  $("#main").innerHTML = `${crumbs([["#subject/" + s.id, s.title]])}
-    <header class="bhead"><h1>${esc(c.title)}<span>${esc(c.sub)}</span></h1>
-      <p class="bstat"><span class="meter" aria-hidden="true"><i style="width:${pc}%"></i></span><span>${pc}% reviewed · ${lectureCount(c)} lectures · ${esc(c.weeks)}</span></p>
-      <p class="bacts">${nxt ? `<a class="btn" href="${nxt.h}">${pc ? "Continue" : "Start"}: ${esc(nxt.t)}${ico("chev")}</a>` : ""}<a class="chip" href="#course/${c.id}/flowcharts">${ico("flow")}Flowcharts</a><a class="chip" href="#course/${c.id}/glossary">${ico("gloss")}Glossary</a></p></header>
-    <nav class="wkjump" aria-label="Weeks">${c.units.map((u) => `<a href="${unitHref(c, u)}" data-wk="${u.n}"${focus === u ? ' aria-current="true"' : ""}>${esc(unitName(c, u))}<em>${medUnitPct(c, u)}%</em></a>`).join("")}</nav>
-    ${c.units.map((u) => `<section class="wk" id="wk-${u.n}"><h2 class="wkh"><span>${esc(unitName(c, u))}</span>${esc(u.title)}<em>${medUnitPct(c, u)}%</em></h2>
-      <ol class="lecs">${u.lessons.map((l) => {
+  const done = c.units.reduce((n, u) => n + u.lessons.filter((l) => medPct(c.id, l) >= 100).length, 0);
+  $("#main").innerHTML = `<header class="bhead">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#subject/${s.id}">${esc(s.title)}</a></nav>
+      <p class="bkick">${esc(c.weeks)} · ${lectureCount(c)} lectures</p>
+      <h1>${esc(c.title)}</h1><p class="bsub">${esc(c.sub)}</p>
+      <div class="bprog"><span class="bpc"><b>${pc}%</b> reviewed</span><span class="meter" aria-hidden="true"><i style="width:${pc}%"></i></span><span class="bdone">${done} of ${lectureCount(c)} lectures done</span></div>
+      <p class="bacts">${nxt ? `<a class="btn" href="${nxt.h}"><span>${pc ? "Continue" : "Start"}: ${esc(nxt.t)}</span>${ico("chev")}</a>` : ""}<a class="chip" href="#course/${c.id}/flowcharts">${ico("flow")}Flowcharts</a><a class="chip" href="#course/${c.id}/glossary">${ico("gloss")}Glossary</a></p></header>
+    <nav class="wkjump" aria-label="Weeks">${c.units.map((u) => `<a href="${unitHref(c, u)}" data-wk="${u.n}" data-wi="${wi(u)}"${focus === u ? ' aria-current="true"' : ""}><i></i>${esc(unitName(c, u))}<em>${medUnitPct(c, u)}%</em></a>`).join("")}</nav>
+    ${c.units.map((u) => { const up = medUnitPct(c, u); return `<section class="wk" id="wk-${u.n}" data-wi="${wi(u)}">
+      <header class="wkh"><span class="wkn">${u.wk}</span><div class="wkt"><span>${esc(unitName(c, u))}</span><h2>${esc(u.title)}</h2></div><div class="wkp"><b>${up}%</b><span class="meter" aria-hidden="true"><i style="width:${up}%"></i></span></div></header>
+      <ol class="lecs">${u.lessons.map((l, i) => {
         const v = medPct(c.id, l), d = medDone(c.id, l);
-        return `<li><a class="lec" href="${itemHref(c, u, l, 0)}">${ring(v)}<span class="lt">${esc(l.title)}</span><span class="lm">${d && v < 100 ? `${d}/${l.nsecs}` : `${l.mins} min`}</span></a></li>`;
-      }).join("")}${u.sheet ? `<li><a class="lec sheet" href="${unitHref(c, u)}/sheet">${ico("sheet")}<span class="lt">Study sheet: the week on one page</span><span class="lm"></span></a></li>` : ""}</ol></section>`).join("")}`;
+        return `<li><a class="lec${v >= 100 ? " done" : ""}" href="${itemHref(c, u, l, 0)}"><span class="ln">${i + 1}</span><span class="lt">${esc(l.title)}</span><span class="lm">${d && v < 100 ? `${d}/${l.nsecs}` : `${l.mins} min`}</span>${ring(v)}</a></li>`;
+      }).join("")}</ol>
+      ${u.sheet ? `<a class="wksheet" href="${unitHref(c, u)}/sheet">${ico("sheet")}<span><b>Study sheet</b><span>${esc(unitName(c, u))} on one page</span></span>${ico("chev")}</a>` : ""}</section>`; }).join("")}`;
   document.body.dataset.page = "block";
   // The week chips jump within this page and keep the address, so Back and shared links land on the week
   $("#main").querySelectorAll(".wkjump a").forEach((a) => (a.onclick = (e) => {
@@ -288,7 +293,7 @@ function medUnitPage(c, u) {
    and on a phone the middle opens the block's outline. */
 function lbar(c, here) {
   const seq = medSeq(c), i = seq.findIndex((x) => x.h === here), p = seq[i - 1], n = seq[i + 1], x = seq[i];
-  return `<div class="lbar">
+  return `<div class="lbar" data-wi="${x ? ((x.u.n - 1) % 4) + 1 : 1}">
     ${p ? `<a class="lnav" href="${p.h}" aria-label="Previous: ${esc(p.t)}" title="${esc(p.t)}">${ico("back")}</a>` : '<span class="lnav off"></span>'}
     <button type="button" class="obtn" aria-expanded="false" aria-label="Open the block outline">${ico("list")}<span><small>${esc(x ? x.cap : "")}${x && x.l ? ` · <span id="lbart"></span>` : ""}</small><b>${esc(x ? x.t : "")}</b></span></button>
     ${n ? `<a class="lnav" href="${n.h}" aria-label="Next: ${esc(n.t)}" title="${esc(n.t)}">${ico("chev")}</a>` : '<span class="lnav off"></span>'}

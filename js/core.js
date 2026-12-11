@@ -131,10 +131,11 @@ function blockOutline(c, un, ln, sub, end) {
       return `<li><a class="olec${here ? " here" : ""}" href="${itemHref(c, u, l, 0)}"${here ? ' aria-current="true"' : ""}>${ring(v)}<span>${esc(l.title)}</span></a>${here ? `<div class="lsecs"><ol>${Array.from({ length: l.nsecs || 0 }, () => `<li class="lsec">${sk(70)}</li>`).join("")}</ol></div>` : ""}</li>`;
     }).join("");
     const sh = u.sheet ? `<li><a class="olec osheet" href="${unitHref(c, u)}/sheet"${u.n === un && sub === "sheet" ? ' aria-current="true"' : ""}>${ico("sheet")}<span>Study sheet</span></a></li>` : "";
-    return `<details class="owk"${open ? " open" : ""}><summary><span class="owkn">${esc(unitName(c, u))}</span><span class="owkt">${esc(u.title)}</span><em>${medUnitPct(c, u)}%</em></summary><ol>${lecs}${sh}</ol></details>`;
+    const up = medUnitPct(c, u);
+    return `<details class="owk"${open ? " open" : ""} data-wi="${((u.n - 1) % 4) + 1}"><summary><span class="owkb">${u.wk}</span><span class="owkn">${esc(unitName(c, u))}</span><span class="owkt">${esc(u.title)}</span><em>${up}%</em><span class="meter" aria-hidden="true"><i style="width:${up}%"></i></span></summary><ol>${lecs}${sh}</ol></details>`;
   }).join("");
-  return `<div class="ohead"><a class="obk" href="#course/${c.id}">${ico("back")}<span><b>${esc(c.title)}</b><span>${esc(c.sub)}</span></span></a>
-      <span class="meter" aria-label="${pc}% reviewed"><i style="width:${pc}%"></i></span><button type="button" class="oclose" aria-label="Close the outline">${ico("close")}</button></div>
+  return `<div class="ohead"><a class="obk" href="#course/${c.id}">${ico("back")}<span><b>${esc(c.title)}</b><span>${esc(c.sub)}</span></span></a><button type="button" class="oclose" aria-label="Close the outline">${ico("close")}</button>
+      <span class="opc"><b>${pc}%</b> of the block reviewed</span><span class="meter" aria-hidden="true"><i style="width:${pc}%"></i></span></div>
     <div class="owks">${wk}</div>
     <p class="oends"><a class="oend" href="#course/${c.id}/flowcharts"${end === "flowcharts" ? ' aria-current="true"' : ""}>${ico("flow")}Flowcharts</a><a class="oend" href="#course/${c.id}/glossary"${end === "glossary" ? ' aria-current="true"' : ""}>${ico("gloss")}Glossary</a></p>`;
 }

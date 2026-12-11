@@ -264,7 +264,7 @@ function medNotes(M, l, el) {
     const hr = document.querySelector("#side .olec.here .ring");
     if (hr) hr.outerHTML = ring(pc);
     const ow = document.querySelector("#side .owk[open] em"), u = typeof courseById === "function" && courseById(M.id);
-    if (ow && u) { const uu = u.units.find((x) => x.lessons.some((y) => y.id === l.id)); if (uu) ow.textContent = medUnitPct(u, uu) + "%"; }
+    if (ow && u) { const uu = u.units.find((x) => x.lessons.some((y) => y.id === l.id)); if (uu) { const v = medUnitPct(u, uu), m = ow.parentElement.querySelector(".meter i"); ow.textContent = v + "%"; if (m) m.style.width = v + "%"; } }
   };
   const set = (k, on) => { const r = Array.from({ length: n }, (_, i) => !!rev()[i]); if (k < 0) r.fill(on); else r[k] = on; S.rev[l.id] = r; medSave(M.id); paint(); };
   p.querySelectorAll(".rvw").forEach((b) => (b.onclick = (ev) => {
