@@ -347,7 +347,11 @@ window.addEventListener("hashchange", () => {
 });
 function afterRender() {
   document.querySelectorAll("#main .path").forEach((p) => {
-    const f = () => p.classList.toggle("more", p.scrollLeft + p.clientWidth < p.scrollWidth - 4);
+    const w = p.parentElement,
+      f = () => {
+        w.classList.toggle("more", p.scrollLeft + p.clientWidth < p.scrollWidth - 4);
+        w.classList.toggle("less", p.scrollLeft > 4);
+      };
     f();
     p.onscroll = f;
   });
@@ -355,7 +359,7 @@ function afterRender() {
   markStuck();
   const anim = typeof TABANIM !== "undefined" && TABANIM;
   if (typeof runTabAnim === "function") runTabAnim();
-  if (!anim) document.querySelectorAll("#main .path").forEach((p) => { const b = p.querySelector('button[aria-selected="true"]'); if (b) p.scrollLeft = Math.max(0, b.offsetLeft - (p.clientWidth - b.offsetWidth) / 2); });
+  if (!anim) document.querySelectorAll("#main .path").forEach((p) => { const b = p.querySelector('button[aria-selected="true"]'); if (b) p.scrollLeft = Math.max(0, b.offsetLeft - (p.clientWidth - b.offsetWidth) / 2); if (p.onscroll) p.onscroll(); });
   addSiteFoot();
 }
 function addSiteFoot() {
