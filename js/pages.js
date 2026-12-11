@@ -43,7 +43,7 @@ const skillsLine = (n, c) => (isMed(c)
 const itemList = (c, u, l) => `<ul class="items">${l.items.map((it, k) => `<li><a href="${itemHref(c, u, l, k)}">${ico(it.kind)}<span>${esc(it.title)}</span></a></li>`).join("")}</ul>`;
 function courseCard(c) {
   const pc = isMed(c) ? medCoursePct(c) : 0;
-  return `<a class="gc course" href="#course/${c.id}">${courseIcon(c)}<b>${esc(c.title)}</b><span>${esc(courseLine(c))}</span><span class="meter wide" aria-label="${pc}% ${isMed(c) ? "reviewed" : "mastered"}"><i style="width:${pc}%"></i></span><em>${pc >= 100 ? "All reviewed" : pc ? "Keep going" : "Start course"}</em></a>`;
+  return `<a class="gc course" href="#course/${c.id}">${courseIcon(c)}<b>${esc(c.title)}</b><span>${esc(courseLine(c))}</span><span class="meter wide" aria-label="${pc}% ${isMed(c) ? "reviewed" : "mastered"}"><i style="width:${pc}%"></i></span><em>${pc >= 100 ? "All reviewed" : pc ? "Keep going" : "Start block"}</em></a>`;
 }
 
 /* ---------- Home ---------- */
@@ -63,12 +63,12 @@ PAGES.home = () => {
   </section>
   <h2 class="sech">Pick up where you left off</h2>
   ${resumeBlock()}
-  <h2 class="sech">Subjects</h2>
-  <div class="subjtiles">${GM_SUBJECTS.map((x) => `<a class="subjtile${x.courses.length ? "" : " soon"}" href="#subject/${x.id}"><span class="snum">${esc(x.short || "Subject")}</span><b>${esc(x.title)}</b><em>${x.courses.length ? `${x.courses.length} ${x.courses.length === 1 ? "block" : "blocks"} · ${x.courses.reduce((n, c) => n + c.units.length, 0)} weeks · ${x.courses.reduce((n, c) => n + lectureCount(c), 0)} lectures` : "Coming soon"}</em><span class="sclist">${x.courses.slice(0, 4).map((c) => `<span>${esc(c.title)}</span>`).join("")}</span></a>`).join("")}</div>`;
+  <h2 class="sech">Courses</h2>
+  <div class="subjtiles">${GM_SUBJECTS.map((x) => `<a class="subjtile${x.courses.length ? "" : " soon"}" href="#subject/${x.id}"><span class="snum">${esc(x.short || "Course")}</span><b>${esc(x.title)}</b><em>${x.courses.length ? `${x.courses.length} ${x.courses.length === 1 ? "block" : "blocks"} · ${x.courses.reduce((n, c) => n + c.units.length, 0)} weeks · ${x.courses.reduce((n, c) => n + lectureCount(c), 0)} lectures` : "Coming soon"}</em><span class="sclist">${x.courses.slice(0, 4).map((c) => `<span>${esc(c.title)}</span>`).join("")}</span></a>`).join("")}</div>`;
 };
 function resumeBlock() {
   const p = lastPlace();
-  if (!p) return `<div class="empty"><b>You haven’t started a course yet.</b><span>Pick a subject below, or open Explore at the top. The last lesson you open waits here, and behind Resume in the top bar.</span></div>`;
+  if (!p) return `<div class="empty"><b>You haven’t started a block yet.</b><span>Pick a course below, or open Explore at the top. The last lecture you open waits here, and behind Resume in the top bar.</span></div>`;
   return `<div class="resumecard">${ico("notes")}<div><b>${esc(p.t)}</b><span>Your last lesson</span></div><a class="btn" href="${esc(p.h)}">Resume</a></div>`;
 }
 
@@ -101,14 +101,14 @@ function radar() {
 
 /* ---------- Explore: one tab per subject ---------- */
 PAGES.explore = (sid) => {
-  const tabs = [["", "All subjects"], ...GM_SUBJECTS.map((s) => [s.id, s.title])];
+  const tabs = [["", "All courses"], ...GM_SUBJECTS.map((s) => [s.id, s.title])];
   let cur = Math.max(0, tabs.findIndex(([id]) => id === (sid || "")));
   const panel = (k) => {
     const list = k ? [GM_SUBJECTS[k - 1]] : GM_SUBJECTS;
     return list.map((s) => `<h2 class="sech">${esc(s.title)}</h2><div class="explist">${s.courses.map((c) => `<section class="expcourse"><a class="exphead" href="#course/${c.id}">${courseIcon(c)}<b>${esc(c.title)}${c.sub ? `: ${esc(c.sub)}` : ""}</b><span>${esc(isMed(c) ? c.weeks : c.units.length + " units")}</span></a><ul>${c.units.slice(0, 4).map((u) => `<li><a href="${unitHref(c, u)}">${esc(unitName(c, u))}: ${esc(u.title)}</a></li>`).join("")}${c.units.length > 4 ? `<li><a class="more" href="#course/${c.id}">See all ${c.units.length} units</a></li>` : ""}</ul></section>`).join("") || `<div class="empty"><b>Coming soon.</b></div>`}</div>`).join("");
   };
   TABPEEK = (k) => panel(k);
-  $("#main").innerHTML = `${crumbs([["#explore", "Explore"]])}<h1>Explore</h1><p class="lede">Every subject and the blocks in it.</p>
+  $("#main").innerHTML = `${crumbs([["#explore", "Explore"]])}<h1>Explore</h1><p class="lede">Every course and the blocks in it.</p>
     <div class="pathanchor"></div><div class="pathwrap"><div class="path" role="tablist">${tabs.map(([id, t], i) => `<button role="tab" aria-selected="${i === cur}" data-sid="${id}">${esc(t)}</button>`).join("")}</div></div>
     <div class="panel" role="tabpanel">${panel(cur)}</div>`;
   document.querySelectorAll("#main .path button").forEach((b) => (b.onclick = () => go("explore" + (b.dataset.sid ? "/" + b.dataset.sid : ""))));
@@ -206,7 +206,7 @@ function itemPage(c, u, l, k) {
       <div class="pmeta"><span>${KIND[it.kind]} · Unit ${u.n} · Lesson ${l.n}</span><button type="button" class="ptool" id="sharebtn">${ico("link")}Share link</button></div></header>
     <p class="psum">${skp(70, 52)}</p>
     ${body}
-    <div class="nextbar">${prev ? `<a class="btn ghost" href="${itemHref(c, prev[0], prev[1], prev[2])}">${ico("back")}Previous</a>` : "<span></span>"}${next ? `<a class="btn" href="${itemHref(c, next[0], next[1], next[2])}">Up next: ${KIND[nextKind].toLowerCase()}${ico("chev")}</a>` : `<a class="btn" href="#course/${c.id}">Back to the course</a>`}</div>
+    <div class="nextbar">${prev ? `<a class="btn ghost" href="${itemHref(c, prev[0], prev[1], prev[2])}">${ico("back")}Previous</a>` : "<span></span>"}${next ? `<a class="btn" href="${itemHref(c, next[0], next[1], next[2])}">Up next: ${KIND[nextKind].toLowerCase()}${ico("chev")}</a>` : `<a class="btn" href="#course/${c.id}">Back to the block</a>`}</div>
   </div>`;
   document.querySelectorAll("#main .path button").forEach((b) => (b.onclick = () => { ITEM_TAB = +b.dataset.t; render(); }));
   $("#sharebtn").onclick = (e) => {
@@ -236,7 +236,7 @@ function testPage(c, u, kind, n) {
 PAGES.about = () => {
   $("#main").innerHTML = `${crumbs([["#about", "About"]])}<h1>About Project Gamma</h1><div class="lede">${skp(90, 76)}</div>
     <h2 class="sech">How it works</h2>
-    <div class="grid three">${[["Blocks", "Each subject is split into blocks, and each block into weeks."], ["Lectures", "Each week is a run of lectures, and each lecture is its notes."], ["Progress", "Tick each section of the notes as you review it. Everything ticked is 100%."]].map(([t, d]) => `<div class="gc static"><b>${t}</b><span>${d}</span></div>`).join("")}</div>`;
+    <div class="grid three">${[["Blocks", "Each course is split into blocks, and each block into weeks."], ["Lectures", "Each week is a run of lectures, and each lecture is its notes."], ["Progress", "Tick each section of the notes as you review it. Everything ticked is 100%."]].map(([t, d]) => `<div class="gc static"><b>${t}</b><span>${d}</span></div>`).join("")}</div>`;
 };
 PAGES.login = () => {
   $("#main").innerHTML = `<section class="logincard">${LOGO(52)}<h1>Log in</h1><p class="note">Accounts aren’t set up on Project Gamma yet. Once they are, you’ll sign in here to save your progress.</p><button type="button" class="btn big" disabled>Log in</button></section>`;

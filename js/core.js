@@ -165,7 +165,7 @@ function courseMap(c, cur, where, sub) {
     : `<li class="tstop tend"><a class="tnode" href="#course/${c.id}/challenge"${end ? ' aria-current="true"' : ""}><span class="tnum">${ico("challenge")}</span><span class="ttxt"><span class="tlab">Finish line</span><span class="ttl">Course challenge</span></span></a></li>`;
   return `<div class="maphead"><a class="mapsub" href="#subject/${s.id}">${ico("back")}${esc(s.title)}</a>
       <a class="mapcourse" href="#course/${c.id}"${!cur && !end ? ' aria-current="true"' : ""}>${courseIcon(c)}<span><b>${esc(c.title)}</b><span>${esc(med ? c.sub : courseLine(c))}</span></span></a></div>
-    <p class="maplab">${med ? "Block map" : "Course map"}</p>
+    <p class="maplab">Block map</p>
     <ol class="track">${stops}${finish}</ol>`;
 }
 function lessonMap(c, un, ln, k) {
@@ -188,15 +188,15 @@ function lessonMap(c, un, ln, k) {
    move that is heading for the courses (down and to the right) waits a moment, so sliding the mouse
    across other subjects on the way does not flip the pane. */
 function megaCourses(s) {
-  return `<button type="button" class="mback">${ico("back")}Subjects</button>
-      <a class="mhead" href="#subject/${s.id}"><b>${esc(s.title)}</b><span>See the subject page ${ico("chev")}</span></a>
-      <div class="mlist">${s.courses.length ? s.courses.map((c) => `<a class="mcourse" href="#course/${c.id}">${courseIcon(c)}<span><b>${esc(c.title)}</b><span>${esc(courseLine(c))}</span></span></a>`).join("") : `<p class="mnone">No courses here yet.</p>`}</div>`;
+  return `<button type="button" class="mback">${ico("back")}Courses</button>
+      <a class="mhead" href="#subject/${s.id}"><b>${esc(s.title)}</b><span>See the course page ${ico("chev")}</span></a>
+      <div class="mlist">${s.courses.length ? s.courses.map((c) => `<a class="mcourse" href="#course/${c.id}">${courseIcon(c)}<span class="mtx"><b>${esc(c.title)}</b>${isMed(c) ? `<span class="msub">${esc(c.sub)}</span><span class="mmeta">${c.units.length} weeks · ${lectureCount(c)} lectures</span>` : `<span class="mmeta">${esc(courseLine(c))}</span>`}</span></a>`).join("") : `<p class="mnone">No blocks here yet.</p>`}</div>`;
 }
 function megaHTML(sid) {
   const s = subjectById(sid) || GM_SUBJECTS[0];
   return `<div class="megain">
-    <div class="mcats" role="menu" aria-label="Subjects">${GM_SUBJECTS.map((x) => `<button type="button" role="menuitem" data-sid="${x.id}"${x.id === s.id ? ' aria-current="true"' : ""}><span>${esc(x.title)}</span><small>${x.courses.length ? x.courses.length + " " + (isMed(x.courses[0]) ? "block" : "course") + (x.courses.length === 1 ? "" : "s") : "Coming soon"}</small>${ico("chev")}</button>`).join("")}
-      <a class="mall" href="#explore">Every subject and course ${ico("chev")}</a></div>
+    <div class="mcats" role="menu" aria-label="Courses">${GM_SUBJECTS.map((x) => `<button type="button" role="menuitem" data-sid="${x.id}"${x.id === s.id ? ' aria-current="true"' : ""}><span>${esc(x.title)}</span><small>${x.courses.length ? x.courses.length + " block" + (x.courses.length === 1 ? "" : "s") : "Coming soon"}</small>${ico("chev")}</button>`).join("")}
+      <a class="mall" href="#explore">Every course and block ${ico("chev")}</a></div>
     <div class="mcourses">${megaCourses(s)}</div>
   </div>`;
 }
@@ -257,9 +257,9 @@ function closeMega() {
 function searchIndex() {
   const out = [];
   GM_SUBJECTS.forEach((s) => {
-    out.push({ k: "Subject", t: s.title, ctx: s.courses.length ? `${s.courses.length} ${s.courses.length === 1 ? "block" : "blocks"}` : "Coming soon", h: "#subject/" + s.id });
+    out.push({ k: "Course", t: s.title, ctx: s.courses.length ? `${s.courses.length} ${s.courses.length === 1 ? "block" : "blocks"}` : "Coming soon", h: "#subject/" + s.id });
     s.courses.forEach((c) => {
-      out.push({ k: isMed(c) ? "Block" : "Course", t: c.title + (c.sub ? ": " + c.sub : ""), ctx: s.title, h: "#course/" + c.id });
+      out.push({ k: "Block", t: c.title + (c.sub ? ": " + c.sub : ""), ctx: s.title, h: "#course/" + c.id });
       (c.charts || []).forEach((x) => out.push({ k: "Flowchart", t: x.title, ctx: `${c.title} · ${x.q}`, h: `#course/${c.id}/flowcharts/${x.id}` }));
       c.units.forEach((u) => {
         out.push({ k: isMed(c) ? "Week" : "Unit", t: `${unitName(c, u)}: ${u.title}`, ctx: `${c.title}`, h: unitHref(c, u) });
@@ -274,11 +274,11 @@ let PSEL = 0;
 function runSearch() {
   const q = $("#pq").value.trim().toLowerCase();
   const all = searchIndex();
-  const hits = q ? all.filter((x) => (x.t + " " + x.ctx + " " + x.k).toLowerCase().includes(q)) : all.filter((x) => x.k === "Subject" || x.k === "Course" || x.k === "Block");
+  const hits = q ? all.filter((x) => (x.t + " " + x.ctx + " " + x.k).toLowerCase().includes(q)) : all.filter((x) => x.k === "Course" || x.k === "Block");
   PSEL = 0;
   $("#pres").innerHTML = hits.length
     ? `<p class="plab">${q ? `${hits.length} match${hits.length === 1 ? "" : "es"}` : "Jump to"}</p>` + hits.slice(0, 40).map((x, i) => `<a class="pitem" href="${x.h}"${i === 0 ? ' aria-selected="true"' : ""}><span class="pk">${x.k}</span><span class="pt">${esc(x.t)}</span><span class="pc">${esc(x.ctx)}</span></a>`).join("")
-    : `<p class="pnone">Nothing matches “${esc(q)}” yet. Courses show up here once they have content.</p>`;
+    : `<p class="pnone">Nothing matches “${esc(q)}” yet. Blocks show up here once they have content.</p>`;
 }
 function openSearch() {
   closeMega();
