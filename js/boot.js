@@ -18,11 +18,12 @@
   });
   // Search finder: the Search button, "/" or Ctrl/Cmd+K
   $("#searchbtn").onclick = openSearch;
-  $("#pq").oninput = runSearch;
+  $("#pq").oninput = searchInput;
+  $("#pres").addEventListener("click", (e) => { const a = e.target.closest("a.pitem, a.pgl"); if (a) searchFollow(a, e); });
   $("#pq").onkeydown = (e) => {
     if (e.key === "ArrowDown") { e.preventDefault(); moveSel(1); }
     else if (e.key === "ArrowUp") { e.preventDefault(); moveSel(-1); }
-    else if (e.key === "Enter") { const a = document.querySelector('#pres .pitem[aria-selected="true"]'); if (a) { e.preventDefault(); go(a.getAttribute("href").slice(1)); closeSearch(); } }
+    else if (e.key === "Enter") { if (searchEnter()) e.preventDefault(); }
   };
   $("#pclose").onclick = closeSearch;
   document.addEventListener("keydown", (e) => {

@@ -11,7 +11,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 SITE = 'https://deniz-dk.github.io/projectgamma'  # GitHub Pages; change to the custom domain once one is attached
 ICONS = ['apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'favicon-32.png', 'favicon-64.png']
 CSS = ['base.css', 'nav.css', 'gamma.css', 'med.css']
-JS = ['data.js', 'core.js', 'med.js', 'pages.js', 'tabs.js', 'boot.js']
+JS = ['data.js', 'core.js', 'med.js', 'search.js', 'pages.js', 'tabs.js', 'boot.js']
 
 # The logo gradient: neon yellow-green, to green, to teal (top left to bottom right)
 GRAD = [('0', '#d4ff3a'), ('.55', '#22c55e'), ('1', '#14b8a6')]
@@ -128,6 +128,11 @@ def main():
     for n in ['og-image.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'favicon-32.png', 'favicon-64.png']:
         if (HERE / 'brand' / n).exists():
             shutil.copy(HERE / 'brand' / n, out / n)
+    # Text of every block's notes, for searching inside them
+    r = subprocess.run(['node', str(HERE / 'tools' / 'build_search.js'), str(HERE / 'content' / 'med'), str(out / 'med' / 'search.json')], capture_output=True, text=True)
+    if r.returncode:
+        sys.exit('build: the search index failed\n' + r.stderr)
+    print(r.stdout.strip())
     (out / 'site.webmanifest').write_text(json.dumps({
         'name': 'Project Gamma', 'short_name': 'Gamma', 'start_url': './', 'display': 'standalone',
         'background_color': '#0D0D0F', 'theme_color': '#0D0D0F',
