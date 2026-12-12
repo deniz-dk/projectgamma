@@ -111,6 +111,18 @@ def main():
             except FileNotFoundError:
                 pass
             shutil.copytree(src, out / 'med' / c['id'])
+            # Gamma's own additions (overlay/med/<block>/): extra slide pictures and visuals to hide, kept apart from
+            # the imported notes so a MedNotes re-import leaves them alone. js/med.js merges them in when the block loads.
+            ov = HERE / 'overlay' / 'med' / c['id']
+            if (ov / 'overlay.json').exists():
+                r = subprocess.run(['node', str(HERE / 'tools' / 'check_overlay.js'), str(src / 'bundle.js'), str(ov / 'overlay.json')], capture_output=True, text=True)
+                if r.returncode:
+                    sys.exit(f'build: the overlay for {c["id"]} no longer matches its notes\n' + r.stdout + r.stderr)
+                if (ov / 'img').exists():
+                    shutil.copytree(ov / 'img', out / 'med' / c['id'] / 'img', dirs_exist_ok=True)
+                o = json.loads((ov / 'overlay.json').read_text(encoding='utf-8'))
+                bf = out / 'med' / c['id'] / 'bundle.js'
+                bf.write_text('(self.GM_MED_OV=self.GM_MED_OV||{})[' + json.dumps(c['id']) + ']=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')) + ';\n' + bf.read_text(encoding='utf-8'), encoding='utf-8')
 
     # One inline script, allowed by its hash. The policy starts as Report-Only, as on the sister sites:
     # once the browser console shows no Content-Security-Policy reports, rename the header to Content-Security-Policy.

@@ -1,0 +1,220 @@
+{
+ "hide": [
+  "w9mcv",
+  "w9iron",
+  "w10warf",
+  "w11fn",
+  "w11allrisk",
+  "w12mgus"
+ ],
+ "replace": [
+  [
+   "w9-fatigue",
+   "Red cell shapes from membrane and hemoglobin changes"
+  ],
+  [
+   "w9-fatigue",
+   "Fragments, teardrops, stacks and clumps"
+  ]
+ ],
+ "figs": {
+  "w9-fatigue": {
+   "Red cell shapes from membrane and hemoglobin changes": [
+    {
+     "f": "img/x-02-30.jpg",
+     "c": "Normal red cells: even, round discs, each with a pale centre about one third of its width.",
+     "s": "Module 2: Approach to Fatigue Bloody Online Lab, slide 30"
+    },
+    {
+     "f": "img/x-02-33.jpg",
+     "c": "Uneven sizes and shapes (anisocytosis, poikilocytosis; white arrows mark very small cells) and elliptocytes (dark arrows), elongated ovals. Hereditary elliptocytosis, severe iron deficiency.",
+     "s": "Module 2: Approach to Fatigue Bloody Online Lab, slide 33"
+    },
+    {
+     "f": "img/x-02-34.jpg",
+     "c": "Acanthocytes (arrows): no central pallor, irregular spiky projections. Liver disease, hyposplenism.",
+     "s": "Module 2: Approach to Fatigue Bloody Online Lab, slide 34"
+    },
+    {
+     "f": "img/x-02-35.jpg",
+     "c": "Target cells (arrows): a dense spot in the pale centre, like a bullseye. Liver disease, thalassemia, hyposplenism.",
+     "s": "Module 2: Approach to Fatigue Bloody Online Lab, slide 35"
+    },
+    {
+     "f": "img/x-02-38.jpg",
+     "c": "Spherocytes (arrows): small, dense, no central pallor. Hereditary spherocytosis, warm AIHA. Below, a computer-arranged row.",
+     "s": "Module 2: Approach to Fatigue Bloody Online Lab, slide 38"
+    },
+    {
+     "f": "img/x-02-39.jpg",
+     "c": "Sickle cells (arrows): elongated with pointed ends and no pallor. Sickle cell syndromes.",
+     "s": "Module 2: Approach to Fatigue Bloody Online Lab, slide 39"
+    },
+    {
+     "f": "img/x-02-36.jpg",
+     "c": "Bite cells (arrows): a bite taken out of the edge. G6PD deficiency, oxidant drugs. Right, a computer-arranged row.",
+     "s": "Module 2: Approach to Fatigue Bloody Online Lab, slide 36"
+    }
+   ],
+   "Fragments, teardrops, stacks and clumps": [
+    {
+     "f": "img/x-02-37.jpg",
+     "c": "Schistocytes (arrows): red cell fragments in microangiopathic hemolysis (DIC, TTP, HUS). Right, a computer-arranged row.",
+     "s": "Module 2: Approach to Fatigue Bloody Online Lab, slide 37"
+    },
+    {
+     "f": "img/x-02-40.jpg",
+     "c": "Teardrop cells (arrows): a cell drawn out to a tail. Myelofibrosis, marrow infiltration.",
+     "s": "Module 2: Approach to Fatigue Bloody Online Lab, slide 40"
+    },
+    {
+     "f": "img/x-02-41.jpg",
+     "c": "Rouleaux: red cells stacked in chains like coins. High plasma protein, such as myeloma paraprotein.",
+     "s": "Module 2: Approach to Fatigue Bloody Online Lab, slide 41"
+    },
+    {
+     "f": "img/x-02-42.jpg",
+     "c": "Agglutination: red cells clumped from all directions. Cold agglutinin disease (IgM).",
+     "s": "Module 2: Approach to Fatigue Bloody Online Lab, slide 42"
+    }
+   ]
+  },
+  "w9-micro": {
+   "Sideroblastic anemia and lead poisoning": [
+    {
+     "f": "img/x-03-37.jpg",
+     "c": "Basophilic stippling: the round red cell in the middle is full of fine blue dots. Lead poisoning, thalassemia, sideroblastic anemia.",
+     "s": "Module 3: Approach to Microcytic Anemia, slide 37"
+    }
+   ]
+  },
+  "w9-normo": {
+   "The reticulocyte count: is the marrow responding?": [
+    {
+     "f": "img/x-06-16r.jpg",
+     "c": "Reticulocyte (arrow): a young red cell, slightly bigger and bluer than the rest (polychromasia).",
+     "s": "Module 6: Approach to Hemolytic Anemia, slide 16"
+    }
+   ]
+  },
+  "w9-macro": {
+   "Non-megaloblastic causes": [
+    {
+     "f": "img/x-02-35.jpg",
+     "c": "Target cells: the shape that extra membrane lipid in liver disease gives red cells.",
+     "s": "Module 2: Approach to Fatigue Bloody Online Lab, slide 35"
+    },
+    {
+     "f": "img/x-02-42.jpg",
+     "c": "Agglutination: clumped red cells are counted as single large cells, giving a falsely high MCV (pseudo-macrocytosis).",
+     "s": "Module 2: Approach to Fatigue Bloody Online Lab, slide 42"
+    }
+   ]
+  },
+  "w9-hemolytic": {
+   "Recognising hemolysis: clinic and labs": [
+    {
+     "f": "img/x-06-16n.jpg",
+     "c": "Nucleated red blood cell (labelled): an immature red cell with its nucleus still in, released when the marrow is pushed hard.",
+     "s": "Module 6: Approach to Hemolytic Anemia, slide 16"
+    },
+    {
+     "f": "img/x-06-16r.jpg",
+     "c": "Reticulocyte (arrow): a young red cell, slightly bigger and bluer than the rest (polychromasia).",
+     "s": "Module 6: Approach to Hemolytic Anemia, slide 16"
+    }
+   ],
+   "Hereditary spherocytosis": [
+    {
+     "f": "img/x-06-16s.jpg",
+     "c": "Spherocytes (arrows): small, round, dense cells with no central pallor.",
+     "s": "Module 6: Approach to Hemolytic Anemia, slide 16"
+    }
+   ],
+   "Immune hemolysis: autoimmune and alloimmune": [
+    {
+     "f": "img/x-02-38.jpg",
+     "c": "Warm AIHA: spherocytes (arrows), red cells that lost membrane to macrophages in the spleen.",
+     "s": "Module 2: Approach to Fatigue Bloody Online Lab, slide 38"
+    },
+    {
+     "f": "img/x-02-42.jpg",
+     "c": "Cold agglutinin disease: IgM clumps the red cells from all directions (agglutination).",
+     "s": "Module 2: Approach to Fatigue Bloody Online Lab, slide 42"
+    }
+   ],
+   "Infection, mechanical, thermal and PNH": [
+    {
+     "f": "img/x-06-46.jpg",
+     "c": "Malaria: parasites inside the red cells, which burst as the merozoites escape.",
+     "s": "Module 6: Approach to Hemolytic Anemia, slide 46"
+    },
+    {
+     "f": "img/x-06-52.jpg",
+     "c": "Severe burn: heat-damaged red cells and microspherocytes.",
+     "s": "Module 6: Approach to Hemolytic Anemia, slide 52"
+    }
+   ]
+  },
+  "w9-hgbopathy": {
+   "α-thalassemia: counting genes": [
+    {
+     "f": "img/x-07-35.jpg",
+     "c": "HbH disease (brilliant cresyl blue stain): red cells full of HbH inclusions, the golf-ball look.",
+     "s": "Module 7: Hemoglobinopathy, slide 35"
+    }
+   ]
+  },
+  "w10-thrombocytopenia": {
+   "Confirm it, grade it, find the mechanism": [
+    {
+     "f": "img/x-15-8.jpg",
+     "c": "Normal film: platelets are the small purple specks between the red cells.",
+     "s": "Module 15: Approach to Thrombocytopenia, slide 8"
+    },
+    {
+     "f": "img/x-15-13.jpg",
+     "c": "Pseudothrombocytopenia: platelets clump in the EDTA (purple top) tube, top. Redrawn in citrate (blue top) they spread out, bottom.",
+     "s": "Module 15: Approach to Thrombocytopenia, slide 13"
+    }
+   ],
+   "Thrombotic microangiopathies: TTP, HUS, DIC": [
+    {
+     "f": "img/x-15-37.jpg",
+     "c": "TTP film: a schistocyte (red arrow) among few platelets.",
+     "s": "Module 15: Approach to Thrombocytopenia, slide 37"
+    }
+   ]
+  },
+  "w11-leukocytosis": {
+   "Neutrophilia: the causes": [
+    {
+     "f": "img/x-19-14.jpg",
+     "c": "Granulocyte maturation, myeloblast to neutrophil. In a left shift the earlier forms (bands, metamyelocytes, myelocytes) appear in the blood.",
+     "s": "Module 19: Approach to Leukocytosis, slide 14"
+    }
+   ],
+   "Eosinophils, basophils and monocytes": [
+    {
+     "f": "img/x-19-31e.jpg",
+     "c": "Eosinophil: bilobed nucleus and bright orange granules.",
+     "s": "Module 19: Approach to Leukocytosis, slide 31"
+    },
+    {
+     "f": "img/x-19-31b.jpg",
+     "c": "Basophil: dark blue granules that cover the nucleus.",
+     "s": "Module 19: Approach to Leukocytosis, slide 31"
+    }
+   ]
+  },
+  "w12-myeloma": {
+   "Investigations": [
+    {
+     "f": "img/x-02-41.jpg",
+     "c": "Rouleaux on the film: paraprotein makes red cells stack like coins.",
+     "s": "Module 2: Approach to Fatigue Bloody Online Lab, slide 41"
+    }
+   ]
+  }
+ }
+}

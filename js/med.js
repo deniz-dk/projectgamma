@@ -24,6 +24,7 @@ function GM_MED_REGISTER(id, o) {
 }
 function medPrep(id, o) {
   const BK = o.BK, LEC = [], BY = {};
+  medOverlay(BK, o, (self.GM_MED_OV || {})[id]);
   BK.weeks.forEach((w) => w.groups.forEach((g) => g.lectures.forEach((l) => { l.week = w; l.group = g; LEC.push(l); BY[l.id] = l; })));
   const CH = BK.charts || [];
   LEC.forEach((l) => {
@@ -39,6 +40,26 @@ function medPrep(id, o) {
   const isAcr = (x) => /^[A-Z0-9₂+\-−()]+$/.test(x) && x.length <= 6;
   const re = (list, f) => (list.length ? new RegExp("(?<![\\w-])(" + list.map(reEsc).join("|") + ")(?![\\w-])", f) : null);
   return { id, base: `med/${id}/`, BK, V: o.V, VM: o.VM || {}, mountViz: o.mountViz, stopAllViz: o.stopAllViz, LEC, BY, CH, GL, GRE: [re(GLT.filter((x) => !isAcr(x)), "gi"), re(GLT.filter(isAcr), "g")].filter(Boolean) };
+}
+// Gamma's own additions to a block (overlay/med/<block>/, written in by build.py): more slide pictures for a section,
+// sections whose imported pictures they replace, and visuals not to show (e.g. the slider widgets)
+function medOverlay(BK, o, ov) {
+  if (!ov) return;
+  const F = (BK.figs = BK.figs || {});
+  (ov.replace || []).forEach(([l, t]) => { if (F[l]) delete F[l][t]; });
+  Object.entries(ov.figs || {}).forEach(([l, secs]) => Object.entries(secs).forEach(([t, fs]) => {
+    F[l] = F[l] || {};
+    F[l][t] = (F[l][t] || []).concat(fs);
+  }));
+  const hide = new Set(ov.hide || []);
+  if (hide.size && o.VM) {
+    const VM = {};
+    Object.entries(o.VM).forEach(([l, secs]) => {
+      VM[l] = {};
+      Object.entries(secs).forEach(([t, vs]) => { const k = vs.filter((v) => !hide.has(v)); if (k.length) VM[l][t] = k; });
+    });
+    o.VM = VM;
+  }
 }
 function medLoad(cid) {
   return new Promise((ok, no) => {
@@ -196,7 +217,7 @@ document.addEventListener("keydown", (e) => {
 function figHTML(M, lid, t) {
   const fs = (M.BK.figs && M.BK.figs[lid] && M.BK.figs[lid][t]) || [];
   if (!fs.length) return "";
-  return `<div class="lfigs n${Math.min(fs.length, 3)}"><div class="lfhd">From the lecture</div>${fs.map((g) => `<figure class="lfig"><button type="button" class="lfbtn" data-full="${esc(g.f)}" aria-label="Enlarge: ${esc(g.c)}"><img loading="lazy" src="${esc(g.f)}" alt="${esc(g.c)}"></button><figcaption>${esc(g.c)}<span>${esc(g.s)}</span></figcaption></figure>`).join("")}</div>`;
+  return `<div class="lfigs n${Math.min(fs.length, 3)}${fs.length > 3 ? " grid" : ""}"><div class="lfhd">From the lecture</div>${fs.map((g) => `<figure class="lfig"><button type="button" class="lfbtn" data-full="${esc(g.f)}" aria-label="Enlarge: ${esc(g.c)}"><img loading="lazy" src="${esc(g.f)}" alt="${esc(g.c)}"></button><figcaption>${esc(g.c)}<span>${esc(g.s)}</span></figcaption></figure>`).join("")}</div>`;
 }
 // Wide tables turn into stacked cards on a phone
 function stackTable(t) {
