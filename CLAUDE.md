@@ -22,6 +22,6 @@ Live on GitHub Pages (public repo, deniz-dk.github.io/projectgamma), published b
 - For the notes, reading speed comes first. A block is one compact page: every week and lecture in order, with week chips that jump down the page (a week's own address opens the same page at that week). Inside a block the side panel is the block outline (current lecture opens to its sections); on phones it is a drawer opened from the lecture bar. The lecture bar's previous/next run straight through the whole block, lectures then each week's study sheet (`medSeq` in core.js). Keep extras off these pages.
 - Keep the hierarchy Khan-like: Subject › Course › Unit › Lesson (for the notes: Subject › Block › Week › Lecture).
 - The Explore menu is drawn once per open; hovering a subject only swaps the courses pane, and keeps a fixed height. Don't re-render the whole menu on hover.
-- Text on neon fills uses `--gm-on` (dark), never white.
+- Text on neon fills uses `--gm-on` (dark), never white. The one exception is the book icon on course tiles (`.cicon`), which is white with a soft shadow at Nali's request.
 - Hover and tap behaviour must match the sister sites (scale 1.04 buttons, gradient fill + glow on cards/nav, tap-to-raise on touch).
 - Never commit secrets.
