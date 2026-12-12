@@ -76,8 +76,14 @@
 .pk { grid-row: 1 / span 2; align-self: center; justify-self: start; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--scrub); background: var(--scrub-soft); padding: 3px 7px; border-radius: 999px; }
 .pt { font-weight: 600; }
 .pc { font-size: 0.82rem; color: var(--muted); }
-.pitem[aria-selected="true"] { background: var(--gm-fill); color: var(--gm-on); box-shadow: var(--gm-glow-up); }
-.pitem[aria-selected="true"] .pc { color: rgba(6, 34, 15, 0.75); }
+/* the keyboard's current result is lit; on touch screens nothing is lit until you tap */
+@media (hover: hover) {
+  .pitem[aria-selected="true"] { background: var(--gm-fill); color: var(--gm-on); box-shadow: var(--gm-glow-up); }
+  .pitem[aria-selected="true"] .pc { color: rgba(6, 34, 15, 0.75); }
+}
+@media (hover: none) {
+  .pitem:active { background: var(--gm-fill); color: var(--gm-on); box-shadow: var(--gm-glow-up); }
+}
 /* notes search: definition first, then where it's taught, then folded mentions */
 .pitem { grid-template-rows: auto; align-items: start; width: 100%; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; transition: background 0.15s ease, box-shadow 0.15s ease, color 0.15s ease; }
 .pk { grid-row: 1 / span 3; align-self: start; margin-top: 1px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -85,8 +91,10 @@
 .pt, .pc, .ps { grid-column: 2; min-width: 0; }
 .ps { font-size: 0.84rem; line-height: 1.45; color: var(--ink); opacity: 0.86; margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .pres mark { background: color-mix(in srgb, var(--gm-glow, #a6f04a) 38%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
-.pitem[aria-selected="true"] .ps { color: var(--gm-on); opacity: 0.9; }
-.pitem[aria-selected="true"] mark { background: rgba(6, 34, 15, 0.16); }
+@media (hover: hover) {
+  .pitem[aria-selected="true"] .ps { color: var(--gm-on); opacity: 0.9; }
+  .pitem[aria-selected="true"] mark { background: rgba(6, 34, 15, 0.16); }
+}
 .pbest .pk { background: var(--gm-fill); color: var(--gm-on); }
 .pdef { margin: 6px 4px 10px; padding: 12px 14px 12px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--scrub) 45%, var(--line)); background: color-mix(in srgb, var(--scrub) 7%, var(--surface)); }
 .pdef .plab { margin: 0 0 4px; }
@@ -252,8 +260,18 @@ body.has-side main { margin: 0; }
   .mplist { display: grid; grid-template-columns: 1fr; gap: 4px; }
   .mplist .mcourse { border: 1px solid var(--line); }
   .mpscroll .mall { margin-top: 18px; border: 1px solid var(--line); border-radius: 12px; }
-  .palette { padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
-  .pbox { max-height: 86vh; }
+  /* on phones search is a full-screen sheet, with the label above each result so the text gets the width */
+  .palette { padding: 0; background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .pbox { width: 100%; height: 100%; max-height: none; border: 0; border-radius: 0; box-shadow: none; padding-top: env(safe-area-inset-top, 0px); }
+  .pin { padding: 10px 12px; }
+  .pin input { font-size: 16px; }
+  .pres { padding: 4px 6px calc(24px + env(safe-area-inset-bottom, 0px)); -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  .pitem { grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding: 10px; }
+  .pk { grid-row: auto; justify-self: start; }
+  .pt, .pc, .ps { grid-column: 1; }
+  .psub { grid-template-columns: minmax(0, 1fr); padding-left: 18px; }
+  .psub .pk:empty, .pterm .pk { display: none; }
+  .pmore > summary.pitem { grid-template-columns: minmax(0, 1fr); }
   /* the course map becomes a strip of stops you swipe along */
   body.has-side .app { display: block; }
   #side { position: static; max-height: none; overflow: visible; padding: 14px 16px 6px; border-right: 0; border-bottom: 1px solid var(--line); background: var(--surface); }

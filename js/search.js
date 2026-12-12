@@ -134,7 +134,7 @@ function scoreSec(s, Q) {
     const rx = Q.phraseRx[pi], ph = Q.phrases[pi].join(" ");
     const inT = sCount(rx, f.t), inKw = sCount(rx, f.kw), inX = sCount(rx, f.x), inLt = sCount(rx, f.lt), inLo = sCount(rx, f.lo), inBig = sCount(rx, f.big);
     let v = 0;
-    if (inT.n) { const hl = f.t.replace(/\s+/g, " ").trim().length || 1; v += 55 + 40 * Math.min(1, ph.length / hl); why = why || "Heading"; }
+    if (inT.n) { const hl = f.t.replace(/\s+/g, " ").trim().length || 1; v += 55 + 40 * Math.min(1, ph.length / hl); why = why || "Section on it"; }
     if (inKw.n) {
       // A bolded or highlighted word that is the term itself, not just a phrase containing it
       const items = s.kw.split(" | ").map((k) => sFold(k).trim().replace(/\s+/g, " "));
@@ -165,7 +165,7 @@ function scoreSec(s, Q) {
     sc = sc / Math.max(1, Q.wordRx.length) + 4;
   }
   const d = sDefAt(Q.defRx, f.x);
-  if (d >= 0) { sc += 30; pos = d; why = why === "Heading" ? "Heading" : "Defined here"; }
+  if (d >= 0) { sc += 30; pos = d; why = why === "Section on it" ? why : "Defined here"; }
   if (s.y === "H") sc += 6; else if (s.y === "M") sc += 3;
   return { s, sc, why, pos, n };
 }
@@ -267,7 +267,7 @@ function runSearch() {
 
   // Strong sections are where it's taught; the rest are passing mentions, folded by lecture
   const top = secs.length ? secs[0].sc : 0;
-  const strongCut = Math.max(40, top * 0.45);
+  const strongCut = Math.max(55, Math.min(top * 0.35, 80));
   const best = [], seenLec = new Map();
   for (const r of secs) {
     if (best.length >= (defs.length ? 3 : 5)) break;
