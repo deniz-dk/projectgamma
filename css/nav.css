@@ -325,9 +325,13 @@ body.has-side main { margin: 0; }
 @media (max-width: 860px) {
   /* in a block the side panel is a drawer, opened from the lecture bar, instead of a strip above the page */
   body.in-block #side { position: fixed; top: 0; bottom: 0; left: 0; z-index: 90; width: min(88vw, 360px); max-height: none; overflow-y: auto; padding: calc(12px + env(safe-area-inset-top, 0px)) 12px 40px; border: 0; border-right: 1px solid var(--line); background: var(--surface); transform: translateX(-105%); transition: transform 0.22s ease; box-shadow: 0 0 40px rgba(0, 0, 0, 0.3); }
+  /* The desktop panel's align-self: start (for the sticky grid column) also applies to a fixed box in current browsers,
+     which sized the drawer to its whole outline instead of the screen, so it had nothing to scroll: stretch it to the screen */
+  body.in-block #side { align-self: stretch; height: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
   body.in-block.outline-open #side { transform: none; }
-  body.in-block.outline-open::after { content: ""; position: fixed; inset: 0; z-index: 89; background: rgba(0, 0, 0, 0.45); }
-  body.in-block.outline-open { overflow: hidden; }
+  body.in-block.outline-open::after { content: ""; position: fixed; inset: 0; z-index: 89; background: rgba(0, 0, 0, 0.45); touch-action: none; }
+  /* hold the page still behind the open drawer (overflow on body alone does not reach the page's scroll here, as html clips overflow-x) */
+  html:has(> body.in-block.outline-open), body.in-block.outline-open { overflow: hidden; }
   /* .app is its own layer (z-index 1), which kept the drawer under the dimmer and the top bar; drop that layer while it is open */
   body.in-block.outline-open .app { z-index: auto; }
   body.in-block .oclose { display: inline-flex; }
@@ -350,6 +354,7 @@ body.has-side main { margin: 0; }
 
 /* ---------- inside a block: the outline (side panel; a drawer on phones) ---------- */
 body.in-block #side { padding: 14px 12px 40px; background: var(--surface); }
+@media (max-width: 860px) { body.in-block #side { padding-top: calc(12px + env(safe-area-inset-top, 0px)); } } /* clear the iPhone status bar in the drawer */
 .ohead { position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 6px; padding: 12px 12px 14px; margin-bottom: 10px; border-radius: 14px; background: #0b0d0c; color: #ececef; }
 .ohead::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 90% at 100% 0%, rgba(34, 197, 94, 0.28), transparent 65%), radial-gradient(60% 80% at 0% 100%, rgba(20, 184, 166, 0.18), transparent 70%); }
 .obk { display: flex; align-items: center; gap: 6px; min-width: 0; color: #fff; text-decoration: none; border-radius: 9px; padding: 2px 4px 2px 0; transition: color 0.18s ease; }
