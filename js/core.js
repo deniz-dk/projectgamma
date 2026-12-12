@@ -33,6 +33,7 @@ const ICO = {
   gloss: '<path d="M3 19.5 8 5.5l5 14M4.9 14.5h6.2M15.5 12.2c.6-1 1.6-1.5 2.8-1.5 1.7 0 2.7 1 2.7 2.7v6.1M21 15.6c-3.4-.2-5.8.6-5.8 2.3 0 1.1.9 1.8 2.2 1.8 1.9 0 3.6-1.3 3.6-3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
   close: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   list: '<path d="M9 6.5h11M9 12h11M9 17.5h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.5" cy="6.5" r="1.4" fill="currentColor"/><circle cx="4.5" cy="12" r="1.4" fill="currentColor"/><circle cx="4.5" cy="17.5" r="1.4" fill="currentColor"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   book: '<path d="M4 5.5c3-1.3 5.7-1.3 8 .5 2.3-1.8 5-1.8 8-.5v13c-3-1.3-5.7-1.3-8 .5-2.3-1.8-5-1.8-8-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v13" stroke="currentColor" stroke-width="1.8"/>',
 };
 const ico = (k, cls = "") => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICO[k] || ""}</svg>`;
@@ -289,56 +290,6 @@ function closeMega() {
   document.documentElement.classList.remove("menu-open");
 }
 
-/* ---------- Search: a finder over every course, unit and lesson ---------- */
-function searchIndex() {
-  const out = [];
-  GM_SUBJECTS.forEach((s) => {
-    out.push({ k: "Course", t: s.title, ctx: s.courses.length ? `${s.courses.length} ${s.courses.length === 1 ? "block" : "blocks"}` : "Coming soon", h: "#subject/" + s.id });
-    s.courses.forEach((c) => {
-      out.push({ k: "Block", t: c.title + (c.sub ? ": " + c.sub : ""), ctx: s.title, h: "#course/" + c.id });
-      (c.charts || []).forEach((x) => out.push({ k: "Flowchart", t: x.title, ctx: `${c.title} · ${x.q}`, h: `#course/${c.id}/flowcharts/${x.id}` }));
-      c.units.forEach((u) => {
-        out.push({ k: isMed(c) ? "Week" : "Unit", t: `${unitName(c, u)}: ${u.title}`, ctx: `${c.title}`, h: unitHref(c, u) });
-        u.lessons.forEach((l) => out.push({ k: isMed(c) ? "Lecture" : "Lesson", t: lessonName(c, l), ctx: `${c.title} › ${unitName(c, u)}${l.who ? " · " + l.who : ""}`, h: itemHref(c, u, l, 0) }));
-        if (u.sheet) out.push({ k: "Sheet", t: `${unitName(c, u)} study sheet`, ctx: `${c.title} · ${u.title}`, h: unitHref(c, u) + "/sheet" });
-      });
-    });
-  });
-  return out;
-}
-let PSEL = 0;
-function runSearch() {
-  const q = $("#pq").value.trim().toLowerCase();
-  const all = searchIndex();
-  const hits = q ? all.filter((x) => (x.t + " " + x.ctx + " " + x.k).toLowerCase().includes(q)) : all.filter((x) => x.k === "Course" || x.k === "Block");
-  PSEL = 0;
-  $("#pres").innerHTML = hits.length
-    ? `<p class="plab">${q ? `${hits.length} match${hits.length === 1 ? "" : "es"}` : "Jump to"}</p>` + hits.slice(0, 40).map((x, i) => `<a class="pitem" href="${x.h}"${i === 0 ? ' aria-selected="true"' : ""}><span class="pk">${x.k}</span><span class="pt">${esc(x.t)}</span><span class="pc">${esc(x.ctx)}</span></a>`).join("")
-    : `<p class="pnone">Nothing matches “${esc(q)}” yet. Blocks show up here once they have content.</p>`;
-}
-function openSearch() {
-  closeMega();
-  const p = $("#palette");
-  p.hidden = false;
-  document.documentElement.classList.add("menu-open");
-  $("#pq").value = "";
-  runSearch();
-  setTimeout(() => $("#pq").focus(), 20);
-}
-function closeSearch() {
-  const p = $("#palette");
-  if (p.hidden) return;
-  p.hidden = true;
-  document.documentElement.classList.remove("menu-open");
-}
-function moveSel(d) {
-  const items = [...document.querySelectorAll("#pres .pitem")];
-  if (!items.length) return;
-  PSEL = (PSEL + d + items.length) % items.length;
-  items.forEach((x, i) => x.setAttribute("aria-selected", i === PSEL ? "true" : "false"));
-  items[PSEL].scrollIntoView({ block: "nearest" });
-}
-
 /* ---------- Resume: the last lesson you opened, one tap away from anywhere ---------- */
 function rememberPlace() {
   const [page, cid, unit, lesson] = hashParts();
@@ -442,5 +393,17 @@ function setTheme(t) {
   else delete document.documentElement.dataset.theme;
   try { t === "auto" ? localStorage.removeItem("gm-theme") : localStorage.setItem("gm-theme", t); } catch (e) {}
   const b = $("#themebtn");
-  if (b) { b.dataset.t = t; b.setAttribute("aria-label", "Colour theme: " + t + ". Change it"); b.title = "Theme: " + t; }
+  if (b) {
+    b.dataset.t = t;
+    const name = { auto: "matches your device", light: "light", dark: "dark" }[t] || t;
+    b.setAttribute("aria-label", "Colour theme: " + name + ". Change it");
+    b.title = "Theme: " + name;
+    b.innerHTML = THEME_ICO[t] || THEME_ICO.auto;
+  }
 }
+// The button shows the setting it's on: a sun for light, a moon for dark, a half circle for the device's own setting
+const THEME_ICO = {
+  light: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>',
+  dark: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="currentColor"/></svg>',
+  auto: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',
+};

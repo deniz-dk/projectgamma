@@ -60,6 +60,7 @@ function medInto(el, cid, fill) {
     if (location.hash !== here || !el.isConnected) return;
     fill(M);
     medImgs(M, el);
+    if (typeof searchJump === "function") searchJump(el);
   }, () => {
     if (el.isConnected) el.innerHTML = `<div class="empty"><b>The notes didn’t load.</b><span>Check your connection, then reload the page.</span></div>`;
   });
