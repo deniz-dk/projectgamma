@@ -73,7 +73,7 @@
 .pres { overflow-y: auto; padding: 6px; }
 .plab { margin: 6px 10px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .pitem { display: grid; grid-template-columns: 88px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 10px; padding: 9px 10px; border-radius: 10px; color: var(--ink); text-decoration: none; }
-.pk { grid-row: 1 / span 2; align-self: center; justify-self: start; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--scrub); background: var(--scrub-soft); padding: 3px 7px; border-radius: 999px; }
+.pk { grid-row: 1 / span 2; align-self: center; justify-self: start; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--scrub); background: var(--scrub-soft); border: 1px solid color-mix(in srgb, var(--scrub) 40%, transparent); padding: 2px 7px; border-radius: 999px; }
 .pt { font-weight: 600; }
 .pc { font-size: 0.82rem; color: var(--muted); }
 /* the keyboard's current result is lit; on touch screens nothing is lit until you tap */
@@ -95,7 +95,7 @@
   .pitem[aria-selected="true"] .ps { color: var(--gm-on); opacity: 0.9; }
   .pitem[aria-selected="true"] mark { background: rgba(6, 34, 15, 0.16); }
 }
-.pbest .pk { background: var(--gm-fill); color: var(--gm-on); }
+.pbest .pk { background: var(--gm-fill); color: var(--gm-on); border-color: transparent; }
 .pdef { margin: 6px 4px 10px; padding: 12px 14px 12px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--scrub) 45%, var(--line)); background: color-mix(in srgb, var(--scrub) 7%, var(--surface)); }
 .pdef .plab { margin: 0 0 4px; }
 .pdef b { font: 800 1.15rem/1.15 var(--sans); }
@@ -114,9 +114,9 @@
 .pmore[open] > summary .pt::after { transform: rotate(90deg); }
 .pmore[open] { background: color-mix(in srgb, var(--line) 30%, transparent); border-radius: 10px; }
 .psub { grid-template-columns: 14px minmax(0, 1fr); padding: 7px 10px 7px 20px; }
-.psub .pk { background: none; padding: 0; }
+.psub .pk { background: none; border: 0; padding: 0; }
 .psub .pt { font-weight: 600; font-size: 0.92rem; }
-.pterm .pk { color: var(--muted); background: none; padding: 3px 0; }
+.pterm .pk { color: var(--muted); background: none; border: 0; padding: 3px 0; }
 .pfix { margin: 8px 10px 2px; font-size: 0.86rem; color: var(--muted); }
 .pfix b { color: var(--ink); }
 .pload, .pnote, .phint, .pnone { margin: 10px; color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
@@ -128,7 +128,7 @@
 /* a section opened from search: the words you searched are marked */
 mark.hit { background: color-mix(in srgb, #a6f04a 45%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; box-shadow: 0 0 0 1px color-mix(in srgb, #22c55e 40%, transparent); }
 .med .hy-only .sec.jumped { display: block; }
-.pitem[aria-selected="true"] .pk { background: rgba(6, 34, 15, 0.12); color: var(--gm-on); }
+@media (hover: hover) { .pitem[aria-selected="true"] .pk { background: rgba(6, 34, 15, 0.14); color: var(--gm-on); border-color: rgba(6, 34, 15, 0.25); } }
 @media (hover: hover) { .pitem:hover:not([aria-selected="true"]) { background: var(--scrub-soft); } }
 .pnone { padding: 18px; color: var(--muted); }
 html.menu-open { overflow: hidden; }

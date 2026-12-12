@@ -179,15 +179,38 @@ function sQuery(q, d) {
     const ks = sStem(key);
     d.gloss.forEach((g) => { if (g.names.some((x) => x === key || sStem(x) === ks || x === ks)) terms.push(g); });
   }
+  // Still typing: finish the word to the closest term, so "reticulocyt" already finds Reticulocyte
+  let done = "";
+  if (d && !terms.length && key.length >= 4 && !d.vocab.has(key.split(" ").pop())) {
+    let best = null;
+    d.gloss.forEach((g) => g.names.forEach((x, i) => {
+      if (!x.startsWith(key) || x === key) return;
+      const r = x.length + (i ? 3 : 0) + (x.split(" ").length - key.split(" ").length) * 6;
+      if (!best || r < best[0]) best = [r, g, x];
+    }));
+    if (best) {
+      const name = best[2];
+      d.gloss.forEach((g) => { if (g.names.includes(name)) terms.push(g); });
+      done = name;
+    } else {
+      const parts = key.split(" "), last = parts.pop();
+      if (last.length >= 4 && !d.vocab.has(last)) {
+        let w = null;
+        d.vocab.forEach((f, x) => { if (x.startsWith(last) && (!w || f > w[1])) w = [x, f]; });
+        if (w) done = [...parts, w[0]].join(" ");
+      }
+    }
+  }
   // Look for the search as typed, and for every other name of the term it matches
   const forms = new Set([key, sStem(key)]);
+  if (done) { forms.add(done); forms.add(sStem(done)); }
   terms.forEach((g) => g.names.forEach((x) => { forms.add(x); forms.add(sStem(x)); }));
   S_SYN.forEach((row) => { if (row.includes(key) || row.includes(sStem(key)) || row.some((x) => x + "s" === key)) row.forEach((x) => forms.add(x)); });
-  const main = new Set([key, sStem(key), ...terms.map((g) => g.names[0])]);
+  const main = new Set([key, sStem(key), done, ...terms.map((g) => g.names[0])]);
   const phrases = [...new Set([...forms].filter((x) => x.length > 1))].map((x) => x.split(" ")).filter((w) => w.length);
   return {
     pw: phrases.map((w) => (main.has(w.join(" ")) || main.has(sStem(w.join(" "))) ? 1 : 0.75)),
-    key, words, terms, forms, phrases, len: key.length,
+    key, words, terms, forms, phrases, len: key.length, done,
     phraseRx: phrases.map((w) => sPhraseRx(w)),
     defRx: sDefRx(phrases),
     wordRx: words.map((w) => sPhraseRx([w])),
@@ -267,7 +290,7 @@ function runSearch() {
 
   // Strong sections are where it's taught; the rest are passing mentions, folded by lecture
   const top = secs.length ? secs[0].sc : 0;
-  const strongCut = Math.max(55, Math.min(top * 0.35, 80));
+  const strongCut = Math.max(55, Math.min(top * 0.35, 65));
   const best = [], seenLec = new Map();
   for (const r of secs) {
     if (best.length >= (defs.length ? 3 : 5)) break;
