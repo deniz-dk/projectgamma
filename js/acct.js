@@ -37,7 +37,7 @@ const ssoHex = (n) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (x) 
 function ssoStart(to) {
   if (!SSO_SITES[to] || to === SSO_ME) return;
   const st = ssoHex(16);
-  try { sessionStorage.setItem("sso-st", st); } catch (e) {}
+  try { sessionStorage.setItem("sso-st", st); sessionStorage.removeItem("sso-go"); } catch (e) {}
   location.href = SSO_SITES[to].url + "#sso-go=" + SSO_ME + "." + st;
 }
 function ssoPending() {
