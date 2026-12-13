@@ -178,18 +178,18 @@ body.has-side main { margin: 0; }
 .ltitle { margin: 2px 0 0; font: 800 1.15rem/1.2 var(--serif); font-stretch: 70%; text-transform: uppercase; }
 .lnav { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; color: var(--muted); }
 .lnav:hover { background: var(--gm-fill); color: var(--gm-on); }
-.steps { list-style: none; margin: 4px 0 0; padding: 0; position: relative; counter-reset: st; }
-.steps::before { content: ""; position: absolute; left: 21px; top: 24px; bottom: 24px; width: 2px; background: var(--line); }
-.steps a { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 4px; border-radius: 12px; color: var(--ink); text-decoration: none; transition: background 0.18s ease, box-shadow 0.18s ease; }
+#side .steps { list-style: none; margin: 4px 0 0; padding: 0; position: relative; counter-reset: st; }
+#side .steps::before { content: ""; position: absolute; left: 21px; top: 24px; bottom: 24px; width: 2px; background: var(--line); }
+#side .steps a { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 4px; border-radius: 12px; color: var(--ink); text-decoration: none; transition: background 0.18s ease, box-shadow 0.18s ease; }
 .sdot { position: relative; z-index: 1; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line); color: var(--muted); transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease; }
 .sdot .ico { width: 17px; height: 17px; }
 .stxt { display: flex; flex-direction: column; font-size: 0.92rem; }
 .skind { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.steps .done .sdot { border-color: var(--gm-green); color: var(--scrub); }
-.steps a[aria-current="true"] { background: var(--gm-grad-soft); }
-.steps a[aria-current="true"] .sdot { background: var(--gm-fill); color: var(--gm-on); border-color: transparent; box-shadow: 0 0 0 4px var(--bg), 0 0 16px rgba(34, 197, 94, 0.55); }
-.steps a[aria-current="true"] .stxt > span:last-child { font-weight: 700; }
-@media (hover: hover) { .steps a:hover .sdot { background: var(--gm-fill); color: var(--gm-on); border-color: transparent; } }
+#side .steps .done .sdot { border-color: var(--gm-green); color: var(--scrub); }
+#side .steps a[aria-current="true"] { background: var(--gm-grad-soft); }
+#side .steps a[aria-current="true"] .sdot { background: var(--gm-fill); color: var(--gm-on); border-color: transparent; box-shadow: 0 0 0 4px var(--bg), 0 0 16px rgba(34, 197, 94, 0.55); }
+#side .steps a[aria-current="true"] .stxt > span:last-child { font-weight: 700; }
+@media (hover: hover) { #side .steps a:hover .sdot { background: var(--gm-fill); color: var(--gm-on); border-color: transparent; } }
 
 /* ---------- home: subjects as big tiles ---------- */
 .subjtiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
@@ -279,12 +279,12 @@ body.has-side main { margin: 0; }
   .mapcourse { padding: 8px 10px; }
   .mapcourse .cicon { width: 30px; height: 30px; }
   .mapcourse span span, .maplab { display: none; }
-  .track, .steps { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x proximity; margin: 12px -16px 0; padding: 4px 16px 10px; scrollbar-width: none; }
-  .track::-webkit-scrollbar, .steps::-webkit-scrollbar { display: none; }
+  .track, #side .steps { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x proximity; margin: 12px -16px 0; padding: 4px 16px 10px; scrollbar-width: none; }
+  .track::-webkit-scrollbar, #side .steps::-webkit-scrollbar { display: none; }
   .track::before { left: 34px; right: 34px; top: 26px; bottom: auto; width: auto; height: 2px; background: linear-gradient(90deg, var(--gm-lime), var(--gm-green), var(--gm-teal)); }
-  .steps::before { left: 34px; right: 34px; top: 26px; bottom: auto; width: auto; height: 2px; }
-  .tstop, .steps li { flex: none; scroll-snap-align: start; }
-  .tnode, .steps a { flex-direction: column; gap: 4px; width: 88px; padding: 4px; text-align: center; }
+  #side .steps::before { left: 34px; right: 34px; top: 26px; bottom: auto; width: auto; height: 2px; }
+  .tstop, #side .steps li { flex: none; scroll-snap-align: start; }
+  .tnode, #side .steps a { flex-direction: column; gap: 4px; width: 88px; padding: 4px; text-align: center; }
   .tlab, .skind { font-size: 0.64rem; }
   .ttl, .stxt > span:last-child { font-size: 0.78rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .tlessons { display: none; }
@@ -318,6 +318,7 @@ body.has-side main { margin: 0; }
 .obtn > span { display: flex; flex-direction: column; min-width: 0; }
 .obtn small { font-size: 0.74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .obtn b { font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.obtn small, .obtn b { max-width: 100%; } /* on phones the title sits left-aligned; without this a long lecture name ran off the screen and widened the page */
 .lbarm { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: transparent; }
 .lbarm i { display: block; height: 100%; width: 0; background: var(--gm-grad); transition: width 0.3s ease; }
 @media (hover: hover) { .lbar .lnav:hover { transform: scale(1.04); background: var(--gm-fill); color: var(--gm-on); } }
