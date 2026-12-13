@@ -8,6 +8,19 @@
 const GA_CFG = { url: "https://bazqlqgoqamqofgzoioq.supabase.co", key: "sb_publishable_Mz5qAsulfYLQQdzHXCTSyA_Yc0WUge4" }; // publishable key: safe to ship
 const ACCT_SITE = "gamma";
 const ACCT_SISTER_TXT = "Project Infrared or Project UltraViolet";
+
+/* Small logos of the sister sites, under log-in and sign-up. Each opens that site in a new tab. */
+const GA_SIS_LOGOS = [
+  { name: "Project Infrared", url: "https://projectinfrared.org", svg: (g) => `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8132f"/><stop offset=".6" stop-color="#f0204a"/><stop offset="1" stop-color="#ff4f86"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="none" stroke="url(#${g})" stroke-width="5"/><text x="32" y="41.4" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" style="font-stretch:112%" font-size="26" fill="url(#${g})">iR</text>` },
+  { name: "Project UltraViolet", url: "https://projectuv.com", svg: (g) => `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#6366f1"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="none" stroke="url(#${g})" stroke-width="5"/><text x="32" y="41.4" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" style="font-stretch:112%" font-size="26" fill="url(#${g})">uV</text>` }
+];
+let gaSisLogosN = 0;
+function gaSisLogos() {
+  return `<p class="gasislogos">` + GA_SIS_LOGOS.map((s) => {
+    const g = "sislg" + (++gaSisLogosN);
+    return `<a href="${s.url}" target="_blank" rel="noopener" title="${s.name}" aria-label="${s.name} (opens in a new tab)"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">${s.svg(g)}</svg></a>`;
+  }).join("") + `</p>`;
+}
 const ACCT_NAMES = { infrared: "Project Infrared", ultraviolet: "Project UltraViolet" };
 const Acct = { sb: null, on: false, known: false, user: null, guest: false, sites: null, mode: "login", note: "", email: "", reset: false };
 const acctHome = () => location.origin + location.pathname;
@@ -112,12 +125,12 @@ const GA_VIEWS = {
     <form data-f="login">${gaField("a_email", "Email", "email", "email")}${gaPw("a_pw", "Password", "current-password")}
     <p class="gaerr" role="alert"></p><button class="btn big" type="submit">Log in</button></form>
     <p class="gasis">Have an account on ${ACCT_SISTER_TXT}? It works here too.</p>
-    <p class="gaalt"><a href="#login/forgot">Forgot your password?</a> · <a href="#login/signup">Create an account</a></p>`,
+    <p class="gaalt"><a href="#login/forgot">Forgot your password?</a> · <a href="#login/signup">Create an account</a></p>${gaSisLogos()}`,
   signup: () => `<h1>Create your account</h1><p class="note">Free. Your review ticks follow you to any device.</p>
     <form data-f="signup">${gaField("a_email", "Email", "email", "email")}${gaPw("a_pw", "Password (8+ characters)", "new-password")}
     <label class="gacheck"><input id="a_terms" type="checkbox" required><span>I’m 16 or older, and I agree that Project Gamma keeps my email and my review progress in this account until I delete it.</span></label>
     <p class="gaerr" role="alert"></p><button class="btn big" type="submit">Create account</button></form>
-    <p class="gaalt">Already have an account here, or on ${ACCT_SISTER_TXT}? <a href="#login">Log in</a></p>`,
+    <p class="gaalt">Already have an account here, or on ${ACCT_SISTER_TXT}? <a href="#login">Log in</a></p>${gaSisLogos()}`,
   join: () => {
     if (!Acct.user) return GA_VIEWS.login();
     const meta = Acct.user.user_metadata || {}, from = ACCT_NAMES[meta.site] || acctOther();
