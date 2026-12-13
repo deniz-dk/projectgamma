@@ -14,6 +14,84 @@ const GA_SIS_LOGOS = [
   { name: "Project Infrared", url: "https://projectinfrared.org", svg: (g) => `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8132f"/><stop offset=".6" stop-color="#f0204a"/><stop offset="1" stop-color="#ff4f86"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="none" stroke="url(#${g})" stroke-width="5"/><text x="32" y="41.4" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" style="font-stretch:112%" font-size="26" fill="url(#${g})">iR</text>` },
   { name: "Project UltraViolet", url: "https://projectuv.com", svg: (g) => `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#6366f1"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="none" stroke="url(#${g})" stroke-width="5"/><text x="32" y="41.4" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" style="font-stretch:112%" font-size="26" fill="url(#${g})">uV</text>` }
 ];
+
+/* ---------- one-tap sign-in from a sister site ----------
+   "Continue with X" sends you to site X (#sso-go=<this site>.<state>). If you're signed in there, X asks the sso
+   function for a one-time 60-second code and sends you straight back (#sso-back=<code>.<state>). This site checks the
+   state it saved, swaps the code for a one-time sign-in token and signs you in. Addresses come only from SSO_SITES;
+   no session token ever goes in an address. */
+const SSO_SITES = {
+  ir: { name: "Project Infrared", short: "Infrared", url: "https://projectinfrared.org/" },
+  uv: { name: "Project UltraViolet", short: "UltraViolet", url: "https://projectuv.com/" },
+  ga: { name: "Project Gamma", short: "Gamma", url: "https://deniz-dk.github.io/projectgamma/" },
+};
+const SSO_ME = "ga";
+const SSO_IN = (() => {
+  const h = location.hash;
+  const g = /^#sso-go=(ir|uv|ga)\.([0-9a-f]{32})$/.exec(h), b = /^#sso-back=([0-9a-f]{64})\.([0-9a-f]{32})$/.exec(h);
+  if (!g && !b) return null;
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  return g ? (g[1] === SSO_ME ? null : { go: g[1], st: g[2] }) : { code: b[1], st: b[2] };
+})();
+const ssoHex = (n) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (x) => x.toString(16).padStart(2, "0")).join("");
+function ssoStart(to) {
+  if (!SSO_SITES[to] || to === SSO_ME) return;
+  const st = ssoHex(16);
+  try { sessionStorage.setItem("sso-st", st); } catch (e) {}
+  location.href = SSO_SITES[to].url + "#sso-go=" + SSO_ME + "." + st;
+}
+function ssoPending() {
+  try {
+    const p = JSON.parse(sessionStorage.getItem("sso-go") || "null");
+    if (p && SSO_SITES[p.go] && Date.now() - p.t < 300000) return p;
+    sessionStorage.removeItem("sso-go");
+  } catch (e) {}
+  return null;
+}
+let ssoBusy = false;
+async function ssoIssue(p) {
+  if (ssoBusy) return;
+  ssoBusy = true;
+  try { sessionStorage.removeItem("sso-go"); } catch (e) {}
+  const { data, error } = await Acct.sb.functions.invoke("sso", { body: { action: "issue", to: p.go } });
+  if (error || !data || !/^[0-9a-f]{64}$/.test(data.code || "")) return (ssoBusy = false), ssoFail();
+  location.replace(SSO_SITES[p.go].url + "#sso-back=" + data.code + "." + p.st);
+}
+async function ssoRedeem(p) {
+  let ok = false;
+  try { ok = sessionStorage.getItem("sso-st") === p.st; sessionStorage.removeItem("sso-st"); } catch (e) {}
+  if (!ok) return ssoFail();
+  const { data, error } = await Acct.sb.functions.invoke("sso", { body: { action: "redeem", code: p.code } });
+  if (error || !data || !data.token_hash) return ssoFail();
+  const r = await Acct.sb.auth.verifyOtp({ token_hash: data.token_hash, type: "magiclink" });
+  if (r.error) ssoFail();
+}
+/* After the first session check: finish what the address asked for */
+let ssoRan = false;
+function ssoRun(signedIn) {
+  if (ssoRan || !SSO_IN) return;
+  ssoRan = true;
+  if (SSO_IN.code) return ssoRedeem(SSO_IN);
+  if (signedIn) return ssoIssue(SSO_IN);
+  try { sessionStorage.setItem("sso-go", JSON.stringify({ go: SSO_IN.go, st: SSO_IN.st, t: Date.now() })); } catch (e) {}
+  ssoLogin("Log in to continue to " + SSO_SITES[SSO_IN.go].name + ".");
+}
+/* Someone just signed in here: if a sister site was waiting on it, send them back */
+function ssoOnSignIn() {
+  const p = ssoPending();
+  if (p) ssoIssue(p);
+}
+function ssoLine() {
+  return `<p class="gaalt gasso">Signed in on a sister site? ` + Object.keys(SSO_SITES).filter((k) => k !== SSO_ME)
+    .map((k) => `<button type="button" data-sso="${k}">Continue with ${SSO_SITES[k].short}</button>`).join(" · ") + `</p>`;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("[data-sso]");
+  if (b) { e.preventDefault(); ssoStart(b.dataset.sso); }
+});
+function ssoLogin(note) { Acct.note = note; location.hash = "#login"; }
+function ssoFail() { Acct.msg = ["That didn’t work", "Try Continue again, or log in with your email and password."]; location.hash === "#login/msg" ? render() : (location.hash = "#login/msg"); }
+
 let gaSisLogosN = 0;
 function gaSisLogos() {
   return `<p class="gasislogos">` + GA_SIS_LOGOS.map((s) => {
@@ -125,12 +203,12 @@ const GA_VIEWS = {
     <form data-f="login">${gaField("a_email", "Email", "email", "email")}${gaPw("a_pw", "Password", "current-password")}
     <p class="gaerr" role="alert"></p><button class="btn big" type="submit">Log in</button></form>
     <p class="gasis">Have an account on ${ACCT_SISTER_TXT}? It works here too.</p>
-    <p class="gaalt"><a href="#login/forgot">Forgot your password?</a> · <a href="#login/signup">Create an account</a></p>${gaSisLogos()}`,
+    <p class="gaalt"><a href="#login/forgot">Forgot your password?</a> · <a href="#login/signup">Create an account</a></p>${ssoLine()}${gaSisLogos()}`,
   signup: () => `<h1>Create your account</h1><p class="note">Free. Your review ticks follow you to any device.</p>
     <form data-f="signup">${gaField("a_email", "Email", "email", "email")}${gaPw("a_pw", "Password (8+ characters)", "new-password")}
     <label class="gacheck"><input id="a_terms" type="checkbox" required><span>I’m 16 or older, and I agree that Project Gamma keeps my email and my review progress in this account until I delete it.</span></label>
     <p class="gaerr" role="alert"></p><button class="btn big" type="submit">Create account</button></form>
-    <p class="gaalt">Already have an account here, or on ${ACCT_SISTER_TXT}? <a href="#login">Log in</a></p>${gaSisLogos()}`,
+    <p class="gaalt">Already have an account here, or on ${ACCT_SISTER_TXT}? <a href="#login">Log in</a></p>${ssoLine()}${gaSisLogos()}`,
   join: () => {
     if (!Acct.user) return GA_VIEWS.login();
     const meta = Acct.user.user_metadata || {}, from = ACCT_NAMES[meta.site] || acctOther();
@@ -297,6 +375,7 @@ function acctInit() {
       const p = hashParts();
       if (p[0] === "login" && (!p[1] || p[1] === "signup") && !Acct.reset) location.hash = "#home";
       setTimeout(acctEnter, 0);
+      setTimeout(ssoOnSignIn, 0);
     } else if (!Acct.user && was) {
       Acct.guest = false;
       Acct.sites = null;
@@ -307,6 +386,7 @@ function acctInit() {
   });
   Acct.sb.auth.getSession().then(({ data }) => {
     Acct.known = true;
+    ssoRun(!!data.session);
     if (qs.get("confirmed")) try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
     // Links from our emails: ?token_hash=…&type=signup asks for one tap (so email scanners can't use the link up)
     if (qs.get("token_hash")) {

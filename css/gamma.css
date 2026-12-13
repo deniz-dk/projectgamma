@@ -316,7 +316,7 @@ body[data-page="block"] main { max-width: 880px; }
 .gaerr:empty { display: none; }
 .gasis { margin: 4px 0 0; font-size: 0.82rem; color: var(--muted); }
 .gaalt { margin: 6px 0 0; font-size: 0.86rem; color: var(--muted); }
-.gaalt a, .galink { color: var(--scrub); font: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.gaalt a, .gasso button, .galink { color: var(--scrub); font: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .gasislogos { display: flex; gap: 12px; margin: 14px 0 0; }
 .gasislogos a { display: inline-flex; opacity: 0.75; transition: opacity 0.15s; }
 .gasislogos a:hover, .gasislogos a:focus-visible { opacity: 1; }
