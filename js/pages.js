@@ -79,11 +79,22 @@ PAGES.subject = (sid) => {
   const nl = s.courses.reduce((n, c) => n + lectureCount(c), 0);
   $("#main").innerHTML = `<section class="subjband">${crumbs([["#subject/" + s.id, s.title]])}<h1>${esc(s.title)}</h1><p>${s.courses.length ? `${s.courses.length} ${s.courses.length === 1 ? "block" : "blocks"} · ${s.courses.reduce((n, c) => n + c.units.length, 0)} weeks · ${nl} lectures` : "Coming soon"}</p>${s.blurb ? `<p>${esc(s.blurb)}</p>` : ""}</section>
   ${s.courses.length ? "" : `<div class="empty" style="margin-top:24px"><b>Nothing here yet.</b><span>Blocks show up here as they’re written.</span></div>`}
-  ${s.courses.map((c) => `<section class="subjcourse"><h2>${courseIcon(c)}<a href="#course/${c.id}">${esc(c.title)}${c.sub ? `: ${esc(c.sub)}` : ""}</a><small>${esc(isMed(c) ? `${c.weeks} · ${lectureCount(c)} lectures` : courseLine(c))}</small></h2>
-    <ul class="ucols">${c.units.map((u) => `<li><a href="${unitHref(c, u)}"><b>${esc(unitName(c, u))}</b>${esc(u.title)}</a></li>`).join("")}${isMed(c)
-      ? `<li><a href="#course/${c.id}/flowcharts"><b>${ico("flow")}</b>Flowcharts</a></li><li><a href="#course/${c.id}/glossary"><b>${ico("gloss")}</b>Glossary</a></li>`
-      : `<li><a href="#course/${c.id}/challenge"><b>${ico("challenge")}</b>Course challenge</a></li>`}</ul></section>`).join("")}`;
+  ${s.courses.map((c) => subjCourse(c)).join("")}`;
 };
+/* One block on the subject page: its progress, the weeks in one column and the block's resources in another. */
+function subjCourse(c) {
+  const med = isMed(c), pc = med ? medCoursePct(c) : 0;
+  const done = med ? c.units.reduce((n, u) => n + u.lessons.filter((l) => medPct(c.id, l) >= 100).length, 0) : 0;
+  const res = med
+    ? [[`#course/${c.id}/flowcharts`, "flow", "Flowcharts"], [`#course/${c.id}/glossary`, "gloss", "Glossary"]]
+    : [[`#course/${c.id}/challenge`, "challenge", "Course challenge"]];
+  return `<section class="subjcourse"><h2>${courseIcon(c)}<a href="#course/${c.id}">${esc(c.title)}${c.sub ? `: ${esc(c.sub)}` : ""}</a><small>${esc(med ? `${c.weeks} · ${lectureCount(c)} lectures` : courseLine(c))}</small></h2>
+    ${med ? `<div class="scprog"><span class="bpc"><b>${pc}%</b> reviewed</span><span class="meter" aria-hidden="true"><i style="width:${pc}%"></i></span><span class="bdone">${done} of ${lectureCount(c)} lectures done</span></div>` : ""}
+    <div class="sccols">
+      <div class="scweeks"><h3>Weeks</h3><ul class="ucols">${c.units.map((u) => { const v = med ? medUnitPct(c, u) : 0; return `<li><a href="${unitHref(c, u)}">${med ? ring(v) : ""}<span><b>${esc(unitName(c, u))}</b>${esc(u.title)}</span>${med ? `<em>${v}%</em>` : ""}</a></li>`; }).join("")}</ul></div>
+      <div class="scres"><h3>Resources</h3><ul>${res.map(([h, i, t]) => `<li><a href="${h}">${ico(i)}<span>${t}</span></a></li>`).join("")}</ul></div>
+    </div></section>`;
+}
 // The faint radar rings behind the home hero, the same instrument look as Project Infrared's neon logo
 function radar() {
   let g = "";

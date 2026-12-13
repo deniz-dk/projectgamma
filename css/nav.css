@@ -222,11 +222,32 @@ body.has-side main { margin: 0; }
 .subjcourse h2 a { color: var(--ink); text-decoration: none; }
 .subjcourse h2 a:hover { color: var(--scrub); }
 .subjcourse h2 small { margin-left: auto; font: 600 0.84rem var(--sans); color: var(--muted); text-transform: none; }
-.ucols { list-style: none; margin: 0; padding: 0; columns: 3 200px; column-gap: 28px; }
+.scprog { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; margin: -4px 0 16px; }
+.scprog .meter { margin: 0; height: 6px; }
+.scprog .bpc { font-size: 0.84rem; color: var(--muted); }
+.scprog .bpc b { font: 800 1.1rem var(--serif); color: var(--ink); margin-right: 2px; }
+.scprog .bdone { grid-column: auto; font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+.sccols { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 28px; }
+.sccols h3 { margin: 0 0 6px; font: 700 0.72rem var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.scres { padding-left: 24px; border-left: 1px solid var(--line); }
+.scres ul { list-style: none; margin: 0; padding: 0; }
+.scres a { display: flex; align-items: center; gap: 8px; padding: 6px 0; color: var(--ink); text-decoration: none; font-size: 0.94rem; font-weight: 600; }
+.scres a:hover { color: var(--scrub); }
+.scres a .ico { width: 16px; height: 16px; color: var(--scrub); flex: none; }
+.ucols { list-style: none; margin: 0; padding: 0; columns: 2 240px; column-gap: 28px; }
 .ucols li { break-inside: avoid; }
-.ucols a { display: block; padding: 5px 0; color: var(--muted); text-decoration: none; font-size: 0.94rem; }
+.ucols a { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; color: var(--muted); text-decoration: none; font-size: 0.94rem; }
+.ucols a .ring { margin-top: 1px; }
+.ucols a > span { flex: 1; min-width: 0; }
+.ucols a em { font-style: normal; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-left: 6px; }
 .ucols a:hover { color: var(--scrub); }
 .ucols a b { color: var(--ink); font-weight: 600; margin-right: 6px; }
+@media (max-width: 640px) {
+  .sccols { grid-template-columns: 1fr; gap: 14px; }
+  .scres { padding-left: 0; padding-top: 12px; border-left: 0; border-top: 1px solid var(--line); }
+  .scprog { grid-template-columns: auto minmax(0, 1fr); }
+  .scprog .bdone { grid-column: 1 / -1; }
+}
 
 /* ---------- phones ---------- */
 @media (max-width: 860px) {
@@ -294,7 +315,6 @@ body.has-side main { margin: 0; }
   .subjcourse h2 { font-size: 1.25rem; flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) { .subjtile:hover, .subjtile.raised, .mcourse:hover, .mapcourse:hover, .tblogin:hover { transform: none; } }
-.ucols a b .ico { width: 16px; height: 16px; vertical-align: -3px; color: var(--scrub); }
 .resumecard > .ico { width: 30px; height: 30px; color: var(--scrub); }
 
 /* ---------- side panel inside a lecture: its sections, ticked as you review them ---------- */
