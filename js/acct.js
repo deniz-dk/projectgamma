@@ -1,0 +1,309 @@
+/* ============================================================
+   ACCOUNTS: one login for Project Gamma, Project Infrared and Project UltraViolet
+   (they share one Supabase project; public.site_members records which sites an account has joined).
+   Gamma keeps review progress in this browser as before (gm-med-<block>, gm-med-set). Signed in,
+   the same data is also saved to gamma.progress, one row per block, so it follows you to any device.
+   The database enforces every rule; these pages only show what the rules allow.
+   ============================================================ */
+const GA_CFG = { url: "https://bazqlqgoqamqofgzoioq.supabase.co", key: "sb_publishable_Mz5qAsulfYLQQdzHXCTSyA_Yc0WUge4" }; // publishable key: safe to ship
+const ACCT_SITE = "gamma";
+const ACCT_SISTER_TXT = "Project Infrared or Project UltraViolet";
+const ACCT_NAMES = { infrared: "Project Infrared", ultraviolet: "Project UltraViolet" };
+const Acct = { sb: null, on: false, known: false, user: null, guest: false, sites: null, mode: "login", note: "", email: "", reset: false };
+const acctHome = () => location.origin + location.pathname;
+const acctOther = () => (Acct.sites || []).filter((x) => ACCT_NAMES[x]).map((x) => ACCT_NAMES[x]).join(" and ");
+
+/* ---------- saving progress to the account ---------- */
+const GA_DIRTY = new Set();
+let gaPushTimer = null;
+const gaSynced = () => { try { return localStorage.getItem("gm-sync") === (Acct.user && Acct.user.id); } catch (e) { return false; } };
+// Called by med.js whenever a block's ticks or the notes settings change ("set" for settings)
+// Changes made while signed out (or before the account has loaded) are remembered, so the next
+// sign-in adds them to the account instead of replacing them.
+const gaLocal = () => { try { return JSON.parse(localStorage.getItem("gm-dirty") || "[]"); } catch (e) { return []; } };
+function gaQueue(k) {
+  if (!Acct.user || Acct.guest || !Acct.ready) {
+    const d = gaLocal();
+    if (!d.includes(k)) try { localStorage.setItem("gm-dirty", JSON.stringify([...d, k].slice(-200))); } catch (e) {}
+    return;
+  }
+  GA_DIRTY.add(k);
+  clearTimeout(gaPushTimer);
+  gaPushTimer = setTimeout(gaPush, 800);
+}
+async function gaPush() {
+  const ks = [...GA_DIRTY];
+  GA_DIRTY.clear();
+  if (!ks.length || !Acct.user || Acct.guest) return;
+  const rows = ks.map((k) => ({ user_id: Acct.user.id, k, data: k === "set" ? MEDSET : medS(k), updated_at: new Date().toISOString() }));
+  const { error } = await Acct.sb.schema("gamma").from("progress").upsert(rows);
+  if (error) { ks.forEach((k) => GA_DIRTY.add(k)); console.warn("Couldn't save your progress to your account:", error.message); }
+}
+// The account is the record. Ticks made in this browser while signed out, and everything here the
+// first time this account is used in this browser, are added to it (a tick on either side wins).
+const gaOr = (a, b) => Array.from({ length: Math.max(a.length, b.length) }, (_, i) => !!(a[i] || b[i]));
+async function gaPull() {
+  const { data, error } = await Acct.sb.schema("gamma").from("progress").select("k,data");
+  if (error) return console.warn("Couldn't load your progress:", error.message);
+  const remote = Object.fromEntries((data || []).map((r) => [r.k, r.data || {}]));
+  const first = !gaSynced(), dirty = new Set(gaLocal());
+  const blocks = new Set([...Object.keys(remote), ...dirty].filter((k) => k !== "set"));
+  if (first) {
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^gm-med-/.test(k) && k !== "gm-med-set") blocks.add(k.slice(7)); } } catch (e) {}
+  }
+  for (const cid of blocks) {
+    if (!/^[a-z0-9-]{1,60}$/.test(cid)) continue;
+    const L = medS(cid), R = remote[cid] || {}, rr = R.rev || {};
+    if (first || dirty.has(cid)) {
+      const ids = new Set([...Object.keys(L.rev || {}), ...Object.keys(rr)]);
+      L.rev = Object.fromEntries([...ids].map((id) => [id, gaOr((L.rev || {})[id] || [], rr[id] || [])]));
+      if (JSON.stringify(L.rev) !== JSON.stringify(rr)) GA_DIRTY.add(cid);
+    } else if (remote[cid]) {
+      L.rev = rr; // the account is the record once this browser has synced with it
+    }
+    try { localStorage.setItem("gm-med-" + cid, JSON.stringify(L)); } catch (e) {}
+  }
+  if (remote.set && !dirty.has("set")) { Object.assign(MEDSET, remote.set); try { localStorage.setItem("gm-med-set", JSON.stringify(MEDSET)); } catch (e) {} }
+  else if (first || dirty.has("set")) GA_DIRTY.add("set");
+  try { localStorage.setItem("gm-sync", Acct.user.id); localStorage.removeItem("gm-dirty"); } catch (e) {}
+  Acct.ready = true;
+  if (GA_DIRTY.size) gaPush();
+  const y = window.scrollY;
+  render();
+  window.scrollTo(0, y);
+}
+
+/* ---------- signed in or out ---------- */
+async function acctEnter() {
+  const uid = Acct.user && Acct.user.id;
+  const { data, error } = await Acct.sb.rpc("my_sites");
+  if (!Acct.user || Acct.user.id !== uid) return;
+  const sites = error ? null : Array.isArray(data) ? data : [];
+  Acct.sites = sites || [ACCT_SITE];
+  if (sites && !sites.includes(ACCT_SITE)) {
+    // Made on a sister site and not used here yet: nothing is loaded or saved until they accept.
+    Acct.guest = true;
+    if (!Acct.reset) location.hash = "#login/join";
+    acctTop();
+    if (hashParts()[0] === "login" || hashParts()[0] === "account") render();
+    return;
+  }
+  Acct.guest = false;
+  acctTop();
+  await gaPull();
+}
+function acctTop() {
+  const a = $(".tblogin");
+  if (!a) return;
+  const inn = !!(Acct.user && !Acct.guest);
+  a.textContent = inn ? "My account" : "Log in";
+  a.href = inn ? "#account" : "#login";
+}
+async function acctLogout() {
+  if (GA_DIRTY.size) await gaPush();
+  await Acct.sb.auth.signOut();
+}
+
+/* ---------- pages: #login (and its steps), #account ---------- */
+const gaField = (id, label, type, auto, extra = "") => `<label class="gaf"><span>${label}</span><input id="${id}" type="${type}" autocomplete="${auto}" required ${extra}></label>`;
+const gaPw = (id, label, auto) => gaField(id, label, "password", auto, 'minlength="8"');
+const GA_VIEWS = {
+  login: () => `<h1>Log in</h1>${Acct.note ? `<p class="note">${esc(Acct.note)}</p>` : `<p class="note">Save your review progress and pick up on any device.</p>`}
+    <form data-f="login">${gaField("a_email", "Email", "email", "email")}${gaPw("a_pw", "Password", "current-password")}
+    <p class="gaerr" role="alert"></p><button class="btn big" type="submit">Log in</button></form>
+    <p class="gasis">Have an account on ${ACCT_SISTER_TXT}? It works here too.</p>
+    <p class="gaalt"><a href="#login/forgot">Forgot your password?</a> · <a href="#login/signup">Create an account</a></p>`,
+  signup: () => `<h1>Create your account</h1><p class="note">Free. Your review ticks follow you to any device.</p>
+    <form data-f="signup">${gaField("a_email", "Email", "email", "email")}${gaPw("a_pw", "Password (8+ characters)", "new-password")}
+    <label class="gacheck"><input id="a_terms" type="checkbox" required><span>I’m 16 or older, and I agree that Project Gamma keeps my email and my review progress in this account until I delete it.</span></label>
+    <p class="gaerr" role="alert"></p><button class="btn big" type="submit">Create account</button></form>
+    <p class="gaalt">Already have an account here, or on ${ACCT_SISTER_TXT}? <a href="#login">Log in</a></p>`,
+  join: () => {
+    if (!Acct.user) return GA_VIEWS.login();
+    const meta = Acct.user.user_metadata || {}, from = ACCT_NAMES[meta.site] || acctOther();
+    return `<h1>Welcome to Project Gamma</h1><p class="note">You’re signed in with ${from ? `the account you made on <b>${esc(from)}</b>` : "your account"}. Same email and password; your Project Gamma progress is kept separately.</p>
+    <form data-f="join"><label class="gacheck"><input id="a_terms" type="checkbox" required><span>I’m 16 or older, and I agree that Project Gamma keeps my review progress in this account until I delete it.</span></label>
+    <p class="gaerr" role="alert"></p><button class="btn big" type="submit">Continue</button></form>
+    <p class="gaalt"><button type="button" class="galink" data-out>Not now, log me out</button></p>`;
+  },
+  existing: () => `<h1>Check your email</h1><p class="note">If <b>${esc(Acct.email)}</b> is new, we’ve sent an email to confirm it. If you already have an account here or on ${ACCT_SISTER_TXT}, log in with that email and password instead.</p>
+    <a class="btn big" href="#login">Log in</a><p class="gaalt"><a href="#login/forgot">Forgot your password?</a></p>`,
+  verify: () => `<h1>Check your email</h1><p class="note">We sent an email to <b>${esc(Acct.email)}</b>. Tap <b>Confirm my email</b> in it, or type the code here. Check spam if it isn’t there.</p>
+    <form data-f="verify">${gaField("a_code", "Code from the email", "text", "one-time-code", 'inputmode="numeric" maxlength="12"')}
+    <p class="gaerr" role="alert"></p><button class="btn big" type="submit">Confirm</button></form>`,
+  confirmlink: () => `<h1>Confirm your email</h1><p class="note">One more tap and your account is ready.</p>
+    <form data-f="confirmlink"><p class="gaerr" role="alert"></p><button class="btn big" type="submit">Confirm my email</button></form>`,
+  forgot: () => `<h1>Reset your password</h1><p class="note">We’ll email you a link. Open it on this device and browser.</p>
+    <form data-f="forgot">${gaField("a_email", "Email", "email", "email")}
+    <p class="gaerr" role="alert"></p><button class="btn big" type="submit">Send reset link</button></form>
+    <p class="gaalt"><a href="#login">Back to log in</a></p>`,
+  password: () => `<h1>${Acct.reset ? "Choose a new password" : "Change your password"}</h1>
+    <form data-f="password">${gaPw("a_pw", "New password (8+ characters)", "new-password")}${gaPw("a_pw2", "Confirm new password", "new-password")}
+    <p class="gaerr" role="alert"></p><button class="btn big" type="submit">Save password</button></form>`,
+  delete: () => `<h1>Delete your Project Gamma data?</h1><p class="note">${acctOther() ? `This removes your review progress from your account. Your login keeps working on ${esc(acctOther())}.` : "This removes your account and the review progress saved to it."} Ticks stay in this browser. This can’t be undone.</p>
+    <form data-f="delete">${gaField("a_confirm", "Type DELETE to confirm", "text", "off")}
+    <p class="gaerr" role="alert"></p><button class="btn big gadanger" type="submit">Delete</button></form>
+    <p class="gaalt"><a href="#account">Cancel</a></p>`,
+  msg: () => `<h1>${esc(Acct.msg[0])}</h1><p class="note">${Acct.msg[1]}</p><a class="btn big" href="#home">Go to the notes</a>`,
+  off: () => `<h1>Log in</h1><p class="note">Accounts couldn’t load just now. Check your connection and reload the page.</p>`,
+};
+function gaShow(mode) {
+  const v = !Acct.on ? "off" : GA_VIEWS[mode] ? mode : "login";
+  $("#main").innerHTML = `<section class="logincard gacard">${LOGO(52)}${GA_VIEWS[v]()}</section>`;
+  const f = $("#main form");
+  if (f) f.onsubmit = (e) => (e.preventDefault(), gaSubmit(f.dataset.f, f));
+  const out = $("#main [data-out]");
+  if (out) out.onclick = () => acctLogout().then(() => (location.hash = "#login"));
+  const first = $("#main input:not([type=checkbox])");
+  if (first) first.focus();
+}
+PAGES.login = (mode) => {
+  if (Acct.user && !Acct.guest && !["password", "msg"].includes(mode || "")) return (location.hash = "#account");
+  if (Acct.guest && mode !== "password") mode = "join";
+  if (!["password", "msg", "join"].includes(mode || "")) Acct.reset = false;
+  gaShow(mode || "login");
+  Acct.note = "";
+};
+PAGES.account = (mode) => {
+  if (!Acct.known && Acct.on) return ($("#main").innerHTML = `<section class="logincard gacard">${LOGO(52)}<p class="note">Loading your account…</p></section>`);
+  if (!Acct.user || Acct.guest) return (location.hash = "#login");
+  if (mode === "delete" || mode === "password") return gaShow(mode);
+  const other = acctOther();
+  $("#main").innerHTML = `<section class="logincard gacard">${LOGO(52)}<h1>My account</h1>
+    <p class="note">Signed in as <b>${esc(Acct.user.email)}</b>. Your review ticks are saved to this account and follow you to any device.</p>
+    ${other ? `<p class="gasis">This login also works on ${esc(other)}.</p>` : ""}
+    <div class="gaacts"><a class="btn ghost" href="#account/password">Change password</a><button type="button" class="btn ghost" data-out>Log out</button></div>
+    <p class="gaalt"><a href="#account/delete" class="gadel">Delete my Project Gamma data</a></p></section>`;
+  $("#main [data-out]").onclick = () => acctLogout().then(() => (location.hash = "#home"));
+};
+
+const GA_ERRS = [
+  [/invalid login/i, "That email and password don’t match. Check both, or reset your password."],
+  [/email not confirmed/i, "Confirm your email first: tap the link we sent you, then log in."],
+  [/rate limit|too many/i, "Too many tries. Wait a minute and try again."],
+  [/password should|weak/i, "Pick a longer password: at least 8 characters."],
+  [/token has expired|invalid.*(otp|token)/i, "That code didn’t work. Check it, or ask for a new email."],
+  [/fetch|network/i, "Couldn’t reach the server. Check your connection and try again."],
+];
+const gaErr = (e) => (GA_ERRS.find(([re]) => re.test((e && e.message) || "")) || [, "Something went wrong. Try again."])[1];
+async function gaSubmit(kind, f) {
+  const err = f.querySelector(".gaerr"), btn = f.querySelector("button[type=submit]"), v = (id) => (f.querySelector("#" + id) || {}).value || "";
+  const label = btn.textContent;
+  err.textContent = "";
+  btn.disabled = true;
+  btn.textContent = "Working…";
+  const done = (title, text) => ((Acct.msg = [title, text]), location.hash === "#login/msg" ? gaShow("msg") : (location.hash = "#login/msg"));
+  try {
+    if (kind === "login") {
+      const { error } = await Acct.sb.auth.signInWithPassword({ email: v("a_email").trim(), password: v("a_pw") });
+      if (error) throw error;
+      return; // onAuthStateChange takes it from here
+    } else if (kind === "signup") {
+      if (!f.querySelector("#a_terms").checked) throw new Error("Please tick the box to create an account.");
+      const email = (Acct.email = v("a_email").trim());
+      const { data, error } = await Acct.sb.auth.signUp({ email, password: v("a_pw"), options: { emailRedirectTo: acctHome() + "?confirmed=1", data: { site: ACCT_SITE, terms_accepted_at: new Date().toISOString() } } });
+      if (error) throw error;
+      if (data.user && Array.isArray(data.user.identities) && !data.user.identities.length) return (location.hash = "#login/existing");
+      if (!data.session) return (location.hash = "#login/verify");
+      return;
+    } else if (kind === "verify") {
+      const { error } = await Acct.sb.auth.verifyOtp({ email: Acct.email, token: v("a_code").replace(/\D/g, ""), type: "signup" });
+      if (error) throw error;
+      return done("You’re in", "Your email is confirmed and you’re signed in. Tick sections as you review them and they’ll follow you to any device.");
+    } else if (kind === "confirmlink") {
+      const q = new URLSearchParams(location.search);
+      // Only our own confirmation links (signup, email change)
+      const type = q.get("type") === "email_change" ? "email_change" : "signup";
+      const { data, error } = await Acct.sb.auth.verifyOtp({ token_hash: q.get("token_hash"), type });
+      try { history.replaceState(null, "", location.pathname + "#login/msg"); } catch (e) {}
+      if (error) return done("That link didn’t work", "It has expired or was already used. Try logging in: if your email is confirmed, you’re all set.");
+      const em = data && data.user && data.user.email;
+      return done("You’re in", `Your email is confirmed and you’re signed in${em ? ` as ${esc(em)}` : ""}. If that isn’t your email, log out now.`);
+    } else if (kind === "join") {
+      if (!f.querySelector("#a_terms").checked) throw new Error("Please tick the box to continue.");
+      const { data, error } = await Acct.sb.rpc("join_site", { p_site: ACCT_SITE, p_consent: { terms: true, email_ok: false } });
+      if (error) throw error;
+      if (data !== true) {
+        const s = await Acct.sb.rpc("my_sites");
+        if (!(s.data || []).includes(ACCT_SITE)) throw new Error("That didn’t go through. Try again.");
+      }
+      Acct.guest = false;
+      Acct.sites = Array.from(new Set([...(Acct.sites || []), ACCT_SITE]));
+      acctTop();
+      await gaPull();
+      return done("You’re all set", "Tick sections as you review them and they’ll follow you to any device.");
+    } else if (kind === "forgot") {
+      const { error } = await Acct.sb.auth.resetPasswordForEmail(v("a_email").trim(), { redirectTo: acctHome() + "?reset=1" });
+      if (error) throw error;
+      return done("Check your email", "If there’s an account for that address, a reset link is on its way. It works on Project Gamma, Project Infrared and Project UltraViolet alike.");
+    } else if (kind === "password") {
+      if (v("a_pw") !== v("a_pw2")) throw new Error("The two passwords don’t match.");
+      const { error } = await Acct.sb.auth.updateUser({ password: v("a_pw") });
+      if (error) throw error;
+      const wasReset = Acct.reset;
+      Acct.reset = false;
+      if (Acct.guest) return (location.hash = "#login/join");
+      return done("Password saved", wasReset ? "You’re signed in. Use your new password next time you log in, here or on the sister sites." : "Use your new password next time you log in, here or on the sister sites.");
+    } else if (kind === "delete") {
+      if (v("a_confirm").trim() !== "DELETE") throw new Error("Type DELETE in capitals to confirm.");
+      const other = acctOther();
+      clearTimeout(gaPushTimer);
+      GA_DIRTY.clear();
+      const { error } = await Acct.sb.rpc("leave_site", { p_site: ACCT_SITE });
+      if (error) throw error;
+      try { localStorage.removeItem("gm-sync"); } catch (e) {}
+      await Acct.sb.auth.signOut({ scope: "local" });
+      return done(other ? "Your Project Gamma data is deleted" : "Your account is deleted", other ? `Your review progress has been removed from your account. Your login still works on ${esc(other)}.` : "Your account and the progress saved to it have been removed. Your ticks are still in this browser.");
+    }
+  } catch (e) {
+    err.textContent = gaErr(e);
+  }
+  btn.disabled = false;
+  btn.textContent = label;
+}
+
+function acctInit() {
+  if (!window.supabase || !window.supabase.createClient) return acctTop();
+  const qs = new URLSearchParams(location.search);
+  // A real reset link arrives with type=recovery in the fragment; ?reset=1 alone shouldn't open the form
+  const fromReset = !!qs.get("reset") && /(^|[#&])type=recovery(&|$)/.test(location.hash);
+  Acct.sb = window.supabase.createClient(GA_CFG.url, GA_CFG.key, { auth: { persistSession: true, detectSessionInUrl: true } });
+  Acct.on = true;
+  Acct.sb.auth.onAuthStateChange((ev, session) => {
+    const was = Acct.user && Acct.user.id;
+    Acct.user = session ? session.user : null;
+    Acct.known = true;
+    if (ev === "PASSWORD_RECOVERY" || (fromReset && session && !Acct.resetShown)) {
+      Acct.resetShown = Acct.reset = true;
+      setTimeout(() => { try { history.replaceState(null, "", location.pathname + "#login/password"); } catch (e) {} render(); }, 0);
+    }
+    // Supabase advises not awaiting other Supabase calls inside this callback
+    if (Acct.user && Acct.user.id !== was) {
+      Acct.ready = false;
+      // Just logged in (or signed up without needing to confirm): back to the notes
+      const p = hashParts();
+      if (p[0] === "login" && (!p[1] || p[1] === "signup") && !Acct.reset) location.hash = "#home";
+      setTimeout(acctEnter, 0);
+    } else if (!Acct.user && was) {
+      Acct.guest = false;
+      Acct.sites = null;
+      Acct.ready = false;
+      acctTop();
+      if (hashParts()[0] === "account") location.hash = "#login";
+    }
+  });
+  Acct.sb.auth.getSession().then(({ data }) => {
+    Acct.known = true;
+    if (qs.get("confirmed")) try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+    // Links from our emails: ?token_hash=…&type=signup asks for one tap (so email scanners can't use the link up)
+    if (qs.get("token_hash")) {
+      if (data.session) { try { history.replaceState(null, "", location.pathname + "#home"); } catch (e) {} }
+      else location.hash = "#login/confirmlink";
+    } else if (qs.get("error_description") || new URLSearchParams(location.hash.slice(1)).get("error_description")) {
+      try { history.replaceState(null, "", location.pathname + "#login/msg"); } catch (e) {}
+      Acct.msg = ["That link didn’t work", "It has expired or was already used. Links expire after an hour and work once; ask for a new one if you need to."];
+      render();
+    } else if (["account"].includes(hashParts()[0])) render();
+  });
+  acctTop();
+}

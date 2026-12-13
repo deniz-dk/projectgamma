@@ -238,9 +238,6 @@ PAGES.about = () => {
     <h2 class="sech">How it works</h2>
     <div class="grid three">${[["Blocks", "Each course is split into blocks, and each block into weeks."], ["Lectures", "Each week is a run of lectures, and each lecture is its notes."], ["Progress", "Tick each section of the notes as you review it. Everything ticked is 100%."]].map(([t, d]) => `<div class="gc static"><b>${t}</b><span>${d}</span></div>`).join("")}</div>`;
 };
-PAGES.login = () => {
-  $("#main").innerHTML = `<section class="logincard">${LOGO(52)}<h1>Log in</h1><p class="note">Accounts aren’t set up on Project Gamma yet. Once they are, you’ll sign in here to save your progress.</p><button type="button" class="btn big" disabled>Log in</button></section>`;
-};
 PAGES.missing = () => {
   $("#main").innerHTML = `<h1>That page isn’t here</h1><p class="lede">The link may be from an older version of the site.</p><a class="btn" href="#home">Go home</a>`;
 };

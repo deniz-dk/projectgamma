@@ -31,5 +31,6 @@
     const typing = e.target.closest && e.target.closest("input, textarea, select, [contenteditable]");
     if (!typing && (e.key === "/" || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k"))) { e.preventDefault(); openSearch(); }
   });
+  acctInit();
   render();
 })();

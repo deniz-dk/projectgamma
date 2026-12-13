@@ -8,7 +8,7 @@
    the sections). Every section has a "Reviewed" check. A lecture's progress is the share of its sections
    ticked, and a week's or a block's is the share of all their sections, so it reaches 100% once
    everything has been reviewed. Each week ends with its study sheet, and each block has its flowcharts
-   and a glossary. Progress is kept in this browser only (localStorage "gm-med-<block>").
+   and a glossary. Progress is kept in this browser (localStorage "gm-med-<block>"), and in the account when signed in (js/acct.js).
    ============================================================ */
 const MED = {}, MED_Q = {};
 const YL = { H: "Must know", M: "Good to know", L: "Background" };
@@ -106,10 +106,10 @@ function medS(cid) {
   try { s = JSON.parse(localStorage.getItem("gm-med-" + cid) || "null"); } catch (e) {}
   return (MEDS[cid] = Object.assign({ rev: {} }, s || {}));
 }
-function medSave(cid) { try { localStorage.setItem("gm-med-" + cid, JSON.stringify(MEDS[cid])); } catch (e) {} }
+function medSave(cid) { try { localStorage.setItem("gm-med-" + cid, JSON.stringify(MEDS[cid])); } catch (e) {} if (typeof gaQueue === "function") gaQueue(cid); }
 let MEDSET = { hy: false, rc: false };
 try { MEDSET = Object.assign(MEDSET, JSON.parse(localStorage.getItem("gm-med-set") || "{}")); } catch (e) {}
-const medSetSave = () => { try { localStorage.setItem("gm-med-set", JSON.stringify(MEDSET)); } catch (e) {} };
+const medSetSave = () => { try { localStorage.setItem("gm-med-set", JSON.stringify(MEDSET)); } catch (e) {} if (typeof gaQueue === "function") gaQueue("set"); };
 // Progress is what you've ticked as reviewed: one check per section of a lecture's notes.
 // nsecs comes from the catalogue, so the menus can show progress without loading the notes.
 const medDone = (cid, l) => (medS(cid).rev[l.id] || []).slice(0, l.nsecs).filter(Boolean).length;

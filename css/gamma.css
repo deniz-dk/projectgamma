@@ -303,3 +303,19 @@ body[data-page="block"] main { max-width: 880px; }
 }
 /* on a phone the minutes go, so each title has the full width and fewer lines */
 @media (max-width: 520px) { .lec { grid-template-columns: 22px minmax(0, 1fr) 20px; min-height: 44px; padding: 8px 6px; } .lec .lm { display: none; } }
+
+/* ---------- accounts (js/acct.js) ---------- */
+.gacard form { display: flex; flex-direction: column; gap: 12px; width: 100%; text-align: left; margin-top: 6px; }
+.gacard form .btn { align-self: stretch; }
+.gaf { display: flex; flex-direction: column; gap: 5px; font-size: 0.86rem; font-weight: 600; }
+.gaf input { font: 1rem var(--sans); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.gaf input:focus { outline: 2px solid var(--gm-line); outline-offset: 1px; }
+.gacheck { display: flex; gap: 10px; align-items: flex-start; font-size: 0.86rem; color: var(--muted); line-height: 1.45; }
+.gacheck input { margin-top: 3px; accent-color: var(--gm-green); }
+.gaerr { margin: 0; min-height: 1em; font-size: 0.86rem; color: #d64545; }
+.gaerr:empty { display: none; }
+.gasis { margin: 4px 0 0; font-size: 0.82rem; color: var(--muted); }
+.gaalt { margin: 6px 0 0; font-size: 0.86rem; color: var(--muted); }
+.gaalt a, .galink { color: var(--scrub); font: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.gaacts { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+.gadanger { background: #d64545; color: #fff; box-shadow: none; }

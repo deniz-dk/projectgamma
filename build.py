@@ -11,7 +11,10 @@ HERE = pathlib.Path(__file__).resolve().parent
 SITE = 'https://deniz-dk.github.io/projectgamma'  # GitHub Pages; change to the custom domain once one is attached
 ICONS = ['apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'favicon-32.png', 'favicon-64.png']
 CSS = ['base.css', 'nav.css', 'gamma.css', 'med.css']
-JS = ['data.js', 'core.js', 'med.js', 'search.js', 'pages.js', 'tabs.js', 'boot.js']
+JS = ['data.js', 'core.js', 'med.js', 'search.js', 'pages.js', 'acct.js', 'tabs.js', 'boot.js']
+# Accounts (js/acct.js): the Supabase client library, same version as the sister sites. Sign-in is shared with them.
+LIB = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.js" crossorigin="anonymous"></script>'
+SB_HOST = 'https://bazqlqgoqamqofgzoioq.supabase.co'
 
 # The logo gradient: neon yellow-green, to green, to teal (top left to bottom right)
 GRAD = [('0', '#d4ff3a'), ('.55', '#22c55e'), ('1', '#14b8a6')]
@@ -81,7 +84,7 @@ def main():
         print('build: node not found, skipped the script check')
     finally:
         tmp.unlink(missing_ok=True)
-    rep = {'{{CSS}}': css, '{{JS}}': js, '{{SITE}}': SITE,
+    rep = {'{{CSS}}': css, '{{JS}}': js, '{{SITE}}': SITE, '{{SUPABASE_LIB}}': LIB,
            '{{BGLOGO}}': logo_svg(path, 980, 'gmbg', 'bglogo', ''),
            '{{LOGO36}}': logo_svg(path, 36, 'gms1')}
     for k, v in rep.items():
@@ -128,8 +131,9 @@ def main():
     # once the browser console shows no Content-Security-Policy reports, rename the header to Content-Security-Policy.
     scripts = re.findall(r'<script>(.*?)</script>', s, re.S)
     hashes = ' '.join("'sha256-" + __import__('base64').b64encode(hashlib.sha256(x.encode()).digest()).decode() + "'" for x in scripts)
-    csp = (f"default-src 'self'; script-src 'self' {hashes}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-           "font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; manifest-src 'self'; "
+    csp = (f"default-src 'self'; script-src 'self' https://cdn.jsdelivr.net {hashes}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+           "font-src https://fonts.gstatic.com; img-src 'self' data: https:; "
+           f"connect-src 'self' {SB_HOST} {SB_HOST.replace('https://', 'wss://')}; manifest-src 'self'; "
            "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'")
     (out / '_headers').write_text('/*\n  X-Frame-Options: DENY\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n'
                                   '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()\n'
