@@ -104,65 +104,123 @@ const Acct = { sb: null, on: false, known: false, user: null, guest: false, site
 const acctHome = () => location.origin + location.pathname;
 const acctOther = () => (Acct.sites || []).filter((x) => ACCT_NAMES[x]).map((x) => ACCT_NAMES[x]).join(" and ");
 
-/* ---------- saving progress to the account ---------- */
+/* ---------- saving progress to the account ----------
+   Every tick carries when it changed (block.t[lectureId][i], in ms; settings carry MEDSET.t). This browser's copy and
+   the account's are merged section by section, and the newer change wins, so a tab left open on one device can't wipe
+   ticks made on another. A save reads the account's rows first, merges, then writes. Keys waiting to be saved stay
+   listed in this browser (gm-dirty) until the account has them, so a refresh or a closed tab never drops a tick.
+   An open tab checks the account again when you come back to it, and every minute while it's on screen.
+   Ticks from before the times were kept (0 on both sides) follow the old rule: the account is the record once this
+   browser has synced with it; until then, a tick on either side wins. */
 const GA_DIRTY = new Set();
-let gaPushTimer = null;
+let gaPushTimer = null, gaRetryTimer = null, gaChain = Promise.resolve();
 const gaSynced = () => { try { return localStorage.getItem("gm-sync") === (Acct.user && Acct.user.id); } catch (e) { return false; } };
-// Called by med.js whenever a block's ticks or the notes settings change ("set" for settings)
-// Changes made while signed out (or before the account has loaded) are remembered, so the next
-// sign-in adds them to the account instead of replacing them.
 const gaLocal = () => { try { return JSON.parse(localStorage.getItem("gm-dirty") || "[]"); } catch (e) { return []; } };
+const gaKeep = (ks) => { try { localStorage.setItem("gm-dirty", JSON.stringify([...new Set([...gaLocal(), ...ks])].slice(-200))); } catch (e) {} };
+const gaDrop = (ks) => { try { const d = gaLocal().filter((k) => !ks.includes(k)); d.length ? localStorage.setItem("gm-dirty", JSON.stringify(d)) : localStorage.removeItem("gm-dirty"); } catch (e) {} };
+const gaOk = (k) => k === "set" || /^[a-z0-9-]{1,60}$/.test(k);
+// Called by med.js whenever a block's ticks or the notes settings change ("set" for settings)
 function gaQueue(k) {
-  if (!Acct.user || Acct.guest || !Acct.ready) {
-    const d = gaLocal();
-    if (!d.includes(k)) try { localStorage.setItem("gm-dirty", JSON.stringify([...d, k].slice(-200))); } catch (e) {}
-    return;
-  }
+  gaKeep([k]); // remembered until the account has it, signed in or not
+  if (!Acct.user || Acct.guest || !Acct.ready) return;
   GA_DIRTY.add(k);
   clearTimeout(gaPushTimer);
   gaPushTimer = setTimeout(gaPush, 800);
 }
-async function gaPush() {
-  const ks = [...GA_DIRTY];
-  GA_DIRTY.clear();
-  if (!ks.length || !Acct.user || Acct.guest) return;
-  const rows = ks.map((k) => ({ user_id: Acct.user.id, k, data: k === "set" ? MEDSET : medS(k), updated_at: new Date().toISOString() }));
-  const { error } = await Acct.sb.schema("gamma").from("progress").upsert(rows);
-  if (error) { ks.forEach((k) => GA_DIRTY.add(k)); console.warn("Couldn't save your progress to your account:", error.message); }
+// One block, section by section: the newer change wins. With no times on either side, trust the account (trustR),
+// or keep a tick from either side.
+function gaMerge(L, R, trustR) {
+  const lr = L.rev || {}, rr = R.rev || {}, lt = L.t || {}, rt = R.t || {}, rev = {}, t = {};
+  for (const id of new Set([...Object.keys(lr), ...Object.keys(rr)])) {
+    const a = lr[id] || [], b = rr[id] || [], ta = lt[id] || [], tb = rt[id] || [], tr = trustR && id in rr;
+    rev[id] = []; t[id] = [];
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      const x = +ta[i] || 0, y = +tb[i] || 0;
+      rev[id][i] = x > y ? !!a[i] : y > x ? !!b[i] : tr ? !!b[i] : !!(a[i] || b[i]);
+      t[id][i] = Math.max(x, y);
+    }
+  }
+  return { rev, t };
 }
-// The account is the record. Ticks made in this browser while signed out, and everything here the
-// first time this account is used in this browser, are added to it (a tick on either side wins).
-const gaOr = (a, b) => Array.from({ length: Math.max(a.length, b.length) }, (_, i) => !!(a[i] || b[i]));
-async function gaPull() {
+const gaSame = (a, b) => JSON.stringify(a || {}) === JSON.stringify(b || {});
+// Merge the account's rows (remote) into this browser for keys ks. Returns whether anything here changed;
+// keys where the account is now behind are queued to save, keys already in step are dropped from gm-dirty.
+function gaApply(remote, ks, dirty) {
+  const synced = gaSynced(), done = [];
+  let changed = false;
+  for (const k of ks) {
+    if (!gaOk(k)) continue;
+    if (k === "set") {
+      const R = remote.set, lt = +MEDSET.t || 0, rt = R ? +R.t || 0 : 0;
+      if (R && (rt > lt || (rt === lt && synced && !dirty.has("set")))) {
+        const before = JSON.stringify(MEDSET);
+        Object.assign(MEDSET, R);
+        if (JSON.stringify(MEDSET) !== before) { changed = true; try { localStorage.setItem("gm-med-set", JSON.stringify(MEDSET)); } catch (e) {} }
+      }
+      gaSame(MEDSET, R) ? done.push(k) : GA_DIRTY.add(k);
+      continue;
+    }
+    const L = medS(k), R = remote[k], M = gaMerge(L, R || {}, synced && !dirty.has(k) && !!R);
+    if (!gaSame(M.rev, L.rev) || !gaSame(M.t, L.t)) {
+      changed = changed || !gaSame(M.rev, L.rev);
+      L.rev = M.rev; L.t = M.t;
+      try { localStorage.setItem("gm-med-" + k, JSON.stringify(L)); } catch (e) {}
+    }
+    R && gaSame(M.rev, R.rev) && gaSame(M.t, R.t) ? done.push(k) : GA_DIRTY.add(k);
+  }
+  gaDrop(done.filter((k) => !GA_DIRTY.has(k)));
+  return changed;
+}
+// Saves run one at a time
+const gaPush = () => (clearTimeout(gaPushTimer), (gaChain = gaChain.then(gaPushNow, gaPushNow)));
+async function gaPushNow() {
+  const ks = [...GA_DIRTY].filter(gaOk);
+  GA_DIRTY.clear();
+  if (!ks.length || !Acct.user || Acct.guest || !Acct.ready) return;
+  const uid = Acct.user.id, tbl = () => Acct.sb.schema("gamma").from("progress");
+  const fail = (e) => { ks.forEach((k) => GA_DIRTY.add(k)); console.warn("Couldn't save your progress to your account:", e.message); clearTimeout(gaRetryTimer); gaRetryTimer = setTimeout(gaPush, 15000); };
+  const { data, error } = await tbl().select("k,data").in("k", ks);
+  if (error) return fail(error);
+  if (!Acct.user || Acct.user.id !== uid) return;
+  const changed = gaApply(Object.fromEntries((data || []).map((r) => [r.k, r.data || {}])), ks, new Set(ks));
+  ks.forEach((k) => GA_DIRTY.delete(k)); // these go out now, merged
+  const rows = ks.map((k) => ({ user_id: uid, k, data: k === "set" ? MEDSET : medS(k), updated_at: new Date().toISOString() }));
+  const r = await tbl().upsert(rows);
+  if (r.error) return fail(r.error);
+  gaDrop(ks.filter((k) => !GA_DIRTY.has(k))); // a tick made during the save stays listed for the next one
+  if (changed) gaPaint();
+}
+function gaPaint() { const y = window.scrollY; render(); window.scrollTo(0, y); }
+async function gaPull(quiet) {
+  if (!Acct.user || Acct.guest) return;
+  const uid = Acct.user.id;
   const { data, error } = await Acct.sb.schema("gamma").from("progress").select("k,data");
   if (error) return console.warn("Couldn't load your progress:", error.message);
+  if (!Acct.user || Acct.user.id !== uid) return;
   const remote = Object.fromEntries((data || []).map((r) => [r.k, r.data || {}]));
-  const first = !gaSynced(), dirty = new Set(gaLocal());
-  const blocks = new Set([...Object.keys(remote), ...dirty].filter((k) => k !== "set"));
-  if (first) {
-    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^gm-med-/.test(k) && k !== "gm-med-set") blocks.add(k.slice(7)); } } catch (e) {}
+  const dirty = new Set([...gaLocal(), ...GA_DIRTY]), ks = new Set([...Object.keys(remote), ...dirty]);
+  if (!gaSynced()) { // the first time this account is used in this browser: everything here is added to it
+    ks.add("set");
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^gm-med-/.test(k) && k !== "gm-med-set") ks.add(k.slice(7)); } } catch (e) {}
   }
-  for (const cid of blocks) {
-    if (!/^[a-z0-9-]{1,60}$/.test(cid)) continue;
-    const L = medS(cid), R = remote[cid] || {}, rr = R.rev || {};
-    if (first || dirty.has(cid)) {
-      const ids = new Set([...Object.keys(L.rev || {}), ...Object.keys(rr)]);
-      L.rev = Object.fromEntries([...ids].map((id) => [id, gaOr((L.rev || {})[id] || [], rr[id] || [])]));
-      if (JSON.stringify(L.rev) !== JSON.stringify(rr)) GA_DIRTY.add(cid);
-    } else if (remote[cid]) {
-      L.rev = rr; // the account is the record once this browser has synced with it
-    }
-    try { localStorage.setItem("gm-med-" + cid, JSON.stringify(L)); } catch (e) {}
-  }
-  if (remote.set && !dirty.has("set")) { Object.assign(MEDSET, remote.set); try { localStorage.setItem("gm-med-set", JSON.stringify(MEDSET)); } catch (e) {} }
-  else if (first || dirty.has("set")) GA_DIRTY.add("set");
-  try { localStorage.setItem("gm-sync", Acct.user.id); localStorage.removeItem("gm-dirty"); } catch (e) {}
+  const changed = gaApply(remote, ks, dirty);
+  try { localStorage.setItem("gm-sync", uid); } catch (e) {}
   Acct.ready = true;
   if (GA_DIRTY.size) gaPush();
-  const y = window.scrollY;
-  render();
-  window.scrollTo(0, y);
+  if (!quiet || changed) gaPaint();
 }
+// Back on this tab (or every minute while it's on screen): pick up ticks made on another device.
+// Leaving it: save what's waiting straight away.
+let gaLast = 0;
+function gaCheck() {
+  if (document.hidden || !Acct.ready || Date.now() - gaLast < 5000) return;
+  gaLast = Date.now();
+  gaPull(true);
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) { if (GA_DIRTY.size) gaPush(); } else gaCheck(); });
+window.addEventListener("focus", gaCheck);
+window.addEventListener("pagehide", () => { if (GA_DIRTY.size) gaPush(); });
+setInterval(gaCheck, 60000);
 
 /* ---------- signed in or out ---------- */
 async function acctEnter() {

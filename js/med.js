@@ -109,7 +109,7 @@ function medS(cid) {
 function medSave(cid) { try { localStorage.setItem("gm-med-" + cid, JSON.stringify(MEDS[cid])); } catch (e) {} if (typeof gaQueue === "function") gaQueue(cid); }
 let MEDSET = { hy: false, rc: false };
 try { MEDSET = Object.assign(MEDSET, JSON.parse(localStorage.getItem("gm-med-set") || "{}")); } catch (e) {}
-const medSetSave = () => { try { localStorage.setItem("gm-med-set", JSON.stringify(MEDSET)); } catch (e) {} if (typeof gaQueue === "function") gaQueue("set"); };
+const medSetSave = () => { MEDSET.t = Date.now(); try { localStorage.setItem("gm-med-set", JSON.stringify(MEDSET)); } catch (e) {} if (typeof gaQueue === "function") gaQueue("set"); };
 // Progress is what you've ticked as reviewed: one check per section of a lecture's notes.
 // nsecs comes from the catalogue, so the menus can show progress without loading the notes.
 const medDone = (cid, l) => (medS(cid).rev[l.id] || []).slice(0, l.nsecs).filter(Boolean).length;
@@ -288,7 +288,14 @@ function medNotes(M, l, el) {
     const ow = document.querySelector("#side .owk[open] em"), u = typeof courseById === "function" && courseById(M.id);
     if (ow && u) { const uu = u.units.find((x) => x.lessons.some((y) => y.id === l.id)); if (uu) { const v = medUnitPct(u, uu), m = ow.parentElement.querySelector(".meter i"); ow.textContent = v + "%"; if (m) m.style.width = v + "%"; } }
   };
-  const set = (k, on) => { const r = Array.from({ length: n }, (_, i) => !!rev()[i]); if (k < 0) r.fill(on); else r[k] = on; S.rev[l.id] = r; medSave(M.id); paint(); };
+  const set = (k, on) => {
+    const old = rev(), r = Array.from({ length: n }, (_, i) => !!old[i]);
+    if (k < 0) r.fill(on); else r[k] = on;
+    // When each section last changed, so two devices merge section by section, newest first (js/acct.js gaMerge)
+    const now = Date.now(), T = (S.t = S.t || {}), t0 = T[l.id] || [];
+    T[l.id] = r.map((v, i) => (v !== !!old[i] ? now : +t0[i] || 0));
+    S.rev[l.id] = r; medSave(M.id); paint();
+  };
   p.querySelectorAll(".rvw").forEach((b) => (b.onclick = (ev) => {
     ev.preventDefault(); // a press here ticks the section and leaves it open or shut as it was
     ev.stopPropagation();
