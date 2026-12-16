@@ -27,6 +27,7 @@ const ICO = {
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   play: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
   notes: '<path d="M6 3.5h8l4 4v13H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 11h6M9 14.5h6M9 18h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  pin: '<path d="M7 3.8h10v16.4l-5-3.7-5 3.7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>',
   check: '<path d="M5.5 12.5l4 4 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
   sheet: '<circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5" cy="5.5" r="2" fill="currentColor"/><circle cx="19" cy="5.5" r="2" fill="currentColor"/><circle cx="5" cy="18.5" r="2" fill="currentColor"/><circle cx="19" cy="18.5" r="2" fill="currentColor"/><path d="M6.5 7l3.4 3M17.5 7l-3.4 3M6.5 17l3.4-3M17.5 17l-3.4-3" stroke="currentColor" stroke-width="1.6"/>',
   flow: '<rect x="8" y="2.8" width="8" height="5.4" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="2.8" y="15.8" width="7.4" height="5.4" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.8" y="15.8" width="7.4" height="5.4" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.2v3.6M6.5 15.8v-4h11v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
@@ -201,8 +202,7 @@ function megaPhone(sid) {
     <nav class="mpjump" aria-label="Courses">${GM_SUBJECTS.map((x) => `<button type="button" data-sid="${x.id}"${x.id === sid ? ' aria-current="true"' : ""}>${esc(x.title)}</button>`).join("")}</nav>
     <div class="mpscroll">${GM_SUBJECTS.map((x) => `<section class="mpsec" data-sid="${x.id}">
       <a class="mphead" href="#subject/${x.id}"><b>${esc(x.title)}</b><span>${x.courses.length ? `${x.courses.length} block${x.courses.length === 1 ? "" : "s"} · See the course` : "Coming soon"} ${ico("chev")}</span></a>
-      ${x.courses.length ? `<div class="mplist">${x.courses.map(megaRow).join("")}</div>` : ""}</section>`).join("")}
-      <a class="mall" href="#explore">Every course and block ${ico("chev")}</a></div>
+      ${x.courses.length ? `<div class="mplist">${x.courses.map(megaRow).join("")}</div>` : ""}</section>`).join("")}</div>
   </div>`;
 }
 function megaPhoneWire(m) {
@@ -231,8 +231,7 @@ function megaPhoneWire(m) {
 function megaHTML(sid) {
   const s = subjectById(sid) || GM_SUBJECTS[0];
   return `<div class="megain">${megaPhone(s.id)}
-    <div class="mcats" role="menu" aria-label="Courses">${GM_SUBJECTS.map((x) => `<button type="button" role="menuitem" data-sid="${x.id}"${x.id === s.id ? ' aria-current="true"' : ""}><span>${esc(x.title)}</span><small>${x.courses.length ? x.courses.length + " block" + (x.courses.length === 1 ? "" : "s") : "Coming soon"}</small>${ico("chev")}</button>`).join("")}
-      <a class="mall" href="#explore">Every course and block ${ico("chev")}</a></div>
+    <div class="mcats" role="menu" aria-label="Courses">${GM_SUBJECTS.map((x) => `<button type="button" role="menuitem" data-sid="${x.id}"${x.id === s.id ? ' aria-current="true"' : ""}><span>${esc(x.title)}</span><small>${x.courses.length ? x.courses.length + " block" + (x.courses.length === 1 ? "" : "s") : "Coming soon"}</small>${ico("chev")}</button>`).join("")}</div>
     <div class="mcourses">${megaCourses(s)}</div>
   </div>`;
 }
@@ -316,7 +315,7 @@ function render() {
   if (typeof medStop === "function") medStop();
   const parts = hashParts(), key = parts.join("/");
   const page = Object.prototype.hasOwnProperty.call(PAGES, parts[0]) ? parts[0] : "missing";
-  const samePage = LAST.split("/").slice(0, 2).join("/") === parts.slice(0, 2).join("/") && parts[0] === "explore";
+  const samePage = LAST.split("/").slice(0, 2).join("/") === parts.slice(0, 2).join("/") && false;
   LAST = key;
   document.body.classList.toggle("is-home", page === "home");
   document.body.dataset.page = page;
@@ -378,7 +377,7 @@ window.addEventListener("scroll", markStuck, { passive: true });
 window.addEventListener("resize", setNavH);
 
 /* ---------- touch screens have no hover: a tap raises a button or card, the next tap lowers it ---------- */
-const RAISABLE = ".btn, .gc, .tbbrand, .unitcard, .pcard, .subjtile, .mcourse, .chc, .chip, .lec, .wksheet, .wkjump a";
+const RAISABLE = ".btn, .bcourse, .rslh, .gc, .tbbrand, .unitcard, .pcard, .subjtile, .mcourse, .chc, .chip, .lec, .wksheet, .wkjump a";
 document.addEventListener("click", (e) => {
   if (!matchMedia("(hover: none)").matches) return;
   const el = e.target.closest && e.target.closest(RAISABLE);

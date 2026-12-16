@@ -4,8 +4,8 @@
    Getting around: the top bar's Explore menu (subject, then course), search, and
    Resume. The side panel only appears inside a course, as that course's map.
      #home                                    home: hero, pick up where you left off, subject tiles
-     #subject/<id>                            subject: dark band, then each course (block) with its units (weeks)
-     #explore[/subject]                       every subject and course, one tab per subject
+     #subject/<id>                            subject (a course, e.g. Foundations of Medicine): dark band, the review sheet card, then each block with its weeks
+     #subject/<id>/review                     the course review sheet: every section you've added, from every block
      #course/<id>                             course: mastery grid, flowcharts band, week cards
      #course/<id>/unit-<n>                    week: about, each lecture with how much of it you've reviewed, the study sheet
      #course/<id>/unit-<n>/lesson-<n>/<k>     lesson player: one step of a lecture at a time
@@ -54,7 +54,7 @@ PAGES.home = () => {
     <div class="herohead">
       <div><p class="gmtag">Schulich <span class="shine">MD notes</span></p>
       <p class="lede dark">Every lecture as clear, readable notes, block by block and week by week. Tick off each section as you review it and watch the block fill up.</p></div>
-      <div class="heroacts"><a class="btn big" href="#explore">Browse the blocks</a></div>
+      ${(() => { const f = GM_SUBJECTS.find((x) => x.courses.length); return f ? `<div class="heroacts"><a class="btn big" href="#subject/${f.id}">Open ${esc(f.title)}</a></div>` : ""; })()}
     </div>
   </section>
   <section class="why"><h2 class="sech">Why read these instead of the modules</h2>
@@ -73,14 +73,45 @@ function resumeBlock() {
 }
 
 /* ---------- Subject: a dark band, then every course with its units in columns (Khan's subject page) ---------- */
-PAGES.subject = (sid) => {
+PAGES.subject = (sid, part) => {
   const s = subjectById(sid);
   if (!s) return PAGES.missing();
+  if (part === "review") return reviewPage(s);
+  if (part) return PAGES.missing();
   const nl = s.courses.reduce((n, c) => n + lectureCount(c), 0);
   $("#main").innerHTML = `<section class="subjband">${crumbs([["#subject/" + s.id, s.title]])}<h1>${esc(s.title)}</h1><p>${s.courses.length ? `${s.courses.length} ${s.courses.length === 1 ? "block" : "blocks"} · ${s.courses.reduce((n, c) => n + c.units.length, 0)} weeks · ${nl} lectures` : "Coming soon"}</p>${s.blurb ? `<p>${esc(s.blurb)}</p>` : ""}</section>
   ${s.courses.length ? "" : `<div class="empty" style="margin-top:24px"><b>Nothing here yet.</b><span>Blocks show up here as they’re written.</span></div>`}
+  ${s.courses.some(isMed) ? reviewCard(s) : ""}
   ${s.courses.map((c) => subjCourse(c)).join("")}`;
 };
+/* The course review sheet: the card on the course page, and the sheet itself */
+function reviewCard(s) {
+  const list = medSheetList(s), n = list.reduce((k, x) => k + x.ks.length, 0);
+  if (!n) return `<section class="rvcard empty0">${ico("pin", "rvico")}<div class="rvtx"><b>Your review sheet</b><span>Building a sheet for the exam? At the bottom of any section in the notes, tap <em>Add to review sheet</em>. Everything you add, from every block, collects here on one page.</span></div></section>`;
+  const blocks = [...new Set(list.map((x) => x.c))];
+  return `<section class="rvcard">${ico("pin", "rvico")}<div class="rvtx"><b>Your review sheet</b><span>${n} ${n === 1 ? "section" : "sections"} from ${list.length} ${list.length === 1 ? "lecture" : "lectures"} across ${blocks.map((c) => esc(c.title)).join(", ")}</span>
+    <ul class="rvlecs">${list.slice(0, 6).map((x) => `<li><a href="${itemHref(x.c, x.u, x.l, 0)}">${esc(x.l.title)}</a><em>${x.ks.length}</em></li>`).join("")}${list.length > 6 ? `<li class="more">and ${list.length - 6} more</li>` : ""}</ul></div>
+    <a class="btn big" href="#subject/${s.id}/review">Open review sheet${ico("chev")}</a></section>`;
+}
+function reviewPage(s) {
+  document.body.dataset.page = "wide";
+  const list = medSheetList(s);
+  $("#main").innerHTML = `<section class="subjband rvband"><a class="bcourse" href="#subject/${s.id}">${ico("back")}<span><small>Course</small>${esc(s.title)}</span></a><h1>Review sheet</h1><p id="rvsum"></p>
+      ${list.length ? `<p class="rvtools"><button type="button" class="chip" id="rvhide" aria-pressed="false">${ico("check")}Hide reviewed</button><button type="button" class="chip" data-ex="1">Expand all</button><button type="button" class="chip" data-ex="0">Collapse all</button></p>` : ""}</section>
+    ${list.length ? `<div id="rvbody"></div>` : `<div class="empty"><b>Nothing on your review sheet yet.</b><span>Open any lecture, and at the bottom of a section you want to come back to, tap <em>Add to review sheet</em>. It shows up here, with everything else you add from every block, in course order.</span><a class="btn" href="#subject/${s.id}">Back to ${esc(s.title)}</a></div>`}`;
+  if (!list.length) return;
+  const body = $("#rvbody");
+  const sum = () => {
+    const all = [...body.querySelectorAll(".sec")], on = all.filter((x) => x.classList.contains("pnd")), d = on.filter((x) => x.classList.contains("rvd")).length;
+    const n = list.reduce((k, x) => k + x.ks.length, 0), cnt = all.length ? on.length : n;
+    $("#rvsum").innerHTML = `${cnt} ${cnt === 1 ? "section" : "sections"} from across ${esc(s.title)}${all.length ? ` · <b>${d} of ${on.length}</b> reviewed` : ""}`;
+  };
+  sum();
+  medSheetBody(body, s, sum);
+  document.querySelectorAll("#main [data-ex]").forEach((x) => (x.onclick = () => body.querySelectorAll(".sec").forEach((d) => (d.open = x.dataset.ex === "1"))));
+  const h = $("#rvhide");
+  h.onclick = () => { const on = h.getAttribute("aria-pressed") !== "true"; h.setAttribute("aria-pressed", on); body.classList.toggle("hide-rvd", on); };
+}
 /* One block on the subject page: its progress, the weeks in one column and the block's resources in another. */
 function subjCourse(c) {
   const med = isMed(c), pc = med ? medCoursePct(c) : 0;
@@ -110,20 +141,8 @@ function radar() {
   return g;
 }
 
-/* ---------- Explore: one tab per subject ---------- */
-PAGES.explore = (sid) => {
-  const tabs = [["", "All courses"], ...GM_SUBJECTS.map((s) => [s.id, s.title])];
-  let cur = Math.max(0, tabs.findIndex(([id]) => id === (sid || "")));
-  const panel = (k) => {
-    const list = k ? [GM_SUBJECTS[k - 1]] : GM_SUBJECTS;
-    return list.map((s) => `<h2 class="sech">${esc(s.title)}</h2><div class="explist">${s.courses.map((c) => `<section class="expcourse"><a class="exphead" href="#course/${c.id}">${courseIcon(c)}<b>${esc(c.title)}${c.sub ? `: ${esc(c.sub)}` : ""}</b><span>${esc(isMed(c) ? c.weeks : c.units.length + " units")}</span></a><ul>${c.units.slice(0, 4).map((u) => `<li><a href="${unitHref(c, u)}">${esc(unitName(c, u))}: ${esc(u.title)}</a></li>`).join("")}${c.units.length > 4 ? `<li><a class="more" href="#course/${c.id}">See all ${c.units.length} units</a></li>` : ""}</ul></section>`).join("") || `<div class="empty"><b>Coming soon.</b></div>`}</div>`).join("");
-  };
-  TABPEEK = (k) => panel(k);
-  $("#main").innerHTML = `${crumbs([["#explore", "Explore"]])}<h1>Explore</h1><p class="lede">Every course and the blocks in it.</p>
-    <div class="pathanchor"></div><div class="pathwrap"><div class="path" role="tablist">${tabs.map(([id, t], i) => `<button role="tab" aria-selected="${i === cur}" data-sid="${id}">${esc(t)}</button>`).join("")}</div></div>
-    <div class="panel" role="tabpanel">${panel(cur)}</div>`;
-  document.querySelectorAll("#main .path button").forEach((b) => (b.onclick = () => go("explore" + (b.dataset.sid ? "/" + b.dataset.sid : ""))));
-};
+/* ---------- The old Explore page is gone: its address now goes to the course page (or home) ---------- */
+PAGES.explore = (sid) => { const x = subjectById(sid); location.replace(x ? "#subject/" + x.id : "#home"); };
 
 /* ---------- Course ---------- */
 PAGES.course = (cid, part, sub, item) => {
@@ -265,7 +284,7 @@ function medCoursePage(c, focus) {
   const nxt = seq.find((x) => x.l && medPct(c.id, x.l) < 100) || seq[0];
   const done = c.units.reduce((n, u) => n + u.lessons.filter((l) => medPct(c.id, l) >= 100).length, 0);
   $("#main").innerHTML = `<header class="bhead">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="#subject/${s.id}">${esc(s.title)}</a></nav>
+      <a class="bcourse" href="#subject/${s.id}">${ico("back")}<span><small>Course</small>${esc(s.title)}</span></a>
       <p class="bkick">${esc(c.weeks)} · ${lectureCount(c)} lectures</p>
       <h1>${esc(c.title)}</h1><p class="bsub">${esc(c.sub)}</p>
       <div class="bprog"><span class="bpc"><b>${pc}%</b> reviewed</span><span class="meter" aria-hidden="true"><i style="width:${pc}%"></i></span><span class="bdone">${done} of ${lectureCount(c)} lectures done</span></div>

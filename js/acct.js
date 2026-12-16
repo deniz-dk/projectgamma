@@ -130,18 +130,24 @@ function gaQueue(k) {
 // One block, section by section: the newer change wins. With no times on either side, trust the account (trustR),
 // or keep a tick from either side.
 function gaMerge(L, R, trustR) {
-  const lr = L.rev || {}, rr = R.rev || {}, lt = L.t || {}, rt = R.t || {}, rev = {}, t = {};
-  for (const id of new Set([...Object.keys(lr), ...Object.keys(rr)])) {
-    const a = lr[id] || [], b = rr[id] || [], ta = lt[id] || [], tb = rt[id] || [], tr = trustR && id in rr;
-    rev[id] = []; t[id] = [];
-    for (let i = 0; i < Math.max(a.length, b.length); i++) {
-      const x = +ta[i] || 0, y = +tb[i] || 0;
-      rev[id][i] = x > y ? !!a[i] : y > x ? !!b[i] : tr ? !!b[i] : !!(a[i] || b[i]);
-      t[id][i] = Math.max(x, y);
+  const one = (lr = {}, rr = {}, lt = {}, rt = {}) => {
+    const v = {}, t = {};
+    for (const id of new Set([...Object.keys(lr), ...Object.keys(rr)])) {
+      const a = lr[id] || [], b = rr[id] || [], ta = lt[id] || [], tb = rt[id] || [], tr = trustR && id in rr;
+      v[id] = []; t[id] = [];
+      for (let i = 0; i < Math.max(a.length, b.length); i++) {
+        const x = +ta[i] || 0, y = +tb[i] || 0;
+        v[id][i] = x > y ? !!a[i] : y > x ? !!b[i] : tr ? !!b[i] : !!(a[i] || b[i]);
+        t[id][i] = Math.max(x, y);
+      }
     }
-  }
-  return { rev, t };
+    return [v, t];
+  };
+  // Reviewed ticks (rev, times in t) and the course review sheet's picks (pin, times in pt) merge the same way
+  const [rev, t] = one(L.rev, R.rev, L.t, R.t), [pin, pt] = one(L.pin, R.pin, L.pt, R.pt);
+  return { rev, t, pin, pt };
 }
+const GA_F = ["rev", "t", "pin", "pt"];
 const gaSame = (a, b) => JSON.stringify(a || {}) === JSON.stringify(b || {});
 // Merge the account's rows (remote) into this browser for keys ks. Returns whether anything here changed;
 // keys where the account is now behind are queued to save, keys already in step are dropped from gm-dirty.
@@ -161,12 +167,12 @@ function gaApply(remote, ks, dirty) {
       continue;
     }
     const L = medS(k), R = remote[k], M = gaMerge(L, R || {}, synced && !dirty.has(k) && !!R);
-    if (!gaSame(M.rev, L.rev) || !gaSame(M.t, L.t)) {
-      changed = changed || !gaSame(M.rev, L.rev);
-      L.rev = M.rev; L.t = M.t;
+    if (GA_F.some((f) => !gaSame(M[f], L[f]))) {
+      changed = changed || !gaSame(M.rev, L.rev) || !gaSame(M.pin, L.pin);
+      GA_F.forEach((f) => (L[f] = M[f]));
       try { localStorage.setItem("gm-med-" + k, JSON.stringify(L)); } catch (e) {}
     }
-    R && gaSame(M.rev, R.rev) && gaSame(M.t, R.t) ? done.push(k) : GA_DIRTY.add(k);
+    R && GA_F.every((f) => gaSame(M[f], R[f])) ? done.push(k) : GA_DIRTY.add(k);
   }
   gaDrop(done.filter((k) => !GA_DIRTY.has(k)));
   return changed;

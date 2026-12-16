@@ -879,3 +879,22 @@
 .med .medtools .lnk{font:600 13.5px var(--sans)}
 .med .revbar{grid-template-columns:minmax(0,1fr) auto;margin:18px 0 6px;padding:14px 16px;border:1px solid var(--line);border-top:1px solid var(--line);border-radius:14px;background:var(--panel)}
 @media (max-width:560px){.med .revbar{grid-template-columns:1fr auto}}
+
+/* ---------- a section's two buttons sit at its bottom: Mark reviewed, and Add to review sheet ---------- */
+.med .secft{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 20px;padding:12px 0 16px;border-top:1px dashed var(--line)}
+.med .secft .rvw,.med .secft .pinb{order:0}
+.med .pinb{flex:none;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--panel);color:var(--mute);border-radius:999px;padding:6px 13px 6px 10px;font:700 13px/1 var(--sans);cursor:pointer;min-height:34px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease,border-color .18s ease}
+.med .pinb .ico{width:16px;height:16px}
+.med .pinb[aria-pressed="true"]{border-color:var(--gm-green);color:var(--ink);background:rgba(34,197,94,.12)}
+.med .pinb[aria-pressed="true"] .ico path{fill:var(--gm-green);stroke:var(--gm-green)}
+@media (hover:hover){.med .pinb:hover{transform:scale(1.04);border-color:var(--gm-green);color:var(--ink)}}
+.med .pinb:active{transform:scale(.97)}
+.med .pinb:focus-visible{outline:2px solid var(--gm-green);outline-offset:2px}
+/* small marks in the title row, so a closed section still shows it's reviewed or on the sheet */
+.med .smk{display:none;order:2;align-items:center;gap:4px;flex:none}
+.med .smk .ico{display:none;width:17px;height:17px}
+.med .sec.rvd .smk,.med .sec.pnd .smk{display:inline-flex}
+.med .sec.rvd .smk .smc{display:block;color:var(--gm-green)}
+.med .sec.pnd .smk .smp{display:block;color:var(--gm-green)}
+.med .sec.pnd .smk .smp path{fill:currentColor}
+@media (max-width:560px){.med .secft{margin:0 15px;padding:10px 0 14px}.med .secft button{flex:1 1 auto;justify-content:center}}

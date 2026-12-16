@@ -106,6 +106,28 @@ function medS(cid) {
   try { s = JSON.parse(localStorage.getItem("gm-med-" + cid) || "null"); } catch (e) {}
   return (MEDS[cid] = Object.assign({ rev: {} }, s || {}));
 }
+// Ticks and review-sheet picks for one section, with when each changed (merged by time across devices: js/acct.js).
+// field "rev" (reviewed, times in t) or "pin" (on the course review sheet, times in pt); k < 0 sets every section.
+function medMark(cid, lid, n, field, k, on) {
+  const S = medS(cid), tf = field === "rev" ? "t" : "pt";
+  S[field] = S[field] || {};
+  const old = S[field][lid] || [], r = Array.from({ length: n }, (_, i) => !!old[i]);
+  if (k < 0) r.fill(on); else r[k] = on;
+  const now = Date.now(), T = (S[tf] = S[tf] || {}), t0 = T[lid] || [];
+  T[lid] = r.map((v, i) => (v !== !!old[i] ? now : +t0[i] || 0));
+  S[field][lid] = r;
+  medSave(cid);
+}
+const medPinned = (cid, lid, k) => !!((medS(cid).pin || {})[lid] || [])[k];
+// Every section on a course's review sheet, in course order: [{c, u, l, ks: [section indexes]}]
+function medSheetList(s) {
+  const out = [];
+  s.courses.filter(isMed).forEach((c) => c.units.forEach((u) => u.lessons.forEach((l) => {
+    const ks = ((medS(c.id).pin || {})[l.id] || []).slice(0, l.nsecs).map((v, i) => (v ? i : -1)).filter((i) => i >= 0);
+    if (ks.length) out.push({ c, u, l, ks });
+  })));
+  return out;
+}
 function medSave(cid) { try { localStorage.setItem("gm-med-" + cid, JSON.stringify(MEDS[cid])); } catch (e) {} if (typeof gaQueue === "function") gaQueue(cid); }
 let MEDSET = { hy: false, rc: false };
 try { MEDSET = Object.assign(MEDSET, JSON.parse(localStorage.getItem("gm-med-set") || "{}")); } catch (e) {}
@@ -232,24 +254,8 @@ function stackTable(t) {
 }
 const tog = (id, on, label) => `<button type="button" class="tog" id="${id}" aria-pressed="${on}"><i></i>${label}</button>`;
 
-/* ---------- Notes ---------- */
-const revBtn = (on, t) => `<button type="button" class="rvw" aria-pressed="${on}" aria-label="${on ? "Reviewed" : "Mark as reviewed"}: ${esc(t)}" title="${on ? "Reviewed. Tap to untick." : "Tick once you've reviewed this section"}">${ico("check")}<span>${on ? "Reviewed" : "Review"}</span></button>`;
-function medNotes(M, l, el) {
-  const S = medS(M.id), vm = M.VM[l.id] || {}, e = l.exam, ok = (x) => x && x !== "—";
-  const hidden = l.secs.filter((s) => s.y !== "H").length, rev = () => S.rev[l.id] || [];
-  let h = `<div class="medtools">${tog("hyT", MEDSET.hy, "Must-know only")}${tog("rcT", MEDSET.rc, "Recall mode")}<span class="mtx"><button type="button" class="lnk" data-ex="1">Expand all</button><button type="button" class="lnk" data-ex="0">Collapse all</button></span></div>
-  <section class="lhd card"><p class="big"><span>The big idea</span>${esc(l.big)}</p>
-  ${e ? `<p class="hw"><b>How it’s likely tested</b><span>${esc(e.ask)}</span></p>` : ""}
-  ${e && ok(e.skip) ? `<p class="hs"><b>Don’t spend time on</b><span>${esc(e.skip)}</span></p>` : ""}${e && e.note ? `<p class="hn"><b>Heads-up</b><span>${esc(e.note)}</span></p>` : ""}
-  <details class="lx"><summary><b>Learning objectives</b><span class="lxs">${l.los.length} for this lecture</span></summary><ol class="los plain">${l.los.map((o) => `<li>${esc(o)}</li>`).join("")}</ol></details>
-  ${l.story ? `<details class="lx"><summary><b>New to this? 2-minute primer</b><span class="lxs">the same ideas in plain English</span></summary><div class="stb">${l.story}</div></details>` : ""}
-</section>`;
-  if (MEDSET.hy && hidden) h += `<p class="note">Showing the <b>must-know</b> sections only (${hidden} hidden). Turn off Must-know only to see everything.</p>`;
-  h += l.secs.map((s, k) => `<details class="sec y${s.y}${rev()[k] ? " rvd" : ""}" id="${l.id}-s${k}" data-k="${k}" ${s.y !== "L" ? "open" : ""}><summary><h3>${esc(s.t)}</h3><span class="yl y${s.y}">${YL[s.y]}</span>${revBtn(!!rev()[k], s.t)}</summary><div class="sb">${s.h}${(vm[s.t] || []).map((v) => `<div data-v="${esc(v)}"></div>`).join("")}${figHTML(M, l.id, s.t)}</div></details>`).join("");
-  h += `<div class="revbar"><span class="revtxt" id="revtxt"></span><button type="button" class="btn ghost sm" id="revall"></button></div>`;
-  if (l.charts && l.charts.length) h += `<section class="lchs"><h3>${ico("flow")}In the block's flowcharts</h3><p>${l.charts.map((c) => `<a href="#course/${M.id}/flowcharts/${esc(c.id)}">${esc(c.title)}</a>`).join("")}</p></section>`;
-  el.innerHTML = `<div class="medin${MEDSET.hy ? " hy-only" : ""}${MEDSET.rc ? " recall" : ""}">${h}</div>`;
-  const p = el.firstElementChild;
+// After notes are drawn: plain bold, tables that fit a phone, slide pictures, the visuals and the glossary terms
+function medTidy(M, p) {
   // Bold inside a sentence is MedNotes' old emphasis; the highlighter does that job now
   p.querySelectorAll(".sb b").forEach((b) => {
     if (b.closest("th,h5,.k,.exam,li>b:first-child")) return;
@@ -262,6 +268,85 @@ function medNotes(M, l, el) {
   medImgs(M, p);
   try { M.stopAllViz(); M.mountViz(p); } catch (err) {}
   glossify(M, p, ".sb, .stb, .hw");
+}
+
+/* ---------- the course review sheet ----------
+   Every section you've added with "Add to review sheet", from every block of the course, in course order, on one page.
+   Taking a section off leaves it in place (dimmed, with its button back to "Add") until you leave, so a slip is easy to undo. */
+function medSheetBody(el, s, onChange) {
+  const list = medSheetList(s), byC = [];
+  list.forEach((x) => { const g = byC.find((y) => y.c === x.c); g ? g.items.push(x) : byC.push({ c: x.c, items: [x] }); });
+  el.innerHTML = byC.map(({ c, items }) => `<section class="rsblock" data-wi="1">
+    <h2 class="rsbh">${courseIcon(c)}<a href="#course/${c.id}">${esc(c.title)}${c.sub ? `<small>${esc(c.sub)}</small>` : ""}</a><em>${items.reduce((n, x) => n + x.ks.length, 0)} sections</em></h2>
+    <div class="med" data-cid="${c.id}"></div></section>`).join("");
+  byC.forEach(({ c, items }, i) => {
+    const box = el.querySelectorAll(".rsblock .med")[i];
+    medInto(box, c.id, (M) => {
+      box.innerHTML = `<div class="medin">${items.map(({ u, l, ks }) => {
+        const L = M.BY[l.id];
+        if (!L) return "";
+        const rv = (medS(c.id).rev || {})[l.id] || [];
+        return `<div class="rslec" data-wi="${wi(u)}"><a class="rslh" href="${itemHref(c, u, l, 0)}"><small>${esc(unitName(c, u))}</small><b>${esc(l.title)}</b>${ico("chev")}</a>
+          ${ks.filter((k) => L.secs[k]).map((k) => secHTML(M, L, L.secs[k], k, !!rv[k], true, true)).join("")}</div>`;
+      }).join("")}</div>`;
+      const p = box.firstElementChild;
+      medTidy(M, p);
+      p.querySelectorAll(".rvw, .pinb").forEach((b) => (b.onclick = () => {
+        const x = b.closest(".sec"), k = +x.dataset.k, L = M.BY[x.dataset.lid], f = b.classList.contains("rvw") ? "rev" : "pin";
+        const cur = !!((medS(c.id)[f] || {})[L.id] || [])[k];
+        medMark(c.id, L.id, L.secs.length, f, k, !cur);
+        secPaint(x, !!(medS(c.id).rev[L.id] || [])[k], medPinned(c.id, L.id, k));
+        if (onChange) onChange();
+      }));
+      if (onChange) onChange();
+    });
+  });
+}
+
+/* ---------- Notes ---------- */
+const revBtn = (on, t) => `<button type="button" class="rvw" aria-pressed="${on}" aria-label="${on ? "Reviewed" : "Mark as reviewed"}: ${esc(t)}" title="${on ? "Reviewed. Tap to untick." : "Tick once you've reviewed this section"}">${ico("check")}<span>${on ? "Reviewed" : "Mark reviewed"}</span></button>`;
+const pinBtn = (on, t) => `<button type="button" class="pinb" aria-pressed="${on}" aria-label="${on ? "On your review sheet" : "Add to your review sheet"}: ${esc(t)}" title="${on ? "On the course review sheet. Tap to take it off." : "Add this section to the course review sheet"}">${ico("pin")}<span>${on ? "On review sheet" : "Add to review sheet"}</span></button>`;
+// One section of a lecture's notes. Its two buttons sit at the bottom, once you've read it; the title row only shows
+// small marks for what's been done.
+function secHTML(M, l, s, k, rv, pn, open) {
+  const vm = M.VM[l.id] || {};
+  return `<details class="sec y${s.y}${rv ? " rvd" : ""}${pn ? " pnd" : ""}" id="${l.id}-s${k}" data-k="${k}" data-cid="${M.id}" data-lid="${l.id}" ${open ? "open" : ""}><summary><h3>${esc(s.t)}</h3><span class="yl y${s.y}">${YL[s.y]}</span><span class="smk" aria-hidden="true">${ico("pin", "smp")}${ico("check", "smc")}</span></summary><div class="sb">${s.h}${(vm[s.t] || []).map((v) => `<div data-v="${esc(v)}"></div>`).join("")}${figHTML(M, l.id, s.t)}</div><div class="secft">${revBtn(rv, s.t)}${pinBtn(pn, s.t)}</div></details>`;
+}
+// A section's buttons show its state; used by the notes and the review sheet
+function secPaint(x, rv, pn) {
+  const t = x.querySelector("h3").textContent, b = x.querySelector(".rvw"), q = x.querySelector(".pinb");
+  x.classList.toggle("rvd", rv);
+  x.classList.toggle("pnd", pn);
+  if (b) {
+    b.setAttribute("aria-pressed", rv);
+    b.setAttribute("aria-label", `${rv ? "Reviewed" : "Mark as reviewed"}: ${t}`);
+    b.title = rv ? "Reviewed. Tap to untick." : "Tick once you've reviewed this section";
+    b.lastChild.textContent = rv ? "Reviewed" : "Mark reviewed";
+  }
+  if (q) {
+    q.setAttribute("aria-pressed", pn);
+    q.setAttribute("aria-label", `${pn ? "On your review sheet" : "Add to your review sheet"}: ${t}`);
+    q.title = pn ? "On the course review sheet. Tap to take it off." : "Add this section to the course review sheet";
+    q.lastChild.textContent = pn ? "On review sheet" : "Add to review sheet";
+  }
+}
+function medNotes(M, l, el) {
+  const S = medS(M.id), e = l.exam, ok = (x) => x && x !== "—";
+  const hidden = l.secs.filter((s) => s.y !== "H").length, rev = () => S.rev[l.id] || [];
+  let h = `<div class="medtools">${tog("hyT", MEDSET.hy, "Must-know only")}${tog("rcT", MEDSET.rc, "Recall mode")}<span class="mtx"><button type="button" class="lnk" data-ex="1">Expand all</button><button type="button" class="lnk" data-ex="0">Collapse all</button></span></div>
+  <section class="lhd card"><p class="big"><span>The big idea</span>${esc(l.big)}</p>
+  ${e ? `<p class="hw"><b>How it’s likely tested</b><span>${esc(e.ask)}</span></p>` : ""}
+  ${e && ok(e.skip) ? `<p class="hs"><b>Don’t spend time on</b><span>${esc(e.skip)}</span></p>` : ""}${e && e.note ? `<p class="hn"><b>Heads-up</b><span>${esc(e.note)}</span></p>` : ""}
+  <details class="lx"><summary><b>Learning objectives</b><span class="lxs">${l.los.length} for this lecture</span></summary><ol class="los plain">${l.los.map((o) => `<li>${esc(o)}</li>`).join("")}</ol></details>
+  ${l.story ? `<details class="lx"><summary><b>New to this? 2-minute primer</b><span class="lxs">the same ideas in plain English</span></summary><div class="stb">${l.story}</div></details>` : ""}
+</section>`;
+  if (MEDSET.hy && hidden) h += `<p class="note">Showing the <b>must-know</b> sections only (${hidden} hidden). Turn off Must-know only to see everything.</p>`;
+  h += l.secs.map((s, k) => secHTML(M, l, s, k, !!rev()[k], medPinned(M.id, l.id, k), s.y !== "L")).join("");
+  h += `<div class="revbar"><span class="revtxt" id="revtxt"></span><button type="button" class="btn ghost sm" id="revall"></button></div>`;
+  if (l.charts && l.charts.length) h += `<section class="lchs"><h3>${ico("flow")}In the block's flowcharts</h3><p>${l.charts.map((c) => `<a href="#course/${M.id}/flowcharts/${esc(c.id)}">${esc(c.title)}</a>`).join("")}</p></section>`;
+  el.innerHTML = `<div class="medin${MEDSET.hy ? " hy-only" : ""}${MEDSET.rc ? " recall" : ""}">${h}</div>`;
+  const p = el.firstElementChild;
+  medTidy(M, p);
   p.querySelectorAll("[data-ex]").forEach((x) => (x.onclick = () => p.querySelectorAll(".sec").forEach((d) => (d.open = x.dataset.ex === "1"))));
   // Ticking a section: the count, the meter, the side panel and the page's progress all follow
   const n = l.secs.length;
@@ -274,33 +359,22 @@ function medNotes(M, l, el) {
     if (lm) lm.style.width = pc + "%";
     if (lt) lt.textContent = all ? "all reviewed" : `${d}/${n} reviewed`;
     p.querySelector("#revall").textContent = all ? "Untick all" : "Mark all reviewed";
-    p.querySelectorAll(".sec").forEach((x) => {
-      const on = !!r[+x.dataset.k], b = x.querySelector(".rvw");
-      x.classList.toggle("rvd", on);
-      b.setAttribute("aria-pressed", on);
-      b.setAttribute("aria-label", `${on ? "Reviewed" : "Mark as reviewed"}: ${x.querySelector("h3").textContent}`);
-      b.title = on ? "Reviewed. Tap to untick." : "Tick once you've reviewed this section";
-      b.lastChild.textContent = on ? "Reviewed" : "Review";
-    });
+    p.querySelectorAll(".sec").forEach((x) => secPaint(x, !!r[+x.dataset.k], medPinned(M.id, l.id, +x.dataset.k)));
     document.querySelectorAll("#side .lsec").forEach((x) => x.classList.toggle("done", !!r[+x.dataset.k]));
     const hr = document.querySelector("#side .olec.here .ring");
     if (hr) hr.outerHTML = ring(pc);
     const ow = document.querySelector("#side .owk[open] em"), u = typeof courseById === "function" && courseById(M.id);
     if (ow && u) { const uu = u.units.find((x) => x.lessons.some((y) => y.id === l.id)); if (uu) { const v = medUnitPct(u, uu), m = ow.parentElement.querySelector(".meter i"); ow.textContent = v + "%"; if (m) m.style.width = v + "%"; } }
   };
-  const set = (k, on) => {
-    const old = rev(), r = Array.from({ length: n }, (_, i) => !!old[i]);
-    if (k < 0) r.fill(on); else r[k] = on;
-    // When each section last changed, so two devices merge section by section, newest first (js/acct.js gaMerge)
-    const now = Date.now(), T = (S.t = S.t || {}), t0 = T[l.id] || [];
-    T[l.id] = r.map((v, i) => (v !== !!old[i] ? now : +t0[i] || 0));
-    S.rev[l.id] = r; medSave(M.id); paint();
-  };
-  p.querySelectorAll(".rvw").forEach((b) => (b.onclick = (ev) => {
-    ev.preventDefault(); // a press here ticks the section and leaves it open or shut as it was
-    ev.stopPropagation();
+  const set = (k, on) => { medMark(M.id, l.id, n, "rev", k, on); paint(); };
+  p.querySelectorAll(".rvw").forEach((b) => (b.onclick = () => {
     const k = +b.closest(".sec").dataset.k;
     set(k, !rev()[k]);
+  }));
+  p.querySelectorAll(".pinb").forEach((b) => (b.onclick = () => {
+    const k = +b.closest(".sec").dataset.k;
+    medMark(M.id, l.id, n, "pin", k, !medPinned(M.id, l.id, k));
+    paint();
   }));
   p.querySelector("#revall").onclick = () => set(-1, rev().slice(0, n).filter(Boolean).length !== n);
   // The side panel lists this lecture's sections, so you can jump to one and see what's left
