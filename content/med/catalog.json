@@ -2780,8 +2780,841 @@
    "id": "principles-of-medicine-1",
    "title": "Principles of Medicine 1",
    "short": "PoM 1",
-   "blurb": "Placeholder — blocks will be added as the course runs.",
-   "courses": []
+   "blurb": "Year 1 system blocks, starting with Cardiology. More blocks will be added as the course runs.",
+   "courses": [
+    {
+     "id": "pom-cardiology",
+     "title": "Cardiology",
+     "sub": "Heart structure, rhythm, valves, ischemia & heart failure",
+     "weeks": "Weeks 1–5",
+     "icon": 5,
+     "units": [
+      {
+       "n": 1,
+       "wk": 1,
+       "title": "The normal heart: structure, electricity, flow and drugs",
+       "blurb": "How the heart is built and wired, how its cells fire and how the ECG records them, how the pump fills and ejects and how blood pressure and flow are controlled, and the first cardiovascular and autonomic drugs that act on all of it.",
+       "groups": [
+        {
+         "name": "1 · Anatomy and electricity",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "c1-ephys",
+           "title": "Cardiac Electrical Physiology",
+           "who": "Dr. Granton",
+           "y": 3,
+           "mins": 20,
+           "big": "Potassium leaking out makes a resting cardiac cell about −90 mV inside; fast sodium channels make the upstroke, slow calcium channels make the plateau that skeletal muscle lacks, and SA node cells leak positive ions until they fire on their own, so the beat they start runs SA node → AV node → bundle of His → bundle branches → Purkinje fibres.",
+           "nlos": 5,
+           "ncards": 29,
+           "nsecs": 6,
+           "charts": []
+          },
+          {
+           "n": 2,
+           "id": "c1-ecg",
+           "title": "Introduction to ECGs",
+           "who": "Dr. Gula",
+           "y": 3,
+           "mins": 25,
+           "big": "The ECG is the sum of the heart's electrical vectors seen from 12 directions: a wave heading toward a lead's positive pole writes upward, so the P, QRS and T waves, their intervals and the leads they change tell you rate, conduction, chamber size and where the heart is ischemic.",
+           "nlos": 5,
+           "ncards": 30,
+           "nsecs": 7,
+           "charts": [
+            "chestpain",
+            "slow"
+           ]
+          },
+          {
+           "n": 3,
+           "id": "c1-anat",
+           "title": "Anatomy of the Heart and Mediastinum",
+           "who": "Dr. Martin",
+           "y": 2,
+           "mins": 30,
+           "big": "The heart sits in the middle mediastinum inside a three-layer pericardial sac; know each chamber's features, where each valve is heard, which coronary branch feeds which wall, and that cardiac pain rides the T1-T4/5 sympathetics while pericardial pain rides the phrenic nerves (C3-C5).",
+           "nlos": 5,
+           "ncards": 30,
+           "nsecs": 8,
+           "charts": []
+          }
+         ]
+        },
+        {
+         "name": "2 · The pump and the circulation",
+         "lessons": [
+          {
+           "n": 4,
+           "id": "c1-phys",
+           "title": "Introduction to Cardiac Physiology",
+           "who": "Dr. Champion",
+           "y": 3,
+           "mins": 65,
+           "big": "The right and left hearts pump the same output in series through low- and high-pressure circuits; each beat runs through seven phases in which valve opening and closing set the pressures, volumes, heart sounds and JVP waves, and the pressure-volume loop shows the whole cycle at once.",
+           "nlos": 7,
+           "ncards": 31,
+           "nsecs": 9,
+           "charts": []
+          },
+          {
+           "n": 5,
+           "id": "c1-pump",
+           "title": "The Heart as a Pump",
+           "who": "Dr. Champion",
+           "y": 3,
+           "mins": 45,
+           "big": "Cardiac output is heart rate × stroke volume, and stroke volume is set by preload (stretch: Frank-Starling), afterload (wall tension: Laplace) and contractility; the ventricle adapts to chronic pressure overload by thickening and to volume overload by dilating, and a stiff or failing ventricle responds badly on every count.",
+           "nlos": 7,
+           "ncards": 30,
+           "nsecs": 8,
+           "charts": [
+            "hf"
+           ]
+          },
+          {
+           "n": 6,
+           "id": "c1-flow",
+           "title": "BP Regulation and Vascular Flow",
+           "who": "Dr. Koschinsky",
+           "y": 3,
+           "mins": 35,
+           "big": "Flow = ΔP / resistance, and resistance rises with viscosity and length but with the fourth power of a shrinking radius; the autonomic baroreflex holds blood pressure second to second, the kidney and hormones hold it over days, and each tissue fine-tunes its own flow with metabolites, nitric oxide and endothelin.",
+           "nlos": 5,
+           "ncards": 31,
+           "nsecs": 7,
+           "charts": []
+          },
+          {
+           "n": 7,
+           "id": "c1-micro",
+           "title": "Microcirculation",
+           "who": "Dr. Feng",
+           "y": 2,
+           "mins": 20,
+           "big": "Capillaries are the exchange end of the circulation: oxygen moves by bulk flow to them and by diffusion out of them, delivery depends on flow (Fick), hematocrit and red cell flexibility, and fluid filtered out at the arteriolar end comes back at the venous end or through the lymphatics.",
+           "nlos": 5,
+           "ncards": 20,
+           "nsecs": 5,
+           "charts": []
+          }
+         ]
+        },
+        {
+         "name": "3 · Cardiovascular drugs",
+         "lessons": [
+          {
+           "n": 8,
+           "id": "c1-pharm",
+           "title": "Introduction to Cardiovascular Pharmacology",
+           "who": "Dr. Champion",
+           "y": 3,
+           "mins": 55,
+           "big": "Most heart drugs block a stress system or relax a vessel: ACE inhibitors, ARBs and MRAs block RAAS, β-blockers block the sympathetic drive, nitrates and dihydropyridines dilate vessels, non-dihydropyridines and digoxin slow the AV node; each class has a signature side effect and contraindication that exams love.",
+           "nlos": 6,
+           "ncards": 30,
+           "nsecs": 8,
+           "charts": [
+            "tachy",
+            "hf",
+            "htn"
+           ]
+          },
+          {
+           "n": 9,
+           "id": "c1-autopharm",
+           "title": "Cholinergic and Adrenergic Pharmacology",
+           "who": "Dr. Champion",
+           "y": 2,
+           "mins": 45,
+           "big": "Acetylcholine works at nicotinic receptors (ganglia, muscle) and muscarinic receptors (parasympathetic targets, sweat glands), norepinephrine and epinephrine at α and β receptors; predict any drug's effects, and its toxidrome, from which receptor it stimulates or blocks.",
+           "nlos": 7,
+           "ncards": 30,
+           "nsecs": 9,
+           "charts": [
+            "tachy"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      },
+      {
+       "n": 2,
+       "wk": 2,
+       "title": "Rhythm: arrhythmias, syncope and antiarrhythmics",
+       "blurb": "Why the heart beats too slowly or too fast (failed automaticity, block, re-entry and triggered beats), how to tell the rhythms apart on the ECG, how to sort a faint into benign or dangerous, and which drug, shock or pacemaker fixes each problem.",
+       "groups": [
+        {
+         "name": "1 · How rhythms go wrong",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "c2-mech",
+           "title": "Mechanisms of Arrhythmia",
+           "who": "Dr. Gula",
+           "y": 2,
+           "mins": 20,
+           "big": "Every arrhythmia comes from a fault in starting the impulse (automaticity that fails, or tissue that fires on its own or is triggered) or in carrying it (block, or a circular path that keeps re-exciting the heart: re-entry).",
+           "nlos": 4,
+           "ncards": 25,
+           "nsecs": 6,
+           "charts": [
+            "tachy",
+            "slow"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · Slow, fast and fainting",
+         "lessons": [
+          {
+           "n": 2,
+           "id": "c2-brady",
+           "title": "Bradycardia: Diagnosis & Management",
+           "who": "Dr. Leong-Sit",
+           "y": 3,
+           "mins": 35,
+           "big": "A slow heart has a flat battery (sinus node dysfunction: too few P waves) or broken wiring (AV block: P waves that do not reach the ventricles); treat it if it is dangerous (Mobitz II, complete block) or if it causes symptoms.",
+           "nlos": 7,
+           "ncards": 30,
+           "nsecs": 7,
+           "charts": [
+            "slow"
+           ]
+          },
+          {
+           "n": 3,
+           "id": "c2-syncope",
+           "title": "Syncope",
+           "who": "Dr. Leong-Sit",
+           "y": 3,
+           "mins": 35,
+           "big": "Most faints are benign vasovagal reflexes recognised from the history alone; the job is to spot the red flags (exertion, no warning, heart disease, abnormal ECG, family history of sudden death) that point to a cardiac cause with a much worse prognosis.",
+           "nlos": 4,
+           "ncards": 29,
+           "nsecs": 7,
+           "charts": [
+            "slow"
+           ]
+          },
+          {
+           "n": 4,
+           "id": "c2-svtvt",
+           "title": "SVT vs VT",
+           "who": "Dr. Skanes",
+           "y": 3,
+           "mins": 35,
+           "big": "A narrow-QRS tachycardia comes from above the ventricles (SVT): unpleasant but not deadly; a wide-QRS tachycardia is VT until proven otherwise and can cause collapse and sudden death, especially in a damaged heart.",
+           "nlos": 4,
+           "ncards": 29,
+           "nsecs": 6,
+           "charts": [
+            "tachy",
+            "slow"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · Treating rhythm",
+         "lessons": [
+          {
+           "n": 5,
+           "id": "c2-af",
+           "title": "Atrial Fibrillation",
+           "who": "Dr. Skanes",
+           "y": 3,
+           "mins": 25,
+           "big": "AF is chaotic re-entry in the atria that causes three problems (clots and stroke, a fast irregular ventricular rate, and loss of the atrial kick), and each has its own treatment: anticoagulation by CHADS-65, rate control at the AV node, and rhythm control by drugs or cardioversion.",
+           "nlos": 4,
+           "ncards": 27,
+           "nsecs": 7,
+           "charts": [
+            "murmur",
+            "tachy"
+           ]
+          },
+          {
+           "n": 6,
+           "id": "c2-antiarr",
+           "title": "Antiarrhythmic Therapy",
+           "who": "Dr. Champion",
+           "y": 3,
+           "mins": 55,
+           "big": "Antiarrhythmics are classed by the channel they block on the action potential (I Na+, II beta, III K+, IV Ca2+, plus adenosine and digoxin), and they are used only after treating the cause, deciding the goal and weighing the risk, because every one of them can also cause arrhythmias.",
+           "nlos": 9,
+           "ncards": 42,
+           "nsecs": 10,
+           "charts": [
+            "tachy"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      },
+      {
+       "n": 3,
+       "wk": 3,
+       "title": "Valves, hypertension and the pericardium",
+       "blurb": "How to hear and grade the four left-sided valve lesions and when to repair or replace them, then how blood pressure goes up and is brought down, which imaging test answers which question, and how endocarditis and pericardial disease present.",
+       "groups": [
+        {
+         "name": "1 · Heart sounds and murmurs",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "c3-murmurs",
+           "title": "Introduction to Valvular Disease and Heart Sounds",
+           "who": "Dr. Blissett",
+           "y": 3,
+           "mins": 50,
+           "big": "Every murmur can be pinned down in four steps: when it happens (systole or diastole), where it is loudest (border, base or apex), which three lesions live there, and which bedside clue (radiation, S2, extra sounds, apex beat, inspiration) separates them.",
+           "nlos": 4,
+           "ncards": 26,
+           "nsecs": 8,
+           "charts": [
+            "murmur",
+            "slow"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · The four valve lesions and their repair",
+         "lessons": [
+          {
+           "n": 2,
+           "id": "c3-as",
+           "title": "Aortic Stenosis",
+           "who": "Dr. De",
+           "y": 3,
+           "mins": 15,
+           "big": "A narrowed aortic valve makes the LV push against a fixed obstruction: the LV thickens to cope, the patient stays well for years, and once angina, syncope or dyspnea appears survival falls fast unless the valve is replaced.",
+           "nlos": 3,
+           "ncards": 30,
+           "nsecs": 6,
+           "charts": [
+            "murmur",
+            "slow",
+            "child"
+           ]
+          },
+          {
+           "n": 3,
+           "id": "c3-ar",
+           "title": "Aortic Regurgitation",
+           "who": "Dr. De",
+           "y": 3,
+           "mins": 15,
+           "big": "A leaky aortic valve sends blood back into the LV every diastole: chronically the LV grows big and thick and the pulse pressure widens, staying silent for years, but an acute leak hits a normal-sized LV and floods the lungs.",
+           "nlos": 3,
+           "ncards": 29,
+           "nsecs": 6,
+           "charts": [
+            "chestpain",
+            "murmur"
+           ]
+          },
+          {
+           "n": 4,
+           "id": "c3-ms",
+           "title": "Mitral Stenosis",
+           "who": "Dr. Thain",
+           "y": 3,
+           "mins": 30,
+           "big": "Mitral stenosis is almost always the late scar of rheumatic fever: the tight valve dams blood in a big left atrium (AF, clot, stroke) and backs pressure into the lungs and right heart, while the small LV starves of filling.",
+           "nlos": 9,
+           "ncards": 34,
+           "nsecs": 7,
+           "charts": [
+            "murmur",
+            "tachy",
+            "child"
+           ]
+          },
+          {
+           "n": 5,
+           "id": "c3-mr",
+           "title": "Mitral Regurgitation",
+           "who": "Dr. Mathew",
+           "y": 3,
+           "mins": 35,
+           "big": "A leaky mitral valve lets the LV eject backward into the low-pressure left atrium: chronically the LA and LV enlarge quietly until the LV fails, but an acute leak (ruptured papillary muscle or chordae) floods the lungs at once; repair beats replacement when anatomy allows.",
+           "nlos": 7,
+           "ncards": 29,
+           "nsecs": 7,
+           "charts": [
+            "murmur"
+           ]
+          },
+          {
+           "n": 6,
+           "id": "c3-valvesurg",
+           "title": "Surgical Management of Valvular Disease",
+           "who": "Dr. Nagpal",
+           "y": 2,
+           "mins": 50,
+           "big": "Severe symptomatic AS has no medical treatment and needs a new valve (surgical or transcatheter), while a leaky myxomatous mitral valve should be repaired early; when a valve must be replaced, the choice of prosthesis trades durability against lifelong anticoagulation.",
+           "nlos": 9,
+           "ncards": 27,
+           "nsecs": 5,
+           "charts": [
+            "murmur"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · Hypertension",
+         "lessons": [
+          {
+           "n": 7,
+           "id": "c3-htnphys",
+           "title": "Physiology of Hypertension",
+           "who": "Dr. Dresser",
+           "y": 3,
+           "mins": 40,
+           "big": "Hypertension is the most common reversible cause of cardiovascular disease; diagnosing it means proving the BP is truly high (out of office, measured properly), looking for an aggravating cause, and then judging the patient's overall risk.",
+           "nlos": 4,
+           "ncards": 27,
+           "nsecs": 6,
+           "charts": [
+            "htn"
+           ]
+          },
+          {
+           "n": 8,
+           "id": "c3-htntx",
+           "title": "Management of Hypertension",
+           "who": "Dr. Dresser",
+           "y": 3,
+           "mins": 30,
+           "big": "Treat everyone with lifestyle, start drugs at a threshold set by risk, and reach target by combining low doses of drugs that work on different levers (a RAS blocker, a long-acting diuretic and a dihydropyridine CCB) rather than pushing one drug to its maximum.",
+           "nlos": 5,
+           "ncards": 25,
+           "nsecs": 7,
+           "charts": [
+            "htn"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "4 · Imaging, infection and the pericardium",
+         "lessons": [
+          {
+           "n": 9,
+           "id": "c3-imaging",
+           "title": "Imaging in Cardiovascular Disease",
+           "who": "Dr. Thain",
+           "y": 2,
+           "mins": 50,
+           "big": "Pick the least invasive, lowest-risk test that answers the question: echo for structure and function, CT to rule out coronary disease, MRI for detailed function and tissue, stress echo or nuclear for ischemia, and TEE or catheterization only when the non-invasive answer is not enough.",
+           "nlos": 5,
+           "ncards": 27,
+           "nsecs": 6,
+           "charts": [
+            "chestpain"
+           ]
+          },
+          {
+           "n": 10,
+           "id": "c3-ie",
+           "title": "Infective Endocarditis",
+           "who": "Dr. Chandy",
+           "y": 3,
+           "mins": 25,
+           "big": "Endocarditis is an infected vegetation on a valve or device; suspect it when infection, risk factors and cardiac or embolic findings meet, prove it with blood cultures plus echo (Duke criteria), and escalate to surgery for heart failure, uncontrolled infection or high embolic risk.",
+           "nlos": 4,
+           "ncards": 27,
+           "nsecs": 6,
+           "charts": [
+            "murmur",
+            "slow"
+           ]
+          },
+          {
+           "n": 11,
+           "id": "c3-pericard",
+           "title": "Pericardial Disease",
+           "who": "Dr. Blissett",
+           "y": 3,
+           "mins": 55,
+           "big": "The pericardium causes three syndromes: inflammation (pericarditis: pleuritic pain, rub, diffuse ST elevation), fluid (effusion, which becomes tamponade when it stops the heart filling), and a stiff shell (constriction, which equalises filling pressures and mimics heart failure).",
+           "nlos": 8,
+           "ncards": 36,
+           "nsecs": 7,
+           "charts": [
+            "chestpain",
+            "hf"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      },
+      {
+       "n": 4,
+       "wk": 4,
+       "title": "Ischemia, vessels and congenital heart disease",
+       "blurb": "How atherosclerosis narrows and ruptures arteries to cause ischemic heart disease, how an MI is diagnosed, treated and complicated, then congenital and pediatric heart disease, cardiac surgery and rehab, and peripheral vascular disease and aneurysms.",
+       "groups": [
+        {
+         "name": "1 · Atherosclerosis and ischemia",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "c4-vascpath",
+           "title": "Pathology of Vascular Disease",
+           "who": "Dr. Tweedie",
+           "y": 3,
+           "mins": 45,
+           "big": "Atherosclerosis is a slow, inflammatory response to endothelial injury in large and medium arteries that builds a fibrofatty plaque over decades and shows up in whichever organ the narrowed artery feeds; when the aortic wall itself weakens or tears you get aneurysms and dissections.",
+           "nlos": 9,
+           "ncards": 33,
+           "nsecs": 7,
+           "charts": [
+            "chestpain",
+            "murmur"
+           ]
+          },
+          {
+           "n": 2,
+           "id": "c4-ihdpath",
+           "title": "Pathology of Ischemic Heart Disease",
+           "who": "Dr. Tweedie",
+           "y": 3,
+           "mins": 35,
+           "big": "Coronary atherosclerosis underlies all four faces of ischemic heart disease; an MI happens when a vulnerable fibrofatty plaque ruptures and thrombosis blocks the artery, necrosis spreads from the subendocardium outward over hours, and the dead muscle heals only by scar.",
+           "nlos": 7,
+           "ncards": 30,
+           "nsecs": 6,
+           "charts": [
+            "chestpain"
+           ]
+          },
+          {
+           "n": 3,
+           "id": "c4-ihdtests",
+           "title": "Tests for Ischemic Heart Disease",
+           "who": "Dr. Durocher",
+           "y": 2,
+           "mins": 30,
+           "big": "Stable chest pain is usually risk-stratified with a non-invasive stress test chosen by whether the patient can exercise and whether the baseline ECG can be read, while an acute coronary syndrome or a high-risk non-invasive result goes straight to cardiac catheterization.",
+           "nlos": 5,
+           "ncards": 30,
+           "nsecs": 5,
+           "charts": [
+            "chestpain",
+            "slow"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · Acute MI",
+         "lessons": [
+          {
+           "n": 4,
+           "id": "c4-mi",
+           "title": "Myocardial Infarction",
+           "who": "Dr. Garg",
+           "y": 3,
+           "mins": 60,
+           "big": "Most MIs are plaque rupture with thrombosis: diagnose from the history and ECG (biomarkers come later and confirm), open an occluded artery immediately in STEMI by primary PCI or fibrinolysis, treat NSTEMI with antiplatelets and anticoagulation then angiography within 1-2 days, and start ASA, a P2Y12 inhibitor, beta-blocker, ACE inhibitor and statin for life after.",
+           "nlos": 6,
+           "ncards": 50,
+           "nsecs": 8,
+           "charts": [
+            "chestpain",
+            "slow",
+            "hf"
+           ]
+          },
+          {
+           "n": 5,
+           "id": "c4-micomp",
+           "title": "Complications of Acute MI",
+           "who": "Dr. Dighe",
+           "y": 3,
+           "mins": 15,
+           "big": "MI complications fall into ischemic, mechanical and arrhythmic groups plus pericarditis; the site of the infarct (inferior/RCA vs anterior/LAD) and the size and timing (large transmural, late presentation) predict which one you will see.",
+           "nlos": 6,
+           "ncards": 32,
+           "nsecs": 6,
+           "charts": [
+            "chestpain",
+            "murmur",
+            "tachy",
+            "slow",
+            "hf"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · Congenital and pediatric heart disease",
+         "lessons": [
+          {
+           "n": 6,
+           "id": "c4-chd",
+           "title": "Congenital Heart Disease",
+           "who": "Dr. Grattan",
+           "y": 3,
+           "mins": 60,
+           "big": "Sort every congenital lesion with two questions, is the baby pink or blue, and is pulmonary blood flow normal, increased or decreased, because blood follows pressure and resistance through any hole, and the lungs (low PVR) usually win.",
+           "nlos": 5,
+           "ncards": 33,
+           "nsecs": 6,
+           "charts": [
+            "htn",
+            "child"
+           ]
+          },
+          {
+           "n": 7,
+           "id": "c4-peds",
+           "title": "Pediatric Cardiology Cases",
+           "who": "Dr. Grattan",
+           "y": 3,
+           "mins": 50,
+           "big": "Murmurs, chest pain and palpitations are common in children but heart disease is rare, so a careful history and exam are usually enough to reassure, while Kawasaki disease is the one acquired condition you must not miss.",
+           "nlos": 9,
+           "ncards": 31,
+           "nsecs": 6,
+           "charts": [
+            "child"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "4 · Surgery and secondary prevention",
+         "lessons": [
+          {
+           "n": 8,
+           "id": "c4-cvsurg",
+           "title": "Surgical Management of Cardiovascular Disease",
+           "who": "Dr. Quantz",
+           "y": 2,
+           "mins": 55,
+           "big": "CABG adds the most years for the most dangerous anatomy (left main, left main equivalent, triple vessel, proximal LAD) and poor LV function, works best with arterial grafts, and only lasts if lifestyle change and secondary prevention drugs follow, because surgery does not cure atherosclerosis.",
+           "nlos": 2,
+           "ncards": 29,
+           "nsecs": 6,
+           "charts": [
+            "chestpain"
+           ]
+          },
+          {
+           "n": 9,
+           "id": "c4-rehab",
+           "title": "Cardiac Rehabilitation and Secondary Prevention",
+           "who": "Dr. Suskin",
+           "y": 2,
+           "mins": 20,
+           "big": "After a first vascular event the risk of the next one is several times higher, and cardiac rehab (risk factor treatment, adherence, and a FITT exercise prescription set by risk stratification) halves death and readmission while being very safe.",
+           "nlos": 4,
+           "ncards": 28,
+           "nsecs": 5,
+           "charts": [
+            "chestpain"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "5 · Arteries outside the heart",
+         "lessons": [
+          {
+           "n": 10,
+           "id": "c4-pvd",
+           "title": "Peripheral Vascular Disease and Limb Ischemia",
+           "who": "Dr. Power",
+           "y": 3,
+           "mins": 25,
+           "big": "An embolus into a normal artery with no collaterals gives a sudden white, numb, pulseless leg that dies within 6-8 hours, while slow atherosclerotic narrowing builds collaterals and shows up as reproducible claudication, measured by the ABI and treated first with risk factor control.",
+           "nlos": 6,
+           "ncards": 31,
+           "nsecs": 5,
+           "charts": [
+            "tachy"
+           ]
+          },
+          {
+           "n": 11,
+           "id": "c4-aneur",
+           "title": "Aneurysms",
+           "who": "Dr. Dubois",
+           "y": 3,
+           "mins": 55,
+           "big": "Most aneurysms are degenerative, fusiform, infrarenal, silent and never shrink, so we screen men 65-75 with ultrasound, size them with CT, and repair a degenerative AAA prophylactically at 5.5 cm in men (5 cm in women) because rupture risk climbs with diameter, while pseudoaneurysms and infected aneurysms are repaired whatever their size.",
+           "nlos": 10,
+           "ncards": 35,
+           "nsecs": 6,
+           "charts": [
+            "chestpain"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      },
+      {
+       "n": 5,
+       "wk": 5,
+       "title": "Heart failure",
+       "blurb": "Why a damaged heart fails and how the body's own rescue hormones make it worse, how to recognise, classify and work up heart failure at the bedside, and how drugs, devices, transplant and palliative care are layered as the syndrome progresses.",
+       "groups": [
+        {
+         "name": "1 · Why the heart fails",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "c5-hfphys",
+           "title": "Heart Failure Physiology",
+           "who": "Dr. Koschinsky",
+           "y": 3,
+           "mins": 25,
+           "big": "When the left ventricle cannot pump enough, the body reads it as low blood pressure and fires the sympathetic system, RAAS and vasopressin; these hold pressure up in the short term but retain salt and water, squeeze the arteries and remodel the ventricle, and every top-line HFrEF drug works by breaking that loop.",
+           "nlos": 7,
+           "ncards": 29,
+           "nsecs": 5,
+           "charts": [
+            "hf"
+           ]
+          },
+          {
+           "n": 2,
+           "id": "c5-hfcause",
+           "title": "Causes and Classification of Heart Failure",
+           "who": "Dr. Smith",
+           "y": 3,
+           "mins": 35,
+           "big": "Heart failure is a clinical syndrome, not a disease: symptoms plus objective evidence of a structural or functional heart abnormality, most often from ischemic heart disease, and you describe each patient by side, EF, NYHA class (which waxes and wanes) and ACC/AHA stage (which only moves forward).",
+           "nlos": 11,
+           "ncards": 31,
+           "nsecs": 6,
+           "charts": [
+            "hf"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · Recognising heart failure",
+         "lessons": [
+          {
+           "n": 3,
+           "id": "c5-hfclin",
+           "title": "Heart Failure Clinical Presentation",
+           "who": "Dr. De",
+           "y": 3,
+           "mins": 35,
+           "big": "Heart failure shows itself in two ways, congestion behind the failing ventricle and poor perfusion in front of it; you confirm it with a natriuretic peptide and an echo, and you sort the sick patient into warm or cold, wet or dry to choose treatment and predict outcome.",
+           "nlos": 3,
+           "ncards": 29,
+           "nsecs": 6,
+           "charts": [
+            "hf"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · Treating heart failure",
+         "lessons": [
+          {
+           "n": 4,
+           "id": "c5-hftx",
+           "title": "Medical Treatment of Heart Failure",
+           "who": "Dr. McKelvie",
+           "y": 3,
+           "mins": 50,
+           "big": "HFrEF treatment is built in layers: diuretics for congestion, then ACE inhibitor (or ARB), β-blocker and MRA started low and doubled to target while you watch potassium, creatinine, BP and HR, then ARNI, ivabradine and SGLT2 inhibitors for those still symptomatic, and an ICD or CRT if the EF stays ≤35%.",
+           "nlos": 6,
+           "ncards": 39,
+           "nsecs": 8,
+           "charts": [
+            "hf"
+           ]
+          },
+          {
+           "n": 5,
+           "id": "c5-advhf",
+           "title": "Advanced Heart Failure and Transplant",
+           "who": "Dr. Davey",
+           "y": 2,
+           "mins": 20,
+           "big": "A patient approaching stage D tells you (I NEED HELP); at that point standard drugs may stop helping, and the options become inotropes, a ventricular assist device or a transplant as a bridge or destination, with palliative care brought in earlier than it usually is.",
+           "nlos": 4,
+           "ncards": 31,
+           "nsecs": 6,
+           "charts": [
+            "hf"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      }
+     ],
+     "charts": [
+      {
+       "id": "chestpain",
+       "title": "Chest pain in an adult",
+       "q": "Is this an occluded coronary, an inflamed pericardium or a tearing aorta, and what do you do in the first minutes?",
+       "n": 6
+      },
+      {
+       "id": "murmur",
+       "title": "A murmur in an adult",
+       "q": "Systolic or diastolic, where is it loudest, which lesion is it, and is it time to operate?",
+       "n": 6
+      },
+      {
+       "id": "tachy",
+       "title": "Palpitations or a fast heart rate",
+       "q": "Stable or not, narrow or wide, regular or irregular, and which drug or shock?",
+       "n": 5
+      },
+      {
+       "id": "slow",
+       "title": "A slow pulse or a faint",
+       "q": "Was it really syncope, is it reflex or cardiac, and does this rhythm need a pacemaker?",
+       "n": 5
+      },
+      {
+       "id": "hf",
+       "title": "Breathless and swollen: heart failure",
+       "q": "Is it heart failure, which kind, what caused it, and which drugs and devices does this patient need?",
+       "n": 5
+      },
+      {
+       "id": "htn",
+       "title": "A high blood pressure reading",
+       "q": "Is it really hypertension, is there a cause, what are the threshold and target, and which drugs?",
+       "n": 5
+      },
+      {
+       "id": "child",
+       "title": "A baby or child with a heart problem",
+       "q": "Pink or blue, how much blood reaches the lungs, is the murmur innocent, and is this fever Kawasaki?",
+       "n": 6
+      }
+     ],
+     "gloss": 518
+    }
+   ]
   },
   {
    "id": "principles-of-medicine-2",

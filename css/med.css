@@ -15,6 +15,7 @@
   --wc: light-dark(#0f766e, #2dd4bf); --wc-bg: light-dark(#dff5f1, #102a27);
   --wd: light-dark(#0e7490, #67e8f9); --wd-bg: light-dark(#ddf3f8, #10272e);
   --w1: var(--wa); --w1-bg: var(--wa-bg); --w2: var(--wb); --w2-bg: var(--wb-bg); --w3: var(--wc); --w3-bg: var(--wc-bg); --w4: var(--wd); --w4-bg: var(--wd-bg);
+  --w5: var(--wa); --w5-bg: var(--wa-bg); --w6: var(--wb); --w6-bg: var(--wb-bg); --w7: var(--wc); --w7-bg: var(--wc-bg); --w8: var(--wd); --w8-bg: var(--wd-bg);
   --w9: var(--wa); --w9-bg: var(--wa-bg); --w10: var(--wb); --w10-bg: var(--wb-bg); --w11: var(--wc); --w11-bg: var(--wc-bg); --w12: var(--wd); --w12-bg: var(--wd-bg);
   --w13: var(--wa); --w13-bg: var(--wa-bg); --w14: var(--wb); --w14-bg: var(--wb-bg); --w15: var(--wc); --w15-bg: var(--wc-bg);
   --saf: light-dark(#4d7c0f, #c6f36b); --saf-bg: light-dark(#eef8d6, #263010); /* must-know */

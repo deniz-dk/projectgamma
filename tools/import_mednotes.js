@@ -16,6 +16,12 @@ const cat = JSON.parse(fs.readFileSync(path.join(SRC, "content", "catalog.json")
 
 // The block's build.py lists its data files and its visual files; read both lists from it.
 function fileLists(dir) {
+  // A build.py that builds its lists in code (e.g. PoM Cardiology) names them DATA and VIZ: ask Python for those first.
+  try {
+    const out = require("child_process").execFileSync("python3", ["-I", "-c", "import importlib.util,json,sys;s=importlib.util.spec_from_file_location('b',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);print(json.dumps([getattr(m,'DATA',None),getattr(m,'VIZ',None)]))", path.join(dir, "build.py")], { encoding: "utf8" });
+    const [d, v] = JSON.parse(out);
+    if (Array.isArray(d) && Array.isArray(v)) return { data: d, viz: v };
+  } catch (e) {}
   const b = fs.readFileSync(path.join(dir, "build.py"), "utf8");
   const lists = [...b.matchAll(/\[([^\[\]]*\.js'[^\[\]]*)\]/g)].map((m) => m[1].match(/'([^']+\.js)'/g).map((s) => s.slice(1, -1)));
   const data = lists.find((l) => l.some((f) => /^(w\d+|exam|story|gloss|sheet|flow|figs)/.test(f) && !/^viz/.test(f)));
