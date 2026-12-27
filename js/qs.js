@@ -20,13 +20,19 @@ const QS_SRC = [
   ["c24", "Class of 2024, instructor-reviewed", (q) => q.sec === "practice" || q.sec === "meds2024"],
   ["c24u", "Class of 2024, not reviewed", (q) => q.sec === "practice-unrev"],
 ];
-const QS_BANKNAME = { fom1: "FoM QBank", fom2: "FoM QBank", fom3: "FoM QBank", fom4: "FoM QBank", cardio: "Cardiology QBank", fom2024: "Class of 2024 practice questions" };
+const QS_BANKNAME = { fom1: "FoM QBank", fom2: "FoM QBank", fom3: "FoM QBank", fom4: "FoM QBank", cardio: "Cardiology QBank", resp: "Respiratory QBank", gi: "GI QBank", gu: "GU QBank", fom2024: "Class of 2024 practice questions", pom2024: "Class of 2024 PoM practice questions" };
 const QS_SECNAME = { module: "module questions", readiness: "readiness assessment", self: "self-assessment", quiz: "weekly quiz", meds2024: "Meds2024 bank", new: "new questions", practice: "instructor-reviewed", "practice-unrev": "not reviewed by instructors" };
 const QS_STEPS = [1, 3, 7, 16, 35]; // days until a question comes back for review, by how many times in a row you've got it right
 const DAY = 86400000;
 
 /* ---------- courses and blocks: Gamma's notes, plus blocks that have questions but no notes yet ---------- */
-const QS_EXTRA = [{ course: "principles-of-medicine-1", ctitle: "Principles of Medicine 1", id: "pom-cardiology", title: "Cardiology", sub: "Principles of Medicine 1", weeks: [1, 2, 3, 4, 5] }];
+// Blocks with questions but (maybe) no notes in Gamma yet. When a block's notes go live under the same id, its real entry is used instead.
+const QS_EXTRA = [
+  { course: "principles-of-medicine-1", ctitle: "Principles of Medicine 1", id: "pom-cardiology", title: "Cardiology", sub: "Principles of Medicine 1", weeks: [1, 2, 3, 4, 5] },
+  { course: "principles-of-medicine-1", ctitle: "Principles of Medicine 1", id: "pom-respiratory", title: "Respiratory", sub: "Including head and neck", weeks: [6, 7, 8, 9] },
+  { course: "principles-of-medicine-1", ctitle: "Principles of Medicine 1", id: "pom-gi", title: "Gastrointestinal", sub: "GI and liver", weeks: [10, 11, 12, 13] },
+  { course: "principles-of-medicine-1", ctitle: "Principles of Medicine 1", id: "pom-gu", title: "Genitourinary", sub: "Kidney and urology", weeks: [14, 15, 16, 17] },
+];
 function qsCourses() {
   const out = [];
   for (const s of GM_SUBJECTS) {
