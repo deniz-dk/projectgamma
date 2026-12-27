@@ -5,13 +5,13 @@
 src/template.html is the page shell. Every file in css/ and js/ is joined into it, in the order listed below.
 The Ga logo is drawn from brand/logo-path.txt (the letters as outlines), so it never depends on the web font loading.
 """
-import hashlib, json, pathlib, re, shutil, subprocess, sys
+import hashlib, json, os, pathlib, re, shutil, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SITE = 'https://deniz-dk.github.io/projectgamma'  # GitHub Pages; change to the custom domain once one is attached
 ICONS = ['apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'favicon-32.png', 'favicon-64.png']
-CSS = ['base.css', 'nav.css', 'gamma.css', 'med.css']
-JS = ['data.js', 'core.js', 'med.js', 'search.js', 'pages.js', 'acct.js', 'tabs.js', 'boot.js']
+CSS = ['base.css', 'nav.css', 'gamma.css', 'med.css', 'qs.css']
+JS = ['data.js', 'core.js', 'med.js', 'search.js', 'pages.js', 'qs.js', 'acct.js', 'tabs.js', 'boot.js']
 # Accounts (js/acct.js): the Supabase client library, same version as the sister sites. Sign-in is shared with them.
 LIB = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.js" crossorigin="anonymous"></script>'
 SB_HOST = 'https://bazqlqgoqamqofgzoioq.supabase.co'
@@ -84,7 +84,14 @@ def main():
         print('build: node not found, skipped the script check')
     finally:
         tmp.unlink(missing_ok=True)
-    rep = {'{{CSS}}': css, '{{JS}}': js, '{{SITE}}': SITE, '{{SUPABASE_LIB}}': LIB,
+    # Question Suite: the live site never carries questions (they load from the database behind the login).
+    # A private preview can embed a sample: QS_DEMO=/path/to/sample.json python3 build.py (never for a public deploy).
+    demo = ''
+    if os.environ.get('QS_DEMO'):
+        sample = json.loads(pathlib.Path(os.environ['QS_DEMO']).read_text(encoding='utf-8'))
+        demo = '<script>const GM_QS_DEMO = ' + json.dumps(sample, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';</script>\n'
+        print(f'build: PREVIEW build with {len(sample)} sample questions embedded. Do not publish this deploy/ folder.')
+    rep = {'{{CSS}}': css, '{{JS}}': js, '{{SITE}}': SITE, '{{SUPABASE_LIB}}': LIB, '{{QS_DEMO}}': demo,
            '{{BGLOGO}}': logo_svg(path, 980, 'gmbg', 'bglogo', ''),
            '{{LOGO36}}': logo_svg(path, 36, 'gms1')}
     for k, v in rep.items():

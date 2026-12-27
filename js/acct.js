@@ -246,6 +246,7 @@ async function acctEnter() {
   Acct.guest = false;
   acctTop();
   await gaPull();
+  if (typeof qsOnAcct === "function") qsOnAcct();
 }
 function acctTop() {
   const a = $(".tblogin");
@@ -445,11 +446,13 @@ function acctInit() {
       Acct.sites = null;
       Acct.ready = false;
       acctTop();
+      if (typeof qsOnAcct === "function") qsOnAcct();
       if (hashParts()[0] === "account") location.hash = "#login";
     }
   });
   Acct.sb.auth.getSession().then(({ data }) => {
     Acct.known = true;
+    if (!data.session && hashParts()[0] === "qs") render();
     ssoRun(!!data.session);
     if (qs.get("confirmed")) try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
     // Links from our emails: ?token_hash=…&type=signup asks for one tap (so email scanners can't use the link up)
