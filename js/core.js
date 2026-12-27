@@ -408,11 +408,11 @@ const THEME_ICO = {
 };
 
 /* ---------- long titles: scroll them back and forth when they don't fit ---------- */
-// Applies to one-line titles that would otherwise end in "…" (block outline header and weeks, the lecture bar).
-const MQ_SEL = ".obk > span > span:not(.mq), .owkt, .obtn small, .obtn b";
+// Applies to the lecture bar's one-line titles, which would otherwise end in "…".
+const MQ_SEL = ".obtn small, .obtn b"; // the outline shows its titles in full (wrapped); only the one-line lecture bar scrolls
 const mqRO = typeof ResizeObserver === "function" ? new ResizeObserver((es) => es.forEach((e) => mqFit(e.target))) : null;
 function mqFit(el) {
-  const inner = el.firstElementChild && el.firstElementChild.classList.contains("mq") ? el.firstElementChild : null;
+  const inner = el.firstElementChild && el.firstElementChild.classList.contains("mqi") ? el.firstElementChild : null;
   if (!inner || !el.clientWidth) return;
   const over = inner.scrollWidth - el.clientWidth;
   const on = over > 2;
@@ -425,10 +425,10 @@ function mqFit(el) {
 }
 function mqScan() {
   document.querySelectorAll(MQ_SEL).forEach((el) => {
-    let inner = el.firstElementChild && el.firstElementChild.classList.contains("mq") ? el.firstElementChild : null;
+    let inner = el.firstElementChild && el.firstElementChild.classList.contains("mqi") ? el.firstElementChild : null;
     if (!inner) {
       inner = document.createElement("span");
-      inner.className = "mq";
+      inner.className = "mqi"; // not "mq": that class is the small quiz and sheet squares on unit pages
       while (el.firstChild) inner.appendChild(el.firstChild);
       el.appendChild(inner);
       if (mqRO) mqRO.observe(el);

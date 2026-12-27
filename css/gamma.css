@@ -356,3 +356,8 @@ button.chip[aria-pressed="true"] .ico { color: var(--gm-on); }
 .rslh:hover b { color: var(--scrub); }
 #rvbody .sec:not(.pnd) { opacity: 0.55; }
 #rvbody.hide-rvd .sec.rvd { display: none; }
+
+/* lecture titles on buttons (previous / next, Continue on a block page) wrap onto a second line instead of ending in "…" */
+body.in-block .nextbar .btn, .bacts .btn { height: auto; min-height: 44px; padding-top: 9px; padding-bottom: 9px; line-height: 1.25; }
+body.in-block .nextbar .btn span, .bacts .btn span { white-space: normal; overflow: visible; text-overflow: clip; text-align: left; }
+body.in-block .nextbar { align-items: stretch; }
