@@ -248,13 +248,89 @@ async function acctEnter() {
   await gaPull();
   if (typeof qsOnAcct === "function") qsOnAcct();
 }
+/* ---------- top bar: an outlined Log in button (plus Sign up), or your initial and name once you're logged in.
+   Same buttons and menu as Project Infrared and Project UltraViolet, in Gamma's colours. ---------- */
+const acctIsPhone = () => { try { return matchMedia("(max-width: 860px)").matches; } catch (e) { return false; } };
+const acctName = () => { const u = Acct.user; return (u && u.email ? u.email.split("@")[0] : "") || "?"; };
 function acctTop() {
-  const a = $(".tblogin");
-  if (!a) return;
+  const w = $("#tbacct");
+  if (!w) return;
+  closeAcctMenu();
   const inn = !!(Acct.user && !Acct.guest);
-  a.textContent = inn ? "My account" : "Log in";
-  a.href = inn ? "#account" : "#login";
+  if (inn) try { localStorage.setItem("gm-member", "1"); } catch (e) {}
+  // Sign up shows only once we know nobody is signed in, and never for someone who has had an account in this browser
+  let member = false;
+  try { member = !!localStorage.getItem("gm-member"); } catch (e) {}
+  const showUp = !inn && !member && (Acct.known || !Acct.on);
+  if (inn) {
+    const name = acctName();
+    w.innerHTML = `<button type="button" class="tbme" id="mebtn" aria-expanded="false" aria-controls="mepop" aria-label="Your account, ${esc(name)}"><span class="tbini">${esc(name[0].toUpperCase())}</span><span class="tbname">${esc(name)}</span>${ico("caret", "tbcaret")}</button>`;
+    $("#mebtn").onclick = (e) => { e.stopPropagation(); $("#mepop").hidden ? openAcctMenu() : closeAcctMenu(); };
+    return;
+  }
+  w.innerHTML = `<a class="tblogin" id="loginbtn" href="#login" aria-expanded="false" aria-controls="mepop" aria-label="Log in" title="Log in">${ico("user")}<span>Log in</span></a>${showUp ? `<a class="tbsignup" id="signupbtn" href="#login/signup" title="Create a free account">Sign up</a>` : ""}`;
+  // On a phone the person button opens a small menu (Create an account, Log in); on a computer it goes straight to Log in
+  $("#loginbtn").onclick = (e) => {
+    if (!acctIsPhone()) return;
+    e.preventDefault();
+    e.stopPropagation();
+    $("#mepop").hidden ? openGuestMenu() : closeAcctMenu();
+  };
 }
+// Sections ticked as reviewed in this browser, across every block
+function acctReviewed() {
+  let n = 0;
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!/^gm-med-/.test(k) || k === "gm-med-set") continue;
+      const rev = (JSON.parse(localStorage.getItem(k) || "{}") || {}).rev || {};
+      Object.values(rev).forEach((a) => Array.isArray(a) && a.forEach((x) => x && n++));
+    }
+  } catch (e) {}
+  return n;
+}
+function acctMenuShut() {
+  if (typeof closeMega === "function") closeMega();
+  if (typeof qsToolsMenu === "function") qsToolsMenu(false);
+}
+// Not logged in, on a phone: a green card with Create an account and Log in
+function openGuestMenu() {
+  acctMenuShut();
+  const p = $("#mepop");
+  p.innerHTML = `<div class="mehero meguest"><span class="mekick">${ico("user")}Free account</span><b class="metitle">Make Gamma yours</b><small class="mesub">Save your review ticks and pick up on any device.</small>
+    <span class="meacts"><a class="mego" href="#login/signup">Create an account ${ico("chev")}</a><a class="meghost" href="#login">Log in</a></span></div>`;
+  p.hidden = false;
+  const lb = $("#loginbtn");
+  if (lb) lb.setAttribute("aria-expanded", "true");
+}
+function openAcctMenu() {
+  acctMenuShut();
+  const p = $("#mepop"), name = acctName(), n = acctReviewed();
+  const stats = typeof qico === "function" ? qico("stats") : ico("check");
+  p.innerHTML = `<div class="mehero"><span class="meav">${esc(name[0].toUpperCase())}</span><span class="mehx"><small class="mehi">Signed in as</small><b>${esc(name)}</b><small>${n ? `${n.toLocaleString()} section${n === 1 ? "" : "s"} reviewed` : "Your review ticks follow you to any device"}</small></span></div>
+    <div class="metiles"><a class="ttile" href="#account"><span class="ttico">${ico("user")}</span><span class="ttx"><strong>My account</strong><small>Your email, password and saved progress</small></span></a>
+    <a class="ttile" href="#qs/stats"><span class="ttico">${stats}</span><span class="ttx"><strong>Question Suite stats</strong><small>Accuracy, trends and weak spots</small></span></a></div>
+    <div class="mefoot"><a href="#account/password">${ico("key")}Change password</a><button type="button" data-me="logout">${ico("logout")}Log out</button></div>`;
+  p.querySelector('[data-me="logout"]').onclick = () => { closeAcctMenu(); acctLogout().then(() => { if (["account", "login"].includes(hashParts()[0])) location.hash = "#home"; }); };
+  p.hidden = false;
+  $("#mebtn").setAttribute("aria-expanded", "true");
+}
+function closeAcctMenu() {
+  const p = $("#mepop");
+  if (!p || p.hidden) return;
+  p.hidden = true;
+  const b = $("#mebtn") || $("#loginbtn");
+  if (b) b.setAttribute("aria-expanded", "false");
+}
+document.addEventListener("click", (e) => {
+  const p = $("#mepop");
+  if (!p || p.hidden) return;
+  if (!e.target.closest("#mepop, #mebtn, #loginbtn") || e.target.closest("#mepop a")) closeAcctMenu();
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAcctMenu(); });
+window.addEventListener("hashchange", () => closeAcctMenu());
+window.addEventListener("resize", () => { if ($("#loginbtn") && !acctIsPhone()) closeAcctMenu(); });
 async function acctLogout() {
   if (GA_DIRTY.size) await gaPush();
   await Acct.sb.auth.signOut();
@@ -452,6 +528,7 @@ function acctInit() {
   });
   Acct.sb.auth.getSession().then(({ data }) => {
     Acct.known = true;
+    if (!data.session) acctTop(); // now Sign up can show
     if (!data.session && hashParts()[0] === "qs") render();
     ssoRun(!!data.session);
     if (qs.get("confirmed")) try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
