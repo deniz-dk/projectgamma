@@ -257,19 +257,15 @@ function acctTop() {
   if (!w) return;
   closeAcctMenu();
   const inn = !!(Acct.user && !Acct.guest);
-  if (inn) try { localStorage.setItem("gm-member", "1"); } catch (e) {}
-  // Sign up shows only once we know nobody is signed in, and never for someone who has had an account in this browser
-  let member = false;
-  try { member = !!localStorage.getItem("gm-member"); } catch (e) {}
-  const showUp = !inn && !member && (Acct.known || !Acct.on);
   if (inn) {
     const name = acctName();
     w.innerHTML = `<button type="button" class="tbme" id="mebtn" aria-expanded="false" aria-controls="mepop" aria-label="Your account, ${esc(name)}"><span class="tbini">${esc(name[0].toUpperCase())}</span><span class="tbname">${esc(name)}</span>${ico("caret", "tbcaret")}</button>`;
     $("#mebtn").onclick = (e) => { e.stopPropagation(); $("#mepop").hidden ? openAcctMenu() : closeAcctMenu(); };
     return;
   }
-  w.innerHTML = `<a class="tblogin" id="loginbtn" href="#login" aria-expanded="false" aria-controls="mepop" aria-label="Log in" title="Log in">${ico("user")}<span>Log in</span></a>${showUp ? `<a class="tbsignup" id="signupbtn" href="#login/signup" title="Create a free account">Sign up</a>` : ""}`;
-  // On a phone the person button opens a small menu (Create an account, Log in); on a computer it goes straight to Log in
+  w.innerHTML = `<a class="tblogin" id="loginbtn" href="#login" aria-expanded="false" aria-controls="mepop" aria-label="Log in" title="Log in">${ico("user")}<span>Log in</span></a>`;
+  // One person button, no separate Sign up (Nali, Dec 27): on a phone it opens a small menu (Create an account, Log in);
+  // on a computer it goes straight to Log in, which links to Create an account
   $("#loginbtn").onclick = (e) => {
     if (!acctIsPhone()) return;
     e.preventDefault();
@@ -528,7 +524,6 @@ function acctInit() {
   });
   Acct.sb.auth.getSession().then(({ data }) => {
     Acct.known = true;
-    if (!data.session) acctTop(); // now Sign up can show
     if (!data.session && hashParts()[0] === "qs") render();
     ssoRun(!!data.session);
     if (qs.get("confirmed")) try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}

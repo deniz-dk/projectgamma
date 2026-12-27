@@ -23,7 +23,7 @@
 .tbresume { padding: 0 12px; border: 0; background: none; } /* plain like Explore and Tools; lights up only on hover */
 .tbresume[hidden] { display: none; }
 /* ---------- account: the same buttons and menu as Infrared and UltraViolet, in Gamma's colours ----------
-   Logged out: an outlined Log in button with the person icon, and a lit Sign up beside it.
+   Logged out: an outlined Log in button with the person icon (no separate Sign up).
    Logged in: your initial and name; it stays lit while its menu is open. */
 .tblogin { padding: 0 14px 0 12px; border: 1px solid rgba(255, 255, 255, 0.22); color: #ececef; background: none; }
 .tblogin .ico, .tbme .ico { width: 18px; height: 18px; }
