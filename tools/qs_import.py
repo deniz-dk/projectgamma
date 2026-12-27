@@ -1,6 +1,6 @@
 """Turn the private question bank (bank.json, kept OUTSIDE this public repo) into SQL for gamma.questions.
 
-    python3 tools/qs_import.py /path/to/bank.json /path/to/out-dir
+    python3 tools/qs_import.py /path/to/bank.json /path/to/out-dir [parts]
 
 Writes out-dir/qs-import-01.sql, -02.sql, ... (each under 1.5 MB, so each fits one SQL editor run).
 Every statement is an upsert by question id, and questions missing from bank.json are hidden rather than deleted,
@@ -37,7 +37,11 @@ def main():
             'sec_i = excluded.sec_i, src = excluded.src, skill = excluded.skill, kind = excluded.kind, body = excluded.body, '
             'hidden = excluded.hidden, updated_at = now();\n')
     files, cur, size = [], [], 0
-    for r in rows:
+    if len(sys.argv) > 3:  # a set number of files, for pasting into the SQL editor
+        n = int(sys.argv[3])
+        k = -(-len(rows) // n)
+        files = [rows[i:i + k] for i in range(0, len(rows), k)]
+    for r in rows if not files else []:
         if cur and size + len(r) > 1_400_000:
             files.append(cur)
             cur, size = [], 0
@@ -46,7 +50,7 @@ def main():
     if cur:
         files.append(cur)
     for i, f in enumerate(files, 1):
-        (out / f'qs-import-{i:02d}.sql').write_text(head + ',\n'.join(f) + tail, encoding='utf-8')
+        (out / f'qs-import-{i:02d}-of-{len(files):02d}.sql').write_text(f'-- Question Suite questions, part {i} of {len(files)} ({len(f)} questions). Run in Supabase > SQL Editor.\n' + head + ',\n'.join(f) + tail, encoding='utf-8')
     ids = ','.join(lit(q['id']) for q in Q)
     (out / f'qs-import-{len(files) + 1:02d}-hide-missing.sql').write_text(
         f'update gamma.questions set hidden = true, updated_at = now() where id not in ({ids}) and not hidden;\n', encoding='utf-8')
