@@ -455,3 +455,24 @@ body[data-page="qs"] main { max-width: 1480px; }
 .qsd .qp .qstable th, .qsd .qp .qstable td { padding: 9px 8px; }
 .qsd .qp .qstable tbody th { white-space: normal; min-width: 120px; }
 .qsd .qp .qstable .qbar { display: inline-block; width: 72px; vertical-align: middle; }
+
+/* ---------- tinted panels: no plain grey on a coloured background ----------
+   Secondary text, tracks and outlines take the panel's own green, mixed from the page ink so they work in light and dark. */
+.qhero, .qsd .qsex.fin, .qsintro, .qsnb[aria-selected="true"] {
+  --tint-mute: color-mix(in srgb, var(--ink) 74%, var(--scrub));
+  --tint-line: color-mix(in srgb, var(--scrub) 30%, transparent);
+  --tint-glass: color-mix(in srgb, var(--surface) 62%, transparent);
+}
+.qhero .qht, .qsd .qsex.fin .qsexs, .qsd .qsex.fin .qsmini, .qsd .qsex.fin .qsexd dt, .qsintro span { color: var(--tint-mute); }
+.qsd .qsex.fin .qsexd { border-color: var(--tint-line); }
+.qsd .qhero .qrbg { stroke: var(--tint-line); }
+.qhero .qring b { color: var(--ink); }
+.qhero .btn.ghost, .qsd .qsex.fin .btn.ghost { background: var(--tint-glass); box-shadow: inset 0 0 0 1px var(--tint-line); color: var(--ink); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+@media (hover: hover) { .qhero .btn.ghost:hover, .qsd .qsex.fin .btn.ghost:hover { background: var(--gm-fill); color: var(--gm-on); box-shadow: var(--gm-glow-up); } }
+.qhero .btn.ghost:focus-visible, .qsd .qsex.fin .btn.ghost:focus-visible { background: var(--gm-fill); color: var(--gm-on); }
+.qsnb[aria-selected="true"] i { background: var(--tint-glass); color: var(--tint-mute); }
+.qsnb[aria-selected="true"] i.due { background: var(--amber-soft); color: var(--amber); }
+/* the lit course button: its block list reads as dark green on the fill, never grey */
+.qsd .qscob.on span { color: rgba(6, 34, 15, 0.86); }
+/* rings on plain panels keep a soft green track instead of grey */
+.qsd .qrbg { stroke: color-mix(in srgb, var(--scrub) 16%, var(--line)); }
