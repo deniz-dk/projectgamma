@@ -2780,7 +2780,7 @@
    "id": "principles-of-medicine-1",
    "title": "Principles of Medicine 1",
    "short": "PoM 1",
-   "blurb": "Year 1 system blocks, starting with Cardiology. More blocks will be added as the course runs.",
+   "blurb": "Year 1 system blocks: Cardiology, then Respiratory & ENT. More blocks will be added as the course runs.",
    "courses": [
     {
      "id": "pom-cardiology",
@@ -3613,6 +3613,546 @@
       }
      ],
      "gloss": 518
+    },
+    {
+     "id": "pom-respiratory",
+     "title": "Respiratory & ENT",
+     "sub": "Airways, gas exchange, lung disease & head and neck",
+     "weeks": "Weeks 6–9",
+     "icon": 6,
+     "units": [
+      {
+       "n": 1,
+       "wk": 6,
+       "title": "Structure, Function & Airflow",
+       "blurb": "How the airways, lungs and neck are built, how air moves in and out, how lung function is measured, and how obstructive disease narrows the airways and is treated.",
+       "groups": [
+        {
+         "name": "1 · Building the airway, lungs and neck",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "r6-histo",
+           "title": "Histology of the Lungs and Airway",
+           "who": "Dr. Kwan",
+           "y": 2,
+           "mins": 20,
+           "big": "Air runs down 23 generations of branching tubes: cartilage, glands and a mucus-and-cilia blanket line the conducting airways, while gas exchange happens only in the acinus, across a wall of type 1 pneumocyte, interstitium and capillary endothelium; each lung disease is a disease of one of these compartments (airway, airspace or alveolar wall).",
+           "nlos": 3,
+           "ncards": 22,
+           "nsecs": 5,
+           "charts": []
+          },
+          {
+           "n": 2,
+           "id": "r6-thorax",
+           "title": "Anatomy of the Thorax and Lungs",
+           "who": "Dr. Martin",
+           "y": 3,
+           "mins": 30,
+           "big": "The lungs hang free in two pleural sacs inside a rib cage that the diaphragm (phrenic, C3-C5) and intercostals move; know where the intercostal bundle runs (V-A-N under each rib, so the needle goes above the rib), where fluid collects (costodiaphragmatic recess), what sits in each lung root, why foreign bodies go right, and how pleural pain is referred.",
+           "nlos": 6,
+           "ncards": 30,
+           "nsecs": 8,
+           "charts": []
+          },
+          {
+           "n": 3,
+           "id": "r6-neck",
+           "title": "Anatomy of the Neck",
+           "who": "Dr. Willmore, Dr. Martin",
+           "y": 3,
+           "mins": 30,
+           "big": "The neck is a conduit packed into fascial tubes: the investing layer wraps SCM and trapezius, the pretracheal layer wraps thyroid, trachea, esophagus and strap muscles, the prevertebral layer wraps the spine, and the carotid sheath holds carotid, IJV and vagus; the space behind the pharynx leads infection straight to the mediastinum, and operations on the thyroid or carotid risk the recurrent laryngeal nerve, ansa cervicalis and hypoglossal.",
+           "nlos": 8,
+           "ncards": 30,
+           "nsecs": 7,
+           "charts": [
+            "neck"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · Moving air",
+         "lessons": [
+          {
+           "n": 4,
+           "id": "r6-vent",
+           "title": "Respiratory Physiology: Ventilation",
+           "who": "Dr. Bhalla",
+           "y": 3,
+           "mins": 35,
+           "big": "Breathing in is active and breathing out is passive recoil; how much air reaches the alveoli (VA = VE − dead space ventilation) sets the alveolar PCO2, lung compliance depends on elastic tissue and on surfactant fighting surface tension, airway resistance peaks in medium-sized airways and dynamic compression limits forced expiration, and the brainstem drives it all mainly from CO2 sensed by central chemoreceptors.",
+           "nlos": 7,
+           "ncards": 30,
+           "nsecs": 8,
+           "charts": []
+          }
+         ]
+        },
+        {
+         "name": "3 · Measuring and treating obstruction",
+         "lessons": [
+          {
+           "n": 5,
+           "id": "r6-pft",
+           "title": "Pulmonary Function Testing",
+           "who": "M. Nicholson; Dr. Lisckai",
+           "y": 3,
+           "mins": 50,
+           "big": "Read every pulmonary function report in three steps: spirometry (is FEV1/FVC low? then it is obstruction, graded by FEV1), static lung volumes (TLC high = hyperinflation, TLC low = restriction, RV high = gas trapping), and diffusion capacity (low DLCO in a restricted lung = the lung itself is diseased; a low DLCO on its own = anemia, a vascular problem or early parenchymal disease).",
+           "nlos": 6,
+           "ncards": 30,
+           "nsecs": 8,
+           "charts": [
+            "breathless",
+            "gas",
+            "hemop"
+           ]
+          },
+          {
+           "n": 6,
+           "id": "r6-obstr",
+           "title": "Obstructive Lung Disease: Asthma and COPD",
+           "who": "Dr. Yamashita",
+           "y": 3,
+           "mins": 45,
+           "big": "COPD and asthma both obstruct airflow, but COPD's obstruction is fixed (alveolar attachments destroyed, airways scarred, mostly from smoking) while asthma's is variable (inflamed, twitchy airways that open with a bronchodilator); so COPD is treated by emptying the lungs (long-acting bronchodilators) and stopping smoking, and asthma by treating the inflammation (inhaled corticosteroids), with biologics for severe phenotypes.",
+           "nlos": 4,
+           "ncards": 30,
+           "nsecs": 8,
+           "charts": [
+            "breathless",
+            "child"
+           ]
+          },
+          {
+           "n": 7,
+           "id": "r6-pharm",
+           "title": "Respiratory Pharmacology",
+           "who": "Dr. Mackenzie",
+           "y": 2,
+           "mins": 60,
+           "big": "Airway drugs either open the airway (β2 agonists raise cAMP to relax smooth muscle; anticholinergics block the vagal M3 signal; xanthines are weak extras) or cool the inflammation (inhaled corticosteroids first, then leukotriene blockers, PDE4 inhibitors and biologics against IgE, IL-5, IL-4/13 or TSLP); inhaling them puts a high dose on the airway with little in the blood, unless something like ritonavir stops the liver clearing the swallowed part.",
+           "nlos": 3,
+           "ncards": 38,
+           "nsecs": 11,
+           "charts": [
+            "breathless"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      },
+      {
+       "n": 2,
+       "wk": 7,
+       "title": "Gas Exchange, Dyspnea & Sleep",
+       "blurb": "How oxygen and CO2 cross the lung and what goes wrong to cause hypoxia, how to read a blood gas, and the alveolar, interstitial, vascular and sleep-related causes of breathlessness.",
+       "groups": [
+        {
+         "name": "1 · Gas exchange and blood gases",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "r7-gas",
+           "title": "Gas Exchange and Hypoxia",
+           "who": "Dr. Reisman",
+           "y": 3,
+           "mins": 55,
+           "big": "Blood carries oxygen almost entirely on hemoglobin, whose S-shaped curve protects loading in the lung and speeds unloading in the tissues; when arterial PO2 is low, the alveolar gas equation and the A-a gradient sort the four causes: a normal gradient means hypoventilation (or low inspired O2), a raised one means shunt, diffusion limitation or, most often, V/Q mismatch.",
+           "nlos": 3,
+           "ncards": 40,
+           "nsecs": 11,
+           "charts": [
+            "breathless",
+            "gas"
+           ]
+          },
+          {
+           "n": 2,
+           "id": "r7-abg",
+           "title": "Blood Gases and Acid-Base",
+           "who": "Dr. McCormack",
+           "y": 3,
+           "mins": 15,
+           "big": "A blood gas answers two questions, oxygenation and acid-base: read the pH first, let the PaCO2 or HCO3- that moves the same way name the primary disorder, then check whether the other value has compensated by the expected amount, which tells acute from chronic and exposes a second, hidden disorder.",
+           "nlos": 4,
+           "ncards": 26,
+           "nsecs": 5,
+           "charts": [
+            "gas"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · The pulmonary circulation",
+         "lessons": [
+          {
+           "n": 3,
+           "id": "r7-pht",
+           "title": "Pulmonary Hypertension",
+           "who": "Dr. Mehta",
+           "y": 1,
+           "mins": 90,
+           "big": "Pulmonary hypertension (mean PAP above 20 mmHg) is a load on the right ventricle, and the state of the RV decides symptoms and survival; it is usually a complication of left heart or lung disease, is diagnosed late because the dyspnea is non-specific, is screened for with echo and proven with right heart catheterization, and its rarer forms (PAH, and CTEPH, the only curable one) need expert-centre care.",
+           "nlos": 4,
+           "ncards": 29,
+           "nsecs": 8,
+           "charts": [
+            "breathless"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · Causes of dyspnea",
+         "lessons": [
+          {
+           "n": 4,
+           "id": "r7-alv",
+           "title": "Alveolar Causes of Dyspnea",
+           "who": "Dr. McCormack",
+           "y": 3,
+           "mins": 20,
+           "big": "When alveoli fill with fluid, pus or blood the patient is short of breath and hypoxemic; the history, JVP, fever and chest X-ray tell pulmonary edema from pneumonia, and the setting (community, hospital, aspiration, immunocompromised host) tells you which organisms to cover, because you cannot gram stain a chest X-ray.",
+           "nlos": 6,
+           "ncards": 26,
+           "nsecs": 6,
+           "charts": [
+            "gas",
+            "infect"
+           ]
+          },
+          {
+           "n": 5,
+           "id": "r7-ild",
+           "title": "Interstitial Causes of Dyspnea",
+           "who": "Dr. McCormack",
+           "y": 3,
+           "mins": 20,
+           "big": "Two patients with dry cough and interstitial disease look alike on paper but differ in every detail: IPF is an older patient's relentless fibrosis (crackles, clubbing, restriction, low DLCO, basal subpleural honeycombing, diagnosed clinically in most), while sarcoidosis is a younger patient's granulomatous disease with a normal chest exam, often normal lung function, hilar nodes on X-ray, and a diagnosis that always needs a biopsy.",
+           "nlos": 7,
+           "ncards": 30,
+           "nsecs": 8,
+           "charts": [
+            "breathless",
+            "gas"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "4 · Breathing during sleep",
+         "lessons": [
+          {
+           "n": 6,
+           "id": "r7-sleep",
+           "title": "Sleep Disordered Breathing",
+           "who": "Dr. Reisman",
+           "y": 1,
+           "mins": 65,
+           "big": "In obstructive sleep apnea the upper airway, held open by dilator muscles while awake, collapses with each sleeping breath; you suspect it from snoring, witnessed apneas and sleepiness (Epworth, STOP-BANG), prove it with an overnight polysomnogram graded by the AHI, and treat it with CPAP, while central apnea is a loss of breathing effort that needs the cause treated and sometimes NIV.",
+           "nlos": 4,
+           "ncards": 32,
+           "nsecs": 9,
+           "charts": [
+            "breathless"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      },
+      {
+       "n": 3,
+       "wk": 8,
+       "title": "Hemoptysis, Infection, Masses & Children's Lungs",
+       "blurb": "Working up blood in the sputum, community and hospital pneumonia, TB and non-TB mycobacteria, the lung nodule or mass, and the two big chronic lung diseases of childhood: preschool asthma and cystic fibrosis.",
+       "groups": [
+        {
+         "name": "1 · Bleeding and infection",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "r8-hemop",
+           "title": "Hemoptysis",
+           "who": "Dr. Nicolson",
+           "y": 3,
+           "mins": 40,
+           "big": "Blood coughed up comes from one of two circulations: the low-pressure pulmonary arteries that feed the alveoli or the high-pressure bronchial arteries that feed the airways, so ask whether the source is an airway (bronchitis, bronchiectasis), an infection that destroys tissue (abscess, TB, fungus), an alveolar or vascular disease (vasculitis, HHT) or a cancer; then stabilize (ABCs, reverse anticoagulation, bleeding side down), find the source (CXR, CT, bronchoscopy, arteriography) and stop it (treat the cause, bronchoscopic therapy, embolization, resection).",
+           "nlos": 8,
+           "ncards": 33,
+           "nsecs": 8,
+           "charts": [
+            "hemop",
+            "infect",
+            "nodule"
+           ]
+          },
+          {
+           "n": 2,
+           "id": "r8-pna",
+           "title": "Community and Hospital Acquired Pneumonia",
+           "who": "Dr. Serajeddini",
+           "y": 2,
+           "mins": 40,
+           "big": "Pneumonia is alveolar filling by exudate in response to infection, diagnosed by clinical infection plus a new infiltrate on CXR; where it was caught (community vs 48 h or more into a hospital stay or intubation), how it looks on film (lobar, interstitial, bronchopneumonia, aspiration) and the host predict the organism, while comorbidity and severity (CURB-65, PSI, ATS/IDSA) decide the setting and the empiric antibiotics, started at once and narrowed by cultures.",
+           "nlos": 7,
+           "ncards": 32,
+           "nsecs": 10,
+           "charts": [
+            "hemop",
+            "infect"
+           ]
+          },
+          {
+           "n": 3,
+           "id": "r8-tb",
+           "title": "TB and Non-TB Mycobacterial Infections",
+           "who": "Dr. Maccormack",
+           "y": 1,
+           "mins": 15,
+           "big": "Mycobacterium tuberculosis spreads by airborne droplets; most infected people hold it latent (90% never get sick, 10% do, mostly within 1-2 years), the skin test shows infection but is useless for active disease, smear and culture plus a fast amplification test prove it, latent TB is cured with one drug and active TB with four (RIPE for 2 months, then isoniazid and rifampin for 4) under directly observed therapy; non-tuberculous mycobacteria look the same on imaging but differ in public health, treatment and prognosis.",
+           "nlos": 6,
+           "ncards": 21,
+           "nsecs": 5,
+           "charts": [
+            "hemop",
+            "infect"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · The lung nodule and mass",
+         "lessons": [
+          {
+           "n": 4,
+           "id": "r8-nodule",
+           "title": "Lung Mass and Pulmonary Nodule",
+           "who": "Dr. Dhaliwal",
+           "y": 3,
+           "mins": 20,
+           "big": "A spot on the lung is a nodule under 3 cm and a mass over 3 cm; judge a nodule's malignant risk from the patient (age, smoking, emphysema, family history) and the nodule (size, spiculation, upper lobe, semisolid density, no benign calcification), follow small ones with CT by size and risk, and for a likely cancer first rule out spread (PET/CT, brain MRI) and then biopsy the one site that gives both stage and diagnosis, because the stage decides surgery, chemoradiation or palliation.",
+           "nlos": 5,
+           "ncards": 30,
+           "nsecs": 8,
+           "charts": [
+            "hemop",
+            "nodule"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · Children's lungs",
+         "lessons": [
+          {
+           "n": 5,
+           "id": "r8-asthma",
+           "title": "Paediatric Preschool Asthma",
+           "who": "Dr. Mullowney",
+           "y": 2,
+           "mins": 30,
+           "big": "In a school-aged child asthma is proven with spirometry and judged by the CTS control criteria (symptoms and reliever use no more than 2 days or doses a week, nights under 1 a week, normal activity, no missed school); when it is uncontrolled you check diagnosis, technique, adherence, triggers and comorbidities before stepping up ICS along an age-specific ladder; under 6 the diagnosis is clinical (documented obstruction, documented reversibility, no red flags), and the modified Asthma Predictive Index only predicts who will keep wheezing into school age.",
+           "nlos": 2,
+           "ncards": 30,
+           "nsecs": 9,
+           "charts": [
+            "child"
+           ]
+          },
+          {
+           "n": 6,
+           "id": "r8-cf",
+           "title": "Cystic Fibrosis",
+           "who": "Dr. Price, Dr. Mullowney",
+           "y": 3,
+           "mins": 60,
+           "big": "Cystic fibrosis is an autosomal recessive loss of the CFTR chloride channel (chromosome 7, F508del the commonest mutation): too little salt and water on epithelial surfaces makes thick, inspissated secretions that block airways, pancreatic and bile ducts, gut and vas deferens, while sweat stays salty; it is found by newborn screening or symptoms, proven by sweat chloride > 60 mmol/L plus mutation analysis, and treated with airway clearance, antibiotics (especially for Pseudomonas), mucolytics, enzymes and nutrition, and now CFTR modulators such as Trikafta that have transformed survival.",
+           "nlos": 6,
+           "ncards": 31,
+           "nsecs": 11,
+           "charts": [
+            "hemop",
+            "nodule",
+            "child"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      },
+      {
+       "n": 4,
+       "wk": 9,
+       "title": "Head & Neck",
+       "blurb": "Where breathing and swallowing share a tract, how to approach a lump in the neck or thyroid in an adult, deep neck infections, and the child with a neck mass or noisy breathing.",
+       "groups": [
+        {
+         "name": "1 · The shared upper tract",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "r9-integ",
+           "title": "Integrative Upper Respiratory and GI",
+           "who": "Dr. Martin",
+           "y": 2,
+           "mins": 35,
+           "big": "Air and food share the pharynx: the tongue's body and root are wired by different nerves (motor all CN XII except palatoglossus), the vagus moves almost every pharyngeal and palatal muscle (except stylopharyngeus, IX, and tensor palati, V3), and the esophagus runs C6 to T10 behind the trachea with three natural narrowings and a nerve, artery and vein supply that changes by thirds.",
+           "nlos": 5,
+           "ncards": 30,
+           "nsecs": 9,
+           "charts": []
+          }
+         ]
+        },
+        {
+         "name": "2 · The adult neck mass",
+         "lessons": [
+          {
+           "n": 2,
+           "id": "r9-thyroid",
+           "title": "Thyroid Masses and Thyroid Pathology",
+           "who": "Dr. Morrison, Dr. Weir, Dr. Wehrli",
+           "y": 3,
+           "mins": 70,
+           "big": "A thyroid nodule is common and usually benign, so work it up in a fixed order that adds risk at each step: history and exam for cancer risk, local and hormonal effects; TSH (low → radioactive iodine scan, normal or high → ultrasound scored by TI-RADS); fine needle aspiration graded by Bethesda; then risk-adapted management, knowing that papillary cancer is the common, indolent one, follicular cancer can only be told from an adenoma by invasion, anaplastic is the lethal one and medullary comes from calcitonin-making C-cells.",
+           "nlos": 4,
+           "ncards": 32,
+           "nsecs": 12,
+           "charts": [
+            "neck"
+           ]
+          },
+          {
+           "n": 3,
+           "id": "r9-hnmass",
+           "title": "Approach to Head and Neck Masses",
+           "who": "Dr. Paradis",
+           "y": 3,
+           "mins": 70,
+           "big": "Know what lives in the neck and what can spread to its nodes, then sort a mass by where it is (midline is a thyroid thing 90% of the time), how old the patient is and how long it has been there (rule of 7s); in an older adult a lateral neck mass is a cancer until proven otherwise, any tumour in a salivary gland comes out, and a head and neck cancer is found by asking about the unilateral, persistent symptom and the ear pain, then referring.",
+           "nlos": 7,
+           "ncards": 30,
+           "nsecs": 9,
+           "charts": [
+            "neck"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · Neck infections",
+         "lessons": [
+          {
+           "n": 4,
+           "id": "r9-neckinf",
+           "title": "Neck Infections: Microbiology, Systemic Features and Therapy",
+           "who": "Dr. Devlin",
+           "y": 2,
+           "mins": 20,
+           "big": "Most neck infections are caused by the patient's own mouth flora (streptococci plus oral anaerobes), so a deep neck infection is found on CT, drained, and covered with ceftriaxone plus metronidazole (Flagyl), adding vancomycin for MRSA risk and piperacillin-tazobactam for pseudomonal risk; two named infections not to miss are Lemierre's syndrome (Fusobacterium thrombophlebitis of the internal jugular vein) and rhinocerebral mucormycosis (an angio-invasive mold in diabetics and the immunocompromised).",
+           "nlos": 6,
+           "ncards": 30,
+           "nsecs": 7,
+           "charts": [
+            "neck"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "4 · Children's neck and airway",
+         "lessons": [
+          {
+           "n": 5,
+           "id": "r9-paedmass",
+           "title": "Paediatric and Congenital Head and Neck Masses",
+           "who": "Dr. Husein",
+           "y": 3,
+           "mins": 30,
+           "big": "An adult neck mass is cancer until proven otherwise, but a child's is usually congenital (over half), inflammatory or only then neoplastic; site sorts the congenital cysts: a midline mass that rises with tongue protrusion is a thyroglossal duct cyst, a lateral mass or lower-neck sinus that swells with colds is a second branchial cleft anomaly, and a soft, lobulated posterior-triangle mass present from infancy is a lymphatic malformation, and all are cured by complete excision.",
+           "nlos": 1,
+           "ncards": 30,
+           "nsecs": 8,
+           "charts": [
+            "neck"
+           ]
+          },
+          {
+           "n": 6,
+           "id": "r9-stridor",
+           "title": "Paediatric Stridor and Airway",
+           "who": "Dr. Husein",
+           "y": 3,
+           "mins": 25,
+           "big": "A child's airway is small, high and narrowest at the cricoid, a complete ring that cannot expand, so a little subglottic swelling causes stridor; the timing of the stridor points to the level of obstruction, croup (viral, 6 months to 3 years, barking cough, steeple sign) is by far the commonest cause, and an aspirated foreign body (ages 1 to 3, often unwitnessed, then a silent phase) must be taken out by rigid bronchoscopy whenever the history, the exam or the x-ray points to it.",
+           "nlos": 2,
+           "ncards": 28,
+           "nsecs": 5,
+           "charts": [
+            "child"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      }
+     ],
+     "charts": [
+      {
+       "id": "breathless",
+       "title": "The breathless adult: obstruction or restriction",
+       "q": "Is the problem in the airways, the lung tissue, the chest wall or the pulmonary vessels, and what do the PFTs say?",
+       "n": 5
+      },
+      {
+       "id": "gas",
+       "title": "A low oxygen and the blood gas",
+       "q": "Why is the PaO2 low, and what is the pH telling you?",
+       "n": 5
+      },
+      {
+       "id": "hemop",
+       "title": "Blood in the sputum",
+       "q": "Which circulation is bleeding, from what, and is the patient about to drown in it?",
+       "n": 5
+      },
+      {
+       "id": "infect",
+       "title": "The infected lung",
+       "q": "Is this pneumonia, where was it caught, how sick is the patient, and could it be something other than the usual bugs?",
+       "n": 5
+      },
+      {
+       "id": "nodule",
+       "title": "A lung nodule or mass",
+       "q": "How likely is this spot to be cancer, and is the next step nothing, a repeat CT, or staging and a biopsy?",
+       "n": 5
+      },
+      {
+       "id": "child",
+       "title": "A child who wheezes, coughs or has stridor",
+       "q": "Is the noise from the large airway or the small ones, and is it asthma, cystic fibrosis, croup or something stuck?",
+       "n": 5
+      },
+      {
+       "id": "neck",
+       "title": "A lump in the neck",
+       "q": "Where is it, how old is the patient and how long has it been there: infection, a congenital cyst, the thyroid or a cancer?",
+       "n": 5
+      }
+     ],
+     "gloss": 337
     }
    ]
   },
