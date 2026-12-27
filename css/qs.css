@@ -33,7 +33,9 @@
 .tmgrid .tmitem em { font-size: 0.78rem; }
 @media (max-width: 860px) {
   .tbtools span { display: none; }
-  .tbtools { width: 40px; padding: 0; justify-content: center; }
+  /* outlined like the other buttons in the phone bar, as on Infrared and UltraViolet */
+  .tbtools { width: 38px; height: 38px; padding: 0; justify-content: center; border: 1px solid rgba(255, 255, 255, 0.22); flex: none; }
+  .tbtools[aria-expanded="true"] { border-color: transparent; }
   .toolsmenu { position: fixed; top: calc(56px + env(safe-area-inset-top, 0px)); right: 8px; left: 8px; }
   .tmin { width: auto; }
 }
