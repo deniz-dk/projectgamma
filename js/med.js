@@ -11,7 +11,7 @@
    and a glossary. Progress is kept in this browser (localStorage "gm-med-<block>"), and in the account when signed in (js/acct.js).
    ============================================================ */
 const MED = {}, MED_Q = {};
-const YL = { H: "Must know", M: "Good to know", L: "Background" };
+const YL = { H: "High yield", M: "Mid yield", L: "Low yield" };
 const KL = { tell: "Clue", bug: "Bugs", test: "Test", do: "Do", watch: "Watch", trap: "Trap" };
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -333,14 +333,14 @@ function secPaint(x, rv, pn) {
 function medNotes(M, l, el) {
   const S = medS(M.id), e = l.exam, ok = (x) => x && x !== "—";
   const hidden = l.secs.filter((s) => s.y !== "H").length, rev = () => S.rev[l.id] || [];
-  let h = `<div class="medtools">${tog("hyT", MEDSET.hy, "Must-know only")}${tog("rcT", MEDSET.rc, "Recall mode")}<span class="mtx"><button type="button" class="lnk" data-ex="1">Expand all</button><button type="button" class="lnk" data-ex="0">Collapse all</button></span></div>
+  let h = `<div class="medtools">${tog("hyT", MEDSET.hy, "High yield only")}${tog("rcT", MEDSET.rc, "Recall mode")}<span class="mtx"><button type="button" class="lnk" data-ex="1">Expand all</button><button type="button" class="lnk" data-ex="0">Collapse all</button></span></div>
   <section class="lhd card"><p class="big"><span>The big idea</span>${esc(l.big)}</p>
   ${e ? `<p class="hw"><b>How it’s likely tested</b><span>${esc(e.ask)}</span></p>` : ""}
   ${e && ok(e.skip) ? `<p class="hs"><b>Don’t spend time on</b><span>${esc(e.skip)}</span></p>` : ""}${e && e.note ? `<p class="hn"><b>Heads-up</b><span>${esc(e.note)}</span></p>` : ""}
   <details class="lx"><summary><b>Learning objectives</b><span class="lxs">${l.los.length} for this lecture</span></summary><ol class="los plain">${l.los.map((o) => `<li>${esc(o)}</li>`).join("")}</ol></details>
   ${l.story ? `<details class="lx"><summary><b>New to this? 2-minute primer</b><span class="lxs">the same ideas in plain English</span></summary><div class="stb">${l.story}</div></details>` : ""}
 </section>`;
-  if (MEDSET.hy && hidden) h += `<p class="note">Showing the <b>must-know</b> sections only (${hidden} hidden). Turn off Must-know only to see everything.</p>`;
+  if (MEDSET.hy && hidden) h += `<p class="note">Showing the <b>high-yield</b> sections only (${hidden} hidden). Turn off High yield only to see everything.</p>`;
   h += l.secs.map((s, k) => secHTML(M, l, s, k, !!rev()[k], medPinned(M.id, l.id, k), s.y !== "L")).join("");
   h += `<div class="revbar"><span class="revtxt" id="revtxt"></span><button type="button" class="btn ghost sm" id="revall"></button></div>`;
   if (l.charts && l.charts.length) h += `<section class="lchs"><h3>${ico("flow")}In the block's flowcharts</h3><p>${l.charts.map((c) => `<a href="#course/${M.id}/flowcharts/${esc(c.id)}">${esc(c.title)}</a>`).join("")}</p></section>`;
