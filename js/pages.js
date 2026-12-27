@@ -54,7 +54,7 @@ PAGES.home = () => {
     <div class="herohead">
       <div><p class="gmtag">Schulich <span class="shine">MD notes</span></p>
       <p class="lede dark">Every lecture as clear, readable notes, block by block and week by week. Tick off each section as you review it and watch the block fill up.</p></div>
-      ${(() => { const f = GM_SUBJECTS.find((x) => x.courses.length); return f ? `<div class="heroacts"><a class="btn big" href="#subject/${f.id}">Open ${esc(f.title)}</a></div>` : ""; })()}
+      ${(() => { const p = lastPlace(); return p ? `<div class="heroacts"><a class="btn big" href="${esc(p.h)}">Resume</a></div>` : ""; })()}
     </div>
   </section>
   <section class="why"><h2 class="sech">Why read these instead of the modules</h2>
