@@ -110,6 +110,10 @@ def main():
             icon[n] = n.replace('.png', f'-{h}.png')
             shutil.copy(f, out / icon[n])
             s = s.replace(f'href="{n}"', f'href="{icon[n]}"')
+    # The page's own version: a hash of the page, written into it and into version.txt. js/boot.js compares the two,
+    # so a saved copy (the home-screen app keeps one) reloads itself once a newer version is live.
+    build = hashlib.sha256(s.encode()).hexdigest()[:12]
+    s = s.replace('{{BUILD}}', build)
     (out / 'index.html').write_text(s, encoding='utf-8')
     # Each block's notes bundle and slide pictures
     shutil.rmtree(out / 'med', ignore_errors=True)
@@ -161,11 +165,7 @@ def main():
         'background_color': '#0D0D0F', 'theme_color': '#0D0D0F',
         'icons': [{'src': icon.get('icon-192.png', 'icon-192.png'), 'sizes': '192x192', 'type': 'image/png'},
                   {'src': icon.get('icon-512.png', 'icon-512.png'), 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]}, indent=2))
-    try:
-        sha = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True, cwd=HERE).stdout.strip()
-    except Exception:
-        sha = ''
-    (out / 'version.txt').write_text((sha or 'unknown') + '\n', encoding='utf-8')
+    (out / 'version.txt').write_text(build + '\n', encoding='utf-8')
     print('built', out / 'index.html', len(s))
 
 

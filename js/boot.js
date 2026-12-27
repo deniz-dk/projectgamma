@@ -34,3 +34,29 @@
   acctInit();
   render();
 })();
+
+/* ---------- new versions: a saved copy of the page reloads itself once a newer one is live ----------
+   The home-screen app (and Safari) can keep showing an old copy of the page. build.py writes the page's version
+   into GM_BUILD and into version.txt; when they differ, the page loads the new one. It waits while you're typing
+   or answering a Question Suite set, and tries once per version, so a stubborn cache can't make it loop. */
+const GM_BUILD = "{{BUILD}}";
+let gmVerAt = 0;
+async function gmCheckVersion() {
+  if (!/^[0-9a-f]{12}$/.test(GM_BUILD) || location.protocol !== "https:" || Date.now() - gmVerAt < 60000) return;
+  gmVerAt = Date.now();
+  try {
+    const r = await fetch("version.txt?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) return;
+    const v = (await r.text()).trim();
+    if (!/^[0-9a-f]{12}$/.test(v) || v === GM_BUILD) return;
+    const busy = /^#qs\/run\//.test(location.hash) || (document.activeElement && document.activeElement.closest && document.activeElement.closest("input, textarea, select, [contenteditable]"));
+    // links from emails carry their own query (sign-up, reset); leave those alone
+    const plain = !location.search || /^\?v=[0-9a-f]{12}$/.test(location.search);
+    if (busy || !plain) return (gmVerAt = 0);
+    try { if (sessionStorage.getItem("gm-reloaded") === v) return; sessionStorage.setItem("gm-reloaded", v); } catch (e) { return; }
+    location.replace(location.pathname + "?v=" + v + location.hash);
+  } catch (e) {}
+}
+gmCheckVersion();
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") gmCheckVersion(); });
+window.addEventListener("pageshow", (e) => { if (e.persisted) gmCheckVersion(); });
