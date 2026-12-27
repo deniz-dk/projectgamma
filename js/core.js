@@ -406,3 +406,38 @@ const THEME_ICO = {
   dark: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="currentColor"/></svg>',
   auto: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',
 };
+
+/* ---------- long titles: scroll them back and forth when they don't fit ---------- */
+// Applies to one-line titles that would otherwise end in "…" (block outline header and weeks, the lecture bar).
+const MQ_SEL = ".obk > span > span:not(.mq), .owkt, .obtn small, .obtn b";
+const mqRO = typeof ResizeObserver === "function" ? new ResizeObserver((es) => es.forEach((e) => mqFit(e.target))) : null;
+function mqFit(el) {
+  const inner = el.firstElementChild && el.firstElementChild.classList.contains("mq") ? el.firstElementChild : null;
+  if (!inner || !el.clientWidth) return;
+  const over = inner.scrollWidth - el.clientWidth;
+  const on = over > 2;
+  el.classList.toggle("mqon", on);
+  if (on) {
+    el.style.setProperty("--mqd", `-${over + 4}px`);
+    el.style.setProperty("--mqt", `${Math.max(6, 4 + over / 18).toFixed(1)}s`);
+    if (!el.title) el.title = inner.textContent.trim();
+  }
+}
+function mqScan() {
+  document.querySelectorAll(MQ_SEL).forEach((el) => {
+    let inner = el.firstElementChild && el.firstElementChild.classList.contains("mq") ? el.firstElementChild : null;
+    if (!inner) {
+      inner = document.createElement("span");
+      inner.className = "mq";
+      while (el.firstChild) inner.appendChild(el.firstChild);
+      el.appendChild(inner);
+      if (mqRO) mqRO.observe(el);
+    }
+    mqFit(el);
+  });
+}
+let mqT = 0;
+const mqMO = new MutationObserver(() => { clearTimeout(mqT); mqT = setTimeout(mqScan, 60); });
+const mqStart = () => { mqMO.observe(document.body, { childList: true, subtree: true }); mqScan(); };
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mqStart); else mqStart();
+document.addEventListener("toggle", (e) => { if (e.target.matches && e.target.matches("details")) setTimeout(mqScan, 30); }, true);

@@ -422,3 +422,13 @@ body.in-block #side { padding: 14px 12px 40px; background: var(--surface); }
 }
 .lbar[data-wi] .obtn small { color: var(--scrub); font-weight: 700; }
 .lbar[data-wi] .lbarm { height: 3px; background: var(--line); }
+
+/* long one-line titles scroll when they don't fit (js/core.js mqScan) */
+.mq, .obk span span.mq { display: inline-block; white-space: nowrap; overflow: visible; }
+.mqon { text-overflow: clip !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .mqon > .mq { animation: mqslide var(--mqt, 8s) ease-in-out infinite alternate; will-change: transform; }
+  .mqon:hover > .mq { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) { .mqon { text-overflow: ellipsis !important; } .mqon > .mq { display: inline; } }
+@keyframes mqslide { 0%, 18% { transform: translateX(0); } 82%, 100% { transform: translateX(var(--mqd, 0)); } }
