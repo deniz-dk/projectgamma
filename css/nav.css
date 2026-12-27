@@ -20,7 +20,7 @@
 .tbbrand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
 .tbbrand span { font: 800 1.28rem/1 var(--serif); font-stretch: 70%; text-transform: uppercase; letter-spacing: 0.01em; }
 .tbicon { width: 40px; justify-content: center; border: 0; background: none; }
-.tbresume { padding: 0 14px 0 12px; border: 1px solid rgba(166, 240, 74, 0.5); color: #c8f77a; }
+.tbresume { padding: 0 12px; border: 0; background: none; } /* plain like Explore and Tools; lights up only on hover */
 .tbresume[hidden] { display: none; }
 .tblogin { padding: 0 16px; color: var(--gm-on); background: var(--gm-fill); box-shadow: 0 0 14px rgba(150, 240, 80, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
 .tbbtn:focus-visible, .tbsearch:focus-visible, .tbicon:focus-visible, .tbresume:focus-visible { background: var(--gm-fill); color: var(--gm-on); border-color: transparent; box-shadow: var(--gm-glow-up); outline: none; }
