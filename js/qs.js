@@ -20,7 +20,7 @@ const QS_SRC = [
   ["c24", "Class of 2024, instructor-reviewed", (q) => q.sec === "practice" || q.sec === "meds2024"],
   ["c24u", "Class of 2024, not reviewed", (q) => q.sec === "practice-unrev"],
 ];
-const QS_BANKNAME = { fom1: "Block 1 QBank", fom2: "Block 2 QBank", fom3: "Block 3 QBank", fom4: "Block 4 QBank", cardio: "Cardiology QBank", fom2024: "Class of 2024 practice questions" };
+const QS_BANKNAME = { fom1: "FoM QBank", fom2: "FoM QBank", fom3: "FoM QBank", fom4: "FoM QBank", cardio: "Cardiology QBank", fom2024: "Class of 2024 practice questions" };
 const QS_SECNAME = { module: "module questions", readiness: "readiness assessment", self: "self-assessment", quiz: "weekly quiz", meds2024: "Meds2024 bank", new: "new questions", practice: "instructor-reviewed", "practice-unrev": "not reviewed by instructors" };
 const QS_STEPS = [1, 3, 7, 16, 35]; // days until a question comes back for review, by how many times in a row you've got it right
 const DAY = 86400000;
@@ -52,6 +52,23 @@ function qsLec(id) {
   return QS_LEC[id] || null;
 }
 const qsWeek = (q) => q.wk || 0;
+/* One course at a time: every page of the suite works inside the course picked at the top, so a set never mixes
+   Foundations of Medicine with Principles of Medicine. The pick is remembered in this browser. */
+function qsCo() {
+  const have = qsCourses().filter((c) => QS.bank.some((q) => q.course === c.id)).map((c) => c.id);
+  if (!QS.course) { try { QS.course = localStorage.getItem("gm-qs-course"); } catch (e) {} }
+  if (!have.includes(QS.course)) QS.course = have[0] || null;
+  return QS.course;
+}
+function qsSetCo(id) {
+  QS.course = id;
+  try { localStorage.setItem("gm-qs-course", id); } catch (e) {}
+  QS_F = null;
+  QS.statB = null;
+}
+let QS_CB = null;
+const qsCB = () => (QS_CB && QS_CB.c === qsCo() && QS_CB.n === QS.bank.length ? QS_CB.list : (QS_CB = { c: qsCo(), n: QS.bank.length, list: QS.bank.filter((q) => q.course === qsCo()) }).list);
+const qsCourseOf = (ids) => { for (const id of ids || []) if (QS.byId[id]) return QS.byId[id].course; return null; };
 
 /* ---------- loading ---------- */
 function qsNorm(r) {
@@ -208,8 +225,8 @@ function qsStats() {
 }
 const qsSeen = (id) => !!qsStats()[id];
 const qsLastOk = (id) => { const p = qsStats()[id]; return p ? !!p.last.correct : null; };
-const qsDue = (now = Date.now()) => QS.bank.filter((q) => { const p = qsStats()[q.id]; return p && p.missed && p.box < QS_STEPS.length && p.due <= now; });
-const qsMissedNow = () => QS.bank.filter((q) => qsLastOk(q.id) === false);
+const qsDue = (now = Date.now()) => qsCB().filter((q) => { const p = qsStats()[q.id]; return p && p.missed && p.box < QS_STEPS.length && p.due <= now; });
+const qsMissedNow = () => qsCB().filter((q) => qsLastOk(q.id) === false);
 // One summary over a list of questions: how many tried, right on the latest try, time
 function qsSum(list) {
   const S = qsStats();
@@ -233,8 +250,9 @@ const qsSecs = (ms) => { const s = Math.round(ms / 1000); return s < 60 ? s + " 
 /* ---------- picking questions ---------- */
 function qsMatch(f) {
   const S = qsStats(), now = Date.now(), srcOk = (q) => !f.src || !f.src.length || QS_SRC.some(([k, , t]) => f.src.includes(k) && t(q));
+  const course = f.course || qsCo();
   return QS.bank.filter((q) => {
-    if (f.course && q.course !== f.course) return false;
+    if (q.course !== course) return false;
     if (f.blocks && f.blocks.length && !f.blocks.includes(q.block)) return false;
     if (f.weeks && f.weeks.length && !f.weeks.includes(q.block + ":" + qsWeek(q))) return false;
     if (f.lecs && f.lecs.length && !f.lecs.includes(q.lec)) return false;
@@ -281,6 +299,7 @@ function qsRunSave(run) {
 function qsStart(name, qs, opt = {}) {
   qs = qs.filter((q) => q && QS.byId[q.id]);
   if (!qs.length) return qsToast("No questions match that yet.");
+  if (qs[0].course !== qsCo()) qsSetCo(qs[0].course);
   const run = { id: qsUUID(), name, qids: qs.map((q) => q.id), mode: opt.mode || "tutor", per: opt.per || 0, i: 0, ans: {}, flags: {}, at: Date.now(), made: Date.now(), done: false,
     set: opt.set || null, exam: opt.exam || null, spec: opt.spec || {}, el: 0 };
   qsRunSave(run);
@@ -349,11 +368,25 @@ function qsToolsMenu(open) {
   const on = open == null ? m.hidden : open;
   m.hidden = !on;
   b.setAttribute("aria-expanded", on);
-  if (on) {
-    m.innerHTML = `<div class="tmin"><p class="tmh">Tools</p>
-      <a class="tmitem" href="#qs">${qico("suite")}<span><b>Question Suite</b><em>Practice questions by block, week and lecture, with exams, saved sets and stats</em></span></a>
-      <div class="tmsoon"><span>More tools are on the way.</span></div></div>`;
-  }
+  if (!on) return;
+  // The full suite is the lit main item; the things you do in it sit underneath for one-tap access.
+  // Counts show once your questions have loaded (signed in); until then each link opens the suite, which asks you to log in.
+  const ready = QS.state === "ready" && QS.bank.length, co = ready && qsCourses().find((c) => c.id === qsCo());
+  const due = ready ? qsDue().length : 0, missed = ready ? qsMissedNow().length : 0;
+  const runs = ready ? Object.values(qsRuns()).filter((r) => !r.done && qsCourseOf(r.qids) === qsCo()).sort((x, y) => y.at - x.at) : [];
+  const items = [
+    runs[0] ? [`#qs/run/${runs[0].id}`, "play", "Carry on", esc(runs[0].name)] : null,
+    ["#qs/build", "build", "Build a set", "Pick blocks, weeks, lectures and skills"],
+    ["#qs/exams", "challenge", "Exams", "Timed block tests and finals"],
+    ["#qs", "redo", "Review what's due", ready ? (due ? `${due} ready to try again` : "Nothing due right now") : "Missed questions, spaced out", ready && due ? "due" : ""],
+    ["#qs", "target", "Redo mistakes", ready ? (missed ? `${missed} wrong last time` : "No mistakes to redo") : "Questions you got wrong", ready && missed ? "missed" : ""],
+    ["#qs/library", "lib", "Library", "Saved sets and past sittings"],
+    ["#qs/stats", "stats", "Stats", "Accuracy, trends and weak spots"],
+  ].filter(Boolean);
+  m.innerHTML = `<div class="tmin"><p class="tmh">Tools</p>
+    <a class="tmmain" href="#qs">${qico("suite")}<span><b>Open the Question Suite</b><em>${co ? `${esc(co.title)} · ${qsCB().length.toLocaleString()} questions` : "Practice questions for every block, with exams, saved sets and stats"}</em></span>${ico("chev", "tmgo")}</a>
+    <div class="tmgrid">${items.map(([h, ic, t, d, q]) => `<a class="tmitem" href="${h}"${q ? ` data-quick="${q}"` : ""}>${qico(ic)}<span><b>${t}</b><em>${d}</em></span></a>`).join("")}</div></div>`;
+  m.querySelectorAll("[data-quick]").forEach((a) => (a.onclick = (e) => { e.preventDefault(); qsToolsMenu(false); qsQuick(a.dataset.quick); }));
 }
 document.addEventListener("click", (e) => {
   const m = $("#toolsmenu");
@@ -368,13 +401,17 @@ window.addEventListener("hashchange", () => qsToolsMenu(false));
 const QS_TABS = [["home", "Home"], ["build", "Build"], ["exams", "Exams"], ["library", "Library"], ["stats", "Stats"]];
 function qsShell(tab, body) {
   const demo = QS_DEMO ? `<p class="qsdemo">${ico("info")}<span>Preview with ${QS.bank.length} sample questions. Answers stay in this browser.</span></p>` : "";
-  return `<div class="qs"><header class="qshead"><div><p class="qskick">${qico("suite")}Tools</p><h1>Question Suite</h1></div>
-    <p class="qsline">${QS.bank.length ? `${QS.bank.length.toLocaleString()} questions across ${new Set(QS.bank.map((q) => q.block)).size} blocks` : ""}</p></header>${demo}
+  const C = qsCourses().filter((c) => QS.bank.some((q) => q.course === c.id)), co = C.find((c) => c.id === qsCo()) || C[0];
+  const nb = co ? co.blocks.filter((b) => qsCB().some((q) => q.block === b.id)) : [];
+  return `<div class="qs"><header class="qshead"><div><p class="qskick">${qico("suite")}Tools</p><h1>Question Suite</h1></div></header>${demo}
+    <div class="qsco" role="group" aria-label="Course"><span class="qscol">Course</span>${C.map((c) => `<button type="button" class="qscob${c.id === co.id ? " on" : ""}" aria-pressed="${c.id === co.id}" data-qco="${c.id}"><b>${esc(c.title)}</b><span>${c.blocks.filter((b) => QS.bank.some((q) => q.block === b.id)).map((b) => esc(b.title)).join(", ")}</span></button>`).join("")}</div>
+    <p class="qsline">${co ? `${qsCB().length.toLocaleString()} questions in ${esc(co.title)}${nb.length > 1 ? `, ${nb.length} blocks` : ""}. Everything below stays inside this course.` : ""}</p>
     <div class="pathanchor"></div><div class="pathwrap"><div class="path" role="tablist">${QS_TABS.map(([k, t]) => `<button role="tab" aria-selected="${k === tab}" data-qtab="${k}">${t}</button>`).join("")}</div></div>
     <div class="qsbody">${body}</div></div>`;
 }
 function qsWireTabs() {
   document.querySelectorAll("#main [data-qtab]").forEach((b) => (b.onclick = () => go("#qs" + (b.dataset.qtab === "home" ? "" : "/" + b.dataset.qtab))));
+  document.querySelectorAll("#main [data-qco]").forEach((b) => (b.onclick = () => { if (b.dataset.qco !== qsCo()) { qsSetCo(b.dataset.qco); render(); } }));
 }
 function qsGate() {
   if (QS_DEMO) return false;
@@ -414,59 +451,59 @@ PAGES.qs = (part, id) => {
 
 /* ---------- Home ---------- */
 function qsHome() {
-  const S = qsStats(), due = qsDue(), missed = qsMissedNow(), runs = Object.values(qsRuns()).filter((r) => !r.done).sort((a, b) => b.at - a.at);
-  const blocks = qsCourses().flatMap((c) => c.blocks.map((b) => Object.assign({ course: c }, b))).filter((b) => QS.bank.some((q) => q.block === b.id));
+  const S = qsStats(), due = qsDue(), missed = qsMissedNow(), runs = Object.values(qsRuns()).filter((r) => !r.done && qsCourseOf(r.qids) === qsCo()).sort((a, b) => b.at - a.at);
+  const blocks = qsCourses().filter((c) => c.id === qsCo()).flatMap((c) => c.blocks.map((b) => Object.assign({ course: c }, b))).filter((b) => qsCB().some((q) => q.block === b.id));
   // weakest lecture: lowest latest-answer accuracy with at least 3 tried; otherwise the first lecture not started
   const lecs = {};
-  for (const q of QS.bank) if (q.lec) (lecs[q.lec] = lecs[q.lec] || []).push(q);
+  for (const q of qsCB()) if (q.lec) (lecs[q.lec] = lecs[q.lec] || []).push(q);
   let weak = null;
   for (const [id, list] of Object.entries(lecs)) { const s = qsSum(list); if (s.seen >= 3 && (!weak || s.acc < weak.s.acc)) weak = { id, s, list }; }
-  const fresh = !QS.att.length;
+  const fresh = !QS.att.some((a) => QS.byId[a.qid] && QS.byId[a.qid].course === qsCo());
   const quick = [
     runs[0] ? [`#qs/run/${runs[0].id}`, "play", "Carry on", `${esc(runs[0].name)}: question ${Math.min(runs[0].i + 1, runs[0].qids.length)} of ${runs[0].qids.length}`] : null,
     due.length ? ["qs:due", "redo", "Review what's due", `${due.length} missed ${due.length === 1 ? "question is" : "questions are"} ready to try again`] : null,
     missed.length ? ["qs:missed", "redo", "Redo mistakes", `${missed.length} ${missed.length === 1 ? "question" : "questions"} you got wrong last time`] : null,
     weak ? ["qs:weak", "target", "Weakest lecture", `${esc((qsLec(weak.id) || { l: { title: weak.id } }).l.title)}: ${pct(weak.s.acc)} right`] : null,
-    ["qs:new", "spark", "20 new questions", "Ones you haven't seen, spread across your blocks"],
+    ["qs:new", "spark", "20 new questions", blocks.length > 1 ? "Ones you haven't seen, spread across the course" : "Ones you haven't seen yet"],
     ["#qs/build", "build", "Build your own", "Pick blocks, weeks, lectures, skill and source"],
   ].filter(Boolean);
-  const sets = QS.sets.filter((s) => s.kind !== "session").slice(0, 3);
+  const sets = QS.sets.filter((s) => s.kind !== "session" && qsCourseOf(s.qids) === qsCo()).slice(0, 3);
   $("#main").innerHTML = qsShell("home", `
     ${fresh ? `<section class="qsintro"><b>Start with a quick ten.</b><span>Answer a few in any block and your readiness, review queue and weakest lectures fill in here. Every question links back to the notes section it tests.</span></section>` : ""}
     <h2 class="sech">Quick start</h2>
     <div class="qsquick">${quick.map(([h, ic, t, d]) => `<a class="gc qsq" href="${h.startsWith("#") ? h : "#qs"}" ${h.startsWith("qs:") ? `data-quick="${h.slice(3)}"` : ""}>${qico(ic, "qqi")}<b>${t}</b><span>${d}</span></a>`).join("")}</div>
     <h2 class="sech">Readiness</h2>
     <p class="note qsnote">How much of each block you've tried, and how often your latest answer is right.</p>
-    <div class="qsready">${blocks.map((b) => { const list = QS.bank.filter((q) => q.block === b.id), s = qsSum(list), r = qsReady(s); return `<div class="gc static qsrb">${qsRing(r / 100, `Readiness ${r} out of 100`)}<div><b>${esc(b.title)}</b><span>${esc(b.sub || b.course.title)}</span><span class="qsmini">${s.seen} of ${s.n} tried · ${s.seen ? pct(s.acc) + " right" : "not started"}</span></div><button type="button" class="btn sm ghost" data-quick="block" data-b="${b.id}">Quick 10</button></div>`; }).join("")}</div>
+    <div class="qsready">${blocks.map((b) => { const list = qsCB().filter((q) => q.block === b.id), s = qsSum(list), r = qsReady(s); return `<div class="gc static qsrb">${qsRing(r / 100, `Readiness ${r} out of 100`)}<div><b>${esc(b.title)}</b><span>${esc(b.sub || b.course.title)}</span><span class="qsmini">${s.seen} of ${s.n} tried · ${s.seen ? pct(s.acc) + " right" : "not started"}</span></div><button type="button" class="btn sm ghost" data-quick="block" data-b="${b.id}">Quick 10</button></div>`; }).join("")}</div>
     ${sets.length ? `<h2 class="sech">Saved sets</h2><div class="qslist">${sets.map(qsSetRow).join("")}</div><p><a class="lnk" href="#qs/library">All saved sets</a></p>` : ""}
     <p class="note qsfoot">Questions are student-made from the 2020 to 2022 classes (the Class of 2024 set was reviewed by instructors). Some may not match this year's lectures.</p>`);
   qsWireQuick();
   qsWireSets();
 }
+function qsQuick(k, el) {
+  if (k === "due") return qsStart("Review what's due", shuffle(qsDue()).slice(0, 30), { mode: "tutor", exam: "review" });
+  if (k === "missed") return qsStart("Redo mistakes", shuffle(qsMissedNow()).slice(0, 25), { mode: "tutor" });
+  if (k === "new") return qsStart("20 new questions", qsSpread(qsMatch({ status: "new" }), 20), { mode: "tutor" });
+  if (k === "block") return qsStart(`${qsBlockName(el.dataset.b)}: quick 10`, qsSpread(qsMatch({ blocks: [el.dataset.b] }), 10), { mode: "tutor" });
+  if (k === "weak") {
+    const lecs = {};
+    for (const q of qsCB()) if (q.lec) (lecs[q.lec] = lecs[q.lec] || []).push(q);
+    let w = null;
+    for (const [id, list] of Object.entries(lecs)) { const s = qsSum(list); if (s.seen >= 3 && (!w || s.acc < w.acc)) w = { id, acc: s.acc, list }; }
+    if (w) return qsStart((qsLec(w.id) || { l: { title: "Weakest lecture" } }).l.title, shuffle(w.list).slice(0, 15), { mode: "tutor" });
+  }
+}
 function qsWireQuick() {
-  document.querySelectorAll("#main [data-quick]").forEach((a) => (a.onclick = (e) => {
-    e.preventDefault();
-    const k = a.dataset.quick;
-    if (k === "due") return qsStart("Review what's due", shuffle(qsDue()).slice(0, 30), { mode: "tutor", exam: "review" });
-    if (k === "missed") return qsStart("Redo mistakes", shuffle(qsMissedNow()).slice(0, 25), { mode: "tutor" });
-    if (k === "new") return qsStart("20 new questions", qsSpread(qsMatch({ status: "new" }), 20), { mode: "tutor" });
-    if (k === "block") return qsStart(`${qsBlockName(a.dataset.b)}: quick 10`, qsSpread(qsMatch({ blocks: [a.dataset.b] }), 10), { mode: "tutor" });
-    if (k === "weak") {
-      const lecs = {};
-      for (const q of QS.bank) if (q.lec) (lecs[q.lec] = lecs[q.lec] || []).push(q);
-      let w = null;
-      for (const [id, list] of Object.entries(lecs)) { const s = qsSum(list); if (s.seen >= 3 && (!w || s.acc < w.acc)) w = { id, acc: s.acc, list }; }
-      if (w) return qsStart((qsLec(w.id) || { l: { title: "Weakest lecture" } }).l.title, shuffle(w.list).slice(0, 15), { mode: "tutor" });
-    }
-  }));
+  document.querySelectorAll("#main [data-quick]").forEach((a) => (a.onclick = (e) => { e.preventDefault(); qsQuick(a.dataset.quick, a); }));
 }
 
 /* ---------- Build ---------- */
 let QS_F = null;
-function qsFdef() { return { course: (qsCourses()[0] || {}).id, blocks: [], weeks: [], lecs: [], skills: [], src: [], status: "all", n: 20, mode: "tutor", per: 72, order: "mix", open: "" }; }
+function qsFdef() { return { course: qsCo(), blocks: [], weeks: [], lecs: [], skills: [], src: [], status: "all", n: 20, mode: "tutor", per: 72, order: "mix", open: "" }; }
 function qsBuild() {
-  if (!QS_F) { try { QS_F = Object.assign(qsFdef(), JSON.parse(localStorage.getItem("gm-qs-f") || "{}")); } catch (e) { QS_F = qsFdef(); } }
-  const f = QS_F, C = qsCourses(), co = C.find((c) => c.id === f.course) || C[0];
+  if (!QS_F) { try { QS_F = Object.assign(qsFdef(), JSON.parse(localStorage.getItem("gm-qs-f-" + qsCo()) || "{}")); } catch (e) { QS_F = qsFdef(); } }
+  const f = QS_F, C = qsCourses(), co = C.find((c) => c.id === qsCo()) || C[0];
+  f.course = co.id;
   const inCourse = QS.bank.filter((q) => q.course === co.id);
   const blocks = co.blocks.filter((b) => inCourse.some((q) => q.block === b.id));
   const selB = f.blocks.length ? blocks.filter((b) => f.blocks.includes(b.id)) : blocks;
@@ -482,8 +519,7 @@ function qsBuild() {
   const count = (fn) => QS.bank.filter((q) => q.course === co.id && fn(q)).length;
   $("#main").innerHTML = qsShell("build", `
   <div class="qsbuild">
-    <section class="qbs"><h3>Course</h3><div class="chips">${C.filter((c) => QS.bank.some((q) => q.course === c.id)).map((c) => chip(c.id === co.id, `data-co="${c.id}"`, esc(c.title))).join("")}</div></section>
-    <section class="qbs"><h3>Blocks <span>none picked means all</span></h3><div class="chips">${blocks.map((b) => chip(f.blocks.includes(b.id), `data-bl="${b.id}"`, esc(b.title) + (b.sub ? `<small>${esc(b.sub)}</small>` : ""), count((q) => q.block === b.id))).join("")}</div></section>
+    ${blocks.length < 2 ? "" : `<section class="qbs"><h3>Blocks <span>none picked means all</span></h3><div class="chips">${blocks.map((b) => chip(f.blocks.includes(b.id), `data-bl="${b.id}"`, esc(b.title) + (b.sub ? `<small>${esc(b.sub)}</small>` : ""), count((q) => q.block === b.id))).join("")}</div></section>`}
     <section class="qbs"><h3>Weeks</h3><div class="chips">${weeks.map(([b, w]) => chip(f.weeks.includes(b.id + ":" + w), `data-wk="${b.id}:${w}"`, (selB.length > 1 ? esc(b.title) + " · " : "") + "Week " + w, count((q) => q.block === b.id && qsWeek(q) === w))).join("")}</div></section>
     ${lecOpts.length ? `<section class="qbs"><details ${f.open === "lec" || f.lecs.length ? "open" : ""} data-open="lec"><summary><h3>Lectures <span>${f.lecs.length ? f.lecs.length + " picked" : "optional"}</span></h3></summary>
       <div class="qblecs">${lecOpts.map(([b, u, l, n]) => `<label class="qbl"><input type="checkbox" data-lec="${l.id}" ${f.lecs.includes(l.id) ? "checked" : ""}><span>${esc(l.title)}</span><em>Week ${u.wk || u.n} · ${n}</em></label>`).join("")}</div></details></section>` : (selB.some((b) => !b.c) ? `<p class="note">${esc(selB.filter((b) => !b.c).map((b) => b.title).join(", "))} has no notes in Gamma yet, so its questions aren't linked to lectures. Pick by week instead.</p>` : "")}
@@ -497,10 +533,9 @@ function qsBuild() {
   </div>
   <div class="qbbar"><span><b>${pool.length}</b> ${pool.length === 1 ? "question matches" : "questions match"}</span>
     <button type="button" class="btn ghost" id="qbreset">Reset</button><button type="button" class="btn ghost" id="qbsave" ${pool.length ? "" : "disabled"}>Save as set</button><button type="button" class="btn" id="qbgo" ${pool.length ? "" : "disabled"}>Start ${nPick || ""}</button></div>`);
-  const save = () => { try { localStorage.setItem("gm-qs-f", JSON.stringify(QS_F)); } catch (e) {} qsBuild(); qsWireTabs(); };
+  const save = () => { try { localStorage.setItem("gm-qs-f-" + qsCo(), JSON.stringify(QS_F)); } catch (e) {} qsBuild(); qsWireTabs(); };
   const tog = (arr, v) => (arr.includes(v) ? arr.splice(arr.indexOf(v), 1) : arr.push(v));
   const M = $("#main");
-  M.querySelectorAll("[data-co]").forEach((b) => (b.onclick = () => { Object.assign(f, { course: b.dataset.co, blocks: [], weeks: [], lecs: [] }); save(); }));
   M.querySelectorAll("[data-bl]").forEach((b) => (b.onclick = () => { tog(f.blocks, b.dataset.bl); f.weeks = f.weeks.filter((w) => !f.blocks.length || f.blocks.includes(w.split(":")[0])); f.lecs = []; save(); }));
   M.querySelectorAll("[data-wk]").forEach((b) => (b.onclick = () => { tog(f.weeks, b.dataset.wk); f.lecs = []; save(); }));
   M.querySelectorAll("[data-lec]").forEach((b) => (b.onchange = () => { tog(f.lecs, b.dataset.lec); f.open = "lec"; save(); }));
@@ -511,7 +546,7 @@ function qsBuild() {
   M.querySelectorAll("[data-per]").forEach((b) => (b.onclick = () => { f.per = +b.dataset.per; save(); }));
   M.querySelectorAll("[data-or]").forEach((b) => (b.onclick = () => { f.order = b.dataset.or; save(); }));
   const r = $("#qbn");
-  if (r) { r.oninput = () => { $("#qbno").textContent = r.value; $("#qbgo").textContent = "Start " + r.value; }; r.onchange = () => { f.n = +r.value; try { localStorage.setItem("gm-qs-f", JSON.stringify(QS_F)); } catch (e) {} }; }
+  if (r) { r.oninput = () => { $("#qbno").textContent = r.value; $("#qbgo").textContent = "Start " + r.value; }; r.onchange = () => { f.n = +r.value; try { localStorage.setItem("gm-qs-f-" + qsCo(), JSON.stringify(QS_F)); } catch (e) {} }; }
   $("#qbreset").onclick = () => { QS_F = qsFdef(); save(); };
   const pick = () => { const n = +($("#qbn") || { value: nPick }).value; const list = f.order === "seq" ? qsOrder(qsSpread(pool, n)) : qsSpread(pool, n); return list; };
   const spec = () => ({ f: JSON.parse(JSON.stringify(f)), course: co.id });
@@ -543,15 +578,15 @@ function qsNameSet(def, cb) {
 /* ---------- Exams: block tests and course finals ---------- */
 function qsExamDefs() {
   const out = [];
-  for (const co of qsCourses()) {
-    const blocks = co.blocks.filter((b) => QS.bank.some((q) => q.block === b.id));
+  for (const co of qsCourses().filter((c) => c.id === qsCo())) {
+    const blocks = co.blocks.filter((b) => qsCB().some((q) => q.block === b.id));
     for (const b of blocks) out.push({ id: "blk-" + b.id, kind: "Block test", name: `${b.title} test`, sub: b.sub, f: { blocks: [b.id], auto: true }, n: 40, course: co });
     if (blocks.length > 1) out.push({ id: "fin-" + co.id, kind: "Course final", name: `${co.title} final`, sub: blocks.map((b) => b.title).join(", "), f: { course: co.id, auto: true }, n: 100, course: co });
   }
   return out;
 }
 function qsExams() {
-  const defs = qsExamDefs(), sessions = QS.sets.filter((s) => s.kind === "session");
+  const defs = qsExamDefs(), sessions = QS.sets.filter((s) => s.kind === "session" && qsCourseOf(s.qids) === qsCo());
   const last = (id) => sessions.filter((s) => s.spec && s.spec.exam === id).sort((a, b) => b.at - a.at)[0];
   $("#main").innerHTML = qsShell("exams", `
     <p class="note qsnote">Exams are timed at 72 seconds a question and show the answers at the end. Questions are spread across every lecture in the block, each sitting draws a fresh mix, and matching questions you mark yourself are left out.</p>
@@ -575,7 +610,8 @@ function qsSessionRow(s) {
     <span class="qsracts"><a class="btn sm ghost" href="#qs/result/${s.id}">Review</a><button type="button" class="btn sm" data-sa="retake">Retake</button>${sc.ok < sc.n ? '<button type="button" class="btn sm ghost" data-sa="missed">Retake missed</button>' : ""}</span></div>`;
 }
 function qsLibrary() {
-  const sets = QS.sets.filter((s) => s.kind !== "session"), sess = QS.sets.filter((s) => s.kind === "session").sort((a, b) => b.at - a.at).slice(0, 30);
+  const mine = QS.sets.filter((s) => qsCourseOf(s.qids) === qsCo());
+  const sets = mine.filter((s) => s.kind !== "session"), sess = mine.filter((s) => s.kind === "session").sort((a, b) => b.at - a.at).slice(0, 30);
   $("#main").innerHTML = qsShell("library", `
     <h2 class="sech">Saved sets</h2>${sets.length ? `<div class="qslist">${sets.map(qsSetRow).join("")}</div>` : `<div class="empty"><b>No saved sets yet.</b><span>On Build, pick what you want and tap Save as set. Exams and finished sittings show up below.</span></div>`}
     <h2 class="sech">Recent sittings</h2>${sess.length ? `<div class="qslist">${sess.map(qsSessionRow).join("")}</div>` : `<div class="empty"><b>Nothing finished yet.</b><span>Each set of questions you finish is kept here, so you can review it or take it again.</span></div>`}`);
@@ -606,8 +642,8 @@ function confirmDel(b) {
 
 /* ---------- Stats ---------- */
 function qsStatsPage() {
-  const S = qsStats(), att = QS.att.filter((a) => QS.byId[a.qid]);
-  const total = qsSum(QS.bank), days = 30, now = Date.now(), day0 = new Date(); day0.setHours(0, 0, 0, 0);
+  const S = qsStats(), att = QS.att.filter((a) => QS.byId[a.qid] && QS.byId[a.qid].course === qsCo());
+  const total = qsSum(qsCB()), days = 30, now = Date.now(), day0 = new Date(); day0.setHours(0, 0, 0, 0);
   const bins = Array.from({ length: days }, (_, i) => ({ t: +day0 - (days - 1 - i) * DAY, n: 0, ok: 0 }));
   for (const a of att) { const k = Math.floor((a.at - bins[0].t) / DAY); if (k >= 0 && k < days) { bins[k].n++; if (a.correct) bins[k].ok++; } }
   const maxN = Math.max(1, ...bins.map((b) => b.n));
@@ -616,20 +652,20 @@ function qsStatsPage() {
   const trend = `<svg class="qstrend" viewBox="0 0 ${days * 10} 64" preserveAspectRatio="none" role="img" aria-label="Questions answered each day for the last 30 days">${bins.map((b, i) => { const h = (b.n / maxN) * 52; return `<rect x="${i * 10 + 1.5}" y="${60 - h}" width="7" height="${Math.max(h, b.n ? 2 : 0.8)}" rx="1.6" class="${b.n ? (b.ok / b.n >= 0.7 ? "hi" : "lo") : "no"}"><title>${new Date(b.t).toLocaleDateString(undefined, { month: "short", day: "numeric" })}: ${b.n} answered${b.n ? ", " + pct(b.ok / b.n) + " right" : ""}</title></rect>`; }).join("")}</svg>`;
   const row = (label, list, extra = "") => { const s = qsSum(list); const [lv, lt] = qsLevel(s); return `<tr><th scope="row">${label}</th><td>${s.seen}<span>/${s.n}</span></td><td>${s.seen ? pct(s.acc) : "–"}</td><td><span class="qbar"><i style="width:${Math.round(s.acc * 100)}%"></i></span></td><td><i class="sq ${lv}"></i>${lt}</td>${extra}</tr>`; };
   const table = (head, rows) => `<div class="qstable"><table><thead><tr><th scope="col">${head}</th><th scope="col">Tried</th><th scope="col">Right</th><th scope="col"><span class="vh">Accuracy bar</span></th><th scope="col">Level</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-  const blocks = qsCourses().flatMap((c) => c.blocks).filter((b) => QS.bank.some((q) => q.block === b.id));
+  const blocks = qsCourses().filter((c) => c.id === qsCo()).flatMap((c) => c.blocks).filter((b) => qsCB().some((q) => q.block === b.id));
   const bSel = QS.statB && blocks.some((b) => b.id === QS.statB) ? QS.statB : (blocks[0] || {}).id;
-  const inB = QS.bank.filter((q) => q.block === bSel), bb = qsBlock(bSel);
+  const inB = qsCB().filter((q) => q.block === bSel), bb = qsBlock(bSel);
   const weeks = [...new Set(inB.map(qsWeek))].sort((a, b) => a - b);
   const lecRows = [];
   if (bb && bb.c) for (const u of bb.c.units) for (const l of u.lessons) { const list = inB.filter((q) => q.lec === l.id); if (list.length) lecRows.push([u, l, list]); }
   $("#main").innerHTML = qsShell("stats", `
     <div class="qsnums">${[[att.length.toLocaleString(), "answered"], [total.seen ? pct(total.acc) : "–", "right on the latest try"], [total.seen + " of " + total.n, "questions tried"], [qsSecs(total.ms || 0), "average per question"], [streak + (streak === 1 ? " day" : " days"), "streak"], [qsDue().length, "due for review"]].map(([v, t]) => `<div class="gc static"><b>${v}</b><span>${t}</span></div>`).join("")}</div>
     <h2 class="sech">Last 30 days</h2><div class="gc static qstrendbox">${trend}<p class="legend"><span><i class="sq hi"></i>70% or more right</span><span><i class="sq lo"></i>Under 70%</span></p></div>
-    <h2 class="sech">By block</h2>${table("Block", blocks.map((b) => row(esc(b.title) + (b.sub ? `<small>${esc(b.sub)}</small>` : ""), QS.bank.filter((q) => q.block === b.id))).join(""))}
-    <h2 class="sech">By skill</h2>${table("Skill", Object.entries(QS_SKILL).map(([k, t]) => [t, QS.bank.filter((q) => q.skill === k)]).filter((x) => x[1].length).map(([t, l]) => row(t, l)).join(""))}
-    <h2 class="sech">By source</h2>${table("Source", QS_SRC.map(([k, t, fn]) => [t, QS.bank.filter(fn)]).filter((x) => x[1].length).map(([t, l]) => row(t, l)).join(""))}
-    <h2 class="sech">Inside a block</h2>
-    <div class="chips">${blocks.map((b) => `<button type="button" class="chip${b.id === bSel ? " on" : ""}" data-sb="${b.id}">${esc(b.title)}</button>`).join("")}</div>
+    ${blocks.length < 2 ? "" : `<h2 class="sech">By block</h2>`}${blocks.length < 2 ? "" : table("Block", blocks.map((b) => row(esc(b.title) + (b.sub ? `<small>${esc(b.sub)}</small>` : ""), qsCB().filter((q) => q.block === b.id))).join(""))}
+    <h2 class="sech">By skill</h2>${table("Skill", Object.entries(QS_SKILL).map(([k, t]) => [t, qsCB().filter((q) => q.skill === k)]).filter((x) => x[1].length).map(([t, l]) => row(t, l)).join(""))}
+    <h2 class="sech">By source</h2>${table("Source", QS_SRC.map(([k, t, fn]) => [t, qsCB().filter(fn)]).filter((x) => x[1].length).map(([t, l]) => row(t, l)).join(""))}
+    <h2 class="sech">${blocks.length > 1 ? "Inside a block" : "By week"}</h2>
+    ${blocks.length > 1 ? `<div class="chips">${blocks.map((b) => `<button type="button" class="chip${b.id === bSel ? " on" : ""}" data-sb="${b.id}">${esc(b.title)}</button>`).join("")}</div>` : ""}
     ${table("Week", weeks.map((w) => row("Week " + w, inB.filter((q) => qsWeek(q) === w))).join(""))}
     ${lecRows.length ? `<h3 class="qsh3">Familiarity by lecture</h3><p class="legend">${[["mastered", "Mastered"], ["proficient", "Proficient"], ["familiar", "Familiar"], ["attempted", "Attempted"], ["notstarted", "Not started"]].map(([k, t]) => `<span><i class="sq ${k}"></i>${t}</span>`).join("")}</p>
       <div class="qsfam">${lecRows.map(([u, l, list]) => { const s = qsSum(list), [lv, lt] = qsLevel(s); return `<button type="button" class="qsfl" data-fl="${l.id}" title="${esc(l.title)}: ${lt}, ${s.seen} of ${s.n} tried"><i class="sq ${lv}"></i><span>${esc(l.title)}</span><em>${s.seen ? pct(s.acc) : s.n + " q"}</em></button>`; }).join("")}</div>` : `<p class="note">These questions aren't linked to lectures yet${bb && !bb.c ? `, because ${esc(bb.title)} has no notes in Gamma` : ""}.</p>`}`);
