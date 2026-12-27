@@ -5,11 +5,11 @@ const BK = {weeks:[],cal:{},story:{},gloss:[],sheets:{},charts:[],figs:{}}; cons
 // Week 1 · The normal heart: structure, electricity, flow and drugs (Jan 4 to 8, 2027)
 BK.weeks.push({n:1, title:"The normal heart: structure, electricity, flow and drugs", blurb:"How the heart is built and wired, how its cells fire and how the ECG records them, how the pump fills and ejects and how blood pressure and flow are controlled, and the first cardiovascular and autonomic drugs that act on all of it.", groups:[
 {name:"1 · Anatomy and electricity", lectures:[
-{id:"c1-ephys", title:"Cardiac Electrical Physiology", who:"Dr. Granton", y:3, mins:20,
+{id:"c1-ephys", title:"Cardiac Electrical Physiology", who:"Dr. Granton", y:2, mins:20,
 big:"Potassium leaking out makes a resting cardiac cell about −90 mV inside; fast sodium channels make the upstroke, slow calcium channels make the plateau that skeletal muscle lacks, and SA node cells leak positive ions until they fire on their own, so the beat they start runs SA node → AV node → bundle of His → bundle branches → Purkinje fibres.",
 los:["Describe an action potential and define its components.","Compare and contrast a cardiac action potential with that of skeletal muscle cells.","List the ion channels involved in each phase of the cardiac action potential.","Describe the concept of rhythmicity.","Outline the normal cardiac conduction system and describe the usual sequence of electrical transmission."],
 secs:[
-{t:"Membrane potential and the action potential", lo:[1], y:"H", h:`
+{t:"Membrane potential and the action potential", lo:[1], y:"M", h:`
 <p class="why">Every ECG wave, arrhythmia and antiarrhythmic drug in this block is a change to this resting potential or to the channels that disturb it.</p>
 <table class="tbl"><tr><th>Ion</th><th>Inside</th><th>Outside</th></tr>
 <tr><td>K+</td><td><b>140 mEq/L</b></td><td>4 mEq/L</td></tr>
@@ -19,15 +19,15 @@ secs:[
 <li>At rest the leak channels are far more permeable to K+ than Na+. K+ leaks out until the negative charge left inside balances the pull of its gradient, so <span class="k">the resting membrane potential is negative inside (about −90 mV) and potassium matters far more than sodium</span>. The pump adds a little.</li></ul>
 <p><b>Parts of an action potential</b> (a rapid change in electrical potential across a membrane that spreads along it):</p>
 <ol class="steps"><li><b>Resting:</b> the membrane is polarized.</li>
-<li><b>Depolarization:</b> a stimulus reaches <b>threshold</b>, <span class="k">voltage-gated Na+ channels open</span> and Na+ rushes in, so the inside turns positive.</li>
+<li><b>Depolarization:</b> a stimulus reaches <b>threshold</b>, voltage-gated Na+ channels open and Na+ rushes in, so the inside turns positive.</li>
 <li><b>Repolarization:</b> Na+ channels close (inactivate) and voltage-gated K+ channels open slowly, returning the cell toward rest.</li></ol>
 <p>Na+ channels have an <b>activation gate</b> and an <b>inactivation gate</b>: resting (−90 mV, closed but ready), activated (open), then inactivated (closed and not ready). The <span class="k">absolute refractory period</span> is the brief time when no stimulus, however strong, can fire another action potential, because the Na+ channels (Ca2+ channels in some cells) are inactivated.</p>
-<div class="box"><b>Clinical link:</b> local anesthetics (lidocaine, procaine) <span class="k">block voltage-gated Na+ channels</span>, so pain fibres cannot fire.</div>
+<div class="box"><b>Clinical link:</b> local anesthetics (lidocaine, procaine) block voltage-gated Na+ channels, so pain fibres cannot fire.</div>
 `},
-{t:"Cardiac vs skeletal action potentials", lo:[2], y:"H", h:`
+{t:"Cardiac vs skeletal action potentials", lo:[2], y:"M", h:`
 <p class="why">The plateau is what makes heart muscle different: it lengthens each beat and the refractory period, and it is where calcium for contraction comes in.</p>
 <div class="cmp"><div><h5>Both</h5><ul><li><b>Fast voltage-gated Na+ channels</b> cause the rapid initial spike</li></ul></div><div><h5>Cardiac only</h5><ul><li>A <span class="k">plateau</span> from <b>slow voltage-gated Ca2+ channels</b>, which open more slowly and hold the membrane positive</li><li>Much longer duration than a skeletal muscle action potential</li></ul></div></div>
-<p>In the plateau, Ca2+ coming in <span class="k">balances the K+ going out</span>, so the potential stays flat. When the Ca2+ channels finally close, K+ efflux wins and repolarization resumes. Calcium influx is the main reason the cardiac action potential looks different from skeletal muscle.</p>
+<p>In the plateau, Ca2+ coming in balances the K+ going out, so the potential stays flat. When the Ca2+ channels finally close, K+ efflux wins and repolarization resumes. Calcium influx is the main reason the cardiac action potential looks different from skeletal muscle.</p>
 `},
 {t:"The five phases and their channels", lo:[3], y:"H", h:`
 <p class="why">"Which ion moves in which phase" is the most-asked question from this lecture, and every antiarrhythmic class later is named for the phase it blocks.</p>
@@ -51,13 +51,13 @@ secs:[
 <li>If the backups also fail: cardiogenic shock or cardiac arrest, needing an emergency <b>artificial pacemaker</b>, either on the chest wall or by a wire into the right ventricle.</li></ul>
 <p class="small">The notes say Ca2+ channels fire the SA node action potential at threshold, and later that repolarization follows "sodium channel" inactivation; either way, the slow inward current, not the fast Na+ spike, drives nodal firing.</p>
 `},
-{t:"The conduction system and timing", lo:[5], y:"H", h:`
+{t:"The conduction system and timing", lo:[5], y:"M", h:`
 <p class="why">The path and its delays are the map you read every ECG against: a long PR is AV node delay, a wide QRS is slow spread through the ventricles.</p>
 <ol class="steps"><li><b>SA node</b> fires and the impulse spreads through atrial muscle.</li>
 <li><b>Internodal pathways</b> carry it to the <b>AV node</b>.</li>
 <li><b>AV bundle (bundle of His)</b> leaves the AV node. There is a <span class="k">delay at the AV node and AV bundle</span> before the ventricles.</li>
 <li>The impulse races down the <b>right and left bundle branches</b> into the <b>Purkinje fibres</b>, which penetrate about a third of the way into the muscle and become continuous with it.</li></ol>
-<p>The AV node normally conducts <span class="k">in one direction only</span>, atria to ventricles.</p>
+<p>The AV node normally conducts in one direction only, atria to ventricles.</p>
 <table class="tbl"><tr><th>Segment</th><th>Time</th></tr>
 <tr><td>SA node → AV node</td><td>0.03 s</td></tr>
 <tr><td>AV node → Purkinje system</td><td><b>0.13 s</b> (the longest step)</td></tr>
@@ -66,17 +66,17 @@ secs:[
 <tr><td>SA node → most ventricular muscle</td><td>about 0.19 s</td></tr></table>
 <p class="small">The notes give the whole trip as 0.19 s, but the four listed steps add up to 0.22 s; learn the order and that the AV delay is the biggest piece.</p>
 `},
-{t:"Case readings: drugs and potassium on the action potential", lo:[1,3], y:"M", h:`
+{t:"Case readings: drugs and potassium on the action potential", lo:[1,3], y:"L", h:`
 <p class="why">The two case reports attached to this module show the channel physiology at the bedside: one poison blocks Na+ channels, the other changes the resting potential.</p>
 <p class="small">These are background readings that came with the module; the slides do not test them directly.</p>
-<div class="case"><b>Tricyclic antidepressant (TCA) overdose:</b> seizures, then a wide-complex tachycardia and repeated pulseless VT arrests. TCAs <span class="k">block cardiac fast Na+ channels</span> (a quinidine-like effect), so phase 0 slows and the <b>QRS widens</b> (its width predicts severity); the QT and PR also lengthen. They are also anticholinergic and block NE reuptake (the commonest rhythm is <b>sinus tachycardia</b>) and block α receptors (hypotension). <span class="k">Sodium bicarbonate is first line</span> (narrows the QRS, raises BP); lidocaine (class Ib) is for refractory arrhythmias, while class Ia and Ic Na+ blockers are avoided.</div>
+<div class="case"><b>Tricyclic antidepressant (TCA) overdose:</b> seizures, then a wide-complex tachycardia and repeated pulseless VT arrests. TCAs block cardiac fast Na+ channels (a quinidine-like effect), so phase 0 slows and the <b>QRS widens</b> (its width predicts severity); the QT and PR also lengthen. They are also anticholinergic and block NE reuptake (the commonest rhythm is <b>sinus tachycardia</b>) and block α receptors (hypotension). Sodium bicarbonate is first line (narrows the QRS, raises BP); lidocaine (class Ib) is for refractory arrhythmias, while class Ia and Ic Na+ blockers are avoided.</div>
 <div class="case"><b>Hyperkalemia (K+ 10 mEq/L) mistaken for VT</b> in a dialysis patient with a QRS of 238 ms. A high outside K+ makes the resting potential <b>less negative</b> (−90 → −80 mV), so fewer Na+ channels are available, phase 0 rises slowly and conduction slows. Faster K+ efflux shortens repolarization.</div>
 <table class="tbl"><tr><th>Serum K+ (mEq/L)</th><th>ECG</th></tr>
-<tr><td>&gt; 5.5</td><td><span class="k">Narrow-based, peaked T waves</span> (earliest sign; only some patients show it)</td></tr>
+<tr><td>&gt; 5.5</td><td>Narrow-based, peaked T waves (earliest sign; only some patients show it)</td></tr>
 <tr><td>&gt; 6.5</td><td>Wide QRS, long PR (may look like a bundle branch block)</td></tr>
 <tr><td>8-9</td><td>SA node drives the ventricles with no atrial activity: no P waves, wide QRS, mimics VT</td></tr>
 <tr><td>~10</td><td>Junctional rhythm, then QRS merges with T into a <b>sine wave</b></td></tr></table>
-<p><b>Treatment in three steps:</b> (1) <span class="k">IV calcium first</span> to stabilize the membrane (works in 1-3 min, lasts 30-60 min); (2) shift K+ into cells: insulin with dextrose (Na+/K+ pump), β2 agonist (albuterol), bicarbonate only with severe acidosis; (3) remove K+: exchange resin, or dialysis.</p>
+<p><b>Treatment in three steps:</b> (1) IV calcium first to stabilize the membrane (works in 1-3 min, lasts 30-60 min); (2) shift K+ into cells: insulin with dextrose (Na+/K+ pump), β2 agonist (albuterol), bicarbonate only with severe acidosis; (3) remove K+: exchange resin, or dialysis.</p>
 `}],
 rr:["K+ 140 inside / 4 outside; Na+ 140 outside / 14 inside; kept by the Na+/K+ pump (3 Na+ out, 2 K+ in).","Resting potential about −90 mV, negative inside, set mainly by K+ because the membrane is most permeable to it.","Three determinants of an ion's effect: charge, permeability, concentration gradient.","Threshold → voltage-gated Na+ channels open (depolarization); Na+ inactivation + slow K+ opening (repolarization); absolute refractory period = Na+ channels inactivated.","Cardiac AP has a plateau from slow voltage-gated Ca2+ channels; both cardiac and skeletal have the fast Na+ spike.","Phase 0 Na+ in; 1 Na+ closes, K+ out; 2 Ca2+ in (plateau); 3 Ca2+ closes, K+ out; 4 rest.","SA node: resting −55 to −60 mV, Na+ and Ca2+ leak in, fires at about −40 mV; backups (AV node) are slower.","SA → atria → internodal pathways → AV node (delay, one-way) → His → bundle branches → Purkinje; about 0.19 s.","Never give K+ rapidly; lidocaine blocks Na+ channels.","TCA overdose: Na+ channel block → wide QRS, treat with bicarbonate; hyperkalemia: peaked T → wide QRS → sine wave, treat with calcium first."],
 cards:[["What sets the resting membrane potential of a cardiac cell?","Mainly K+ leaking out down its gradient (the membrane is far more permeable to K+); the Na+/K+ pump contributes."],["Approximate resting potential of a ventricular myocyte?","About −90 mV (negative inside)."],["Intracellular and extracellular K+ concentrations?","About 140 mEq/L inside and 4 mEq/L outside."],["Three factors that decide how an ion affects the membrane potential?","Its charge, the membrane's permeability to it, and its concentration on each side."],["What opens at threshold to depolarize a nerve or myocyte?","Voltage-gated (fast) Na+ channels."],["What causes repolarization in a typical action potential?","Na+ channels inactivate and voltage-gated K+ channels open slowly."],["Why is there an absolute refractory period?","Voltage-gated Na+ channels (Ca2+ channels in some cells) are inactivated and cannot reopen yet."],["How do local anesthetics work?","They block voltage-gated Na+ channels, making them harder to open."],["What causes the plateau of the cardiac action potential?","Slow voltage-gated Ca2+ channels: Ca2+ influx balances K+ efflux."],["What do cardiac and skeletal action potentials share?","A rapid initial spike from fast voltage-gated Na+ channels."],["Phase 0 of the cardiac action potential?","Depolarization: fast Na+ channels open, Na+ rushes in."],["Phase 1?","Early repolarization: fast Na+ channels close, K+ channels open and K+ leaves."],["Phase 2?","Plateau: slow Ca2+ channels open and Ca2+ enters."],["Phase 3?","Late repolarization: Ca2+ channels close while K+ keeps flowing out."],["Phase 4?","Resting membrane potential."],["What closes the slow Ca2+ channels?","Rising cytosolic Ca2+ (they start opening in phase 0)."],["Why must potassium never be given as a rapid IV bolus?","A sudden rise in K+ disrupts the action potential and will almost certainly cause cardiac arrest."],["Where is the SA node?","In the right atrium just below the opening of the superior vena cava."],["Resting potential of SA node cells?","About −55 to −60 mV."],["Why can SA node cells fire on their own?","A greater leak of Na+ and Ca2+ into the cell makes the potential drift up to threshold (about −40 mV)."],["What takes over if the SA node fails?","Other conduction tissue such as the AV node, at a slower intrinsic rate."],["Order of normal conduction?","SA node → atria/internodal pathways → AV node → AV bundle (His) → right and left bundle branches → Purkinje fibres."],["Where is conduction delayed?","At the AV node and AV bundle (AV node to Purkinje about 0.13 s)."],["In which direction does the AV node normally conduct?","One direction only: atria to ventricles."],["How long from SA node to most ventricular muscle?","About 0.19 s."],["Why does a TCA overdose widen the QRS, and what is first-line treatment?","TCAs block cardiac fast Na+ channels; give sodium bicarbonate."],["Earliest ECG sign of hyperkalemia?","Narrow-based peaked T waves (K+ above about 5.5)."],["Why does hyperkalemia slow conduction?","The resting potential becomes less negative, so fewer Na+ channels are available and phase 0 rises slowly."],["First treatment for hyperkalemia with ECG changes?","IV calcium to stabilize the membrane, then shift K+ into cells (insulin with dextrose), then remove it."]]},
@@ -85,10 +85,10 @@ cards:[["What sets the resting membrane potential of a cardiac cell?","Mainly K+
 big:"The ECG is the sum of the heart's electrical vectors seen from 12 directions: a wave heading toward a lead's positive pole writes upward, so the P, QRS and T waves, their intervals and the leads they change tell you rate, conduction, chamber size and where the heart is ischemic.",
 los:["Relate cardiac activation to the P wave, QRS complex and T wave","Name the 12 leads and the regions of the left ventricle each group views","Read ECG paper for time and voltage and calculate heart rate","Know the normal PR, QRS and QT intervals","Recognise the ECG changes of ischemia, infarction, chamber hypertrophy and bundle branch block"],
 secs:[
-{t:"How the ECG sees the heart", lo:[1], y:"H", h:`
+{t:"How the ECG sees the heart", lo:[1], y:"M", h:`
 <p class="small">This module has no objectives slide; the objectives above are built from its headings and question slides. The recommended Dubin ECG textbook that goes with it was not available, so these notes use the slides only.</p>
 <p class="why">Once you know why a wave points up or down in a lead, every pattern later (axis, bundle branch block, infarct location) is just geometry.</p>
-<p>Sinus activation runs <b>SA node → AV node → bundle of His → right and left bundle branches → Purkinje fibres</b>. Each cell's local signal has three parts (depolarization, plateau, repolarization); the surface ECG is the <span class="k">vector sum of the whole heart</span>.</p>
+<p>Sinus activation runs <b>SA node → AV node → bundle of His → right and left bundle branches → Purkinje fibres</b>. Each cell's local signal has three parts (depolarization, plateau, repolarization); the surface ECG is the vector sum of the whole heart.</p>
 <table class="tbl"><tr><th>Wave of depolarization relative to the lead's positive electrode</th><th>Deflection</th></tr>
 <tr><td>Heading toward it</td><td><span class="k">Upright (positive)</span></td></tr>
 <tr><td>Heading away from it</td><td>Downward (negative)</td></tr>
@@ -113,7 +113,7 @@ secs:[
 <tr><td>1</td><td>0.2 s</td><td>300</td></tr><tr><td>2</td><td>0.4 s</td><td>150</td></tr><tr><td>3</td><td>0.6 s</td><td>100</td></tr><tr><td>4</td><td>0.8 s</td><td>75</td></tr><tr><td>5</td><td>1.0 s</td><td>60</td></tr><tr><td>6</td><td>1.2 s</td><td>50</td></tr></table>
 <div class="box"><span class="k">Heart rate (bpm) = 60 / RR (seconds)</span>, or 300 ÷ large boxes between beats ("300, 150, 100, 75, 60, 50").</div>
 `},
-{t:"Waves and the three key intervals", lo:[1,4], y:"H", h:`
+{t:"Waves and the three key intervals", lo:[1,4], y:"M", h:`
 <p class="why">Normal ranges are what you compare against: a long PR, wide QRS or long QT each points to a different problem.</p>
 <table class="tbl"><tr><th>Wave</th><th>What it is</th></tr>
 <tr><td>P</td><td>Atrial depolarization</td></tr>
@@ -124,7 +124,7 @@ secs:[
 <table class="tbl"><tr><th>Interval (ms)</th><th>Normal</th></tr>
 <tr><td>PR interval</td><td><span class="k">120-200</span></td></tr>
 <tr><td>QRS duration</td><td><span class="k">80-120</span></td></tr>
-<tr><td>QT duration (corrected, QTc)</td><td><span class="k">≤ 440 male, ≤ 460 female</span></td></tr></table>
+<tr><td>QT duration (corrected, QTc)</td><td>≤ 440 male, ≤ 460 female</td></tr></table>
 `},
 {t:"Ischemia and infarction", lo:[5], y:"H", h:`
 <p class="why">The ST segment is the first thing to check in chest pain: ST elevation means a heart attack needing urgent reperfusion.</p>
@@ -136,18 +136,18 @@ secs:[
 <tr><td><b>Q waves</b></td><td><span class="k">Completed transmural infarction</span> (they persist on later ECGs)</td></tr></table>
 <p>The examples on the slides: strips from III and aVF showing ST elevation, T inversion and Q waves; a 12-lead with <b>ST elevation in V1-V3</b> (anterior); and one with <b>ST elevation in II, III, aVF</b> (inferior) with ST depression in I and aVL on the opposite side.</p>
 `},
-{t:"Hypertrophy and bundle branch block", lo:[5], y:"H", h:`
+{t:"Hypertrophy and bundle branch block", lo:[5], y:"M", h:`
 <p class="why">More muscle means more voltage, and a blocked bundle means late, slow activation of one ventricle: both are pattern questions you can reason out from the leads.</p>
-<p><b>Hypertrophy principles:</b> any of the four chambers can hypertrophy; <span class="k">increased muscle mass means increased voltage</span>; look in the leads that sample that chamber.</p>
+<p><b>Hypertrophy principles:</b> any of the four chambers can hypertrophy; increased muscle mass means increased voltage; look in the leads that sample that chamber.</p>
 <table class="tbl"><tr><th>Chamber</th><th>ECG</th></tr>
 <tr><td>Right atrium</td><td>Tall P in II, III, aVF</td></tr>
 <tr><td>Left atrium</td><td>Long, notched or biphasic P in I, II or V1</td></tr>
-<tr><td>Left ventricle</td><td><span class="k">Large S in V1 + large R in V6</span></td></tr>
+<tr><td>Left ventricle</td><td>Large S in V1 + large R in V6</td></tr>
 <tr><td>Right ventricle</td><td><span class="k">Large R in V1-V3</span></td></tr></table>
 <p><b>Bundle branches (wide QRS when blocked).</b> Normal sequence: (1) the LBB activates the septum, (2) the RBB activates the RV, (3) the LBB activates the LV.</p>
-<div class="cmp"><div><h5>Right bundle branch block</h5><ul><li>LBB activates the septum and LV normally</li><li><span class="k">RV is activated late, through the LBB</span></li></ul></div><div><h5>Left bundle branch block</h5><ul><li>RBB activates the RV</li><li><span class="k">Septum and LV are activated late, through the RBB</span></li></ul></div></div>
+<div class="cmp"><div><h5>Right bundle branch block</h5><ul><li>LBB activates the septum and LV normally</li><li><span class="k">RV is activated late, through the LBB</span></li></ul></div><div><h5>Left bundle branch block</h5><ul><li>RBB activates the RV</li><li>Septum and LV are activated late, through the RBB</li></ul></div></div>
 `},
-{t:"Practice ECGs from the slides", lo:[3,5], y:"M", h:`
+{t:"Practice ECGs from the slides", lo:[3,5], y:"L", h:`
 <p class="why">The lecture ends with a run of real tracings and short stems; use them to practise a routine: rate, rhythm (P before every QRS?), PR, QRS width, ST and T, voltage.</p>
 <p class="small">The slides give the stems and tracings but no answer key; the right column says what to look for, and names a finding only where the tracing shows it plainly.</p>
 <table class="tbl"><tr><th>Stem</th><th>What to look for</th></tr>
@@ -167,13 +167,13 @@ cards:[["What does a positive (upright) deflection mean?","The wave of depolariz
 big:"The heart sits in the middle mediastinum inside a three-layer pericardial sac; know each chamber's features, where each valve is heard, which coronary branch feeds which wall, and that cardiac pain rides the T1-T4/5 sympathetics while pericardial pain rides the phrenic nerves (C3-C5).",
 los:["Describe the subdivisions of the mediastinum and their major contents","Describe the layers and innervation of the pericardial sac and relate them to pericarditis, tamponade and pericardiocentesis","Identify the chambers, internal features, septa and valves of the heart and where each valve is auscultated","Describe the coronary arteries, cardiac veins and coronary dominance","Describe the conduction system and autonomic innervation of the heart and the pathway of referred cardiac pain"],
 secs:[
-{t:"Mediastinum: borders and compartments", lo:[1], y:"H", h:`
+{t:"Mediastinum: borders and compartments", lo:[1], y:"M", h:`
 <p class="small">The slides mark sections by "LO" number but have no objectives list; the objectives above are built from their headings and the mini text notes.</p>
 <p class="why">Compartment questions ("which of these is NOT in the posterior mediastinum?") are classic, and the borders tell you what a widened mediastinum on X-ray could be.</p>
 <p>The <b>mediastinum</b> ("middle space") lies between the two pleural sacs; every thoracic structure except the lungs is in it. A plane from the <span class="k">sternal angle to the T4/T5 disc</span> divides it.</p>
 <table class="tbl"><tr><th>Part</th><th>Borders</th><th>Major contents</th></tr>
 <tr><td><b>Superior</b></td><td>Superior thoracic aperture to the sternal angle/T4</td><td>Thymus, brachiocephalic veins, SVC, aortic arch and branches, vagus and phrenic nerves, left recurrent laryngeal nerve, ligamentum arteriosum, trachea, esophagus, thoracic duct</td></tr>
-<tr><td><b>Anterior</b> (inferior)</td><td>Sternum to pericardial sac; smallest</td><td><span class="k">Thymus</span>, fat, lymph nodes, internal thoracic vessels</td></tr>
+<tr><td><b>Anterior</b> (inferior)</td><td>Sternum to pericardial sac; smallest</td><td>Thymus, fat, lymph nodes, internal thoracic vessels</td></tr>
 <tr><td><b>Middle</b> (inferior)</td><td>Within the pericardial sac</td><td>Heart, ascending aorta, pulmonary vessels, terminal SVC, phrenic nerves and pericardiophrenic vessels</td></tr>
 <tr><td><b>Posterior</b> (inferior)</td><td>Pericardial sac and lung roots to the thoracic vertebrae</td><td><span class="k">Descending aorta, esophagus, thoracic duct, vagus nerves, azygos system, sympathetic chain</span>, thoracic splanchnic nerves</td></tr></table>
 <p>Structures can pass through more than one part (the esophagus and thoracic duct run superior and posterior).</p>
@@ -192,39 +192,39 @@ secs:[
 <tr><td>Parasympathetic</td><td>Vagus nerve</td></tr></table>
 <ul><li><b>Pericarditis:</b> the inflamed surface becomes rough, giving a rustling <b>friction</b> sound on auscultation; some causes produce an <b>effusion</b>.</li>
 <li><b>Cardiac tamponade:</b> fluid or blood in the sac (from cardiomegaly, illness or a wound) <span class="k">compresses the heart, stops it filling and lowers cardiac output</span>; potentially lethal.</li>
-<li><b>Pericardiocentesis:</b> a wide-bore needle in the <b>5th or 6th intercostal space near the sternum</b> or via the infrasternal angle; to reach the fluid it passes the fibrous and then the <b>parietal</b> layer.</li></ul>
+<li><b>Pericardiocentesis:</b> a wide-bore needle in the <b>5th or 6th intercostal space near the sternum</b> or via the infrasternal angle; to reach the fluid <span class="k">it passes the fibrous and then the <b>parietal</b> layer</span>.</li></ul>
 `},
-{t:"Chambers and their features", lo:[3], y:"H", h:`
+{t:"Chambers and their features", lo:[3], y:"M", h:`
 <p class="why">These named features come back as landmarks: the fossa ovalis in congenital disease, papillary muscles in mitral regurgitation, the moderator band in conduction.</p>
 <p>The heart rests on the diaphragm in the inferior middle mediastinum, apex to the left. Anteriorly you see mostly the <b>right ventricle</b>, the right atrium, part of the LV and the left auricle; the <b>left atrium forms most of the base</b> (posterior).</p>
 <table class="tbl"><tr><th>Chamber</th><th>Key features</th></tr>
 <tr><td><b>Right atrium</b></td><td>Pectinate muscles in the auricle and front, separated from the smooth back wall by the <b>crista terminalis</b>; <b>fossa ovalis</b> on the interatrial septum; receives the SVC (upper body), IVC (lower body, largest vein) and <b>coronary sinus</b> (opens between the tricuspid valve and IVC)</td></tr>
-<tr><td><b>Right ventricle</b></td><td>Tricuspid valve on a fibrous ring, cusps tied by chordae tendineae to <b>three papillary muscles</b> (anterior, posterior, septal); trabeculae carneae; <span class="k">septomarginal trabecula (moderator band)</span> carrying conduction fibres to the anterior papillary muscle; smooth <b>conus arteriosus</b> → pulmonary valve (3 cusps) → pulmonary trunk</td></tr>
+<tr><td><b>Right ventricle</b></td><td>Tricuspid valve on a fibrous ring, cusps tied by chordae tendineae to <b>three papillary muscles</b> (anterior, posterior, septal); trabeculae carneae; septomarginal trabecula (moderator band) carrying conduction fibres to the anterior papillary muscle; smooth <b>conus arteriosus</b> → pulmonary valve (3 cusps) → pulmonary trunk</td></tr>
 <tr><td><b>Left atrium</b></td><td>Smooth wall, slightly thicker than the RA; pectinate muscles only in the small left auricle; receives <b>four pulmonary veins</b></td></tr>
 <tr><td><b>Left ventricle</b></td><td>Mitral (bicuspid) valve with <b>two papillary muscles</b> (anterior, posterior) that contract with the LV; fine trabeculae carneae; <span class="k">thicker wall than the RV</span> because it pumps against systemic pressure; aortic valve (left, right, posterior cusps)</td></tr></table>
 <ul><li>Pulmonary arteries are the <b>only arteries carrying deoxygenated blood</b>; pulmonary veins the only veins carrying oxygenated blood.</li>
 <li>Pulmonary trunk: anterior and to the left; aorta to its right. SVC drains the upper third of the body, IVC the lower two thirds.</li>
-<li>When the ventricle contracts, the papillary muscles contract too, tensing the chordae so the cusps are not pushed back into the atrium.</li></ul>
+<li>When the ventricle contracts, <span class="k">the papillary muscles contract too, tensing the chordae</span> so the cusps are not pushed back into the atrium.</li></ul>
 `},
 {t:"Septa and septal defects", lo:[3], y:"M", h:`
 <p class="why">Septal defects are the shunts you will meet again in congenital heart disease.</p>
 <div class="cmp"><div><h5>Interatrial septum</h5><ul><li><b>Fossa ovalis</b> on its right side: remnant of the fetal foramen ovale, which shunted blood to the left heart past the lungs</li><li><b>ASD</b>: often incomplete closure (<b>patent foramen ovale</b>), may go unnoticed; a big one shunts left → right, causing right-sided hypertrophy and a dilated pulmonary trunk</li></ul></div><div><h5>Interventricular septum</h5><ul><li>Thin posterosuperior <b>membranous</b> part and a large <b>muscular</b> part</li><li><b>VSD</b>: <span class="k">the most common heart defect</span>; can cause pulmonary hypertension and right heart failure; common in Down syndrome</li></ul></div></div>
 `},
-{t:"Valves: timing and auscultation", lo:[3], y:"H", h:`
+{t:"Valves: timing and auscultation", lo:[3], y:"M", h:`
 <p class="why">You listen where the sound travels, not where the valve sits; these four spots are your exam routine for every murmur.</p>
 <div class="cmp"><div><h5>Systole (contraction)</h5><ul><li><b>AV valves closed</b></li><li>Semilunar valves open: blood leaves the heart</li></ul></div><div><h5>Diastole (relaxation)</h5><ul><li><b>AV valves open</b>: ventricles fill</li><li>Semilunar valves closed</li></ul></div></div>
 <table class="tbl"><tr><th>Valve</th><th>Surface location</th><th>Best heard</th></tr>
-<tr><td>Pulmonary</td><td>3rd rib</td><td><span class="k">Left 2nd/3rd intercostal space</span></td></tr>
+<tr><td>Pulmonary</td><td>3rd rib</td><td>Left 2nd/3rd intercostal space</td></tr>
 <tr><td>Aortic</td><td>3rd intercostal space</td><td><span class="k">Right 2nd intercostal space</span></td></tr>
 <tr><td>Mitral</td><td>4th rib</td><td><span class="k">Apex, left 5th intercostal space</span></td></tr>
-<tr><td>Tricuspid</td><td>4th intercostal space</td><td><span class="k">Lower left sternal border</span></td></tr></table>
+<tr><td>Tricuspid</td><td>4th intercostal space</td><td>Lower left sternal border</td></tr></table>
 `},
 {t:"Coronary arteries, veins and dominance", lo:[4], y:"H", h:`
 <p class="why">Matching a wall of the heart to its artery is how you read an infarct, and the nodal arteries explain why an RCA infarct can cause heart block.</p>
 <p>The <b>right and left coronary arteries</b> are the first branches of the ascending aorta, from the aortic sinuses.</p>
 <table class="tbl"><tr><th>Artery</th><th>Branch</th><th>Supplies</th></tr>
 <tr><td rowspan="4"><b>Right coronary</b> (in the coronary sulcus)</td><td>SA nodal</td><td>SA node (and pulmonary trunk)</td></tr>
-<tr><td>Right marginal</td><td>RV (lateral) and apex</td></tr>
+<tr><td>Right marginal</td><td><span class="k">RV (lateral) and apex</span></td></tr>
 <tr><td>Posterior interventricular (posterior descending)</td><td>RV, LV and the <span class="k">posterior third of the septum</span></td></tr>
 <tr><td>AV nodal</td><td>AV node</td></tr>
 <tr><td rowspan="2"><b>Left coronary</b> (short, in the coronary sulcus)</td><td>Anterior interventricular (<b>LAD</b>)</td><td>RV, LV and the <span class="k">anterior two thirds of the septum</span>; anastomoses with the posterior interventricular</td></tr>
@@ -237,7 +237,7 @@ secs:[
 <p class="why">Why heart attack pain is felt in the chest and left arm, and why pericarditis pain goes to the shoulder, both come from this wiring.</p>
 <ol class="steps"><li><b>SA node</b> ("pacemaker") in the right atrial wall at the SVC-RA junction.</li>
 <li>Three <b>internodal tracts</b> → <b>AV node</b> in the inferior interatrial septum.</li>
-<li><b>AV bundle (bundle of His)</b>: <span class="k">the only electrical connection between atria and ventricles</span>.</li>
+<li><b>AV bundle (bundle of His)</b>: the only electrical connection between atria and ventricles.</li>
 <li>Right and left <b>bundle branches</b> down the interventricular septum toward the apex.</li>
 <li><b>Purkinje fibres</b> spread it from the apex through the rest of the myocardium; the <b>moderator band</b> carries fibres across the RV to the anterior papillary muscle.</li></ol>
 <div class="cmp"><div><h5>Sympathetic</h5><ul><li><b>Cardiopulmonary splanchnics, T1-T4/5</b>, via the cardiac plexus</li><li><span class="k">↑ SA rate, ↑ force, dilates coronary vessels</span></li></ul></div><div><h5>Parasympathetic</h5><ul><li><b>Vagus nerves</b></li><li><span class="k">↓ SA rate, ↓ force, constricts coronary vessels</span></li><li>Also carries reflexes from baroreceptors and chemoreceptors</li></ul></div></div>
@@ -245,7 +245,7 @@ secs:[
 `},
 {t:"Superior and posterior mediastinum structures", lo:[1], y:"M", h:`
 <p class="why">These vessels and nerves explain clinical signs like hoarseness from an aortic aneurysm or a low arm pressure from a subclavian stenosis.</p>
-<ul><li><b>Aortic arch</b> (begins at the sternal angle) gives three branches: <span class="k">brachiocephalic trunk</span> (→ right common carotid + right subclavian), <b>left common carotid</b>, <b>left subclavian</b>. A left subclavian stenosis lowers the left brachial pressure.</li>
+<ul><li><b>Aortic arch</b> (begins at the sternal angle) gives three branches: brachiocephalic trunk (→ right common carotid + right subclavian), <b>left common carotid</b>, <b>left subclavian</b>. <span class="k">A left subclavian stenosis lowers the left brachial pressure</span>.</li>
 <li><b>Brachiocephalic veins</b> form (internal jugular + subclavian) behind the sternoclavicular joints and join behind the 1st costal cartilage to form the <b>SVC</b>; the azygos vein drains into the SVC just above the pericardium.</li>
 <li><b>Azygos system</b> (azygos, hemiazygos, accessory hemiazygos): <span class="k">collateral venous return if the IVC is obstructed</span>.</li>
 <li><b>Phrenic nerves</b> (C3-C5, to the diaphragm) pass <b>anterior</b> to the lung root; <b>vagus nerves</b> pass <b>posterior</b> to it, which tells them apart. Near the diaphragm the vagi form the anterior and posterior vagal trunks.</li>
@@ -263,17 +263,17 @@ cards:[["What level divides the superior and inferior mediastinum?","A plane thr
 big:"The right and left hearts pump the same output in series through low- and high-pressure circuits; each beat runs through seven phases in which valve opening and closing set the pressures, volumes, heart sounds and JVP waves, and the pressure-volume loop shows the whole cycle at once.",
 los:["Identify chambers and valves of the heart","Describe the path of blood flow between heart and systemic and pulmonary circulation","Compare series and parallel arrangement of blood vessels","Identify types of blood vessels and differentiate between them with respect to size, capacitance and resistance","Describe the pressure profile in the pulmonary and systemic circulation","Describe the phases of the cardiac cycle, apply this information to clinical context","Describe the changes of ventricular pressure, ventricular volume, and atrial pressures and volumes during the cardiac cycle"],
 secs:[
-{t:"Blood flow: series and parallel", lo:[1,2,3], y:"H", h:`
+{t:"Blood flow: series and parallel", lo:[1,2,3], y:"M", h:`
 <p class="why">"Series" is why the right and left hearts must pump the same amount; "parallel" is why one organ can get more blood without stealing from the rest.</p>
 <p>Venous blood (oxygen saturation about 75%) enters the <b>right atrium</b> from the SVC and IVC → tricuspid valve → <b>right ventricle</b> → pulmonary valve → pulmonary artery → lungs (oxygenation and CO2 removal) → pulmonary veins → <b>left atrium</b> → mitral valve → <b>left ventricle</b> → aortic valve → aorta.</p>
 <div class="cmp"><div><h5>Pulmonary circulation</h5><ul><li><b>Low pressure</b> (PA about 25/10, mean &lt; 20; mean &gt; 25 mmHg = pulmonary hypertension)</li><li>RV and LV are separated by it and <span class="k">in series: their outputs are matched</span></li><li>R total = R1 + R2 + R3</li></ul></div><div><h5>Systemic circulation</h5><ul><li><b>High pressure</b> (about 120/80)</li><li>Organs in <span class="k">parallel</span>: each organ's flow can be controlled on its own (<b>autoregulation</b>), and all get blood of the same O2 content</li><li>Allows redistribution</li></ul></div></div>
 <p>Pressure = Flow × Resistance. Cardiac output is the same in both circuits, so the lower pulmonary pressure reflects its much lower resistance. The <b>liver</b> is the exception to "parallel": it gets both arterial blood (hepatic artery) and portal venous blood from the gut.</p>
 <ul><li>Organs with high metabolic needs (brain) get a lot of flow for their size; the <b>kidneys</b> get about 20-25% of output to filter blood.</li>
-<li>The heart gets about 3-5% but <span class="k">extracts the most oxygen</span>: coronary sinus pO2 about 28-30 (saturation 55-60%) vs average venous pO2 about 40 (70-75%).</li>
+<li>The heart gets about 3-5% but extracts the most oxygen: coronary sinus pO2 about 28-30 (saturation 55-60%) vs average venous pO2 about 40 (70-75%).</li>
 <li>In hypovolemic or cardiogenic <b>shock</b>, flow is redistributed to heart, brain and breathing muscles and away from skin, muscle, kidney and gut (cool skin, slow capillary refill, low urine output).</li>
 <li>RV and LV outputs are not matched when blood crosses a <b>septal defect</b> (a shunt); the slide also lists pulmonary edema, shock and pulmonary embolism as examples to discuss.</li></ul>
 `},
-{t:"Oxygen delivery and consumption", lo:[2], y:"H", h:`
+{t:"Oxygen delivery and consumption", lo:[2], y:"M", h:`
 <p class="why">Getting oxygen to cells is the whole point of the circulation; these two equations show which knobs (flow, hemoglobin, saturation) matter.</p>
 <div class="box"><span class="k">Oxygen delivery = cardiac output × arterial oxygen content</span><br>CaO2 = (Hb × SaO2 × 1.34) + (PaO2 × 0.031)</div>
 <ul><li><span class="k">Most oxygen is bound to hemoglobin</span>; very little is dissolved. So an arterial saturation over 90% gives an essentially normal oxygen content, and pulse oximetry is a key measure.</li>
@@ -288,7 +288,7 @@ secs:[
 <table class="tbl"><tr><th>Vessel</th><th>Properties</th></tr>
 <tr><td><b>Arteries</b></td><td>High pressure, rapid transit, <b>distensible</b> (stiffen with age → isolated systolic hypertension, wide pulse pressure)</td></tr>
 <tr><td><b>Arterioles</b></td><td>Muscular walls; <span class="k">resistance vessels</span>: constrict and dilate to control microvascular flow; <b>most of the pressure drop</b> occurs here</td></tr>
-<tr><td><b>Capillaries</b></td><td>Tiny but so many that the <span class="k">cross-sectional area is huge</span>, so flow is slow (about 1000× slower than the aorta) and non-pulsatile; thin walls, no smooth muscle; length 0.3-1 mm; the exchange system; <span class="k">capillary pressure about 20 mmHg</span></td></tr>
+<tr><td><b>Capillaries</b></td><td>Tiny but so many that the cross-sectional area is huge, so flow is slow (about 1000× slower than the aorta) and non-pulsatile; thin walls, no smooth muscle; length 0.3-1 mm; the exchange system; <span class="k">capillary pressure about 20 mmHg</span></td></tr>
 <tr><td><b>Venules and veins</b></td><td>Low pressure, <b>compliant</b> (compliance = Δvolume/Δpressure), valves, can constrict and dilate; <span class="k">capacitance vessels holding most of the blood volume</span> (about 60-70%)</td></tr></table>
 <p><b>Capacitance:</b> total body fluid is about 60% of body weight (about 48 L) but blood volume is only about <b>5 L</b>, mostly venous. Vasodilation increases capacitance (blood pools); vasoconstriction decreases it. In hypovolemia the <span class="k">veins constrict to keep venous return and cardiac output up</span> and arterioles constrict to hold BP, which is why BP stays normal after donating 500 mL of blood.</p>
 <p><b>Capillary refill</b> (blanch and release, normal return in 2-3 s) is prolonged by peripheral vasoconstriction and low-flow states, and also by cold, edema and age. External pressure above about 20-30 mmHg for long periods (bony prominences) causes ischemic <b>pressure sores</b>.</p>
@@ -321,7 +321,7 @@ secs:[
 <tr><td><span class="k">about 50-60%</span></td><td>Normal</td></tr>
 <tr><td>30-35%</td><td>Moderately impaired</td></tr>
 <tr><td>&lt; 25%</td><td>Severely decreased</td></tr></table>
-<p>EF is a continuum. Caution: patients can have heart failure with a <span class="k">normal EF</span> (diastolic failure, HFpEF).</p>
+<p>EF is a continuum. Caution: patients can have heart failure with a normal EF (diastolic failure, HFpEF).</p>
 <div class="case"><b>Slide questions:</b> EDV 100, SV 50 → EF 50%. EDV 200, SV 50 → EF 25%, ESV 150 (a dilated, failing ventricle keeping SV by being big). EDV 100, SV 25 → EF 25%.</div>
 <p class="small">One slide gives a normal SV of about 60 mL and another about 70 mL; 70 mL matches the EDV 120 and ESV 50 the slides use.</p>
 `},
@@ -337,13 +337,13 @@ secs:[
 <div class="cmp"><div><h5>Systolic failure (HFrEF)</h5><ul><li><span class="k">Dilated ventricle, ↑ EDV</span></li><li>↑ EDP</li><li><span class="k">↓ SV, ↓ EF</span></li><li>Loop shifts right and narrows</li></ul></div><div><h5>Diastolic failure (HFpEF)</h5><ul><li><span class="k">Stiff, non-compliant ventricle</span></li><li><span class="k">↑ EDP for the same EDV</span></li><li>SV and EF preserved</li><li>Filling curve shifts up</li></ul></div></div>
 <p><b>Pulmonary edema</b> ("wet lungs"): a high LVEDP is transmitted back to the lung capillaries, fluid leaks into the interstitium and alveoli, the lungs stiffen (more work to breathe, shortness of breath), oxygen falls (hypoxia) and infiltrates appear on chest X-ray.</p>
 `},
-{t:"Pressures, pulses and the JVP", lo:[5,7], y:"H", h:`
+{t:"Pressures, pulses and the JVP", lo:[5,7], y:"M", h:`
 <p class="why">Normal pressures are the reference for every catheter and echo number later, and the arterial and venous waveforms are bedside signs you will examine.</p>
 <table class="tbl"><tr><th>Site</th><th>Pressure (mmHg)</th><th>O2 saturation</th></tr>
 <tr><td>Right atrium</td><td>1-5</td><td>75%</td></tr><tr><td>Right ventricle</td><td>25/5</td><td>75%</td></tr><tr><td>Pulmonary artery</td><td>20/10</td><td>75%</td></tr>
-<tr><td>Left atrium</td><td>3-12</td><td>95%</td></tr><tr><td>Left ventricle</td><td><span class="k">120/12</span></td><td>95%</td></tr><tr><td>Aorta</td><td>120/70</td><td>95%</td></tr></table>
+<tr><td>Left atrium</td><td>3-12</td><td>95%</td></tr><tr><td>Left ventricle</td><td>120/12</td><td>95%</td></tr><tr><td>Aorta</td><td>120/70</td><td>95%</td></tr></table>
 <p>Atrial pressures are normally &lt; 10 (left slightly above right). Diastolic pressure is much higher in the aorta and PA than in the ventricles because the <b>semilunar valves are competent</b>; in aortic regurgitation the diastolic pressure falls.</p>
-<p><b>Aortic pressure:</b> systolic (peak), diastolic (lowest, just before ejection), the <span class="k">dicrotic notch (aortic valve closure)</span>, and:</p>
+<p><b>Aortic pressure:</b> systolic (peak), diastolic (lowest, just before ejection), the dicrotic notch (aortic valve closure), and:</p>
 <div class="box"><span class="k">MAP ≈ DBP + 1/3 (SBP − DBP)</span>: 120/80 gives 93, not 100, because more time is spent in diastole. <b>Pulse pressure</b> = SBP − DBP; it falls with low cardiac output or high vascular resistance.</div>
 <p>The elastic aorta absorbs some pressure; a stiff aorta (aging, atherosclerosis) widens pulse pressure and causes systolic hypertension. In <b>aortic dissection</b>, treatment lowers BP and the rate of pressure rise (dP/dt), for example with β-blockers; proximal dissections need emergency surgery.</p>
 <table class="tbl"><tr><th>CVP / JVP wave</th><th>Cause</th><th>ECG timing</th></tr>
@@ -354,19 +354,19 @@ secs:[
 <tr><td>y descent</td><td>Tricuspid opens, atrium empties</td><td>Before the next P</td></tr></table>
 <p>The <b>JVP ≈ right atrial pressure</b>; a central venous catheter (internal jugular or subclavian) measures it directly. <span class="k">It measures pressure, not volume.</span> Clinically the JVP looks biphasic because a and c merge.</p>
 `},
-{t:"Heart sounds", lo:[6], y:"H", h:`
+{t:"Heart sounds", lo:[6], y:"M", h:`
 <p class="why">S1 and S2 frame systole for every murmur; S3 and S4 tell you whether a ventricle is dilated or stiff.</p>
 <table class="tbl"><tr><th>Sound</th><th>Cause and timing</th><th>Clinical points</th></tr>
 <tr><td><b>S1</b></td><td><span class="k">Mitral and tricuspid closure</span> (start of systole)</td><td>Mitral closes slightly first; audible split if tricuspid closure is delayed (RBBB); louder with mitral stenosis or tachycardia. Normal valves are heard closing, not opening (except an opening snap in mitral stenosis)</td></tr>
 <tr><td><b>S2</b></td><td><span class="k">Aortic and pulmonary closure</span>: A2 then P2</td><td>Physiological split, wider on <b>inspiration</b> (more venous return lengthens RV ejection). Single S2: pulmonary hypertension. Wide split: RBBB, pulmonary stenosis, mitral regurgitation. <b>Paradoxical</b> (P2 before A2): aortic stenosis, LBBB</td></tr>
-<tr><td><b>S3</b></td><td>Rapid filling, early diastole</td><td>Normal in children and young adults; in adults usually abnormal: <span class="k">dilated ventricle</span> (dilated heart failure, post-MI). Rhythm "MON-TRE-al"</td></tr>
-<tr><td><b>S4</b></td><td>Atrial contraction, late diastole</td><td>Blood forced into a <span class="k">stiff, hypertrophied ventricle</span> (chronic hypertension, aortic stenosis, ischemia); needs atrial contraction, so <b>absent in atrial fibrillation</b>. Rhythm "tor-ON-to"; S3 + S4 = "Sas-KATCH-e-wan"</td></tr></table>
+<tr><td><b>S3</b></td><td>Rapid filling, early diastole</td><td>Normal in children and young adults; in adults usually abnormal: dilated ventricle (dilated heart failure, post-MI). Rhythm "MON-TRE-al"</td></tr>
+<tr><td><b>S4</b></td><td>Atrial contraction, late diastole</td><td>Blood forced into a stiff, hypertrophied ventricle (chronic hypertension, aortic stenosis, ischemia); needs atrial contraction, so <b>absent in atrial fibrillation</b>. Rhythm "tor-ON-to"; S3 + S4 = "Sas-KATCH-e-wan"</td></tr></table>
 `},
 {t:"Applying it: pressure in closed spaces", lo:[6], y:"L", h:`
 <p class="why">The question slides apply capillary pressure (about 20 mmHg) and the series circulation to bedside problems.</p>
 <ul><li>If the pressure around tissue exceeds capillary pressure, perfusion fails: raised <b>intracranial pressure</b> (&gt; 20 mmHg is high, causing brain injury), <b>intra-abdominal hypertension</b> (abdominal compartment syndrome: poor kidney and gut perfusion, respiratory and circulatory collapse), compartment syndrome of a limb, an over-inflated endotracheal tube cuff.</li>
 <li>Decreased capillary refill: think cold, hypovolemia, low cardiac output.</li>
-<li>Higher LV diastolic pressures in left heart failure are passed back to the lungs and the RV must pump against them: <span class="k">the most common cause of right heart failure is left heart failure</span>.</li></ul>
+<li>Higher LV diastolic pressures in left heart failure are passed back to the lungs and the RV must pump against them: the most common cause of right heart failure is left heart failure.</li></ul>
 `}],
 rr:["RV and LV are in series (outputs matched); systemic organs are in parallel (independent control, autoregulation).","Pulmonary circuit low pressure (PA ~25/10, mean > 25 = pulmonary hypertension); systemic ~120/80.","O2 delivery = CO × CaO2; CaO2 = Hb × SaO2 × 1.34 + PaO2 × 0.031; most O2 is on hemoglobin; ~25% extracted.","Arterioles = resistance (biggest pressure drop); capillaries = huge area, slow flow, ~20 mmHg; veins = capacitance (~60-70% of blood).","Seven phases: atrial systole, isovolumetric contraction (S1, c wave, QRS), rapid then reduced ejection (T, v wave), isovolumetric relaxation (S2, active), rapid filling (S3), diastasis.","EDV ~120, ESV ~50, SV ~70, EF = SV/EDV, normal 50-60%; HFpEF has heart failure with normal EF.","PV loop counter-clockwise; width = SV; systolic failure: dilated, ↑EDV, ↓EF; diastolic failure: ↑EDP at the same EDV.","MAP ≈ DBP + 1/3 PP (120/80 → 93); dicrotic notch = aortic closure; pulse pressure ↓ with low CO.","JVP: a = atrial contraction, c = tricuspid bulge, v = atrial filling, y = tricuspid opens; JVP ≈ RA pressure, a pressure not a volume.","S3 = dilated ventricle (normal in young); S4 = stiff ventricle, absent in AF; S2 splits more on inspiration; most common cause of right HF is left HF."],
 cards:[["If systemic cardiac output is 5 L/min, what is pulmonary blood flow?","5 L/min (unless there is a shunt)."],["Formula for oxygen delivery?","Cardiac output × arterial oxygen content."],["Formula for arterial O2 content?","(Hb × SaO2 × 1.34) + (PaO2 × 0.031)."],["Where is most oxygen carried in blood?","Bound to hemoglobin."],["Which organ extracts the most oxygen?","The heart (coronary sinus saturation about 55-60%)."],["Which vessels are the resistance vessels?","Arterioles."],["Where is the largest pressure drop?","Across the arterioles."],["Approximate capillary pressure?","About 20 mmHg."],["Which vessels hold most of the blood volume?","Veins and venules (capacitance vessels)."],["Why is BP normal after donating 500 mL of blood?","Veins constrict to keep venous return and arterioles constrict to keep BP."],["Name the seven phases of the cardiac cycle.","Atrial systole, isovolumetric contraction, rapid ejection, reduced ejection, isovolumetric relaxation, rapid filling, reduced filling (diastasis)."],["When are all four valves closed?","Isovolumetric contraction and isovolumetric relaxation."],["What begins isovolumetric contraction?","Closure of the mitral (and tricuspid) valve."],["Is ventricular relaxation passive?","No: it is active and energy-dependent (Ca2+ pumped back into the SR)."],["When does atrial systole matter most for filling?","High heart rate, stiff ventricle (hypertrophy, aortic stenosis, HCM) and mitral stenosis."],["What happens to atrial systole in atrial fibrillation?","It is lost: no organized atrial contraction."],["Normal EDV, ESV and SV?","About 120, 50 and 70 mL."],["Ejection fraction formula and normal value?","EF = SV / EDV; normal about 50-60%."],["EDV 200 mL, SV 50 mL: EF and ESV?","EF 25%; ESV 150 mL."],["Which way does a PV loop run, and what is its width?","Counter-clockwise; its width is the stroke volume."],["PV loop in systolic failure?","Shifted right (↑EDV, ↑EDP), narrower (↓SV, ↓EF)."],["PV loop in diastolic failure?","Higher EDP for the same EDV; SV and EF preserved."],["Why does left heart failure cause pulmonary edema?","High LVEDP is transmitted back to the pulmonary capillaries, pushing fluid into the lungs."],["What is the dicrotic notch?","The notch in the aortic pressure trace at aortic valve closure."],["MAP for 120/80?","About 93 mmHg (DBP + 1/3 pulse pressure)."],["What causes the a, c and v waves of the JVP?","a: atrial contraction; c: tricuspid valve bulging into the RA in early systole; v: atrial filling before the tricuspid opens."],["What causes S1 and S2?","S1: mitral and tricuspid closure. S2: aortic and pulmonary closure."],["Why does S2 split more on inspiration?","More venous return to the RV lengthens RV ejection, delaying P2."],["What does an S3 suggest in an adult?","A dilated ventricle (e.g. dilated heart failure, post-MI)."],["What does an S4 suggest, and when is it absent?","A stiff hypertrophied ventricle; absent in atrial fibrillation."],["Most common cause of right heart failure?","Left heart failure."]]},
@@ -377,7 +377,7 @@ los:["Define cardiac output, stroke volume, preload, afterload and contractility
 secs:[
 {t:"Cardiac output and heart rate", lo:[1,3], y:"H", h:`
 <p class="why">Heart rate is the quickest way the body changes output, but faster is not always better: this is the reasoning behind rate control in angina and atrial fibrillation.</p>
-<div class="box"><span class="k">CO = HR × SV</span> (normal about 5 L/min). <b>Cardiac index</b> = CO / body surface area (normal 2.5-4 L/min/m²). Slide example: HR 78 × SV 76 mL = 5.93 L/min; BSA 1.92 m² → <b>CI 3.1</b>.</div>
+<div class="box"><span class="k">CO = HR × SV</span> (normal about 5 L/min). <span class="k"><b>Cardiac index</b> = CO / body surface area</span> (normal 2.5-4 L/min/m²). Slide example: HR 78 × SV 76 mL = 5.93 L/min; BSA 1.92 m² → <b>CI 3.1</b>.</div>
 <ul><li>The <b>SA node</b> sets the rate; its intrinsic rate is about 100-115 (slide: "~110+").</li>
 <li><span class="k">Vagal (parasympathetic) input slows it</span> to a resting 60-80 (athletes 50-60, more vagal tone); atropine raises it by 20-40. <b>Sympathetic</b> input speeds it.</li>
 <li><b>Heart transplant</b>: denervated, so no vagal input (higher resting rate), but it still responds to circulating catecholamines.</li>
@@ -385,16 +385,16 @@ secs:[
 <div class="cmp"><div><h5>Too slow (bradycardia)</h5><ul><li>Low CO unless SV rises</li></ul></div><div><h5>Too fast (tachycardia)</h5><ul><li>↑ myocardial O2 consumption</li><li><span class="k">Less diastolic time</span>: less filling and less LV coronary perfusion (which happens mainly in diastole)</li><li>Result: <b>demand ischemia</b></li></ul></div></div>
 <p><b>Aging:</b> lower maximal heart rate, stiffer aorta, less compliant ventricle, lower maximal oxygen consumption.</p>
 `},
-{t:"Preload and the Frank-Starling mechanism", lo:[1,2,4], y:"H", h:`
+{t:"Preload and the Frank-Starling mechanism", lo:[1,2,4], y:"M", h:`
 <p class="why">Frank-Starling explains why giving fluid raises output in a healthy heart but floods the lungs of a failing one.</p>
 <p><span class="k">Preload = end-diastolic volume (EDV)</span>, the stretch on the fibres before contraction. It is a volume.</p>
 <ul><li><b>Starling's law:</b> the energy of contraction depends on the length of the muscle fibre. Cardiac cells have an <b>optimal sarcomere length</b>; beyond it, tension does not rise.</li>
 <li>For the heart: <span class="k">an increase in preload (EDV) increases stroke volume</span>, with a plateau at high EDV. Most of us work on the rising part of the curve.</li>
 <li>EDV cannot easily be measured, so we use surrogates (signs of hypovolemia, central venous pressure).</li>
 <li>Too little: the heart is underfilled. Too much: overstretch and decompensation, high LV diastolic pressure and congestion (<b>pulmonary edema</b>).</li>
-<li><b>Family of curves:</b> the <span class="k">failing heart's curve is shifted down and flattened</span>: lower SV at any preload and little gain from more volume.</li></ul>
+<li><b>Family of curves:</b> the failing heart's curve is shifted down and flattened: lower SV at any preload and little gain from more volume.</li></ul>
 `},
-{t:"Determinants of preload", lo:[2], y:"H", h:`
+{t:"Determinants of preload", lo:[2], y:"M", h:`
 <p class="why">This list is how you predict what any intervention (fluid, standing, ventilation, atrial fibrillation) does to filling.</p>
 <table class="tbl"><tr><th>Determinant</th><th>Effect on preload</th></tr>
 <tr><td>Circulating blood volume</td><td>More volume → more preload; hypovolemia (absolute or relative) lowers it</td></tr>
@@ -415,16 +415,16 @@ secs:[
 <li>The LV's afterload is normally higher than the RV's, partly offset by its thicker wall.</li></ul>
 <table class="tbl"><tr><th>Increases LV afterload</th><th>Increases RV afterload</th></tr>
 <tr><td><span class="k">Hypertension, aortic stenosis</span></td><td><span class="k">Pulmonary hypertension, pulmonary embolism</span></td></tr></table>
-<ul><li>A <b>normal heart</b> tolerates afterload changes well; a <span class="k">failing heart is very sensitive to afterload</span> (SV falls steeply as afterload rises).</li>
+<ul><li>A <b>normal heart</b> tolerates afterload changes well; a failing heart is very sensitive to afterload (SV falls steeply as afterload rises).</li>
 <li><b>Acute response</b> to a rise: the ventricle dilates (↑ EDV and ↑ ESV) and SV may fall. Example: a large <b>pulmonary embolism</b> → <span class="k">acutely dilated RV on echo</span>, right heart failure.</li></ul>
 `},
 {t:"Hypertrophy and remodeling", lo:[5], y:"H", h:`
 <p class="why">Matching the type of hypertrophy to its cause (pressure vs volume) is a reliable exam question, and remodeling is what modern heart failure drugs reverse.</p>
-<p>Hypertrophy = increased ventricular mass. Adult myocytes rarely divide, so <span class="k">cells grow (more sarcomeres) rather than multiply</span>.</p>
+<p>Hypertrophy = increased ventricular mass. Adult myocytes rarely divide, so cells grow (more sarcomeres) rather than multiply.</p>
 <table class="tbl"><tr><th>Type</th><th>Stimulus and examples</th><th>Change</th></tr>
 <tr><td><b>Concentric</b></td><td><span class="k">Pressure overload</span>: chronic hypertension, aortic stenosis</td><td>Sarcomeres added in parallel; <b>thicker wall, same radius</b></td></tr>
 <tr><td><b>Eccentric (dilated)</b></td><td><span class="k">Volume overload</span>: aortic or mitral regurgitation, dilated cardiomyopathy, end-stage heart failure</td><td>Sarcomeres added in series; <b>dilated chamber</b>, wall thickness unchanged (still heavier)</td></tr>
-<tr><td><b>Physiologic</b> ("athlete's heart")</td><td>Exercise training</td><td>Thicker wall and bigger chamber with normal function; low resting HR (vagal tone); <b>reversible</b>, not dangerous on its own</td></tr>
+<tr><td><b>Physiologic</b> ("athlete's heart")</td><td><span class="k">Exercise training</span></td><td>Thicker wall and bigger chamber with normal function; low resting HR (vagal tone); <b>reversible</b>, not dangerous on its own</td></tr>
 <tr><td>Hypertrophic cardiomyopathy</td><td>Listed as a separate type</td><td></td></tr></table>
 <div class="cmp"><div><h5>Concentric hypertrophy: good</h5><ul><li>Compensatory: the thicker wall <b>brings wall stress (afterload) back toward normal</b></li></ul></div><div><h5>Concentric hypertrophy: bad</h5><ul><li><span class="k">Stiffer, less compliant ventricle</span> that fills poorly</li><li>Prone to ischemia: more muscle per capillary, harder to perfuse</li></ul></div></div>
 <p>"Is hypertrophy good or bad? The answer is yes." Other causes of dilated cardiomyopathy: infection (viral), toxins (chemotherapy, alcohol, cocaine), vitamin deficiency, genetic. As the LV dilates the mitral annulus stretches and <b>secondary mitral regurgitation</b> adds more volume load: a vicious circle.</p>
@@ -441,13 +441,13 @@ secs:[
 <li>Diastole has four phases: isovolumetric relaxation, rapid filling, slow filling (diastasis), atrial contraction.</li>
 <li><b>Cardiogenic</b> pulmonary edema comes from high left atrial/ventricular pressure; <b>non-cardiogenic</b> from other causes (near-drowning, aspiration, inhalation injury, ARDS).</li></ul>
 `},
-{t:"Contractility", lo:[1,2], y:"H", h:`
+{t:"Contractility", lo:[1,2], y:"M", h:`
 <p class="why">Contractility is the third lever on stroke volume, and the story of inotropes is a warning that making the heart work harder can shorten life.</p>
-<ul><li><b>Contractility (inotropy)</b>: the intrinsic ability of the muscle to shorten in response to an action potential, <span class="k">independent of preload and afterload</span>.</li>
+<ul><li><b>Contractility (inotropy)</b>: the intrinsic ability of the muscle to shorten in response to an action potential, independent of preload and afterload.</li>
 <li><span class="k">More contractility raises stroke volume at any given preload</span> (the Frank-Starling curve shifts up); it also raises the rate of pressure rise (dP/dt) in isovolumetric contraction.</li>
 <li>Increased by <b>sympathetic activation</b> and circulating catecholamines (exercise); the parasympathetic system has little effect on ventricular contraction. Most pathways work through Ca2+.</li>
 <li>Reduced acutely (MI) or chronically (<b>systolic heart failure</b>): seen as a low EF; the curve is <b>flattened and shifted down/right</b>.</li></ul>
-<div class="warn">The failing ventricle is bad "all round": <span class="k">very sensitive to afterload, less responsive to preload, little or no treppe</span>.</div>
+<div class="warn">The failing ventricle is bad "all round": very sensitive to afterload, less responsive to preload, little or no treppe.</div>
 <p><b>Inotropes</b> (epinephrine, dobutamine: β agonists) support output in cardiogenic shock, at the cost of more O2 demand, tachycardia and arrhythmias. Long-term use in chronic heart failure increased mortality, even though the echo looked better.</p>
 `},
 {t:"Right vs left ventricle", lo:[7], y:"M", h:`
@@ -480,12 +480,12 @@ secs:[
 <tr><td>Capillaries</td><td>Bring blood close to tissue for diffusion; largest total area, slowest velocity</td></tr></table>
 <p>There are about 100,000 miles of blood vessels in an adult.</p>
 `},
-{t:"Flow, pressure and resistance", lo:[2], y:"H", h:`
+{t:"Flow, pressure and resistance", lo:[2], y:"M", h:`
 <p class="why">This one equation, rearranged, gives cardiac output, vascular resistance and blood pressure; know any two and you have the third.</p>
 <div class="box"><span class="k">ΔP = Flow × Resistance</span>, so Flow = ΔP / R and R = ΔP / Flow.<br>For the whole body: ΔP = MAP − mean right atrial pressure; Flow = cardiac output (HR × SV); R = systemic vascular resistance: <b>SVR = ΔP / CO</b>.</div>
 <div class="case"><b>Try it (kidney):</b> renal flow 500 mL/min, renal artery pressure 100 mmHg, renal vein 10 mmHg → R = (100 − 10) / 500 = <b>0.18 mmHg/mL/min</b>.</div>
 <div class="box"><b>MAP = [SBP + 2(DBP)] / 3</b> (the average arterial pressure over a cardiac cycle; direct measurement is invasive). It is set by CO and SVR.</div>
-<ul><li><b>Vascular compliance</b> (volume vs pressure) is <span class="k">20-30 times greater in veins than arteries</span>.</li>
+<ul><li><b>Vascular compliance</b> (volume vs pressure) is 20-30 times greater in veins than arteries.</li>
 <li>Each organ regulates its own supply by changing its resistance; small regional changes in arteriole diameter are balanced by changes elsewhere, which <b>preserves SVR and MAP</b>.</li>
 <li><b>Pressure profile:</b> averages 100 mmHg in the aorta; arteries 100 → 35; capillaries 35 at the start → 10-15 at the end; veins 15 → 0. <span class="k">The greatest drop is in the arterioles.</span> The pulmonary side peaks about 20.</li>
 <li>Most blood is in the veins, which act as a reservoir.</li></ul>
@@ -498,14 +498,14 @@ secs:[
 <li>Obstructions cause turbulence and sounds (<b>bruits, hums</b>): atherosclerotic plaque (often at branch points), stenotic heart valves; high cardiac output in pregnancy too.</li></ul>
 <p><b>Hematocrit</b> = packed red cell volume / total volume: normal about <span class="k">45% in men, 40% in women</span>. It makes blood about 3-4 times as viscous as water and is the basis for laminar flow. Resistance is directly proportional to viscosity: polycythemia raises it; <b>anemia</b> lowers viscosity and increases turbulence.</p>
 `},
-{t:"Acute control: the baroreceptor reflex", lo:[4], y:"H", h:`
+{t:"Acute control: the baroreceptor reflex", lo:[4], y:"M", h:`
 <p class="why">The baroreflex is what keeps you conscious when you stand up or bleed; know its sensors, nerves and outputs.</p>
-<p><span class="k">Acutely, blood pressure is controlled by the autonomic nervous system</span>, which adjusts both CO (HR, preload, contractility) and SVR (afterload).</p>
+<p>Acutely, blood pressure is controlled by the autonomic nervous system, which adjusts both CO (HR, preload, contractility) and SVR (afterload).</p>
 <ol class="steps"><li><b>Sensors:</b> stretch receptors in the <span class="k">carotid sinus (glossopharyngeal nerve, IX, via Hering's nerve)</span> and the <span class="k">aortic arch (vagus nerve, X)</span>.</li>
 <li><b>Centre:</b> the cardiovascular centre in the medulla oblongata.</li>
 <li><b>Outputs:</b> vagus (parasympathetic) to the SA and AV nodes; sympathetic fibres down the spinal cord, through a sympathetic trunk ganglion and the <b>cardiac accelerator nerves</b> to the SA node, AV node and ventricles, and to the arterioles.</li></ol>
 <div class="cmp"><div><h5>BP falls</h5><ul><li>Less baroreceptor firing</li><li>↑ sympathetic, ↓ vagal</li><li>↑ HR, ↑ contractility, vasoconstriction → BP up</li></ul></div><div><h5>BP rises</h5><ul><li>More firing</li><li>↑ vagal, ↓ sympathetic</li><li>↓ HR, ↓ SV, vasodilation → BP down</li></ul></div></div>
-<div class="case"><b>Case:</b> a 30-year-old falls from a balcony and displaces C5/C6. BP 70/30, <b>HR 45</b>, low urine output, no movement or sensation below the collar line. Shock with a <b>slow</b> heart rate points to <span class="k">neurogenic shock</span>: the cord injury cuts the sympathetic outflow from the thoracic cord below it, so vessels dilate and the vagus slows the heart unopposed.</div>
+<div class="case"><b>Case:</b> a 30-year-old falls from a balcony and displaces C5/C6. BP 70/30, <b>HR 45</b>, low urine output, no movement or sensation below the collar line. Shock with a <b>slow</b> heart rate points to neurogenic shock: the cord injury cuts the sympathetic outflow from the thoracic cord below it, so vessels dilate and the vagus slows the heart unopposed.</div>
 <p class="small">The slide asks "what type of shock is this?" without giving the answer; the explanation follows the lecture's own baroreflex and sympathetic anatomy.</p>
 `},
 {t:"Chronic control: kidney, RAAS, AVP and ANP", lo:[4], y:"H", h:`
@@ -514,7 +514,7 @@ secs:[
 <ol class="steps"><li>Dehydration, Na+ deficiency or hemorrhage → ↓ blood volume → ↓ BP.</li>
 <li><b>Juxtaglomerular cells</b> of the kidney release <b>renin</b>.</li>
 <li>Renin converts <b>angiotensinogen</b> (liver) to <b>angiotensin I</b>.</li>
-<li><b>ACE</b> (lungs) converts it to <b>angiotensin II</b> → vasoconstriction of arterioles, and the <b>adrenal cortex</b> releases <b>aldosterone</b> (also stimulated by <span class="k">↑ extracellular K+</span>).</li>
+<li><b>ACE</b> (lungs) converts it to <b>angiotensin II</b> → vasoconstriction of arterioles, and the <b>adrenal cortex</b> releases <b>aldosterone</b> (also stimulated by ↑ extracellular K+).</li>
 <li>Aldosterone: kidneys reabsorb more Na+ and water and secrete K+ and H+ → ↑ blood volume → BP back to normal.</li></ol>
 <table class="tbl"><tr><th>Hormone</th><th>Trigger</th><th>Action</th></tr>
 <tr><td><b>AVP / ADH</b> (vasopressin)</td><td>Water deficit → ↑ extracellular osmolarity → osmoreceptors</td><td>Released from the <b>posterior pituitary</b>; ↑ water permeability of distal tubules and collecting ducts → <span class="k">more water reabsorbed</span>, less excreted</td></tr>
@@ -545,7 +545,7 @@ cards:[["Arrangement of organs vs heart and lungs?","Organs are in parallel; hea
 big:"Capillaries are the exchange end of the circulation: oxygen moves by bulk flow to them and by diffusion out of them, delivery depends on flow (Fick), hematocrit and red cell flexibility, and fluid filtered out at the arteriolar end comes back at the venous end or through the lymphatics.",
 los:["Distinguish between the roles of the macrocirculation and the microcirculation","Distinguish between the movement of material by bulk flow vs. diffusion","Describe how oxygen delivery to tissues is affected by blood hematocrit and blood viscosity","Describe how oxygen delivery to tissues is affected by red blood cell deformability","Describe how oxygen delivery to tissues is affected by flow properties of blood in small vessels and heterogeneity of flow in microvascular beds"],
 secs:[
-{t:"Macro vs micro, bulk flow vs diffusion", lo:[1,2], y:"H", h:`
+{t:"Macro vs micro, bulk flow vs diffusion", lo:[1,2], y:"M", h:`
 <p class="why">Distinguishing how material moves (along vs across the vessel) tells you which factor to fix when tissues are starved.</p>
 <p>The CV system has a pump (driver), conducting vessels, resistance vessels, an exchange system and a reservoir. The microcirculation is the network of <b>arterioles, capillaries and venules</b>.</p>
 <div class="cmp"><div><h5>Macrocirculation</h5><ul><li>Transports material <b>between organs</b></li><li>Long distances, movement within vessels</li></ul></div><div><h5>Microcirculation</h5><ul><li>Distributes and exchanges material <b>within organs</b></li><li>Short intercapillary distances; movement within capillaries and <b>across the wall</b> (diffusion, ultrafiltration)</li></ul></div></div>
@@ -554,22 +554,22 @@ secs:[
 <tr><td>Driven by</td><td><span class="k">Pressure gradient</span></td><td><span class="k">Concentration (partial pressure) gradient</span></td></tr>
 <tr><td>Limited by</td><td>Resistance (geometry, viscosity)</td><td>Molecular movement (molecular weight, temperature, viscosity)</td></tr></table>
 <ul><li>Capillary endothelium is highly permeable; A-V anastomoses can bypass the bed.</li>
-<li><span class="k">Major factors for exchange: diffusion distance and capillary density.</span> RBCs squeeze through capillaries, and multi-directional flow evens out exchange.</li>
+<li>Major factors for exchange: diffusion distance and capillary density. RBCs squeeze through capillaries, and multi-directional flow evens out exchange.</li>
 <li>Diffusion to tissues depends on blood flow, the inside-outside concentration gradient, and the vessel's area and permeability.</li>
 <li>The <b>lung</b> is the ideal exchange organ: large area, short distance, fast flow.</li></ul>
 `},
-{t:"The Fick principle", lo:[2], y:"H", h:`
+{t:"The Fick principle", lo:[2], y:"M", h:`
 <p class="why">Fick links flow to how much a tissue can take up, and it is the classic way to measure cardiac output.</p>
 <div class="box"><span class="k">Uptake (or secretion) = Flow × ([arterial] − [venous])</span><br>For any substance X: X = Q ([X]a − [X]v).</div>
 <ul><li>More flow brings more arterial oxygen per minute, so exchange by diffusion (dO2/dt) can increase.</li>
 <li><span class="k">The Fick principle is used to measure cardiac output</span> (O2 uptake divided by the arterial-venous O2 difference).</li></ul>
 `},
-{t:"Hematocrit, viscosity and RBC deformability", lo:[3,4], y:"H", h:`
+{t:"Hematocrit, viscosity and RBC deformability", lo:[3,4], y:"L", h:`
 <p class="why">More red cells carry more oxygen but thicken the blood; the trade-off sets an optimum, and stiff red cells (sickle cells) block small vessels.</p>
 <p>From Poiseuille, flow depends on perfusion pressure (the heart's job), geometry (length, <b>r⁴</b>) and <b>viscosity</b>, which depends on hematocrit and RBC deformability.</p>
 <ul><li><b>Low hematocrit:</b> not enough O2-carrying capacity per volume.</li>
 <li><b>High hematocrit:</b> viscosity too high for adequate flow.</li>
-<li><span class="k">O2 delivery is best when hematocrit / viscosity is maximal, at about 40%.</span></li>
+<li>O2 delivery is best when hematocrit / viscosity is maximal, at about 40%.</li>
 <li><b>RBC deformability</b> lets cells squeeze through capillaries narrower than themselves and through the spleen's interendothelial slits from the reticular meshwork into the venous sinus; rigid cells raise viscosity steeply.</li></ul>
 `},
 {t:"Flow in small vessels: plasma skimming", lo:[5], y:"M", h:`
@@ -588,7 +588,7 @@ secs:[
 <li>Distal lymphatics have <b>valves but no smooth muscle</b>; tubular ones have some smooth muscle.</li>
 <li>Lymph reaches the <b>subclavian veins</b> mainly by surrounding muscle contraction and respiratory movement (elastic recoil).</li>
 <li><b>Edema</b> forms with high capillary hydrostatic pressure or loss of large molecules from vessels (capillary damage, angiogenesis such as in tumours).</li>
-<li><b>Interstitial compliance</b> (ΔV/ΔP) is high in subcutaneous tissue (swells easily) and low in the brain (pressure rises fast).</li>
+<li><b>Interstitial compliance</b> (ΔV/ΔP) is <span class="k">high in subcutaneous tissue (swells easily)</span> and low in the brain (pressure rises fast).</li>
 <li><span class="k">Lymph flow rises steeply (about 10-fold) with small rises in interstitial pressure</span> from its normal slightly negative value toward 0 mmHg.</li></ul>
 `}],
 rr:["Microcirculation = arterioles, capillaries, venules; exchange within organs over short distances.","Bulk flow along vessels by pressure gradient; diffusion across walls by concentration gradient.","Major exchange factors: diffusion distance and capillary density; lung = large area, short distance, fast flow.","Fick: uptake = flow × (arterial − venous); used to measure cardiac output.","Optimal O2 delivery at hematocrit ~40% (max hematocrit/viscosity).","RBC deformability lets cells pass capillaries and splenic slits.","Parabolic profile: cells central and fast; plasma skimming at branches causes uneven capillary hematocrit.","Net filtration out at the arteriolar end, reabsorption at the venous end; lymph returns the rest.","Lymphatics: blind-ended, valved, driven by muscle and breathing to the subclavian veins; flow rises ~10× with small ↑ interstitial pressure.","Edema: high capillary pressure or protein leak (capillary damage, angiogenesis)."],
@@ -599,18 +599,18 @@ cards:[["Role of the macrocirculation vs microcirculation?","Macro: transport be
 big:"Most heart drugs block a stress system or relax a vessel: ACE inhibitors, ARBs and MRAs block RAAS, β-blockers block the sympathetic drive, nitrates and dihydropyridines dilate vessels, non-dihydropyridines and digoxin slow the AV node; each class has a signature side effect and contraindication that exams love.",
 los:["For each class (ACE inhibitors, ARBs, aldosterone antagonists, digitalis, nitrates, calcium channel blockers, beta blockers), describe the mechanism of action","Describe the classification of each class","Describe the clinical indications of each class","Describe the pharmacologic properties of each class","Describe the adverse effects and contraindications of each class","Apply this information to clinical cases"],
 secs:[
-{t:"RAAS: what the drugs block", lo:[1], y:"H", h:`
+{t:"RAAS: what the drugs block", lo:[1], y:"M", h:`
 <p class="why">Three of this lecture's drug classes act on one pathway; knowing where each one cuts it predicts their effects and side effects.</p>
 <ul><li><b>Renin</b> is released from juxtaglomerular cells in response to <b>sympathetic activity (β1)</b>, low BP, low blood volume and low Na+ reabsorption (diuretics, Na+ depletion).</li>
 <li>Renin: angiotensinogen → angiotensin I (inert). <span class="k">ACE converts angiotensin I → angiotensin II and also breaks down bradykinin</span> (a vasodilator).</li>
 <li><b>Angiotensin II</b> (on AT1 receptors): vasoconstriction; ↑ aldosterone (salt and water retention); ↑ sympathetic activity; myocardial remodeling (hypertrophy, fibrosis); also kidney protein leak, inflammation, coagulation, and efferent arteriole constriction that maintains GFR.</li>
 <li><b>Aldosterone</b>: Na+ and water retention, K+ excretion, vasoconstriction, cardiac fibrosis.</li></ul>
-<p>In heart failure, hypovolemia and most shock (not septic shock, which is vasodilated), RAAS and the SNS switch on: <span class="k">helpful acutely, harmful chronically</span>. RAAS also works locally in tissues.</p>
+<p>In heart failure, hypovolemia and most shock (not septic shock, which is vasodilated), RAAS and the SNS switch on: helpful acutely, harmful chronically. RAAS also works locally in tissues.</p>
 `},
 {t:"ACE inhibitors and ARBs", lo:[1,2,3,5,6], y:"H", h:`
 <p class="why">These are first-line in hypertension, HFrEF and post-MI, and their side effects (cough, angioedema, high K+) are the most-tested drug facts of the week.</p>
-<div class="cmp"><div><h5>ACE inhibitors ("-pril")</h5><ul><li>Enalapril, captopril, ramipril, perindopril, lisinopril</li><li>Block Ang II formation <b>and</b> bradykinin breakdown</li><li>Vasodilation, ↓ aldosterone, ↓ SNS, salt and water loss, ↓ remodeling</li><li>Class effect: choose by half-life and cost</li></ul></div><div><h5>ARBs ("-sartan")</h5><ul><li>Valsartan, losartan, candesartan, irbesartan, telmisartan</li><li>Block the <b>AT1 receptor</b>; no effect on bradykinin</li><li>Same actions; ACEi first line, ARB when ACEi cough is not tolerated</li></ul></div></div>
-<p><b>Indications (both):</b> <span class="k">hypertension, heart failure with reduced EF (HFrEF), post-MI, kidney protection in diabetes</span> (proteinuria). ACE inhibitors are <b>not antianginal</b>.</p>
+<div class="cmp"><div><h5>ACE inhibitors ("-pril")</h5><ul><li>Enalapril, captopril, ramipril, perindopril, lisinopril</li><li>Block Ang II formation <b>and</b> bradykinin breakdown</li><li>Vasodilation, ↓ aldosterone, ↓ SNS, salt and water loss, ↓ remodeling</li><li>Class effect: choose by half-life and cost</li></ul></div><div><h5>ARBs ("-sartan")</h5><ul><li>Valsartan, losartan, candesartan, irbesartan, telmisartan</li><li>Block the <b>AT1 receptor</b>; no effect on bradykinin</li><li>Same actions; ACEi first line, <span class="k">ARB when ACEi cough is not tolerated</span></li></ul></div></div>
+<p><b>Indications (both):</b> hypertension, heart failure with reduced EF (HFrEF), post-MI, kidney protection in diabetes (proteinuria). ACE inhibitors are <b>not antianginal</b>.</p>
 <table class="tbl"><tr><th>Adverse effect</th><th>Notes</th></tr>
 <tr><td>Hypotension</td><td>Increase doses slowly</td></tr>
 <tr><td>Worsening kidney function</td><td>Usually reversible (lower BP, efferent dilation lowers GFR); can be severe with renal artery stenosis</td></tr>
@@ -618,7 +618,7 @@ secs:[
 <tr><td><span class="k">Dry cough</span></td><td>Bradykinin; 5-20% on ACEi; much less with ARBs</td></tr>
 <tr><td><span class="k">Angioedema</span></td><td>Tongue and airway swelling, ~0.1%, can kill; bradykinin; much rarer with ARBs</td></tr></table>
 <p><b>Contraindications:</b> <span class="k">pregnancy (all trimesters; both classes)</span>, hyperkalemia, severe renal dysfunction, renal artery stenosis (relative), hypotension, allergy or previous angioedema.</p>
-<div class="warn"><span class="k">Do not combine an ACEi with an ARB</span>: no clinical benefit, more hypotension, hyperkalemia and kidney injury.</div>
+<div class="warn">Do not combine an ACEi with an ARB: no clinical benefit, more hypotension, hyperkalemia and kidney injury.</div>
 <p>Related: <b>ARNI</b> (sacubitril-valsartan) adds neprilysin inhibition, raising natriuretic peptides, bradykinin and adrenomedullin, for symptomatic HFrEF. <b>Aliskiren</b> is a direct renin inhibitor with an unclear role.</p>
 `},
 {t:"Mineralocorticoid receptor antagonists", lo:[1,3,5], y:"H", h:`
@@ -638,13 +638,13 @@ secs:[
 <tr><td>Symptomatic HFrEF (after other therapy is optimized)</td><td>Inotrope; <span class="k">no effect on overall mortality</span> but fewer admissions for pulmonary edema; low doses and low levels are the target (higher levels do not help and may harm)</td></tr>
 <tr><td>Atrial fibrillation rate control</td><td>Slows AV conduction; <b>does not convert</b> AF to sinus rhythm; poor control during exercise or high sympathetic drive; β-blockers and CCBs are now used more</td></tr></table>
 <ul><li><b>Pharmacokinetics:</b> <span class="k">narrow therapeutic-toxic window</span>; t½ about 36 h, longer with kidney dysfunction (<b>renally excreted</b>); drug interactions raise levels (amiodarone, quinidine, verapamil).</li>
-<li><b>Toxicity predisposed by:</b> renal dysfunction, interactions, <span class="k">low K+ (and Mg2+) or high Ca2+</span>.</li>
+<li><b>Toxicity predisposed by:</b> renal dysfunction, interactions, low K+ (and Mg2+) or high Ca2+.</li>
 <li><b>Adverse effects:</b> the ECG "digoxin effect"; <b>arrhythmias of any kind</b>; nausea, vomiting, confusion, <b>yellow-green vision and halos</b>. It worsens AV block. Antibody fragments (Digibind) treat severe toxicity.</li></ul>
 <p>Summary: "in heart failure, less is more."</p>
 `},
-{t:"Nitrates and hydralazine", lo:[1,2,3,5], y:"H", h:`
+{t:"Nitrates and hydralazine", lo:[1,2,3,5], y:"M", h:`
 <p class="why">Nitroglycerin is the first drug given for angina; the PDE5 interaction and tolerance are the classic traps.</p>
-<p><b>Mechanism:</b> nitrates become <b>nitric oxide</b> in the cell → guanylate cyclase → <span class="k">↑ cGMP</span> → lower intracellular Ca2+ → vasodilation.</p>
+<p><b>Mechanism:</b> nitrates become <b>nitric oxide</b> in the cell → guanylate cyclase → ↑ cGMP → lower intracellular Ca2+ → vasodilation.</p>
 <ul><li><b>Arterial and venous dilation</b>; at low doses mostly <b>venodilation</b>, so preload falls (less wall stress and O2 demand); lower BP cuts afterload too.</li>
 <li><b>Coronary dilation</b>: redistributes flow via collaterals and to the subendocardium; <b>↓ coronary spasm</b>.</li>
 <li>Can backfire: <b>reflex tachycardia</b> (less diastolic coronary filling) and hypotension (less coronary supply).</li></ul>
@@ -655,30 +655,30 @@ secs:[
 <tr><td>Transdermal patch</td><td>Chronic therapy; taken off at night</td></tr>
 <tr><td>Isosorbide dinitrate (tablet)</td><td>Converted in the liver to the mononitrate: slower onset, longer t½</td></tr></table>
 <ul><li><b>Tolerance</b> with frequent or long-term use (within 24-48 h on a continuous infusion): prevented by a <span class="k">nitrate-free interval of about 10 hours</span> (patch off at night; dinitrate on an eccentric schedule).</li>
-<li><b>Adverse effects:</b> <span class="k">headache</span>, flushing, hypotension, reflex tachycardia, withdrawal with rebound angina; methemoglobinemia at large doses.</li>
+<li><b>Adverse effects:</b> headache, flushing, hypotension, reflex tachycardia, withdrawal with rebound angina; methemoglobinemia at large doses.</li>
 <li><b>Contraindications:</b> low BP and <span class="k">recent PDE5 inhibitor</span> (sildenafil: cGMP breakdown blocked, so profound hypotension).</li>
 <li>Nitrates also relieve esophageal spasm, so pain relief does not prove ischemia.</li></ul>
 <p><b>Hydralazine:</b> an arterial vasodilator for hypertension; combined with nitrates in HFrEF patients who cannot take ACEi/ARBs (and may benefit Black patients with HFrEF). Adverse effects: headache, reflex tachycardia, low BP, <b>lupus-like syndrome</b>.</p>
 `},
-{t:"Calcium channel blockers", lo:[1,2,3,5], y:"H", h:`
+{t:"Calcium channel blockers", lo:[1,2,3,5], y:"M", h:`
 <p class="why">The two CCB families do opposite jobs: one is a pure vasodilator, the other slows the heart, so mixing them up is a common exam error.</p>
 <p>CCBs block <b>L-type</b> Ca2+ channels (the phase 2 plateau channel) in vascular smooth muscle, myocytes and the SA and AV nodes.</p>
-<div class="cmp"><div><h5>Dihydropyridines ("-pine")</h5><ul><li><b>Amlodipine</b>, nifedipine, nimodipine</li><li><span class="k">Potent vasodilators</span> (systemic and coronary); little or no effect on contractility; basically <b>no effect on SA node or conduction</b></li><li>Use: <b>hypertension</b></li><li>AE: headache, low BP, <b>edema</b>, flushing, reflex tachycardia (short-acting nifedipine avoided)</li></ul></div><div><h5>Non-dihydropyridines</h5><ul><li><b>Verapamil, diltiazem</b></li><li>Weaker vasodilators; <span class="k">↓ contractility, slow the SA node and AV conduction</span>, ↑ AV refractory period</li><li>Use: <b>rate control in atrial fibrillation</b>, SVT</li><li>AE: <b>bradycardia</b>, heart block, worse cardiac output (<span class="k">do not use in HFrEF</span>), edema; caution with β-blockers</li></ul></div></div>
+<div class="cmp"><div><h5>Dihydropyridines ("-pine")</h5><ul><li><b>Amlodipine</b>, nifedipine, nimodipine</li><li>Potent vasodilators (systemic and coronary); little or no effect on contractility; basically <b>no effect on SA node or conduction</b></li><li>Use: <b>hypertension</b></li><li>AE: headache, low BP, <b>edema</b>, flushing, reflex tachycardia (short-acting nifedipine avoided)</li></ul></div><div><h5>Non-dihydropyridines</h5><ul><li><b>Verapamil, diltiazem</b></li><li>Weaker vasodilators; <span class="k">↓ contractility, slow the SA node and AV conduction</span>, ↑ AV refractory period</li><li>Use: <b>rate control in atrial fibrillation</b>, SVT</li><li>AE: <b>bradycardia</b>, heart block, worse cardiac output (<span class="k">do not use in HFrEF</span>), edema; caution with β-blockers</li></ul></div></div>
 <p>For angina, β-blockers come first; CCBs are preferred for vasospastic (Prinzmetal's) angina.</p>
 `},
-{t:"Adrenergic receptors and beta blockers", lo:[1,2,3,5], y:"H", h:`
+{t:"Adrenergic receptors and beta blockers", lo:[1,2,3,5], y:"M", h:`
 <p class="why">β-blockers are in almost every cardiac regimen; their benefit and their harms both follow from which receptor they block.</p>
 <table class="tbl"><tr><th>Receptor</th><th>Main effect</th></tr>
-<tr><td>α1</td><td><span class="k">Vasoconstriction</span>; prostate contraction</td></tr>
+<tr><td>α1</td><td>Vasoconstriction; prostate contraction</td></tr>
 <tr><td>α2</td><td>Mostly presynaptic: negative feedback, <b>inhibits NE release</b></td></tr>
-<tr><td>β1</td><td><span class="k">↑ heart rate, contractility and conduction velocity</span></td></tr>
+<tr><td>β1</td><td>↑ heart rate, contractility and conduction velocity</td></tr>
 <tr><td>β2</td><td>Smooth muscle relaxation: <b>vasodilation, bronchodilation</b>, uterine relaxation</td></tr></table>
 <p>Postganglionic sympathetic fibres release <b>norepinephrine</b>; the adrenal medulla releases <b>epinephrine</b>; sweat glands are sympathetic but use <b>acetylcholine</b>. Adrenergic receptors are G protein coupled.</p>
 <table class="tbl"><tr><th>Class</th><th>Example</th></tr>
 <tr><td>Non-selective (β1 + β2)</td><td><b>Propranolol</b></td></tr>
 <tr><td>Cardioselective (β1 ≫ β2)</td><td><b>Metoprolol</b> (still can worsen bronchospasm in asthma)</td></tr>
 <tr><td>Third generation (α + β1 + β2)</td><td><b>Carvedilol, labetalol</b></td></tr></table>
-<p><b>Indications:</b> angina (↓ HR and contractility = ↓ O2 demand, and longer diastole), <span class="k">post-MI (↓ mortality)</span>, <span class="k">HFrEF (↓ mortality; start low, titrate up, once stable)</span>, <b>rate control in AF</b>, hypertension (not first line; useful with HFrEF or post-MI); also aortic dissection, thyrotoxicosis, migraine, HCM, portal hypertension.</p>
+<p><b>Indications:</b> angina (↓ HR and contractility = ↓ O2 demand, and longer diastole), post-MI (↓ mortality), <span class="k">HFrEF (↓ mortality; start low, titrate up, once stable)</span>, <b>rate control in AF</b>, hypertension (not first line; useful with HFrEF or post-MI); also aortic dissection, thyrotoxicosis, migraine, HCM, portal hypertension.</p>
 <ul><li><b>Adverse effects:</b> bronchospasm (β2; usually tolerated in COPD), <b>bradycardia</b>, worsening heart failure, fatigue, headache, cold extremities, erectile dysfunction; <span class="k">abrupt withdrawal → rebound tachycardia or ischemia</span> (receptor upregulation).</li>
 <li><b>Contraindications:</b> bradycardia, hypotension, cardiogenic shock, symptomatic poorly controlled heart failure, <b>severe reactive airway disease</b>, severe peripheral vascular disease.</li></ul>
 `},
@@ -695,14 +695,14 @@ secs:[
 rr:["ACE converts Ang I → Ang II and breaks down bradykinin; ACEi raise bradykinin (cough, angioedema), ARBs don't.","ACEi/ARB indications: hypertension, HFrEF, post-MI, diabetic kidney protection; ARB when ACEi cough.","ACEi/ARB AEs: hypotension, renal dysfunction, hyperkalemia, cough, angioedema; contraindicated in pregnancy; never combine.","MRAs (spironolactone, eplerenone): ↓ mortality in HFrEF; hyperkalemia; gynecomastia (less with eplerenone).","Digoxin: blocks Na+/K+ ATPase (↑Ca2+, inotropy) + vagal AV slowing; no mortality benefit; narrow window, t½ 36 h, renal; low K+ and high Ca2+ cause toxicity; yellow-green vision.","Nitrates: NO → ↑cGMP; mainly venodilators; headache; tolerance → ~10 h nitrate-free interval; never with PDE5 inhibitors.","Hydralazine: arterial vasodilator; with nitrates if ACEi/ARB not tolerated; lupus-like syndrome.","DHP CCBs (amlodipine): vasodilate, edema, no nodal effect. Non-DHP (verapamil, diltiazem): slow SA/AV, ↓ contractility, AF rate control, avoid in HFrEF.","α1 constricts; α2 ↓NE release; β1 ↑HR/contractility/conduction; β2 dilates vessels and bronchi.","β-blockers: propranolol (non-selective), metoprolol (β1), carvedilol/labetalol (α+β); ↓ mortality post-MI and in HFrEF; rebound on abrupt stop; avoid in severe asthma."],
 cards:[["Two actions of angiotensin-converting enzyme?","Converts angiotensin I to angiotensin II, and breaks down bradykinin."],["Four indications for ACE inhibitors and ARBs?","Hypertension, HFrEF, post-MI, kidney protection in diabetes."],["Why do ACE inhibitors cause cough and angioedema?","They raise bradykinin."],["When is an ARB chosen over an ACE inhibitor?","When the ACE inhibitor causes cough (not tolerated)."],["Why do ACEi/ARBs cause hyperkalemia?","They reduce aldosterone, so less K+ is excreted."],["Absolute contraindication to ACEi and ARBs in a young woman?","Pregnancy (all trimesters)."],["Should ACE inhibitors and ARBs be combined?","No: no benefit and more hypotension, hyperkalemia and renal injury."],["Which RAAS drug combination most raises the risk of hyperkalemia?","An MRA (spironolactone) with an ACEi or ARB, especially with renal dysfunction."],["Main use and two adverse effects of spironolactone?","HFrEF (↓ mortality); hyperkalemia and gynecomastia."],["Advantage of eplerenone over spironolactone?","Less gynecomastia (but more expensive)."],["What happened after the spironolactone heart failure trial?","Prescriptions rose and so did hyperkalemia admissions and deaths."],["Digoxin's two mechanisms?","Na+/K+ ATPase inhibition (↑ intracellular Ca2+, more contractility) and an indirect vagal effect (slows SA node and AV conduction)."],["Does digoxin reduce mortality in heart failure?","No; it reduces admissions for pulmonary edema."],["Does digoxin convert atrial fibrillation?","No; it only slows the ventricular rate."],["Electrolyte disturbances that predispose to digoxin toxicity?","Low K+, low Mg2+ and high Ca2+."],["Classic visual symptom of digoxin toxicity?","Yellow-green vision with halos."],["How do nitrates cause vasodilation?","They form nitric oxide, which raises cGMP via guanylate cyclase."],["Do low-dose nitrates mainly dilate veins or arteries?","Veins (preload reduction)."],["How is nitrate tolerance prevented?","A nitrate-free interval of about 10 hours (e.g. patch off at night)."],["Most common side effect of nitrates?","Headache."],["Why are nitrates contraindicated after sildenafil?","Both raise cGMP (sildenafil blocks its breakdown), causing profound hypotension."],["Which CCBs slow AV conduction and are used for AF rate control?","Non-dihydropyridines: verapamil and diltiazem."],["Main action and common side effect of amlodipine?","Vasodilation; peripheral edema (also headache)."],["Which CCBs should be avoided in HFrEF?","Non-dihydropyridines (verapamil, diltiazem): they reduce contractility."],["Effect of α1 vs α2 receptor activation?","α1: vasoconstriction. α2: presynaptic inhibition of NE release."],["Effect of β1 vs β2 activation?","β1: ↑ HR, contractility and conduction. β2: vasodilation and bronchodilation."],["Example of a non-selective, a cardioselective and a third-generation β-blocker?","Propranolol; metoprolol; carvedilol (or labetalol)."],["Two conditions where β-blockers reduce mortality?","Post-MI and HFrEF."],["Why not stop a β-blocker abruptly?","Upregulated receptors cause rebound tachycardia, hypertension or ischemia."],["Four drug classes that lower mortality in HFrEF?","β-blockers, ACEi/ARB (or ARNI), MRAs, and SGLT2 inhibitors."]]},
 
-{id:"c1-autopharm", title:"Cholinergic and Adrenergic Pharmacology", who:"Dr. Champion", y:2, mins:45,
+{id:"c1-autopharm", title:"Cholinergic and Adrenergic Pharmacology", who:"Dr. Champion", y:3, mins:45,
 big:"Acetylcholine works at nicotinic receptors (ganglia, muscle) and muscarinic receptors (parasympathetic targets, sweat glands), norepinephrine and epinephrine at α and β receptors; predict any drug's effects, and its toxidrome, from which receptor it stimulates or blocks.",
 los:["Compare and contrast the sympathetic and parasympathetic nervous systems","Describe the clinical effects of activation of the parasympathetic nervous system","Identify cholinergic neurons and describe the steps of cholinergic transmission","Compare and contrast muscarinic and nicotinic receptors","Describe the mechanism and clinical effects of cholinomimetics (direct acting and acetylcholinesterase inhibitors) and cholinoceptor blockers (muscarinic and neuromuscular blockers)","Describe the clinical (cardiovascular) effects of activation of alpha and beta receptors, and define desensitization and downregulation","Describe the mechanism and clinical effects of adrenergic agonists (catecholamines and sympathomimetics) and adrenergic blockers, and apply them to clinical situations"],
 secs:[
-{t:"Sympathetic vs parasympathetic", lo:[1,2], y:"H", h:`
+{t:"Sympathetic vs parasympathetic", lo:[1,2], y:"L", h:`
 <p class="why">Every toxidrome question starts here: list what each division does to each organ, then ask which one a drug mimics or blocks.</p>
 <table class="tbl"><tr><th></th><th>Parasympathetic ("rest and digest")</th><th>Sympathetic ("fight or flight")</th></tr>
-<tr><td>Outflow</td><td><span class="k">Craniosacral: CN III, VII, IX, X and S2-S4</span></td><td><b>Thoracolumbar</b></td></tr>
+<tr><td>Outflow</td><td>Craniosacral: CN III, VII, IX, X and S2-S4</td><td><b>Thoracolumbar</b></td></tr>
 <tr><td>Fibres</td><td>Long preganglionic, short postganglionic; ganglia on or near the organ (local action)</td><td>Short preganglionic, long postganglionic; paravertebral ganglia (widespread action)</td></tr>
 <tr><td>Transmitter at target</td><td>ACh</td><td>NE (ACh at sweat glands; adrenal medulla releases epinephrine)</td></tr>
 <tr><td>Eye</td><td>Miosis</td><td>Mydriasis, far vision</td></tr>
@@ -722,10 +722,10 @@ secs:[
 <li>Some postganglionic sympathetic neurons (<b>sweat glands</b>).</li>
 <li>Central cholinergic neurons.</li></ol>
 <p><b>Steps of transmission:</b> (1) <b>synthesis</b> from acetyl CoA + choline (choline acetyltransferase); (2) <b>storage</b> in vesicles; (3) <b>release</b>, needing depolarization and Ca2+ influx; (4) <b>receptor activation</b>; (5) <span class="k">rapid inactivation by acetylcholinesterase</span> (membrane bound, milliseconds), with choline recycled into the neuron.</p>
-<ul><li><b>Botulinum toxin</b> blocks Ca2+-dependent release: weakness, dry mouth, urinary retention and <b>dilated</b> pupils (not miosis). Used clinically (Botox) for spasm, cosmetics, migraine; lasts 2-4 months.</li>
+<ul><li><b>Botulinum toxin</b> blocks Ca2+-dependent release: weakness, dry mouth, urinary retention and <span class="k"><b>dilated</b> pupils (not miosis)</span>. Used clinically (Botox) for spasm, cosmetics, migraine; lasts 2-4 months.</li>
 <li><b>Plasma (pseudo)cholinesterase</b> is a second, circulating enzyme: it breaks down <b>succinylcholine</b> (deficiency = prolonged paralysis) and is measured in suspected anticholinesterase poisoning.</li></ul>
 `},
-{t:"Nicotinic vs muscarinic receptors", lo:[4], y:"H", h:`
+{t:"Nicotinic vs muscarinic receptors", lo:[4], y:"M", h:`
 <p class="why">Both receptors bind ACh but sit in different places and work differently, so drugs can hit one and spare the other.</p>
 <table class="tbl"><tr><th></th><th>Nicotinic (N)</th><th>Muscarinic (M)</th></tr>
 <tr><td>Location</td><td><span class="k">Autonomic ganglia (SNS and PSNS, including adrenal medulla), neuromuscular junction, brain</span></td><td><span class="k">All postganglionic parasympathetic targets, sweat glands, brain</span></td></tr>
@@ -739,7 +739,7 @@ secs:[
 <ul><li><b>Bethanechol</b>: synthetic muscarinic agonist, broken down slowly; bladder stimulant (non-obstructive urinary retention). Expect SLUDGE-type side effects (cramps, diarrhea, sweating, urgency, bronchoconstriction).</li>
 <li><b>Muscarine</b> (Amanita mushroom) causes SLUDGE.</li>
 <li><b>Nicotine</b>: stimulates ganglionic and CNS nicotinic receptors (↑ sympathetic outflow, HR, BP; alertness; addiction); toxic doses <b>stimulate then block</b>: early nausea, salivation, tachycardia, hypertension; later bradycardia, hypotension, paralysis, coma.</li></ul>
-<p><b>Indirect-acting: acetylcholinesterase inhibitors</b> let ACh build up at every cholinergic synapse. Reversible (edrophonium, neostigmine, pyridostigmine) or <b>irreversible</b> (organophosphates: insecticides, nerve agents such as sarin).</p>
+<p><b>Indirect-acting: acetylcholinesterase inhibitors</b> let ACh build up at every cholinergic synapse. Reversible (edrophonium, neostigmine, pyridostigmine) or <b>irreversible</b> (organophosphates: insecticides, <span class="k">nerve agents such as sarin</span>).</p>
 <table class="tbl"><tr><th>Receptor</th><th>Effects of AChE inhibition</th></tr>
 <tr><td>Muscarinic</td><td><span class="k">SLUDGE, bradycardia, miosis, bronchospasm, bronchorrhea</span></td></tr>
 <tr><td>Nicotinic</td><td>NMJ: <b>fasciculations then weakness and paralysis</b>; ganglia: hypertension, variable HR</td></tr>
@@ -748,13 +748,13 @@ secs:[
 `},
 {t:"Muscarinic blockers and the anticholinergic toxidrome", lo:[5], y:"H", h:`
 <p class="why">Many common drugs are anticholinergic, and the toxidrome is a frequent emergency and exam picture.</p>
-<ul><li><b>Atropine</b> (belladonna alkaloid): competitive muscarinic antagonist; clinically to <span class="k">increase heart rate</span> (1-2 mg for bradycardia) and as the <b>antidote to AChE inhibitor poisoning</b>; toxic in large doses.</li>
+<ul><li><b>Atropine</b> (<span class="k">belladonna alkaloid</span>): competitive muscarinic antagonist; clinically to <span class="k">increase heart rate</span> (1-2 mg for bradycardia) and as the <b>antidote to AChE inhibitor poisoning</b>; toxic in large doses.</li>
 <li><b>Ipratropium</b>: quaternary ammonium, does not cross the BBB; inhaled bronchodilator for asthma and COPD, often with a β2 agonist.</li>
 <li><b>Tolterodine</b> (overactive bladder): small benefit (0.6-1 fewer voids a day) with typical side effects (dry mouth, constipation, blurred vision).</li>
 <li>Glycopyrrolate is atropine-like without crossing the BBB.</li></ul>
 <div class="mn"><b>Anticholinergic toxidrome:</b> hot as a hare (no sweating, fever), dry as a bone, red as a beet (flushed), blind as a bat (dilated pupils, no accommodation), mad as a hatter (delirium); also ileus and urinary retention, tachycardia.</div>
 <div class="cmp"><div><h5>Anticholinergic</h5><ul><li><span class="k">Hot, DRY skin (no sweating)</span>, dilated pupils, tachycardia</li></ul></div><div><h5>Sympathomimetic (e.g. cocaine)</h5><ul><li>Similar tachycardia, hypertension and dilated pupils, but <b>sweaty</b></li></ul></div></div>
-<p>Over-the-counter diphenhydramine (Benadryl) and dimenhydrinate (Gravol) are anticholinergic: they <span class="k">raise the risk of delirium in older adults</span>. A <b>prescribing cascade</b> is a new drug given for another drug's side effect (AChE inhibitor → incontinence → anticholinergic; ACEi → cough remedy; CCB → diuretic for edema); an Ontario study found it in more than 5% of people over 66.</p>
+<p>Over-the-counter diphenhydramine (Benadryl) and dimenhydrinate (Gravol) are anticholinergic: they raise the risk of delirium in older adults. A <b>prescribing cascade</b> is a new drug given for another drug's side effect (AChE inhibitor → incontinence → anticholinergic; ACEi → cough remedy; CCB → diuretic for edema); an Ontario study found it in more than 5% of people over 66.</p>
 `},
 {t:"Neuromuscular blockers", lo:[5], y:"M", h:`
 <p class="why">Muscle relaxants act only at the NMJ nicotinic receptor, and the two types are reversed and complicated differently.</p>
@@ -767,26 +767,26 @@ secs:[
 <tr><td>α1</td><td>Vascular, genitourinary smooth muscle</td><td><span class="k">Vasoconstriction</span>, contraction</td></tr>
 <tr><td>α2</td><td>Presynaptic nerve; platelets</td><td><span class="k">Inhibits NE release</span>; platelet aggregation</td></tr>
 <tr><td>β1</td><td>Heart</td><td><span class="k">↑ contractility, ↑ rate, ↑ AV conduction</span></td></tr>
-<tr><td>β2</td><td>Smooth muscle (airway, uterus, vessels); muscle; liver</td><td>Relaxation (bronchodilation, vasodilation); K+ uptake; glycogenolysis</td></tr>
+<tr><td>β2</td><td>Smooth muscle (airway, uterus, vessels); muscle; liver</td><td><span class="k">Relaxation (bronchodilation, vasodilation)</span>; K+ uptake; glycogenolysis</td></tr>
 <tr><td>β3</td><td>Fat</td><td>Lipolysis</td></tr>
 <tr><td>D1</td><td>Renal vessels</td><td>Vasodilation</td></tr></table>
 <ul><li><b>Desensitization</b>: loss of response with continuous agonist exposure (clinically <b>tachyphylaxis</b>; refractory vasodilation in septic shock; nitrates).</li>
 <li>Mechanisms: <b>phosphorylation</b> of the receptor (fast, reversible; via protein kinase A or β-adrenergic receptor kinase), <b>sequestration</b> (internalized within minutes), <b>downregulation</b> (actual loss of receptors over hours to days).</li>
 <li>In <b>heart failure</b>, high catecholamines lower cardiac β-receptor density (β1/β2 ratio 80/20 → 60/40).</li>
-<li>β-blockade does the reverse: <span class="k">upregulation (within 30 min), so stopping a β-blocker abruptly risks rebound tachycardia or ischemia</span>.</li></ul>
+<li>β-blockade does the reverse: upregulation (within 30 min), so stopping a β-blocker abruptly risks rebound tachycardia or ischemia.</li></ul>
 `},
-{t:"Adrenergic agonists", lo:[7], y:"H", h:`
+{t:"Adrenergic agonists", lo:[7], y:"M", h:`
 <p class="why">Pressors and inotropes are chosen by receptor profile; you will meet each in resuscitation, shock and anaphylaxis.</p>
 <p><b>Catecholamines</b> (not effective orally; IV, SC or IM):</p>
 <table class="tbl"><tr><th>Drug</th><th>Receptors</th><th>Use</th></tr>
-<tr><td><b>Epinephrine</b></td><td>α and β</td><td><span class="k">Cardiac arrest (1 mg IV every 5 min, for α vasoconstriction to keep aortic, coronary and brain perfusion pressure)</span>; <span class="k">anaphylaxis</span> (α: BP; β2: bronchodilation; β1: output; ↓ mediator release), given SC/IM (EpiPen 0.3 mg adult, 0.15 mg junior); with lidocaine to reduce bleeding (not where collateral flow is poor)</td></tr>
+<tr><td><b>Epinephrine</b></td><td>α and β</td><td>Cardiac arrest (1 mg IV every 5 min, for α vasoconstriction to keep aortic, coronary and brain perfusion pressure); anaphylaxis (α: BP; β2: bronchodilation; β1: output; ↓ mediator release), given SC/IM (EpiPen 0.3 mg adult, 0.15 mg junior); with lidocaine to reduce bleeding (not where collateral flow is poor)</td></tr>
 <tr><td><b>Norepinephrine</b></td><td>α ≫ β1, little β2</td><td><b>Vasodilated septic shock</b>; give centrally: extravasation causes <span class="k">tissue necrosis</span> (true of all potent α vasoconstrictors)</td></tr>
 <tr><td><b>Dopamine</b></td><td>D (renal, splanchnic dilation), β, α at high doses</td><td>Raise BP and output in shock; no CNS effect (no BBB crossing)</td></tr>
 <tr><td><b>Dobutamine</b> (synthetic)</td><td>β1 and β2</td><td>Raise output in <b>cardiogenic shock</b></td></tr></table>
 <p><b>Sympathomimetics</b> (no catechol structure; work orally):</p>
 <ul><li><b>Phenylephrine</b>: α1 agonist; nasal decongestant (prolonged spray → downregulation and rebound congestion); IV vasopressor.</li>
 <li><b>Ephedrine</b> (and pseudoephedrine): mixed α/β, <b>indirect</b> (releases stored NE, so tachyphylaxis); cold remedies; can raise BP, anxiety, palpitations.</li>
-<li><b>Clonidine</b>: <span class="k">central α2 agonist → less sympathetic outflow</span>; hypertension (not first or second line); sedation, dry mouth.</li>
+<li><b>Clonidine</b>: central α2 agonist → less sympathetic outflow; hypertension (not first or second line); sedation, dry mouth.</li>
 <li><b>Salbutamol (albuterol)</b>: β2 agonist bronchodilator, usually inhaled; tremor, tachycardia and palpitations (some β1 effect and reflex).</li></ul>
 `},
 {t:"Adrenergic blockers and unopposed alpha", lo:[7], y:"M", h:`
@@ -841,7 +841,7 @@ secs:[
 {t:"Reentry: refractoriness and the circuit", lo:[3], y:"H", h:`
 <p class="why">Re-entry is the most common cause of tachycardia, and the same four requirements explain AVNRT, AVRT, flutter, AF and scar VT.</p>
 <p><b>Reentry</b> is re-stimulation of cardiac muscle by an impulse that travels an abnormal (usually circular) path and perpetuates itself. It is a <span class="k">common cause of tachycardia and does not cause bradycardia</span>.</p>
-<p><b>Refractoriness</b> normally prevents it: the action potential has a long recovery phase, so although <span class="k">all ventricular muscle is activated in about 80 ms, it cannot be re-stimulated for about 400 ms</span>. Refractoriness is "antitachycardic".</p>
+<p><b>Refractoriness</b> normally prevents it: the action potential has a long recovery phase, so although all ventricular muscle is activated in about 80 ms, it cannot be re-stimulated for about 400 ms. Refractoriness is "antitachycardic".</p>
 <div class="box"><b>Requirements for reentry</b><ol class="steps"><li>A potential <b>circuit</b>, usually two halves (limbs).</li>
 <li><span class="k">Different refractoriness in each limb.</span></li>
 <li><span class="k">Slow conduction</span> in one region, so tissue that was already activated has time to recover and be re-excited.</li>
@@ -856,12 +856,12 @@ secs:[
 <tr><td><b>VT in healed MI</b></td><td>Slow conduction through the <span class="k">peri-infarct zone (scar)</span> and normal conduction around it</td></tr></table>
 <div class="cmp"><div><h5>Orthodromic AVRT</h5><ul><li>Down the AV node and His-Purkinje, up the accessory pathway</li><li>Ventricles activated normally → <span class="k">narrow QRS</span></li></ul></div><div><h5>Antidromic AVRT</h5><ul><li>Down the accessory pathway, up the AV node</li><li>Ventricles activated from the pathway → <span class="k">wide QRS</span></li></ul></div></div>
 `},
-{t:"Triggered activity, long QT and torsades", lo:[4], y:"H", h:`
+{t:"Triggered activity, long QT and torsades", lo:[4], y:"M", h:`
 <p class="why">Triggered activity links the long QT interval to torsade de pointes, a lethal rhythm caused by many common drugs.</p>
 <div class="cmp"><div><h5>Automaticity</h5><ul><li>Spontaneous impulse with <b>no external stimulus</b></li></ul></div><div><h5>Triggered activity</h5><ul><li>An abnormal action potential, from abnormal ionic currents, triggers re-depolarizations (<b>afterdepolarizations</b>) and repetitive firing</li></ul></div></div>
 <p>Action potential currents: Na+ in (upstroke), Ca2+ in and K+ out (plateau), K+ out (repolarization) back to about −90 mV.</p>
 <ol class="steps"><li><b>Long QT syndrome:</b> less K+ out, so repolarization is slow and the action potential (and the <span class="k">QT interval</span>) is prolonged.</li>
-<li>During the long plateau, <span class="k">Na+ and/or Ca2+ channels recover and allow a new inward current</span>.</li>
+<li>During the long plateau, Na+ and/or Ca2+ channels recover and allow a new inward current.</li>
 <li>That current makes an <b>early afterdepolarization (EAD)</b>.</li>
 <li>EADs fire repetitively → <span class="k">torsade de pointes</span> (polymorphic VT).</li></ol>
 `}],
@@ -877,19 +877,19 @@ secs:[
 <p class="why">Before naming a slow rhythm you need its rate and the first sorting question: are there enough P waves?</p>
 <table class="tbl"><tr><th>Rhythm</th><th>Rate</th><th>Cycle length</th></tr>
 <tr><td>Normal</td><td>60-100 bpm</td><td></td></tr>
-<tr><td>Tachycardia</td><td><span class="k">&gt;100 bpm</span></td><td>&lt;600 ms, &lt;3 large boxes</td></tr>
-<tr><td>Bradycardia</td><td><span class="k">&lt;60 bpm</span></td><td>&gt;1000 ms, &gt;5 large boxes</td></tr></table>
+<tr><td>Tachycardia</td><td>&gt;100 bpm</td><td>&lt;600 ms, &lt;3 large boxes</td></tr>
+<tr><td>Bradycardia</td><td>&lt;60 bpm</td><td>&gt;1000 ms, &gt;5 large boxes</td></tr></table>
 <ul><li><b>Box method:</b> rate = 300 / number of large squares between QRS complexes (1 → 300, 2 → 150, 3 → 100, 4 → 75, 5 → 60).</li>
 <li><b>10-second method:</b> count QRS complexes on a 10-second strip × 6.</li></ul>
 <div class="cmp"><div><h5>1. Sinus node: "the battery"</h5><ul><li>Sinus bradycardia or arrest (sick sinus syndrome)</li><li><b>Not enough P waves</b> (and QRSs)</li></ul></div><div><h5>2. AV block: "the wiring"</h5><ul><li>Sinus node may be fine, but the impulse does not get through</li><li><span class="k">More P waves than QRS complexes</span></li><li>Block in AV node, His bundle or bundle branches</li></ul></div></div>
 <p class="small">The SVT vs VT lecture defines bradycardia as less than 50 bpm; this lecture uses less than 60.</p>
 `},
-{t:"Escape rhythms", lo:[2,3], y:"H", h:`
+{t:"Escape rhythms", lo:[2,3], y:"M", h:`
 <p class="why">Subsidiary pacemakers take over when the sinus node slows or the impulse is blocked; the QRS width and rate tell you the level.</p>
 <table class="tbl"><tr><th>Level</th><th>ECG</th><th>Rate</th></tr>
 <tr><td>Sinus node</td><td>P waves before each QRS</td><td>Normal</td></tr>
-<tr><td><b>Junctional escape</b> (AV node)</td><td><span class="k">Narrow regular QRS</span>, no preceding P</td><td><span class="k">35-50 bpm</span></td></tr>
-<tr><td><b>Ventricular escape</b></td><td><span class="k">Wide regular QRS</span></td><td><span class="k">20-40 bpm</span></td></tr>
+<tr><td><b>Junctional escape</b> (AV node)</td><td><span class="k">Narrow regular QRS</span>, no preceding P</td><td>35-50 bpm</td></tr>
+<tr><td><b>Ventricular escape</b></td><td><span class="k">Wide regular QRS</span></td><td>20-40 bpm</td></tr>
 <tr><td>Nothing</td><td>Asystole</td><td>0</td></tr></table>
 <p class="small">The subsidiary pacemaker slide lists AV node 35-50, His/Purkinje 20-40 and ventricular tissue &lt;30 bpm; the escape slide gives ventricular escape as 20-40 bpm.</p>
 `},
@@ -900,11 +900,11 @@ secs:[
 <tr><td>Sinus pauses, sinus arrest</td><td>Intermittent pauses (arrest &gt;3 s), often with a junctional escape</td><td>Presyncope, syncope</td></tr>
 <tr><td>Conversion pauses</td><td>Sinus pause when a tachycardia stops: the sinus node takes a while to "wake up" (8 s in the slide example)</td><td>Presyncope, syncope</td></tr></table>
 <div class="box"><b>Tachy-brady syndrome:</b> the "tachy" is often AF with rapid rates; the "brady" is sinus conversion pauses or sinus bradycardia. In the slide example, metoprolol for the fast AF was followed by conversion to a slow sinus rhythm: treating one half can worsen the other.</div>
-<div class="warn"><span class="k">Sick sinus syndrome = sinus node dysfunction PLUS symptoms.</span> Asymptomatic sinus node dysfunction is strictly not SSS and is usually not an indication for treatment.</div>
+<div class="warn"><span class="k">Sick sinus syndrome = sinus node dysfunction PLUS symptoms.</span> <span class="k">Asymptomatic sinus node dysfunction is strictly not SSS and is usually not an indication for treatment</span>.</div>
 `},
 {t:"AV block: first and second degree", lo:[3,5], y:"H", h:`
 <p class="why">Telling Mobitz I from Mobitz II from one strip decides between reassurance and a pacemaker.</p>
-<p><b>Site matters:</b> block can be in the AV node or infranodal (His bundle, bundle branches); <span class="k">lower levels of block have a worse prognosis</span>.</p>
+<p><b>Site matters:</b> block can be in the AV node or infranodal (His bundle, bundle branches); lower levels of block have a worse prognosis.</p>
 <table class="tbl"><tr><th>Type</th><th>ECG</th><th>Site and meaning</th></tr>
 <tr><td><b>1st degree</b></td><td><span class="k">PR &gt;0.20 s; every P conducted</span></td><td>Usually AV node delay; influenced by autonomic tone</td></tr>
 <tr><td><b>2nd degree Mobitz I (Wenckebach)</b></td><td><span class="k">Gradual PR prolongation, then a dropped QRS</span>; the cycle after the block has the <b>shortest PR</b></td><td>Usually AV node or high parasympathetic tone; often benign, no pacemaker unless symptomatic</td></tr>
@@ -917,7 +917,7 @@ secs:[
 <ol class="steps"><li><b>No P waves are conducted</b>, so there are more P waves than QRSs.</li>
 <li><span class="k">AV dissociation</span>: QRSs are regular, the PR interval varies.</li>
 <li>A <b>regular escape rhythm</b>: junctional (narrow) or ventricular (wide).</li></ol>
-<div class="cmp"><div><h5>Block in the AV node</h5><ul><li>Normal QRS</li><li>Faster narrow escape, <span class="k">&gt;40 bpm</span></li></ul></div><div><h5>Block below the AV node</h5><ul><li>Often wide QRS</li><li>Slower wide escape, <span class="k">&lt;40 bpm</span></li></ul></div></div>
+<div class="cmp"><div><h5>Block in the AV node</h5><ul><li>Normal QRS</li><li>Faster narrow escape, &gt;40 bpm</li></ul></div><div><h5>Block below the AV node</h5><ul><li>Often wide QRS</li><li>Slower wide escape, &lt;40 bpm</li></ul></div></div>
 <ul><li><b>AF with complete block:</b> the hallmark is <span class="k">regular QRSs during AF</span> (AF alone is irregularly irregular).</li>
 <li><b>Another risk:</b> QT lengthens at slow rates; long QT predisposes to <span class="k">torsade de pointes</span>, usually triggered by a PVC landing on the T wave ("R on T").</li></ul>
 `},
@@ -936,7 +936,7 @@ secs:[
 <div class="cmp"><div><h5>Treat for mortality (sudden death risk)</h5><ul><li><span class="k">2nd degree AV block Mobitz II</span></li><li><span class="k">3rd degree AV block</span> (even if asymptomatic)</li></ul></div><div><h5>Treat for morbidity (symptoms)</h5><ul><li>Sinus node dysfunction</li><li>2nd degree Mobitz I</li></ul></div></div>
 <p><b>No treatment needed:</b> asymptomatic sinus bradycardia, asymptomatic sinus pauses, asymptomatic Wenckebach, <span class="k">1st degree AV block and bundle branch block (always asymptomatic)</span>.</p>
 <table class="tbl"><tr><th>Acute treatment</th><th>Chronic treatment</th></tr>
-<tr><td><span class="k">IV atropine</span> (anticholinergic); IV isoproterenol (sympathomimetic); temporary transcutaneous pacing; temporary transvenous pacing wire</td><td><span class="k">Permanent pacemaker</span>; a two-lead device shows one pacing spike before the P wave and one before the QRS</td></tr></table>
+<tr><td><span class="k">IV atropine</span> (anticholinergic); IV isoproterenol (sympathomimetic); temporary transcutaneous pacing; temporary transvenous pacing wire</td><td>Permanent pacemaker; a two-lead device shows one pacing spike before the P wave and one before the QRS</td></tr></table>
 <div class="box"><b>Summary:</b> malignant brady (Mobitz II, complete AVB) needs a pacemaker; symptomatic brady needs one if no reversible cause is found; asymptomatic non-malignant brady does not.</div>
 `}],
 rr:["Normal 60-100; tachy >100 (<3 large boxes); brady <60 (>5 boxes); rate = 300 / large boxes.","Two causes: sinus node (battery, too few P waves) and AV block (wiring, more P waves than QRSs).","Junctional escape: narrow regular QRS 35-50; ventricular escape: wide regular QRS 20-40; then asystole.","SND: sinus bradycardia/chronotropic incompetence (fatigue), pauses/arrest >3 s and conversion pauses (syncope); tachy-brady syndrome.","Sick sinus syndrome = SND + symptoms; asymptomatic SND needs no treatment.","1st degree: PR >0.20 s, all conducted. Mobitz I: PR lengthens then drops, benign. Mobitz II: fixed PR, infranodal, pacemaker. 2:1: pacemaker likely.","3rd degree: AV dissociation, regular escape; nodal >40 narrow, infranodal <40 wide; regular QRS in AF = complete block.","LBBB negative V1, RBBB positive V1; LAFB left axis, LPFB right axis; normal axis −30 to +90.","Pacemaker for Mobitz II and complete block (mortality) or symptomatic brady (morbidity); 1st degree and BBB need none.","Acute: atropine, isoproterenol, transcutaneous or transvenous pacing; chronic: permanent pacemaker."],
@@ -950,7 +950,7 @@ secs:[
 <ul><li><b>Syncope:</b> <span class="k">transient loss of consciousness (LOC) with spontaneous recovery</span>, so it needs no intervention. Lay terms: blackout, faint, spell, collapse. It is <b>not</b> coma, cardiac arrest, drowsiness or a generalized seizure.</li>
 <li><b>Presyncope:</b> the sensation of impending LOC without losing consciousness ("dizzy, lightheaded"); must be told apart from <b>vertigo</b>.</li>
 <li><b>Prodrome:</b> the symptoms that come before syncope.</li></ul>
-<p>Syncope is usually due to a <span class="k">reduction in cerebral blood flow (hypotension)</span>; presyncope can be a milder form of the same problem. Many conditions mimic syncope.</p>
+<p>Syncope is usually due to a reduction in cerebral blood flow (hypotension); presyncope can be a milder form of the same problem. Many conditions mimic syncope.</p>
 `},
 {t:"Causes and prognosis", lo:[2], y:"H", h:`
 <p class="why">The cause predicts survival: vasovagal patients live as long as people who never faint, cardiac syncope does worst.</p>
@@ -962,7 +962,7 @@ secs:[
 <p><b>Prognosis</b> (survival curves, Soteriades 2002): <span class="k">cardiac syncope has the worst long-term survival</span>, then neurologic and unknown causes; vasovagal syncope tracks the no-syncope group.</p>
 <p class="small">A second pie on the slides splits cardiac and neurally mediated syncope (95% of the total) into vasovagal 75%, arrhythmia 24% and obstructive 1%, with neuro 4% and other 1%. Its numbers do not match the 75%/15% pie exactly; both make the same point that reflex syncope is by far the most common.</p>
 `},
-{t:"The history decides", lo:[3,4], y:"H", h:`
+{t:"The history decides", lo:[3,4], y:"M", h:`
 <p class="why">History separates benign vasomotor syncope from malignant or reversible causes better than any test, so it comes before investigations.</p>
 <ul><li><b>Confirm LOC</b>: not a fall, trip, weakness or dizziness.</li>
 <li><b>Circumstances</b>: what were they doing?</li>
@@ -970,7 +970,7 @@ secs:[
 <li><b>Recovery</b>: post-drome?</li>
 <li>Witnesses.</li>
 <li>Medical history: <b>structural heart disease</b>.</li>
-<li>Family history: <span class="k">sudden unexplained death</span>.</li></ul>
+<li>Family history: sudden unexplained death.</li></ul>
 <div class="case"><b>65-year-old woman, 6 faints over 17 years</b>, high cholesterol and osteoarthritis, on simvastatin and ibuprofen. What does she need first: echo, ambulatory monitor, tilt test, more history, or a pacemaker? <span class="k">More history.</span> History is the base of the work-up; investigations come after it.</div>
 `},
 {t:"Vasovagal syncope: presentation and mechanism", lo:[3], y:"H", h:`
@@ -1004,9 +1004,9 @@ secs:[
 <tr><td>Family history of sudden death</td><td>Inherited arrhythmias: <b>long QT syndrome</b> (torsade de pointes), <b>CPVT</b> (polymorphic VT); HOCM causes sudden death in young athletes</td></tr></table>
 <p class="small">Exertional syncope is different from post-exertion syncope: fainting after exercise stops can be vasovagal, fainting during exercise is a red flag.</p>
 `},
-{t:"Investigating and treating cardiac syncope", lo:[4], y:"H", h:`
+{t:"Investigating and treating cardiac syncope", lo:[4], y:"M", h:`
 <p class="why">The aim is symptom-rhythm correlation: catching the rhythm at the moment the patient has symptoms.</p>
-<ol class="steps"><li><b>Initial screening:</b> <span class="k">ECG</span>, routine bloodwork, imaging (<span class="k">echocardiography</span>, cardiac MRI or CT), because structural heart disease raises the risk of malignant arrhythmia.</li>
+<ol class="steps"><li><b>Initial screening:</b> ECG, routine bloodwork, imaging (<span class="k">echocardiography</span>, cardiac MRI or CT), because structural heart disease raises the risk of malignant arrhythmia.</li>
 <li><b>Ambulatory monitoring:</b> patients are usually seen after the event, so record the rhythm during the next one. <b>Holter</b> (24-48 h), external loop/event recorder, <b>implantable loop recorder</b> (2-3 year battery, excellent for symptom-rhythm correlation).</li>
 <li><b>Provocation:</b> tilt test, <b>stress test</b>, drug infusions, <b>electrophysiology study</b> (invasive: catheters through the veins into the heart to study the conduction system and induce arrhythmias).</li></ol>
 <ul><li>A monitor is <span class="k">diagnostic when syncope happens during monitoring</span> and distracting when it does not. A proper symptom diary is essential.</li></ul>
@@ -1026,7 +1026,7 @@ secs:[
 <li>Tachycardia is &gt;100 bpm (less than 3 large squares between beats); sinus tachycardia, SVT (including AF) and VT are the three groups.</li></ul>
 <div class="case"><b>32-year-old woman,</b> previously well, sudden heart racing after dropping her son at hockey; light-headed, neck pounding, anxious; only vitamins and herbal remedies; in the ER after 2 hours. A narrow complex regular tachycardia: SVT.</div>
 `},
-{t:"Types of SVT: AV node independent or dependent", lo:[2], y:"H", h:`
+{t:"Types of SVT: AV node independent or dependent", lo:[2], y:"M", h:`
 <p class="why">Whether the rhythm needs the AV node decides whether blocking the node will stop it or only slow it.</p>
 <table class="tbl"><tr><th>Group</th><th>Rhythms</th><th>When the AV node is blocked</th></tr>
 <tr><td><b>Atrial tachycardia</b> ("AV node independent")</td><td>Ectopic atrial tachycardia, atrial flutter, atrial fibrillation</td><td><span class="k">Atrial activity continues</span>; P (or flutter) waves keep coming, only the ventricular rate slows</td></tr>
@@ -1060,11 +1060,11 @@ secs:[
 <p class="why">The type of VT points to the underlying heart disease, and the heart disease sets the prognosis.</p>
 <table class="tbl"><tr><th>Syndrome</th><th>Substrate</th></tr>
 <tr><td><b>Monomorphic VT</b> (all QRSs alike)</td><td>Organic heart disease (CAD, cardiomyopathy); or <b>idiopathic VT</b>, a primary electrical problem in a usually normal heart</td></tr>
-<tr><td><b>Polymorphic VT</b> (QRS changes beat to beat)</td><td>Repolarization (QT) syndromes; ischemia, cardiomyopathy, "genetic" heart disease</td></tr>
+<tr><td><b>Polymorphic VT</b> (<span class="k">QRS changes beat to beat</span>)</td><td>Repolarization (QT) syndromes; ischemia, cardiomyopathy, "genetic" heart disease</td></tr>
 <tr><td><b>Ventricular fibrillation</b></td><td>Chaotic ventricular activity</td></tr></table>
-<p>Polymorphic VT and VF generally present with <span class="k">syncope or cardiac arrest, NOT palpitations</span>. Acute ischemia is one cause of polymorphic VT (the slides' man with chest pain).</p>
+<p>Polymorphic VT and VF generally present with <span class="k">syncope or cardiac arrest, NOT palpitations</span>. <span class="k">Acute ischemia is one cause of polymorphic VT</span> (the slides' man with chest pain).</p>
 <p><b>Torsade de pointes</b> is polymorphic VT with a prolonged QT, which may be <b>congenital</b> (long QT syndrome) or <b>acquired</b> (certain drugs, electrolyte imbalance).</p>
-<ul><li>Prognosis depends mainly on <span class="k">LV function</span> (good LV, good prognosis).</li>
+<ul><li>Prognosis depends mainly on LV function (good LV, good prognosis).</li>
 <li>The extent of coronary stenosis is a major factor: sometimes treatable (revascularization, statins, risk reduction) if not fixable.</li>
 <li>QT syndromes can cause sudden death despite a good LV; their prognosis is largely genetic (family history matters).</li></ul>
 `},
@@ -1094,23 +1094,23 @@ secs:[
 {t:"Epidemiology, causes and patterns", lo:[3], y:"M", h:`
 <p class="why">Finding and reversing the cause (high BP, valve disease, thyroid, alcohol) makes AF easier to treat.</p>
 <ul><li>The <b>most common sustained arrhythmia</b>; 1/3 of hospital admissions for arrhythmia and more hospital days than any other arrhythmia.</li>
-<li>A significant stroke risk factor: <span class="k">about 4% per year on average</span> (range 1% to ~10%).</li>
+<li>A significant stroke risk factor: about 4% per year on average (range 1% to ~10%).</li>
 <li>Age-dependent, with rising risk beyond the fifth decade.</li></ul>
-<div class="cmp"><div><h5>Cardiac causes</h5><ul><li><span class="k">Hypertension</span></li><li>Ischemic heart disease</li><li>Valve disease: rheumatic (mitral stenosis); non-rheumatic (mitral regurgitation, aortic stenosis)</li><li>Sick sinus syndrome</li><li>Cardiomyopathy: dilated, hypertrophic</li></ul></div><div><h5>Non-cardiac causes</h5><ul><li>Alcohol</li><li>Metabolic: <b>thyroid disease</b></li><li>Pulmonary: COPD, pneumonia, sleep apnea</li></ul></div></div>
+<div class="cmp"><div><h5>Cardiac causes</h5><ul><li>Hypertension</li><li>Ischemic heart disease</li><li>Valve disease: rheumatic (mitral stenosis); non-rheumatic (mitral regurgitation, aortic stenosis)</li><li>Sick sinus syndrome</li><li>Cardiomyopathy: dilated, hypertrophic</li></ul></div><div><h5>Non-cardiac causes</h5><ul><li>Alcohol</li><li>Metabolic: <b>thyroid disease</b></li><li>Pulmonary: COPD, pneumonia, sleep apnea</li></ul></div></div>
 <table class="tbl"><tr><th>Pattern</th><th>Features</th></tr>
 <tr><td><b>Paroxysmal</b></td><td><span class="k">Self-terminating</span>, highly symptomatic episodes of minutes to hours; well in sinus rhythm</td></tr>
-<tr><td><b>Persistent</b></td><td>Does not stop spontaneously; <span class="k">antiarrhythmic drugs or DC cardioversion needed</span></td></tr>
+<tr><td><b>Persistent</b></td><td>Does not stop spontaneously; antiarrhythmic drugs or DC cardioversion needed</td></tr>
 <tr><td><b>Chronic (permanent)</b></td><td>In AF all the time; drugs slow the rate and control symptoms; <span class="k">no attempt to restore sinus rhythm</span></td></tr></table>
 `},
-{t:"Three consequences of AF", lo:[2], y:"H", h:`
+{t:"Three consequences of AF", lo:[2], y:"M", h:`
 <p class="why">Every AF treatment targets one of these three problems, so learning them is learning the management.</p>
 <ol class="steps"><li><b>Thromboembolism:</b> chaotic activation → disorganized mechanical function and <b>stasis</b>; the causes of AF also enlarge the left atrium, adding to stasis. Clot forms in the <span class="k">left atrial appendage (LAA)</span> and can embolize → stroke.</li>
-<li><b>Rapid irregular ventricular rate:</b> the normal AV node lets through <span class="k">130-170 bpm</span> → palpitations, dyspnea, chest discomfort. AF can also give a normal rate or bradycardia, so slowing is needed only if the AV node lets too much through.</li>
+<li><b>Rapid irregular ventricular rate:</b> the normal AV node lets through 130-170 bpm → palpitations, dyspnea, chest discomfort. AF can also give a normal rate or bradycardia, so slowing is needed only if the AV node lets too much through.</li>
 <li><b>Loss of AV synchrony (atrial "kick"):</b> no atrial contribution to LV filling; in some heart diseases this lowers filling and cardiac output → breathlessness, exertional dyspnea, fatigue.</li></ol>
 <table class="tbl"><tr><th>Problem</th><th>Treatment</th></tr>
 <tr><td>Poor atrial contraction, thrombus risk</td><td><span class="k">Anticoagulation</span> (stroke prophylaxis)</td></tr>
-<tr><td>Rapid ventricular rate</td><td><span class="k">Rate control</span> with AV nodal blocking drugs</td></tr>
-<tr><td>Loss of AV synchrony</td><td><span class="k">Rhythm control</span>: antiarrhythmic drugs, DC cardioversion</td></tr></table>
+<tr><td>Rapid ventricular rate</td><td>Rate control with AV nodal blocking drugs</td></tr>
+<tr><td>Loss of AV synchrony</td><td>Rhythm control: antiarrhythmic drugs, DC cardioversion</td></tr></table>
 `},
 {t:"Stroke prevention: CHADS-65", lo:[4], y:"H", h:`
 <p class="why">Deciding who needs an anticoagulant is the most important AF decision, because it prevents strokes.</p>
@@ -1139,22 +1139,22 @@ secs:[
 <p><b>DC cardioversion:</b> a synchronized electrical shock (50-200 J) with the patient anaesthetized (propofol) and paddles anterior and posterior; the patient wakes in sinus rhythm.</p>
 <div class="warn"><span class="k">AF &lt;48 hours: cardioversion without anticoagulation is OK. AF &gt;48 hours or unknown: enough time for thrombus, so rate control and 3 weeks of anticoagulation before cardioversion.</span></div>
 `},
-{t:"Putting it together: a case", lo:[4], y:"M", h:`
+{t:"Putting it together: a case", lo:[4], y:"L", h:`
 <p class="why">This case shows the three-part plan applied in the ER.</p>
 <div class="case"><b>42-year-old man</b> with rapid palpitations and dyspnea for 12 hours; hypertension for years on enalapril; rapid AF at 140-160 bpm; BP 110/85.</div>
 <ul><li><b>Goals:</b> reduce stroke risk; relieve symptoms by rate or rhythm control, depending on the pattern of AF.</li>
 <li><b>Rate:</b> acutely IV metoprolol or diltiazem; oral metoprolol or diltiazem on discharge.</li>
-<li><b>Antithrombotic:</b> he has hypertension (CHADS = 1), so <span class="k">he needs oral anticoagulation</span>, for example apixaban 5 mg bid.</li>
+<li><b>Antithrombotic:</b> he has hypertension (CHADS = 1), so he needs oral anticoagulation, for example apixaban 5 mg bid.</li>
 <li><b>Rhythm control?</b> Only 12 hours, so feasible; young with symptoms: a judgement call.</li></ul>
 `}],
 rr:["AF: multiple re-entrant circuits → fibrillatory waves and irregularly irregular RR; flutter is one organized wave.","Most common sustained arrhythmia; stroke risk ~4%/year (1-10%); rises with age.","Causes: hypertension, IHD, valve disease (MS, MR, AS), SSS, cardiomyopathy; alcohol, thyroid, lung disease.","Paroxysmal (self-terminating), persistent (needs drugs or cardioversion), permanent (rate control only).","Three problems: LAA clot and stroke, rapid rate (130-170 via the AV node), loss of atrial kick.","CHADS-65: age ≥65 → OAC; <65 with stroke/TIA, HTN, CHF or diabetes → OAC; <65 with CAD/PAD only → ASA 81; otherwise nothing. DOAC preferred.","Warfarin for mechanical valves or moderate-severe mitral stenosis.","Rate control: beta-blockers, CCBs, digoxin (block the AV node).","Rhythm control: Class I (flecainide, propafenone), Class III (sotalol, amiodarone, dronedarone), DC cardioversion 50-200 J.","Cardiovert without anticoagulation only if AF <48 h; otherwise 3 weeks of anticoagulation first."],
 cards:[["Two ECG features of atrial fibrillation?","Fibrillatory waves (no organized P waves) and irregularly irregular RR intervals."],["Mechanism of AF?","Multiple re-entrant circuits meandering through the atria."],["Atrial flutter vs fibrillation?","Flutter: a single organized atrial wave with regular flutter waves. Fibrillation: multiple chaotic waves."],["Rapid regular atrial activity suggests which rhythm?","Atrial flutter, not AF."],["Average annual stroke risk in AF?","About 4% per year (range 1% to about 10%)."],["Name four cardiac causes of AF.","Hypertension, ischemic heart disease, valve disease (mitral stenosis, MR, AS), sick sinus syndrome, cardiomyopathy."],["Name three non-cardiac causes of AF.","Alcohol, thyroid disease, lung disease (COPD, pneumonia, sleep apnea)."],["Define paroxysmal AF.","Self-terminating, highly symptomatic episodes lasting minutes to hours."],["Define persistent AF.","AF that does not stop on its own and needs drugs or DC cardioversion."],["Define permanent (chronic) AF.","Always in AF; rate is controlled and no attempt is made to restore sinus rhythm."],["Three pathophysiologic problems in AF?","Thromboembolism, rapid irregular ventricular rate, loss of atrial kick."],["Where do clots form in AF?","In the left atrial appendage."],["Ventricular rate allowed by a normal AV node in AF?","About 130-170 bpm."],["Symptoms of losing the atrial kick?","Breathlessness, exertional dyspnea and fatigue from reduced LV filling and output."],["First question in CHADS-65?","Is the patient 65 or older? If yes, oral anticoagulant."],["What does a patient under 65 with hypertension and AF need?","An oral anticoagulant (DOAC preferred)."],["What does a patient under 65 with AF and only coronary artery disease need?","Antiplatelet therapy: ASA 81 mg."],["CHADS2 risk factors used in CHADS-65?","Prior stroke/TIA, hypertension, CHF, diabetes."],["Which anticoagulant for AF with a mechanical valve or moderate-severe mitral stenosis?","Warfarin (not a DOAC)."],["Targets of apixaban/rivaroxaban and dabigatran?","Apixaban and rivaroxaban: factor Xa. Dabigatran: thrombin."],["Three AV nodal blocking drug groups for rate control?","Beta-blockers, calcium channel blockers, digoxin."],["Class I and Class III drugs for rhythm control in AF?","Class I: flecainide, propafenone. Class III: sotalol, amiodarone, dronedarone."],["Energy and set-up for DC cardioversion?","Synchronized 50-200 J shock under anaesthesia (propofol), paddles anterior and posterior."],["When can AF be cardioverted without anticoagulation?","When it has lasted less than 48 hours."],["AF of unknown duration: what before cardioversion?","Rate control and 3 weeks of anticoagulation."],["Why not cardiovert AF of more than 48 hours straight away?","A left atrial thrombus may have formed and could embolize when sinus rhythm returns."],["42-year-old with AF and hypertension: anticoagulate?","Yes: CHADS = 1, give an oral anticoagulant such as apixaban."]]},
 
-{id:"c2-antiarr", title:"Antiarrhythmic Therapy", who:"Dr. Champion", y:3, mins:55,
+{id:"c2-antiarr", title:"Antiarrhythmic Therapy", who:"Dr. Champion", y:2, mins:55,
 big:"Antiarrhythmics are classed by the channel they block on the action potential (I Na+, II beta, III K+, IV Ca2+, plus adenosine and digoxin), and they are used only after treating the cause, deciding the goal and weighing the risk, because every one of them can also cause arrhythmias.",
 los:["Review mechanisms of arrhythmias","Describe principles of therapy in the clinical use of antiarrhythmic drugs","Classify antiarrhythmic drugs via mechanism of action","Describe the mechanism of action, indications and adverse effects of lidocaine and procainamide","Describe the mechanism of action, indications and adverse effects of beta blockers","Describe the mechanism of action, indications and adverse effects of amiodarone and sotalol","Describe the mechanism of action, indications and adverse effects of calcium channel blockers (verapamil/diltiazem, non-dihydropyridine)","Describe the mechanism of action, indications and adverse effects of adenosine","Describe the mechanism of action, indications and adverse effects of digoxin"],
 secs:[
-{t:"The action potential and where drugs act", lo:[1,3], y:"H", h:`
+{t:"The action potential and where drugs act", lo:[1,3], y:"M", h:`
 <p class="why">Each drug class blocks one phase of the action potential, which predicts both what it does to the ECG and what it is used for.</p>
 <table class="tbl"><tr><th>Myocyte phase</th><th>Current</th><th>Drug class</th></tr>
 <tr><td>0: rapid depolarization</td><td>Na+ in</td><td><b>Class I</b> blocks Na+ channels</td></tr>
@@ -1167,16 +1167,16 @@ secs:[
 <table class="tbl"><tr><th>Mechanism</th><th>Examples</th></tr>
 <tr><td>Automaticity</td><td>Brady (sick sinus syndrome, usually a pacemaker) or tachy (atrial tachycardia, VT; affected by BB and CCB); enhanced normal automaticity = sinus tachycardia</td></tr>
 <tr><td>Reentry</td><td>Sinus node reentry, AVNRT, AF, VT, VF, accessory pathways</td></tr>
-<tr><td>Triggered activity</td><td><span class="k">Early afterdepolarizations</span> with long QT → torsade de pointes; <span class="k">delayed afterdepolarizations</span> from intracellular Ca2+ overload (for example digoxin toxicity)</td></tr></table>
+<tr><td>Triggered activity</td><td>Early afterdepolarizations with long QT → torsade de pointes; delayed afterdepolarizations from intracellular Ca2+ overload (for example digoxin toxicity)</td></tr></table>
 `},
-{t:"Principles of therapy", lo:[2], y:"H", h:`
+{t:"Principles of therapy", lo:[2], y:"M", h:`
 <p class="why">Many arrhythmias are fixed without an antiarrhythmic, and some are made worse by one.</p>
 <ol class="steps"><li><b>Identify and treat precipitating factors:</b> <span class="k">electrolyte abnormalities (low K+, low Mg2+), ischemia, hypoxemia, catecholamines</span>; weight, alcohol, smoking; drugs that prolong QT or are proarrhythmic.</li>
 <li><b>Decide the goal:</b> <span class="k">not all arrhythmias need treatment</span>. Sinus tachycardia: treat the cause (anxiety, hypoxia, pain, bleeding). PACs and PVCs are common and usually harmless. AF: rate or rhythm control (no mortality difference, so the choice depends on the patient) plus stroke prevention.</li>
 <li><b>Minimize risk:</b> drug-drug interactions; renal dysfunction (renally cleared drugs such as <b>digoxin and sotalol</b> accumulate); narrow therapeutic windows; consider non-drug therapy (pacemaker, ICD, cardioversion, ablation).</li></ol>
-<div class="case"><b>CAST trial:</b> suppressing asymptomatic PVCs after MI with Class I drugs (encainide or flecainide) <span class="k">increased mortality</span> compared with placebo.</div>
+<div class="case"><b>CAST trial:</b> suppressing asymptomatic PVCs after MI with Class I drugs (encainide or flecainide) increased mortality compared with placebo.</div>
 `},
-{t:"Proarrhythmia", lo:[2], y:"H", h:`
+{t:"Proarrhythmia", lo:[2], y:"M", h:`
 <p class="why">Drug-induced arrhythmia, especially torsade from QT-prolonging drugs, is a common, preventable hospital problem.</p>
 <p><b>Proarrhythmia</b> is the ability of drugs (antiarrhythmics included) to cause or worsen arrhythmias. It can appear within days of starting, after a dose change, through interactions, or late in chronic therapy; heart failure raises the risk.</p>
 <ul><li><b>Digoxin</b> toxicity: virtually any arrhythmia (bradycardia from the vagal effect, AV block, tachyarrhythmias, triggered activity).</li>
@@ -1189,40 +1189,40 @@ secs:[
 <table class="tbl"><tr><th>Class</th><th>Action</th><th>Examples</th><th>Clinical use</th></tr>
 <tr><td><b>I</b></td><td>Na+ channel block (phase 0)</td><td>Procainamide (IA), lidocaine (IB), flecainide, propafenone (IC)</td><td>Procainamide: SVT and VT; lidocaine: VT (ischemia)</td></tr>
 <tr><td><b>II</b></td><td>Beta-receptor block</td><td>Metoprolol ("lol" drugs)</td><td>Slow rate in AF and atrial tachyarrhythmias</td></tr>
-<tr><td><b>III</b></td><td>K+ channel block (prolong repolarization)</td><td>Amiodarone, sotalol, ibutilide</td><td>Supraventricular and ventricular arrhythmias</td></tr>
+<tr><td><b>III</b></td><td><span class="k">K+ channel block (prolong repolarization)</span></td><td>Amiodarone, sotalol, ibutilide</td><td>Supraventricular and ventricular arrhythmias</td></tr>
 <tr><td><b>IV</b></td><td>Ca2+ channel block (non-dihydropyridine)</td><td>Verapamil, diltiazem</td><td>Slow AV node conduction</td></tr></table>
 <p><b>Limits:</b> many drugs fit several classes (<span class="k">sotalol is II + III; amiodarone has effects of all four</span>); metabolites can act in another class (procainamide → NAPA, Class III); some drugs fit nowhere (<b>atropine</b> for bradycardia, <b>digoxin</b> for AF rate, <b>adenosine</b> as a short AV nodal blocker). A modified classification (2018, classes 0 to VII) exists; you do not need its details.</p>
 <p class="small">The classification table slide labels lidocaine "1c"; the lecture notes call it Class IB (and say not to worry about the subclasses). Lidocaine is IB.</p>
 `},
-{t:"Class I: procainamide and lidocaine", lo:[4], y:"H", h:`
+{t:"Class I: procainamide and lidocaine", lo:[4], y:"M", h:`
 <p class="why">Two Na+ channel blockers with opposite reach: procainamide works above and below the AV node, lidocaine only in the ventricle.</p>
-<div class="cmp"><div><h5>Procainamide (IA)</h5><ul><li>Blocks open Na+ channels, slows phase 0, prolongs the action potential</li><li>Active metabolite <b>NAPA</b> (Class III, renally excreted) → <span class="k">prolonged QT</span>; toxicity → <span class="k">wider QRS</span></li><li>Use: <b>supraventricular and ventricular</b> arrhythmias; may convert new AF to sinus; in ACLS for SVT and VT</li><li>IV loading dose given slowly (hypotension), then infusion; not used orally (bone marrow effects)</li><li>Adverse: hypotension with rapid dosing, proarrhythmia</li></ul></div><div><h5>Lidocaine (IB)</h5><ul><li>Na+ block specific to <span class="k">ventricular myocytes</span>: <b>useless in atrial arrhythmias</b>; little effect on PR, QRS, QT</li><li>Use: ventricular arrhythmias with acute ischemia; refractory VF (amiodarone may be better); not for routine prophylaxis in MI</li><li><b>Not oral</b>: extensive first-pass liver metabolism</li><li>t½ 1-2 h (10 h+ in cardiogenic shock): <span class="k">reduce dose with low cardiac output</span> (less liver blood flow); infusion after loading</li><li>Toxicity: <span class="k">CNS</span> (dizziness, paresthesia, confusion, seizures, coma), cardiovascular collapse; severe toxicity treated with IV lipid ("lipid rescue")</li><li>Also a local anesthetic</li></ul></div></div>
+<div class="cmp"><div><h5>Procainamide (IA)</h5><ul><li>Blocks open Na+ channels, slows phase 0, prolongs the action potential</li><li>Active metabolite <b>NAPA</b> (Class III, renally excreted) → prolonged QT; toxicity → <span class="k">wider QRS</span></li><li>Use: <b>supraventricular and ventricular</b> arrhythmias; may convert new AF to sinus; in ACLS for SVT and VT</li><li>IV loading dose given slowly (hypotension), then infusion; not used orally (bone marrow effects)</li><li>Adverse: hypotension with rapid dosing, proarrhythmia</li></ul></div><div><h5>Lidocaine (IB)</h5><ul><li>Na+ block specific to <span class="k">ventricular myocytes</span>: <b>useless in atrial arrhythmias</b>; little effect on PR, QRS, QT</li><li>Use: ventricular arrhythmias with acute ischemia; refractory VF (amiodarone may be better); not for routine prophylaxis in MI</li><li><b>Not oral</b>: extensive first-pass liver metabolism</li><li>t½ 1-2 h (10 h+ in cardiogenic shock): reduce dose with low cardiac output (less liver blood flow); infusion after loading</li><li>Toxicity: CNS (dizziness, paresthesia, confusion, seizures, coma), cardiovascular collapse; severe toxicity treated with IV lipid ("lipid rescue")</li><li>Also a local anesthetic</li></ul></div></div>
 <p>Class IC (flecainide, propafenone) mainly slows phase 0 with little effect on repolarization; propafenone can treat AF but may worsen heart failure, cause bradycardia and be proarrhythmic.</p>
 `},
 {t:"Class II: beta-blockers", lo:[5], y:"H", h:`
 <p class="why">Beta-blockers are the one antiarrhythmic class that saves lives in heart disease.</p>
-<ul><li>Slow the sinus rate; prolong AV node conduction and refractoriness; modulate the sympathetic nervous system. The effect is a class effect (metoprolol, propranolol).</li>
+<ul><li><span class="k">Slow the sinus rate; prolong AV node conduction and refractoriness</span>; modulate the sympathetic nervous system. The effect is a class effect (metoprolol, propranolol).</li>
 <li>Useful in re-entrant arrhythmias involving the AV node, stress-triggered (sympathetic) arrhythmias, and <b>rate control in AF</b>.</li>
 <li><span class="k">The only antiarrhythmics shown to decrease cardiac mortality and sudden death in heart failure or ischemic heart disease</span>: a good choice for any patient after MI or with systolic heart failure.</li></ul>
 `},
-{t:"Class III: amiodarone and sotalol", lo:[6], y:"H", h:`
+{t:"Class III: amiodarone and sotalol", lo:[6], y:"M", h:`
 <p class="why">Amiodarone is the most-used and most side-effect-laden antiarrhythmic; its unusual kinetics and organ toxicities are classic exam material.</p>
-<p><b>Amiodarone</b> is Class III but has effects of all four classes (Na+ block; beta block with slight alpha block; K+ block prolonging the action potential and refractory period; Ca2+ block slowing the AV node). It makes action potentials more uniform, and despite the K+ block <span class="k">ventricular proarrhythmia and QT problems are rare</span>.</p>
+<p><b>Amiodarone</b> is Class III but has effects of all four classes (Na+ block; beta block with slight alpha block; K+ block prolonging the action potential and refractory period; Ca2+ block slowing the AV node). It makes action potentials more uniform, and despite the K+ block ventricular proarrhythmia and QT problems are rare.</p>
 <ul><li><b>Uses:</b> IV for SVT and refractory ventricular arrhythmias; emergency rate control in rapid AF (it may convert AF to sinus, so mind anticoagulation); maintain sinus rhythm; <b>VT/VF in cardiac arrest</b> with defibrillation (ACLS: 300 mg then 150 mg); with an ICD to reduce shocks. After MI it reduces arrhythmias but not overall survival; it does not increase mortality in heart failure.</li>
-<li><b>Kinetics:</b> t½ about 24 h after one IV dose but <span class="k">months with chronic oral use (accumulates in tissue)</span>, so a <b>loading dose</b> is needed; ~50% bioavailability; hepatic metabolism; no renal dose change.</li></ul>
+<li><b>Kinetics:</b> t½ about 24 h after one IV dose but months with chronic oral use (accumulates in tissue), so a <b>loading dose</b> is needed; ~50% bioavailability; hepatic metabolism; no renal dose change.</li></ul>
 <table class="tbl"><tr><th>Adverse effect</th><th>Detail</th></tr>
 <tr><td>Acute</td><td>Hypotension with a fast IV bolus; bradycardia</td></tr>
 <tr><td><b>Pulmonary toxicity</b></td><td><span class="k">Most serious</span> (~1%/year): pneumonitis, fibrosis; can be irreversible and fatal; stop the drug. Baseline PFTs, yearly CXR</td></tr>
-<tr><td><b>Thyroid</b></td><td>Iodine-containing: <span class="k">hyper- or hypothyroidism</span>; baseline and yearly TFTs</td></tr>
+<tr><td><b>Thyroid</b></td><td>Iodine-containing: hyper- or hypothyroidism; baseline and yearly TFTs</td></tr>
 <tr><td>Other</td><td>Corneal microdeposits, skin discoloration, GI effects, neuropathy, photophobia, sleep disturbance, raised liver enzymes</td></tr>
 <tr><td>Interactions</td><td>Raises digoxin, phenytoin, procainamide levels; <b>raises INR with warfarin</b>; bradycardia with BB or CCB</td></tr></table>
 <p><b>Sotalol</b> is a non-selective beta-blocker with K+ channel block (II + III): slows the AV node and automaticity, <span class="k">prolongs QT → torsade (up to 4%)</span>. Check QT before starting and do not use if long. Oral, ~100% bioavailable, <b>renally excreted</b> (adjust dose), t½ 10-12 h. Used for AF (most common use) and ventricular tachyarrhythmias; beta-blocker side effects too (bradycardia, fatigue, bronchospasm).</p>
 `},
-{t:"Class IV: verapamil and diltiazem", lo:[7], y:"H", h:`
+{t:"Class IV: verapamil and diltiazem", lo:[7], y:"M", h:`
 <p class="why">Calcium channel blockers are excellent at the AV node and dangerous in a wide complex tachycardia.</p>
 <ul><li>Non-dihydropyridines only: <b>verapamil, diltiazem</b>. Nifedipine and amlodipine are not antiarrhythmics.</li>
 <li>Block the slow Ca2+ channel in the sinus and AV nodes: slower phase 4, slower sinus rate, <span class="k">longer AV node conduction and refractoriness</span>.</li>
-<li>Uses: re-entrant arrhythmias involving the AV or sinus node; <b>rate control in AF/flutter</b>. <span class="k">Not for ventricular arrhythmias.</span></li>
+<li>Uses: re-entrant arrhythmias involving the AV or sinus node; <b>rate control in AF/flutter</b>. Not for ventricular arrhythmias.</li>
 <li>Adverse: hypotension, negative inotropy (verapamil &gt; diltiazem; <b>avoid in heart failure</b>), bradycardia, AV block, even asystole, especially with a beta-blocker.</li></ul>
 <div class="warn"><b>Clinical rule 1:</b> in a wide complex tachycardia it is safer to assume VT than SVT with aberrancy. <b>Rule 2:</b> remember rule 1. <span class="k">Never give an IV calcium channel blocker in a wide complex tachycardia unless you are sure it is not VT</span>: it can cause hemodynamic collapse. In WPW with conduction down the accessory pathway, a CCB may speed the ventricular rate.</div>
 `},
@@ -1266,7 +1266,7 @@ secs:[
 <div class="cmp"><div><h5>S3: volume-loaded ventricle</h5><ul><li>Comes just <b>after S2</b>, early in diastole</li><li>Rhythm: <b>"Ken-tuc-ky"</b> (S1, S2, S3)</li><li>Seen in the murmur schema with <span class="k">mitral regurgitation and aortic regurgitation</span></li></ul></div><div><h5>S4: stiff, non-compliant ventricle</h5><ul><li>Comes just <b>before S1</b>, late in diastole (with atrial contraction)</li><li>Rhythm: <b>"Ten-nes-see"</b> (S4, S1, S2)</li><li>Seen with <span class="k">aortic stenosis and hypertrophic cardiomyopathy</span> (thick LV)</li></ul></div></div>
 <p class="mn"><b>Memory hook:</b> S3 = too much volume; S4 = too stiff. Both are diastolic events because both are about filling.</p>
 `},
-{t:"What a murmur is and how to describe it", lo:[3,4], y:"H", h:`
+{t:"What a murmur is and how to describe it", lo:[3,4], y:"M", h:`
 <p class="why">A murmur is described with the same four headings every time; examiners give you those headings in the stem.</p>
 <p>A <b>murmur</b> is the sound of either <span class="k">increased flow through normal structures, or turbulent flow through abnormal structures</span> (leaky or tight valves). Leaky = regurgitant; tight = stenotic.</p>
 <table class="tbl"><tr><th>Describe</th><th>Options</th></tr>
@@ -1288,13 +1288,13 @@ secs:[
 <ul><li><b>Thrill:</b> a palpable vibration (a murmur of grade IV or more). Feel with the <b>base of the fingers or the hypothenar eminence</b>.</li>
 <li><b>RV heave:</b> a lift at the left sternal border from <b>RV enlargement</b> or <b>left atrial enlargement</b>.</li></ul>
 <table class="tbl"><tr><th>Apex beat (point of maximal impulse)</th><th>Normal</th><th>Abnormal</th></tr>
-<tr><td>Location</td><td><span class="k">5th intercostal space, midclavicular line</span></td><td>Displaced (dilated LV)</td></tr>
+<tr><td>Location</td><td>5th intercostal space, midclavicular line</td><td>Displaced (dilated LV)</td></tr>
 <tr><td>Amplitude</td><td>Normal</td><td>Decreased or tapping</td></tr>
 <tr><td>Duration</td><td>&lt; 2/3 of systole</td><td><span class="k">Sustained</span> (pressure load, e.g. AS)</td></tr>
 <tr><td>Size</td><td>Size of a quarter</td><td>Diffuse</td></tr></table>
 <p>A <b>triple apex beat</b> is the slides' palpation clue for <b>hypertrophic cardiomyopathy</b>.</p>
 `},
-{t:"Systolic murmur at the border", lo:[4], y:"H", h:`
+{t:"Systolic murmur at the border", lo:[4], y:"M", h:`
 <p class="why">Three lesions cause a systolic murmur at the sternal border; inspiration and palpation sort them.</p>
 <table class="tbl"><tr><th>Clue</th><th>Tricuspid regurgitation</th><th>Ventricular septal defect</th><th>Hypertrophic cardiomyopathy</th></tr>
 <tr><td>Change with inspiration</td><td><span class="k">Increases</span></td><td>No change</td><td>No change</td></tr>
@@ -1307,7 +1307,7 @@ secs:[
 <table class="tbl"><tr><th>Clue</th><th>Aortic stenosis</th><th>Atrial septal defect</th><th>Hypertrophic cardiomyopathy</th></tr>
 <tr><td>Radiation</td><td><span class="k">Carotids</span></td><td>None</td><td>Border, apex</td></tr>
 <tr><td>Apex beat</td><td><span class="k">Sustained</span></td><td>Normal</td><td>Triple apex beat</td></tr>
-<tr><td>S2</td><td><span class="k">Single S2</span></td><td><span class="k">Wide, fixed split S2</span></td><td>Normal</td></tr>
+<tr><td>S2</td><td><span class="k">Single S2</span></td><td>Wide, fixed split S2</td><td>Normal</td></tr>
 <tr><td>Extra sounds</td><td>± S4</td><td>None</td><td>± S4</td></tr></table>
 <div class="case"><b>Slide cases:</b> base → carotids, single S2, S4, sustained apex → <b>AS</b>. Base, no radiation, wide fixed S2, normal apex → <b>ASD</b>. Base → border and apex, normal S2, S4, triple apex beat → <b>HCM</b>.</div>
 `},
@@ -1316,7 +1316,7 @@ secs:[
 <table class="tbl"><tr><th>Clue</th><th>Mitral regurgitation</th><th>Mitral valve prolapse</th><th>Hypertrophic cardiomyopathy</th></tr>
 <tr><td>Radiation</td><td><span class="k">Axilla</span></td><td>± axilla</td><td>Base, border</td></tr>
 <tr><td>Character</td><td><span class="k">Holosystolic</span></td><td>Late peaking</td><td>Holosystolic</td></tr>
-<tr><td>Extra sounds</td><td>± S3</td><td><span class="k">Mid-systolic click</span></td><td>± S4</td></tr>
+<tr><td>Extra sounds</td><td>± S3</td><td>Mid-systolic click</td><td>± S4</td></tr>
 <tr><td>Apex beat</td><td>Displaced</td><td>Normal</td><td>Triple apex beat</td></tr></table>
 <p>HCM appears in all three systolic tables: it can be loudest anywhere, and the <b>triple apex beat</b> plus S4 is its constant clue.</p>
 <div class="case"><b>Slide cases:</b> apex → axilla, holosystolic, S3 → <b>MR</b>. Apex, no radiation, mid-systolic click then a late-peaking murmur → <b>MVP</b>.</div>
@@ -1327,7 +1327,7 @@ secs:[
 <tr><td>Location</td><td><b>Border</b></td><td><b>Apex</b></td></tr>
 <tr><td>Character</td><td><span class="k">High pitched</span></td><td><span class="k">Rumble</span></td></tr>
 <tr><td>Apex beat</td><td>Displaced</td><td>Difficult to palpate</td></tr>
-<tr><td>Extra sounds</td><td>± S3</td><td><span class="k">Opening snap</span></td></tr></table>
+<tr><td>Extra sounds</td><td>± S3</td><td>Opening snap</td></tr></table>
 <div class="case"><b>Slide cases:</b> diastolic, apex, rumble, apex hard to feel, opening snap → <b>MS</b> (little blood reaches the small LV). Diastolic, border, high pitched, displaced apex, S3 → <b>AR</b> (big volume-loaded LV).</div>
 <p><b>Pericardial rub</b> (systolic <i>and</i> diastolic): <span class="k">triphasic, scratchy, loudest at the border</span>. It is the one sound in the schema that fills both phases.</p>
 `}],
@@ -1350,7 +1350,7 @@ secs:[
 `},
 {t:"Causes: calcific and bicuspid", lo:[1], y:"M", h:`
 <p class="why">Age at presentation points to the cause: an older patient has calcific AS, a middle-aged man often has a bicuspid valve.</p>
-<div class="cmp"><div><h5>Degenerative (calcific)</h5><ul><li>Cause unclear ("wear and tear")</li><li><span class="k">Pathophysiology similar to atherosclerosis</span>, with calcium deposition</li><li>Presents late: <b>60s to 80s</b></li><li>Genetic markers are being identified</li><li>Treatments aimed at atherosclerotic regression have <b>not</b> helped</li></ul></div><div><h5>Congenital (bicuspid)</h5><ul><li><span class="k">1% of the population</span>; male preponderance</li><li>Presents in the <b>40s and 50s</b></li><li>1/3 AS, 1/3 AR, 1/3 clinically insignificant</li><li>Abnormal aorta: dilated, intrinsic defect in the media</li><li>Two fibrosed, calcified cusps with a slit-like orifice</li></ul></div></div>
+<div class="cmp"><div><h5>Degenerative (calcific)</h5><ul><li>Cause unclear ("wear and tear")</li><li>Pathophysiology similar to atherosclerosis, with calcium deposition</li><li>Presents late: <b>60s to 80s</b></li><li>Genetic markers are being identified</li><li>Treatments aimed at atherosclerotic regression have <b>not</b> helped</li></ul></div><div><h5>Congenital (bicuspid)</h5><ul><li>1% of the population; male preponderance</li><li>Presents in the <b>40s and 50s</b></li><li><span class="k">1/3 AS, 1/3 AR, 1/3 clinically insignificant</span></li><li>Abnormal aorta: dilated, intrinsic defect in the media</li><li>Two fibrosed, calcified cusps with a slit-like orifice</li></ul></div></div>
 `},
 {t:"Clinical findings", lo:[1,2], y:"H", h:`
 <p class="why">The exam can tell you not just that AS is present but roughly how severe it is.</p>
@@ -1395,11 +1395,11 @@ secs:[
 rr:["Aortic sclerosis = thickened or calcified valve without obstruction; ~50% over 85.","AS: LV-aorta gradient (depends on severity and flow) → ↑ afterload → compensatory LVH (Laplace).","LVH: normalises wall stress but ↓ compliance, ↑ O2 demand, ↓ coronary flow; contractility kept until late.","Calcific AS: atherosclerosis-like, 60s-80s, therapy aimed at atherosclerotic regression no benefit. Bicuspid: 1%, men, 40s-50s, 1/3 AS, 1/3 AR, 1/3 insignificant, dilated aorta.","Exam: systolic murmur, later peak = more severe; soft or single S2; pulsus parvus et tardus; LV heave; S4.","ECG not diagnostic; echo is the test of choice (Doppler gradients, area, LV function, root).","Severe: area < 1.0 cm², mean gradient > 40 mmHg; critical < 0.6 cm².","Symptoms ASD: 50% survival angina 5 y, syncope 3 y, dyspnea/CHF 2 y.","Asymptomatic: normal survival, < 1% SCD; symptomatic: SCD ~10%/year.","Symptomatic → valve replacement. Bioprosthetic ~15 y, no anticoagulation; mechanical lasts, warfarin INR 2-3."],
 cards:[["Define aortic sclerosis.","Thickening or calcification of the aortic valve without obstruction to flow."],["How common is aortic sclerosis over 85?","Almost 50%."],["Two things that determine the LV-aortic gradient in AS?","Severity of stenosis and flow across the valve (cardiac output)."],["Is AS a pressure or volume load on the LV?","Pressure load (increased afterload)."],["State the Laplace relation used for LV wall tension.","Tension = (pressure × radius) / (2 × wall thickness)."],["Three harmful effects of LVH in AS?","Decreased compliance, increased O2 demand, decreased coronary blood flow."],["When does LV contractility fail in AS?","Late in the course."],["Pathophysiology of degenerative AS resembles what?","Atherosclerosis (with calcium deposition)."],["Typical age for calcific vs bicuspid AS?","Calcific 60s-80s; bicuspid 40s-50s."],["Prevalence of bicuspid aortic valve?","About 1% of the population (male preponderance)."],["What happens to bicuspid valves over time?","1/3 AS, 1/3 AR, 1/3 clinically insignificant."],["Aortic abnormality with bicuspid valves?","Dilated aorta with an intrinsic defect of the media."],["Which feature of the AS murmur tracks severity?","How late it peaks (later = more severe), not loudness."],["What is pulsus parvus et tardus?","A small, delayed (slow-rising) pulse, seen in AS."],["Which extra heart sound occurs in AS and why?","S4, from the stiff hypertrophied LV."],["Diagnostic test of choice for AS?","Echocardiogram."],["Is the ECG diagnostic for AS?","No."],["How are AS gradients measured on echo?","Doppler velocities converted to peak and mean gradients."],["Severe AS valve area and mean gradient?","Valve area < 1.0 cm²; mean gradient > 40 mmHg."],["Normal aortic valve area?","3.0-4.0 cm²."],["Critical AS valve area?","< 0.6 cm²."],["Classic AS symptom triad?","Angina, syncope, dyspnea (ASD)."],["Which AS symptom carries the worst prognosis?","Dyspnea (heart failure): 50% survival at 2 years."],["50% survival after angina and after syncope in AS?","Angina 5 years; syncope 3 years."],["Why can AS cause angina with normal coronaries?","Less coronary reserve: high cavity pressure lowers perfusion pressure, long systole shortens diastolic flow, high O2 demand."],["Mechanism of exertional syncope in AS?","Exercise vasodilation without a rise in stroke volume, so BP falls."],["Management of asymptomatic AS?","Follow for symptoms; no clear benefit of medical or surgical treatment."],["Management of symptomatic AS?","Aortic valve replacement."],["Lifespan of a bioprosthetic valve?","About 15 years; no long-term anticoagulation."],["Anticoagulation target for a mechanical valve on the AS slides?","Oral anticoagulation, INR 2-3."]]},
 
-{id:"c3-ar", title:"Aortic Regurgitation", who:"Dr. De", y:3, mins:15,
+{id:"c3-ar", title:"Aortic Regurgitation", who:"Dr. De", y:2, mins:15,
 big:"A leaky aortic valve sends blood back into the LV every diastole: chronically the LV grows big and thick and the pulse pressure widens, staying silent for years, but an acute leak hits a normal-sized LV and floods the lungs.",
 los:["Understand different causes of aortic regurgitation (AR)","Examine how to diagnose AR using diagnostic test and physical examination","Explore the symptoms of AR with understanding of when patients need surgery"],
 secs:[
-{t:"Causes: leaflet or root", lo:[1], y:"H", h:`
+{t:"Causes: leaflet or root", lo:[1], y:"M", h:`
 <p class="why">The cause decides the operation: a bad leaflet means a new valve, a big root means a valve-sparing repair.</p>
 <table class="tbl"><tr><th>Leaflet problem</th><th>Aortic root problem</th></tr>
 <tr><td>Calcific degeneration</td><td><span class="k">Degeneration (age related): the most common cause</span></td></tr>
@@ -1450,13 +1450,13 @@ secs:[
 <ul><li>Management depends on symptoms. Asymptomatic: <b>good prognosis</b>; <span class="k">no medications have been shown to improve survival</span>; endocarditis prophylaxis.</li>
 <li><b>Symptomatic patients: surgery.</b></li>
 <li>Patients do poorly if operated on once the LV is already failing, so <b>operate in asymptomatic patients</b> if the LV is starting to fail or has dilated significantly:</li></ul>
-<div class="box"><span class="k">LVEF &lt; 50%, LVESD 50 mm, LVEDD 65 mm</span> (LV end-systolic and end-diastolic diameters). LVH alone is not one of the triggers.</div>
+<div class="box"><span class="k">LVEF &lt; 50%, LVESD 50 mm, LVEDD 65 mm</span> (LV end-systolic and end-diastolic diameters). <span class="k">LVH alone is not one of the triggers</span>.</div>
 <div class="cmp"><div><h5>Leaflets are the problem</h5><ul><li>Aortic valve replacement</li></ul></div><div><h5>Root is dilated</h5><ul><li>Aortic valve-sparing operation</li></ul></div></div>
 <p>The survival curve on the slides falls with NYHA class: worse symptoms, worse survival.</p>
 `},
-{t:"Acute AR", lo:[1,2,3], y:"H", h:`
+{t:"Acute AR", lo:[1,2,3], y:"M", h:`
 <p class="why">Acute AR looks nothing like chronic AR: no big heart, no wide pulse pressure, maybe no murmur, and it needs emergency surgery.</p>
-<ul><li>Causes: <span class="k">endocarditis</span> (e.g. a perforated cusp) and <span class="k">aortic dissection</span>.</li>
+<ul><li>Causes: <span class="k">endocarditis</span> (e.g. a perforated cusp) and aortic dissection.</li>
 <li>Sudden onset <b>dyspnea and hypotension</b>; the murmur is <b>short</b> and may be inaudible.</li></ul>
 <ol class="steps"><li>LV is of <b>normal size and compliance</b> (no time to adapt).</li>
 <li>The leak causes a sudden rise in <b>LV end-diastolic pressure (LVEDP)</b>.</li>
@@ -1491,7 +1491,7 @@ secs:[
 <tr><td>Subcutaneous nodules (0-10%)</td><td>Prolonged PR interval on ECG</td></tr>
 <tr><td>Erythema marginatum (&lt; 6%)</td><td></td></tr></table>
 <div class="box"><b>Revised Jones criteria:</b> recent streptococcal pharyngitis (usually within 2-4 weeks) <b>plus</b> <span class="k">2 major, or 1 major and 2 minor</span>. Fever and arthralgia are minor; the rash (erythema marginatum) is major but rare.</div>
-<p><b>Chronic rheumatic MS pathology:</b> <span class="k">fusion of the leaflet commissures</span>; thickening, fibrosis and calcification of the cusps; thickening, fusion and shortening of the chordae tendineae.</p>
+<p><b>Chronic rheumatic MS pathology:</b> fusion of the leaflet commissures; thickening, fibrosis and calcification of the cusps; thickening, fusion and shortening of the chordae tendineae.</p>
 <p><b>Rheumatic valve pattern:</b> 25% MS only, 40% MS plus MR, 35% multivalvular. Mitral ≫ aortic ≫ tricuspid &gt; pulmonic.</p>
 `},
 {t:"Hemodynamics of mitral stenosis", lo:[4], y:"H", h:`
@@ -1518,19 +1518,19 @@ secs:[
 {t:"Physical signs", lo:[6], y:"H", h:`
 <p class="why">Put the signs together and MS is a bedside diagnosis: AF, malar flush, loud S1, loud P2 and a diastolic rumble.</p>
 <ul><li>Pulse: <span class="k">atrial fibrillation</span> (dilated LA).</li>
-<li><b>Malar flush:</b> rosy cheeks from cutaneous vasodilatation.</li>
+<li><span class="k"><b>Malar flush:</b> rosy cheeks from cutaneous vasodilatation</span>.</li>
 <li>Left heart failure (pulmonary congestion, poor output) and right heart failure (<b>high JVP</b>, significant TR, peripheral edema, ascites).</li>
 <li><b>S1 loud</b> early, while the valve is still mobile; it softens as the valve stiffens.</li>
 <li><b>S2 louder</b> (loud P2) once pulmonary hypertension develops.</li>
 <li><span class="k">Diastolic murmur</span>: a low rumble at the apex with an opening snap; the apex beat is hard to feel (small LV).</li></ul>
 `},
-{t:"Investigations", lo:[7], y:"H", h:`
+{t:"Investigations", lo:[7], y:"M", h:`
 <p class="why">The CXR and ECG give clues, but only echo shows the valve and grades it.</p>
 <ul><li><b>ECG:</b> left atrial enlargement, atrial fibrillation.</li>
-<li><b>CXR (very helpful):</b> left atrial enlargement with a <span class="k">double density (double border) sign</span>, straightening of the left heart border, splaying of the carina (elevated left main bronchus), RV enlargement.</li>
+<li><b>CXR (very helpful):</b> left atrial enlargement with a double density (double border) sign, straightening of the left heart border, splaying of the carina (elevated left main bronchus), RV enlargement.</li>
 <li><span class="k">Transthoracic echo: the test of choice</span>. It shows valve morphology, function (stenosis, regurgitation or both), severity, effects on other structures (LA size, pulmonary pressure, RV size and function) and the likely cause (rheumatic vs calcific).</li></ul>
 <table class="tbl"><tr><th>Echo severity</th><th>Mild</th><th>Moderate</th><th>Severe</th></tr>
-<tr><td>Valve area (specific)</td><td>&gt; 1.5 cm²</td><td>1.0-1.5 cm²</td><td><span class="k">&lt; 1.0 cm²</span></td></tr>
+<tr><td>Valve area (specific)</td><td>&gt; 1.5 cm²</td><td>1.0-1.5 cm²</td><td>&lt; 1.0 cm²</td></tr>
 <tr><td>Mean gradient (supportive)</td><td>&lt; 5 mmHg</td><td>5-10 mmHg</td><td>&gt; 10 mmHg</td></tr>
 <tr><td>PA pressure (supportive)</td><td>&lt; 30 mmHg</td><td>30-50 mmHg</td><td>&gt; 50 mmHg</td></tr></table>
 <p class="small">Mitral gradients are much smaller than aortic ones: a mean gradient over 10 mmHg is already severe MS, against over 40 mmHg for AS.</p>
@@ -1540,7 +1540,7 @@ secs:[
 <table class="tbl"><tr><th>Rhythm</th><th>Medical therapy</th></tr>
 <tr><td>Normal sinus rhythm</td><td><span class="k">Salt restriction and diuretics</span> if there is pulmonary congestion</td></tr>
 <tr><td>Atrial fibrillation</td><td><span class="k">Beta blockers</span> to slow the rate and lengthen diastolic filling; <span class="k">anticoagulate</span></td></tr></table>
-<p><b>Intervention</b> (percutaneous or surgical) is indicated for <span class="k">severe mitral stenosis with symptoms</span>.</p>
+<p><b>Intervention</b> (percutaneous or surgical) is indicated for severe mitral stenosis with symptoms.</p>
 <div class="cmp"><div><h5>Percutaneous mitral balloon valvuloplasty</h5><ul><li><span class="k">Only for rheumatic MS</span>: severe, with less than moderate MR</li><li>Delays or may avoid surgery</li><li>Contraindications: <b>left atrial thrombus</b>, <b>significant MR</b></li></ul></div><div><h5>Surgery</h5><ul><li>Mitral valve replacement: mechanical or bioprosthetic</li><li><b>MAZE</b> procedure to restore and keep sinus rhythm</li><li>Left atrial appendectomy</li></ul></div></div>
 <table class="tbl"><tr><th>Favours a mechanical valve</th><th>Favours a bioprosthetic valve</th></tr>
 <tr><td>Young age</td><td>Older age or reduced life expectancy</td></tr>
@@ -1556,7 +1556,7 @@ secs:[
 {t:"Mitral valve anatomy", lo:[1], y:"M", h:`
 <p class="why">MR can come from any part of the apparatus, so the parts list is your differential.</p>
 <ul><li><b>Mitral annulus</b> (fibrous ring), <b>leaflets</b> (anterior; posterior with 3 lobes, P1-P3), <b>chordae tendineae</b>, <b>papillary muscles</b> (anterolateral and posteromedial).</li>
-<li>The anatomy of the <span class="k">left atrium and left ventricle also affects valve function</span>. (The moderator band is in the RV and is not part of it.)</li></ul>
+<li>The anatomy of the left atrium and left ventricle also affects valve function. (<span class="k">The moderator band is in the RV and is not part of it</span>.)</li></ul>
 `},
 {t:"Pathophysiology and classification", lo:[2], y:"H", h:`
 <p class="why">Whether the LA has had time to stretch decides whether MR is silent or an emergency.</p>
@@ -1571,7 +1571,7 @@ secs:[
 <div class="cmp"><div><h5>Acute MR</h5><ul><li><span class="k">Ischemic papillary muscle dysfunction or rupture</span> (after MI)</li><li>Infective endocarditis with ruptured chordae</li><li>Acute rheumatic fever</li><li>Myxomatous rupture of the chordae</li><li>Acute LV dilation (myocarditis, ischemia)</li><li>Mechanical failure of a prosthetic mitral valve</li></ul></div><div><h5>Chronic MR</h5><ul><li><span class="k">Mitral valve prolapse (myxomatous mitral valve disease)</span></li><li>Infective endocarditis</li><li>Rheumatic mitral valve disease</li><li>Cardiomyopathy</li><li>Ischemic heart disease</li></ul></div></div>
 <p><b>Myxomatous valve:</b> leaflets thickened but soft and pliable, redundant and "hooded", billowing up into the LA; chordae elongated and thin. Function: upward <b>prolapse</b> ± regurgitation. Histology: myxomatous degeneration.</p>
 `},
-{t:"Presentation: acute vs chronic", lo:[3,4], y:"H", h:`
+{t:"Presentation: acute vs chronic", lo:[3,4], y:"M", h:`
 <p class="why">Symptoms come from low forward output plus high pulmonary pressure; their speed tells you which kind of MR you face.</p>
 <div class="cmp"><div><h5>Acute MR</h5><ul><li>↓ stroke volume, <span class="k">marked ↑ LA pressure</span></li><li><b>Pulmonary edema</b></li><li>Sudden dyspnea, hypotension, heart failure or cardiogenic shock</li></ul></div><div><h5>Chronic MR</h5><ul><li>Initially asymptomatic; slow onset</li><li>Dyspnea, fatigue, orthopnea, palpitations (AF)</li></ul></div></div>
 `},
@@ -1584,7 +1584,7 @@ secs:[
 <li><b>Loud P2</b> (pulmonary hypertension); <b>S3</b> (rapid filling of the LV in diastole).</li>
 <li>Apical impulse enlarged, sustained or displaced with LV dilatation; a diffuse precordial lift can occur in severe MR from LA enlargement.</li></ul>
 `},
-{t:"Investigations", lo:[5], y:"H", h:`
+{t:"Investigations", lo:[5], y:"M", h:`
 <p class="why">Echo makes the diagnosis and also measures what decides surgery: severity, LV size and function.</p>
 <table class="tbl"><tr><th>Test</th><th>Finding</th></tr>
 <tr><td>ECG</td><td>Non-specific: left atrial enlargement, atrial fibrillation</td></tr>
@@ -1593,12 +1593,12 @@ secs:[
 `},
 {t:"Management and indications for surgery", lo:[6,7], y:"H", h:`
 <p class="why">Drugs do little; the skill is sending the patient for surgery before the LV fails.</p>
-<p><b>Medical therapy is limited:</b> diuresis for volume overload; blood pressure control; in AF, <span class="k">anticoagulate and control rate</span>; endocarditis prophylaxis.</p>
+<p><b>Medical therapy is limited:</b> diuresis for volume overload; blood pressure control; in AF, anticoagulate and control rate; endocarditis prophylaxis.</p>
 <table class="tbl"><tr><th>Mitral valve surgery</th></tr>
 <tr><td><span class="k">Recommended: symptomatic chronic severe primary MR</span></td></tr>
 <tr><td>Recommended: asymptomatic chronic severe primary MR with <b>mild or moderate</b> LV dysfunction</td></tr>
 <tr><td><span class="k">Generally not favourable once LV dysfunction is severe</span></td></tr>
-<tr><td>Mitral valve <b>repair is favoured over replacement</b> when anatomy is suitable</td></tr></table>
+<tr><td><span class="k">Mitral valve <b>repair is favoured over replacement</b> when anatomy is suitable</span></td></tr></table>
 <p>The slides' survival curves fall with ejection fraction (EF ≥ 60% best, &lt; 50% worst), which is why surgery should come before the LV fails.</p>
 <div class="cmp"><div><h5>Why repair</h5><ul><li>Avoids a prosthetic valve</li><li>No anticoagulation</li><li>Less endocarditis</li></ul></div><div><h5>Transcatheter repair (MitraClip)</h5><ul><li>Surgical repair remains the procedure of choice if suitable</li><li><span class="k">MitraClip when surgical risk is too high</span> and valve anatomy is favourable</li><li>Growing trial evidence (Everest II, COAPT)</li></ul></div></div>
 `}],
@@ -1609,9 +1609,9 @@ cards:[["Four components of the mitral valve apparatus?","Annulus, leaflets, cho
 big:"Severe symptomatic AS has no medical treatment and needs a new valve (surgical or transcatheter), while a leaky myxomatous mitral valve should be repaired early; when a valve must be replaced, the choice of prosthesis trades durability against lifelong anticoagulation.",
 los:["Review epidemiology and pathophysiology of AS","Demonstrate an understanding of management of severe AS","Discuss treatment options for AS","Review epidemiology and pathophysiology of MR","Demonstrate an understanding of management of severe MR","Discuss treatment options for MR","Understand indications and advantages of valve repair","Review prosthetic options for valve replacement","Discuss treatment options (choosing a prosthesis)"],
 secs:[
-{t:"Severe AS: why and when to intervene", lo:[1,2], y:"H", h:`
+{t:"Severe AS: why and when to intervene", lo:[1,2], y:"M", h:`
 <p class="why">The natural history numbers are the reason every symptomatic patient with severe AS is offered a valve.</p>
-<ul><li><span class="k">AS is the most common acquired heart valve disease</span>: obstruction from LV to aorta causing angina, syncope, heart failure and sudden cardiac death.</li>
+<ul><li>AS is the most common acquired heart valve disease: obstruction from LV to aorta causing angina, syncope, heart failure and sudden cardiac death.</li>
 <li>Pressure overload → LVH → myocardial mass outgrows its O2 supply → <b>ischemia</b>.</li>
 <li>Mean survival after symptom onset: <span class="k">angina 5 years, syncope 3 years, CHF 2 years</span>. The slide also gives overall survival of 75% at 3 years; with AVR, survival returns to that of the age-matched general population.</li></ul>
 <div class="box"><b>Medical therapy?</b> None. <span class="k">Severe AS = aortic valve intervention.</span></div>
@@ -1674,23 +1674,23 @@ los:["Describe the importance of hypertension as a reversible cause of cardiovas
 secs:[
 {t:"Why hypertension matters",lo:[1],y:"M",h:`
 <p class="why">This is the burden that justifies everything else in the two hypertension lectures: it is common, silent and treatable.</p>
-<ul><li>High blood pressure is the <span class="k">leading risk factor for global disability-adjusted life-years (DALYs)</span> (Lancet 2012, 20 leading risk factors).</li>
+<ul><li>High blood pressure is the leading risk factor for global disability-adjusted life-years (DALYs) (Lancet 2012, 20 leading risk factors).</li>
 <li>Hypertension is the <b>leading diagnosis for physician office visits in Canada</b> (18.9 million visits a year, ahead of depression, diabetes, routine exams and URTI).</li>
-<li>For stroke, hypertension is the <span class="k">most prevalent risk factor (35%)</span> with a relative risk of about 4. Atrial fibrillation carries the highest relative risk (about 10) but only 2% prevalence.</li></ul>
-<div class="box">Hypertension is a risk factor for <b>cerebrovascular disease (→ dementia), CHF, atrial fibrillation, renal failure, coronary artery disease, peripheral vascular disease and erectile dysfunction</b>.</div>
+<li>For stroke, hypertension is the most prevalent risk factor (35%) with a relative risk of about 4. Atrial fibrillation carries the highest relative risk (about 10) but only 2% prevalence.</li></ul>
+<div class="box">Hypertension is a risk factor for <b><span class="k">cerebrovascular disease (→ dementia), CHF, atrial fibrillation, renal failure, coronary artery disease, peripheral vascular disease and erectile dysfunction</span></b>.</div>
 `},
-{t:"BP as a regulated system",lo:[2],y:"H",h:`
+{t:"BP as a regulated system",lo:[2],y:"M",h:`
 <p class="why">Every antihypertensive pulls one of these levers, so this physiology is the map for the treatment lecture.</p>
 <div class="box"><span class="k">Blood pressure = cardiac output × peripheral resistance</span>, and cardiac output = heart rate × stroke volume. Stroke volume depends on <b>preload</b>, set mainly by the patient's <b>volume status</b> (Frank-Starling: more stretch, more output, until the ventricle is overdistended and output falls).</div>
 <p>When BP falls, two responses bring it back:</p>
-<div class="cmp"><div><h5>Fast response</h5><ul><li><b>Carotid baroreceptors</b> sense the drop</li><li>↓ parasympathetic, ↑ sympathetic</li><li>→ ↑ cardiac output and vasoconstriction</li></ul></div><div><h5>Slow response</h5><ul><li>Kidney releases <b>renin</b>: angiotensinogen (liver) → angiotensin I → (ACE) → <b>angiotensin II</b></li><li>Angiotensin II on the <span class="k">AT1 receptor</span>: vasoconstriction and aldosterone (adrenal cortex)</li><li>Aldosterone: <span class="k">Na+ retention, K+ excretion</span> → ↑ preload</li></ul></div></div>
+<div class="cmp"><div><h5>Fast response</h5><ul><li><b>Carotid baroreceptors</b> sense the drop</li><li>↓ parasympathetic, ↑ sympathetic</li><li>→ ↑ cardiac output and vasoconstriction</li></ul></div><div><h5>Slow response</h5><ul><li>Kidney releases <b>renin</b>: angiotensinogen (liver) → angiotensin I → (ACE) → <b>angiotensin II</b></li><li>Angiotensin II on the AT1 receptor: vasoconstriction and aldosterone (adrenal cortex)</li><li>Aldosterone: <span class="k">Na+ retention, K+ excretion</span> → ↑ preload</li></ul></div></div>
 <p>The real system has many more interacting loops (thirst, ADH, capillary dynamics, autonomic control), which is why BP is tightly regulated and why one drug rarely fixes it.</p>
 `},
 {t:"Measuring BP: variability and methods",lo:[4],y:"H",h:`
 <p class="why">BP moves all day and depends on who measures it and how, so one reading cannot make the diagnosis.</p>
 <ul><li>24-hour ambulatory monitoring shows large swings through the day and a normal <b>nocturnal dip</b>.</li>
 <li>Observer error is real: in one trial two nurses' readings differed by <b>22 mmHg</b>.</li>
-<li>With age, systolic BP keeps rising while diastolic BP levels off and then falls from around the 50s to 60s, so the <b>pulse pressure widens</b>.</li></ul>
+<li>With age, systolic BP keeps rising while <span class="k">diastolic BP levels off and then falls from around the 50s to 60s</span>, so the <b>pulse pressure widens</b>.</li></ul>
 <table class="tbl"><tr><th>Method</th><th>Notes</th></tr>
 <tr><td>Office, manual (OBP/OBPM)</td><td><b>Inaccurate</b>: talking during readings, a single reading, no rest beforehand, rapid cuff deflation, digit preference (rounding to 0 or 5), patient anxiety</td></tr>
 <tr><td>Office automated (AOBP)</td><td>Removes much of the observer effect</td></tr>
@@ -1719,15 +1719,15 @@ secs:[
 <tr><td>Cushing syndrome; pheochromocytoma; coarctation of the aorta</td><td>0.1% each</td></tr></table>
 <p class="small">Older published series put essential hypertension at about 90-94%; the slide's 70% is the lecturer's own clinic recollection. The full list of rare identifiable causes is marked on the slide as not on the exam.</p>
 <table class="tbl"><tr><th>Self-inflicted</th><th>Doctor-inflicted</th><th>Fate</th></tr>
-<tr><td>Salt, NSAIDs, stimulants (street or OTC), alcohol, withdrawal reactions, pain</td><td>White coat; not measuring BP correctly; drugs: glucocorticoids, stimulants, NSAIDs, estrogens/androgens, cyclosporine/EPO, nasal decongestants</td><td><span class="k">OSA</span> (mimics pheo or primary aldo biochemically); hyperaldosteronism (with or without low K+); intrinsic kidney disease (urinalysis for blood and protein); renal artery stenosis in atherosclerosis; thyroid/parathyroid (TSH, Ca); pheo, Cushing, acromegaly</td></tr></table>
+<tr><td>Salt, NSAIDs, stimulants (street or OTC), alcohol, withdrawal reactions, pain</td><td>White coat; not measuring BP correctly; drugs: glucocorticoids, stimulants, NSAIDs, estrogens/androgens, cyclosporine/EPO, nasal decongestants</td><td>OSA (mimics pheo or primary aldo biochemically); hyperaldosteronism (with or without low K+); intrinsic kidney disease (urinalysis for blood and protein); renal artery stenosis in atherosclerosis; thyroid/parathyroid (TSH, Ca); pheo, Cushing, acromegaly</td></tr></table>
 <p><b>Modifiable factors that induce or aggravate hypertension:</b> alcohol, excess salt, recreational drugs (cocaine), NSAIDs, oral contraceptive pill, corticosteroids, anabolic steroids, erythropoietin, calcineurin inhibitors (cyclosporin, tacrolimus), ephedrine/pseudoephedrine, <b>licorice</b>, sleep apnea.</p>
-<div class="box"><b>Endocrine causes:</b> pheochromocytoma, Cushing syndrome, primary aldosteronism, acromegaly, hypothyroidism, hyperthyroidism, hypercalcemia (hyperparathyroidism).</div>
+<div class="box"><b>Endocrine causes:</b> <span class="k">pheochromocytoma, Cushing syndrome, primary aldosteronism, acromegaly, hypothyroidism, hyperthyroidism, hypercalcemia (hyperparathyroidism)</span>.</div>
 `},
 {t:"Workup, risk and the plan",lo:[1,4],y:"H",h:`
 <p class="why">This four-step process frames both lectures and is how a hypertension visit is structured.</p>
 <ol class="steps"><li>Determine that the patient with high BP <b>has hypertension</b>.</li><li>Determine the <b>cause</b> (history, exam, blood and urine, special tests if needed).</li><li>Determine the <b>risk</b> of adverse CV outcomes.</li><li>Make a <b>plan</b> with lifestyle and drugs.</li></ol>
 <div class="box"><b>Every hypertensive patient deserves tests</b> (preliminary investigations):<ol><li><span class="k">Urinalysis</span> (both cause and consequence)</li><li>Blood chemistry (K+, Na+, creatinine)</li><li>Serum calcium and albumin</li><li>TSH</li><li>A1c</li><li>Lipid profile</li><li><span class="k">Standard 12-lead ECG</span></li></ol></div>
-<p>Echocardiography is not on the routine list. <b>Risk assessment:</b> clinical impression, risk factor counting, or calculators (Framingham hard CHD, Cardiovascular Age).</p>
+<p><span class="k">Echocardiography is not on the routine list.</span> <b>Risk assessment:</b> clinical impression, risk factor counting, or calculators (Framingham hard CHD, Cardiovascular Age).</p>
 <p><b>The plan:</b> <span class="k">lifestyle management for all</span>; more aggressive management for higher-risk patients (earlier drugs, lower targets, for example in diabetes); choose drugs by patient factors (drug plan, adverse events), disease factors (ACEi for CHF) and drug factors (long-acting once daily, low-dose fixed-dose combinations).</p>
 `}],
 rr:["High BP is the leading global risk factor for DALYs and the leading reason for physician office visits in Canada.","Stroke: hypertension is the most prevalent risk factor (35%, RR ~4); AF has the highest RR (~10) but 2% prevalence.","BP = CO × peripheral resistance; CO = HR × SV; preload is set by volume status (Frank-Starling).","Fast response: carotid baroreceptors → ↓parasympathetic, ↑sympathetic. Slow response: renin → Ang II (AT1) → aldosterone → Na+ retained, K+ excreted.","Elevated BP = level linked to higher long-term risk; hypertension = level at which treatment lowers that risk.","Manual office BP is inaccurate; routine clinic BP runs 9/6 mmHg high; never measure on an exam table or hospital bed.","HBPM and ABPM predict risk better than office BP; night-time ABPM best.","≥180/110 at visit 1 = hypertension; AOBP ≥135/85 or OBPM ≥140/90 → out-of-office test (ABPM preferred).","Out of office: daytime ABPM/HBPM ≥135/85 or 24-h ABPM ≥130/80 = hypertension; otherwise white coat hypertension.","Causes: essential 70%, OSA 10%; CKD, primary aldo, alcohol/substances, medications 5% each; work up with urinalysis, lytes, creatinine, Ca/albumin, TSH, A1c, lipids, ECG."],
@@ -1763,32 +1763,32 @@ cards:[
 big:"Treat everyone with lifestyle, start drugs at a threshold set by risk, and reach target by combining low doses of drugs that work on different levers (a RAS blocker, a long-acting diuretic and a dihydropyridine CCB) rather than pushing one drug to its maximum.",
 los:["Benefits of hypertension treatment","Indications for pharmacotherapy","Options for initial antihypertensive therapy","Concept of how initial antihypertensive drug therapy is tailored to patients based on their individual risk profile","Components of a hypertension treatment plan beyond drug choice"],
 secs:[
-{t:"Benefits of lowering BP",lo:[1],y:"M",h:`
+{t:"Benefits of lowering BP",lo:[1],y:"L",h:`
 <p class="why">These numbers are the reason to treat a disease that has no symptoms.</p>
 <ul><li>Across trials, the <b>larger the SBP reduction, the larger the fall in stroke</b>.</li>
 <li>Small population shifts matter: lowering SBP by 2, 3 and 5 mmHg cuts stroke mortality by 6%, 8% and 14% (CHD 4, 5, 9%; total 3, 4, 7%).</li></ul>
 <table class="tbl"><tr><th>Lowering BP in a patient with hypertension reduces</th><th>by</th></tr>
-<tr><td>Congestive heart failure</td><td><span class="k">60%</span></td></tr>
-<tr><td>Stroke</td><td><span class="k">40%</span></td></tr>
-<tr><td>Coronary disease</td><td><span class="k">15%</span></td></tr></table>
+<tr><td>Congestive heart failure</td><td>60%</td></tr>
+<tr><td>Stroke</td><td>40%</td></tr>
+<tr><td>Coronary disease</td><td>15%</td></tr></table>
 `},
 {t:"When to start drugs and the targets",lo:[2,4],y:"H",h:`
 <p class="why">Threshold and target both depend on risk, so the same reading can mean "start a drug" in one patient and "lifestyle only" in another.</p>
 <table class="tbl"><tr><th>Population</th><th>Start drugs at (office)</th><th>Target</th></tr>
-<tr><td>High risk (SPRINT population, AOBP)</td><td>SBP ≥130</td><td><span class="k">SBP &lt;120</span></td></tr>
-<tr><td>Diabetes</td><td><span class="k">≥130/80</span></td><td><span class="k">&lt;130/80</span></td></tr>
+<tr><td>High risk (SPRINT population, AOBP)</td><td><span class="k">SBP ≥130</span></td><td><span class="k">SBP &lt;120</span></td></tr>
+<tr><td>Diabetes</td><td>≥130/80</td><td>&lt;130/80</td></tr>
 <tr><td>Moderate risk</td><td>≥140/90 (AOBP ≥135/85)</td><td>&lt;140/90</td></tr>
 <tr><td>Low risk (no target organ damage or CV risk factors)</td><td><span class="k">≥160/100</span></td><td>&lt;140/90</td></tr></table>
 <p>Treatment is health behaviour management with or without drugs. The first-line slide gives the target for the average patient as <b>&lt;135/85 by automated measurement</b>.</p>
 `},
-{t:"Drug classes and their levers",lo:[3],y:"H",h:`
+{t:"Drug classes and their levers",lo:[3],y:"M",h:`
 <p class="why">Knowing which lever each class pulls explains why combinations work and which side effects to expect.</p>
 <table class="tbl"><tr><th>Class</th><th>Heart rate</th><th>Volume/preload</th><th>Afterload</th><th>Contractility</th></tr>
 <tr><td>Diuretics</td><td>↔</td><td>↓</td><td>↓</td><td>↔</td></tr>
 <tr><td>ACE inhibitors</td><td>↔</td><td>↓</td><td>↓</td><td>↔</td></tr>
 <tr><td>Ang II AT1 blockers (ARBs)</td><td>↔</td><td>↓</td><td>↓</td><td>↔</td></tr>
 <tr><td>Calcium channel blockers</td><td>↓ or ↔</td><td>↓ or ↔</td><td>↓</td><td>↓</td></tr>
-<tr><td>Beta blockers</td><td><span class="k">↓</span></td><td>↔ or ↓</td><td><span class="k">↑</span></td><td>↓</td></tr>
+<tr><td>Beta blockers</td><td>↓</td><td>↔ or ↓</td><td>↑</td><td>↓</td></tr>
 <tr><td>Alpha blockers</td><td>↔</td><td>↔</td><td>↓</td><td>↓</td></tr></table>
 <p>Every class except beta blockers lowers afterload; beta blockers act mainly through heart rate and contractility.</p>
 `},
@@ -1797,7 +1797,7 @@ secs:[
 <p>After health behaviour management, any of: <b>thiazide/thiazide-like diuretic, ACEI, ARB, long-acting CCB, beta blocker, or a single-pill combination (SPC)</b>.</p>
 <ul><li><span class="k">Longer-acting thiazide-like diuretics are preferred</span> over shorter-acting thiazides.</li>
 <li><span class="k">Beta blockers are not first line at age 60 and over</span> unless there is another compelling indication (angina, CHF).</li>
-<li><span class="k">ACEI, ARBs and renin inhibitors are contraindicated in pregnancy</span>; take care in women of child-bearing potential.</li>
+<li>ACEI, ARBs and renin inhibitors are contraindicated in pregnancy; take care in women of child-bearing potential.</li>
 <li>ACE inhibitors are not recommended as monotherapy for black patients without another compelling indication.</li>
 <li>Avoid diuretic-induced hypokalemia by using potassium-sparing agents when possible.</li>
 <li>If BP is <span class="k">more than 10 mmHg above target, start two drugs</span> as a low-dose SPC. Recommended SPCs: <b>ACEI + CCB, ARB + CCB, or ACEI/ARB + diuretic</b>.</li>
@@ -1818,15 +1818,15 @@ secs:[
 {t:"Tailoring treatment to the patient",lo:[4],y:"M",h:`
 <p class="why">Comorbidities change the first drug; the case shows how the threshold, target and SPC rules combine.</p>
 <ul><li><b>Compelling indications</b> that individualize treatment: ischemic heart disease; recent STEMI or NSTEMI; LV systolic dysfunction; cerebrovascular disease; LVH; non-diabetic CKD; renovascular disease; smoking; diabetes with or without nephropathy.</li>
-<li><b>Global vascular protection:</b> <span class="k">statin if 3 or more additional CV risk factors; aspirin once BP is controlled</span>.</li></ul>
+<li><b>Global vascular protection:</b> statin if 3 or more additional CV risk factors; aspirin once BP is controlled.</li></ul>
 <p class="small">The slide lists these indications without the preferred drug for each; only "ACEi for CHF" is named elsewhere in the lectures.</p>
-<div class="case"><b>Case:</b> 60-year-old man, 165/95 by AOBP and home readings, family history, no secondary cause, normal tests. <b>Lifestyle first</b> (sodium under 2000 mg, exercise 30 min 5/7 days, weight loss, vegetables and high K+ foods). Still 165/90 → <b>start drugs</b> (≥160 meets even the low-risk threshold). Target office &lt;140/90: he is more than 10 mmHg above, so a <span class="k">low-dose single-pill combination</span> is reasonable; the second drug should come from the other column (for example ACEi + diuretic or ACEi + CCB). Half dose already gives about 80% of the effect.</div>
+<div class="case"><b>Case:</b> 60-year-old man, 165/95 by AOBP and home readings, family history, no secondary cause, normal tests. <b>Lifestyle first</b> (<span class="k">sodium under 2000 mg</span>, exercise 30 min 5/7 days, weight loss, vegetables and high K+ foods). Still 165/90 → <b>start drugs</b> (≥160 meets even the low-risk threshold). Target office &lt;140/90: he is more than 10 mmHg above, so a <span class="k">low-dose single-pill combination</span> is reasonable; the second drug should come from the other column (for example ACEi + diuretic or ACEi + CCB). Half dose already gives about 80% of the effect.</div>
 `},
 {t:"Beyond the prescription: adherence",lo:[5],y:"M",h:`
 <p class="why">A perfect regimen fails if the patient stops taking it, and most patients do.</p>
 <table class="tbl"><tr><th>Still on initial drug at 12 months</th><th>Continued</th><th>Discontinued</th></tr>
-<tr><td>ARB</td><td><span class="k">64%</span></td><td>29%</td></tr><tr><td>ACEi</td><td>58%</td><td>33%</td></tr>
-<tr><td>CCB</td><td>50%</td><td>41%</td></tr><tr><td>Beta blocker</td><td>43%</td><td>50%</td></tr><tr><td>Diuretic</td><td><span class="k">38%</span></td><td>56%</td></tr></table>
+<tr><td>ARB</td><td>64%</td><td>29%</td></tr><tr><td>ACEi</td><td>58%</td><td>33%</td></tr>
+<tr><td>CCB</td><td>50%</td><td>41%</td></tr><tr><td>Beta blocker</td><td>43%</td><td>50%</td></tr><tr><td>Diuretic</td><td>38%</td><td>56%</td></tr></table>
 <p><b>Adherence strategies:</b> quality information on consequences and benefits; ask about and record side effects; tie pills to a daily routine; simplify the regimen; make it affordable; involve family and friends; regular BP follow-up; blister packs or other aids; self-measured BP; record refill dates and pill counts.</p>
 <p class="small">With 5 classes and 2 doses per drug there are already thousands of possible three-drug regimens, which is why a simple standard algorithm helps.</p>
 `}],
@@ -1859,7 +1859,7 @@ cards:[
 ["Name four adherence strategies.","Any four: education, ask about side effects, tie to routine, simplify, affordability, involve family, regular follow-up, blister packs, home BP, refill and pill-count tracking."]]}
 ]},
 {name:"4 · Imaging, infection and the pericardium",lectures:[
-{id:"c3-imaging",title:"Imaging in Cardiovascular Disease",who:"Dr. Thain",y:2,mins:50,
+{id:"c3-imaging",title:"Imaging in Cardiovascular Disease",who:"Dr. Thain",y:3,mins:50,
 big:"Pick the least invasive, lowest-risk test that answers the question: echo for structure and function, CT to rule out coronary disease, MRI for detailed function and tissue, stress echo or nuclear for ischemia, and TEE or catheterization only when the non-invasive answer is not enough.",
 los:["List and describe the commonly used imaging modalities to image the heart","Describe the relative advantages and disadvantages of each modality","Determine which imaging test will be most helpful to answer a specific clinical question","Describe the options for non-invasive assessment of coronary disease","Identify the key advantages and disadvantages of transesophageal echocardiography and of cardiac catheterization"],
 secs:[
@@ -1874,16 +1874,16 @@ secs:[
 <tr><td>MRI</td><td><span class="k">No</span></td><td>No</td><td>Volumes, function, tissue characterisation</td></tr>
 <tr><td>Nuclear</td><td>Yes</td><td>No (injection)</td><td>Ischemia, viability</td></tr>
 <tr><td>TEE</td><td>No</td><td>Yes (sedation)</td><td>Detailed valves, pre-op planning</td></tr>
-<tr><td>Catheterization</td><td>Yes</td><td><span class="k">Yes</span></td><td>Coronary angiography, pressures, treatment at the same time</td></tr></table>
+<tr><td>Catheterization</td><td>Yes</td><td>Yes</td><td>Coronary angiography, pressures, treatment at the same time</td></tr></table>
 `},
 {t:"Chest radiography",lo:[2],y:"M",h:`
 <p class="why">The CXR usually comes first in cardiac algorithms, so know exactly what it can and cannot tell you.</p>
 <div class="cmp"><div><h5>Advantages</h5><ul><li>Widely available, inexpensive, quick</li><li>Some anatomical information; can guide emergent decisions</li><li>Shows <b>cardiac size, relative chamber enlargement, pulmonary vascular changes, catheters and pacing leads</b></li></ul></div><div><h5>Disadvantages</h5><ul><li>Small dose of ionizing radiation</li><li><span class="k">No detailed myocardial function or valve assessment</span></li></ul></div></div>
-<p>The slide examples show a normal heart, an enlarged cardiac silhouette, and sternotomy wires, a clue to previous cardiac surgery.</p>
+<p>The slide examples show a normal heart, an enlarged cardiac silhouette, and <span class="k">sternotomy wires, a clue to previous cardiac surgery</span>.</p>
 `},
 {t:"Echocardiography",lo:[2,3],y:"H",h:`
 <p class="why">Echo is the workhorse: the preferred first test for heart structure, function and valves.</p>
-<div class="cmp"><div><h5>Advantages</h5><ul><li><span class="k">Excellent information on cardiac structure and function</span></li><li>Portable, widely available, relatively inexpensive</li><li>Real time; not invasive; <b>no radiation</b></li></ul></div><div><h5>Disadvantages</h5><ul><li><span class="k">No direct information about coronary adequacy</span></li><li>Technical factors can limit images (<b>body habitus</b>)</li></ul></div></div>
+<div class="cmp"><div><h5>Advantages</h5><ul><li><span class="k">Excellent information on cardiac structure and function</span></li><li>Portable, widely available, relatively inexpensive</li><li>Real time; not invasive; <b>no radiation</b></li></ul></div><div><h5>Disadvantages</h5><ul><li><span class="k">No direct information about coronary adequacy</span></li><li>Technical factors can limit images (<b><span class="k">body habitus</span></b>)</li></ul></div></div>
 <table class="tbl"><tr><th>Technique</th><th>What it adds</th></tr>
 <tr><td>2D echo</td><td>Moving images of chambers, walls and valves</td></tr>
 <tr><td>Colour Doppler</td><td>Intuitive display of blood flow and tissue motion; shows abnormal flow (valve lesions, congenital defects)</td></tr>
@@ -1894,7 +1894,7 @@ secs:[
 <p class="why">CT and MRI answer different questions: CT is the non-invasive way to look at the coronary arteries, MRI the most detailed look at the muscle.</p>
 <p><b>CT indications:</b> coronary artery and graft angiography with or without calcium scoring; pericardial assessment; structures poorly seen by other tests (pulmonary veins, congenital heart disease); the aorta.</p>
 <div class="cmp"><div><h5>CT advantages</h5><ul><li>Non-invasive, high resolution</li><li>Whole vessel seen: lumen, wall and plaque</li></ul></div><div><h5>CT disadvantages</h5><ul><li>Ionizing radiation applied widely</li><li>Contrast</li></ul></div></div>
-<ul><li><b>Calcium score</b> is done without contrast; <b>coronary angiogram</b> with contrast. CT correlates well with invasive catheterization, and can show bypass grafts (for example a LIMA graft to the LAD).</li>
+<ul><li><b>Calcium score</b> is done without contrast; <b>coronary angiogram</b> with contrast. <span class="k">CT correlates well with invasive catheterization</span>, and can show bypass grafts (for example a LIMA graft to the LAD).</li>
 <li><span class="k">CTCA is a rule-out test: sensitivity 99%, specificity 64%, negative predictive value 99%</span>. A normal CTCA makes significant coronary disease very unlikely; a positive one may overcall.</li></ul>
 <div class="cmp"><div><h5>MRI advantages</h5><ul><li>Non-invasive, <b>no radiation</b></li><li>Excellent, high-resolution images</li><li><span class="k">Volume and function; tissue characterisation</span></li></ul></div><div><h5>MRI disadvantages</h5><ul><li>Specialised equipment and experienced staff; protocols tailored to the question</li><li>Contrast for some applications</li><li>MRI safety issues; contraindicated in some patients; discomfort</li></ul></div></div>
 `},
@@ -1904,7 +1904,7 @@ secs:[
 <p><b>Stress echocardiography:</b> compares <span class="k">wall motion at rest with images during exercise or pharmacological stress</span> to detect ischemia.</p>
 <p><b>Nuclear scintigraphy (perfusion imaging, MIBI):</b> radioisotopes (<b>technetium-99m, thallium-201</b>) are taken up by myocardium; a rotating gamma camera builds 3D images. Stress (exercise or pharmacological) and rest images are compared.</p>
 <table class="tbl"><tr><th>Defect</th><th>Rest</th><th>Stress</th><th>Meaning</th></tr>
-<tr><td><span class="k">Reversible (inducible)</span></td><td>Normal</td><td>Reduced</td><td><b>Ischemia</b>: tissue viable</td></tr>
+<tr><td>Reversible (inducible)</td><td>Normal</td><td>Reduced</td><td><b>Ischemia</b>: tissue viable</td></tr>
 <tr><td><span class="k">Fixed (matched)</span></td><td>Reduced</td><td>Reduced</td><td><b>Infarction</b>: tissue unlikely to be viable</td></tr></table>
 <div class="cmp"><div><h5>Nuclear advantages</h5><ul><li>LV size and function</li><li>Sensitive for significant coronary disease</li><li>Diagnostic and prognostic information</li><li>Myocardial viability (thallium)</li></ul></div><div><h5>Nuclear disadvantages</h5><ul><li>Ionizing radiation</li><li>Duration</li><li>Patient discomfort</li></ul></div></div>
 `},
@@ -1945,13 +1945,13 @@ cards:[
 ["Which imaging test lets you treat during the test?","Cardiac catheterization (PCI)."],
 ["Name the complications of cardiac catheterization.","MI, stroke, death, vascular complications, renal injury from contrast."],
 ["Is cardiac catheterization only for the coronary arteries?","No: also intracardiac pressures, structure and function."]]},
-{id:"c3-ie",title:"Infective Endocarditis",who:"Dr. Chandy",y:3,mins:25,
+{id:"c3-ie",title:"Infective Endocarditis",who:"Dr. Chandy",y:2,mins:25,
 big:"Endocarditis is an infected vegetation on a valve or device; suspect it when infection, risk factors and cardiac or embolic findings meet, prove it with blood cultures plus echo (Duke criteria), and escalate to surgery for heart failure, uncontrolled infection or high embolic risk.",
 los:["Recognize the presentation, major risk factors, and common organisms","Explain valve damage, embolization, and periannular complications","Apply the initial diagnostic approach and distinguish important alternatives","Explain treatment principles, surgical indications, and prevention"],
 secs:[
 {t:"Vegetations, risk factors and organisms",lo:[1],y:"H",h:`
 <p class="why">Risk factor plus organism is how most stems point you to endocarditis.</p>
-<ul><li><b>Infective endocarditis (IE):</b> microbial infection of an endocardial surface. A <span class="k">vegetation = platelets, fibrin, microorganisms and inflammatory material</span>, on valves or intracardiac devices.</li>
+<ul><li><b>Infective endocarditis (IE):</b> microbial infection of an endocardial surface. A vegetation = platelets, fibrin, microorganisms and inflammatory material, on valves or intracardiac devices.</li>
 <li><b>Sterile vegetations</b> can occur without infection, so a valve mass always needs clinical and microbiological context.</li></ul>
 <div class="box"><b>Who is at risk:</b> <span class="k">previous endocarditis, prosthetic valves or valve repair material</span>; structural valve disease and selected congenital lesions; cardiac devices, vascular access and healthcare exposure; <span class="k">injection drug use</span>. Risk factors raise suspicion, but their absence does not exclude IE.</div>
 <table class="tbl"><tr><th>Organism</th><th>Context</th></tr>
@@ -1960,17 +1960,17 @@ secs:[
 <tr><td>Enterococcus species</td><td>Gastrointestinal or genitourinary source</td></tr>
 <tr><td>Streptococcus gallolyticus</td><td>Associated with <b>colorectal neoplasia</b></td></tr></table>
 `},
-{t:"How infection becomes established",lo:[2],y:"M",h:`
+{t:"How infection becomes established",lo:[2],y:"L",h:`
 <p class="why">This sequence explains why damaged valves and devices are the targets and why IE is hard to clear.</p>
 <ol class="steps"><li><b>Endothelial injury</b> creates a platelet-fibrin surface.</li><li><b>Bacteremia</b> brings organisms to the valve.</li><li><b>Adherence and proliferation</b> produce an infected vegetation.</li><li><b>Persistence and biofilm</b> sustain the infection.</li></ol>
-<p>So <span class="k">bacteremia plus a susceptible surface</span> can establish persistent infection.</p>
+<p>So bacteremia plus a susceptible surface can establish persistent infection.</p>
 `},
-{t:"How endocarditis causes harm",lo:[2],y:"H",h:`
+{t:"How endocarditis causes harm",lo:[2],y:"M",h:`
 <p class="why">Each clinical finding traces back to one of four mechanisms; linking finding to mechanism is the lecture's main skill.</p>
 <table class="tbl"><tr><th>Mechanism</th><th>Result</th></tr>
 <tr><td>Valve destruction</td><td><span class="k">Regurgitation and heart failure</span> (new regurgitant murmur, congestion)</td></tr>
-<tr><td>Embolization of vegetation fragments</td><td><span class="k">Left-sided IE → systemic emboli</span> (brain, spleen, kidneys, limbs); <span class="k">right-sided IE → lungs</span> (pleuritic pain, respiratory symptoms)</td></tr>
-<tr><td>Periannular extension</td><td><span class="k">Abscess and conduction disease</span> (new conduction abnormality on ECG)</td></tr>
+<tr><td>Embolization of vegetation fragments</td><td><span class="k">Left-sided IE → systemic emboli</span> (brain, spleen, kidneys, limbs); right-sided IE → lungs (pleuritic pain, respiratory symptoms)</td></tr>
+<tr><td>Periannular extension</td><td>Abscess and conduction disease (new conduction abnormality on ECG)</td></tr>
 <tr><td>Immune phenomena</td><td>Renal and peripheral findings</td></tr></table>
 <p><b>Focused exam:</b> cardiac (regurgitant murmur, congestion); neurological (new focal deficit, altered consciousness); peripheral embolic, vascular or immune signs (Roth spots, peripheral infarcts). <b>Urgent concerns:</b> pulmonary edema, shock, new conduction abnormality.</p>
 <p><b>Neurological terms:</b> septic embolus (infected material blocks a cerebral vessel); ischemic stroke (injury from lost supply); hemorrhagic transformation (bleeding into an ischemic area); <b>infective aneurysm</b> (infection weakens an artery wall).</p>
@@ -1980,7 +1980,7 @@ secs:[
 <p class="why">IE is not usually straightforward to diagnose; recognising the pattern early and ordering cultures plus echo is what is expected of you.</p>
 <p><b>Suspect IE with:</b> fever or unexplained systemic illness plus a risk factor; persistent or characteristic bacteremia; new regurgitation, heart failure or an embolic event; acute sepsis, or a slower illness with fatigue and weight loss. A missing murmur does not exclude it.</p>
 <ol class="steps"><li><span class="k">Blood cultures before antibiotics</span> when feasible.</li><li><span class="k">Echocardiography promptly</span>.</li><li>Organ function, ECG and suspected complications.</li><li>Never delay resuscitation in an unstable patient.</li></ol>
-<div class="cmp"><div><h5>TTE</h5><ul><li>Usually the initial echo</li></ul></div><div><h5>TEE</h5><ul><li>Closer look at valves and surrounding structures</li><li>When suspicion persists despite a negative or limited TTE</li><li>Often needed for <b>prosthetic material, devices or suspected complications</b></li></ul></div></div>
+<div class="cmp"><div><h5>TTE</h5><ul><li><span class="k">Usually the initial echo</span></li></ul></div><div><h5>TEE</h5><ul><li>Closer look at valves and surrounding structures</li><li>When suspicion persists despite a negative or limited TTE</li><li>Often needed for <b>prosthetic material, devices or suspected complications</b></li></ul></div></div>
 <p><span class="k">A negative TTE does not exclude IE when suspicion remains high.</span></p>
 <div class="case"><b>Case:</b> 55-year-old man with fatigue, weight loss and back pain; viridans streptococci in blood; L2-L3 osteomyelitis; then left and right heart failure. Echo: mitral vegetation with moderate-severe MR and aortic vegetation with cusp destruction and severe AR. One diagnosis links bloodstream, spine and heart.</div>
 `},
@@ -1991,17 +1991,17 @@ secs:[
 <p class="small">This year's slides give only the two-major rule; they do not list the other combinations of major and minor criteria.</p>
 <p><b>Alternatives to consider:</b> another bloodstream source; <b>sterile vegetations</b> in malignancy or autoimmune disease; degenerative strands, thrombus or other masses mimicking vegetation; and <b>culture-negative</b> genuine IE. Neither a positive culture nor an echo mass should be read alone.</p>
 `},
-{t:"Treatment, surgery and prevention",lo:[4],y:"H",h:`
+{t:"Treatment, surgery and prevention",lo:[4],y:"M",h:`
 <p class="why">Antibiotics treat infection but cannot rebuild a valve, which is why surgical referral is part of the core management.</p>
 <ul><li>Start empirical antibiotics <b>after cultures</b> when feasible; tailor to organism, susceptibility, valve and complications.</li>
-<li>Treatment is <span class="k">prolonged and usually begins intravenously</span>; selected stable patients may step down under specialist direction.</li></ul>
+<li>Treatment is prolonged and usually begins intravenously; selected stable patients may step down under specialist direction.</li></ul>
 <table class="tbl"><tr><th>Surgical indication</th><th>Description</th></tr>
 <tr><td><span class="k">Heart failure</span></td><td>Valve dysfunction or intracardiac fistula causing pulmonary edema or cardiogenic shock</td></tr>
-<tr><td><span class="k">Persistent infection</span></td><td>Enlarging vegetation or persistent bacteremia despite appropriate antibiotics</td></tr>
+<tr><td>Persistent infection</td><td>Enlarging vegetation or persistent bacteremia despite appropriate antibiotics</td></tr>
 <tr><td>Complication of infection</td><td>Local uncontrolled infection: abscess, heart block, penetrating lesion</td></tr>
 <tr><td><span class="k">Prevention of embolism</span></td><td>Mobile vegetation &gt;10 mm, especially on the anterior mitral leaflet and after a previous embolic episode</td></tr></table>
 <p>Timing is decided by an <b>Endocarditis Team</b>. New pulmonary edema from leaflet destruction means urgent stabilisation and surgical assessment, not finishing antibiotics first.</p>
-<div class="box"><b>Prevention:</b> good oral health and regular dental care. <span class="k">Prophylaxis only for selected high-risk cardiac conditions</span>, for dental procedures that manipulate gingiva, tooth roots or oral mucosa. A cardiac risk factor does not automatically mean prophylaxis.</div>
+<div class="box"><b>Prevention:</b> good oral health and regular dental care. Prophylaxis only for selected high-risk cardiac conditions, for dental procedures that manipulate gingiva, tooth roots or oral mucosa. A cardiac risk factor does not automatically mean prophylaxis.</div>
 <p class="small">The case went on to neurological complications and aortic and mitral valve replacement, with a mitral leaflet abscess.</p>
 `}],
 rr:["Vegetation = platelets, fibrin, microbes, inflammatory material; sterile vegetations exist.","Risk: previous IE, prosthetic valve or repair material, structural or congenital valve disease, devices and vascular access, injection drug use.","S. aureus aggressive (healthcare, injection); viridans strep oral, subacute; enterococcus GI/GU; S. gallolyticus colorectal neoplasia.","Mechanisms: valve destruction (regurgitation, HF), emboli (left → systemic, right → lungs), periannular extension (abscess, heart block), immune phenomena.","Blood cultures before antibiotics, then prompt echo; TTE first, TEE for prosthetics, devices, complications or high suspicion with negative TTE.","Duke major: typical organism in 2 cultures, persistent bacteremia, Coxiella, positive echo (vegetation, abscess, dehiscence, new regurgitation).","Duke minor: predisposition, fever ≥38, vascular (emboli, Janeway), immunological (Osler, Roth, GN, RF), lesser microbiology.","Two major criteria = definite clinical IE.","Treatment: prolonged, usually IV, tailored; surgery for HF, persistent or uncontrolled infection (abscess, heart block), or mobile vegetation >10 mm.","Dental prophylaxis only for selected high-risk patients and procedures that manipulate gingiva, roots or mucosa."],
@@ -2039,14 +2039,14 @@ los:["Describe the typical presentation of acute pericarditis","List the common 
 secs:[
 {t:"The pericardium and causes of disease",lo:[2,4],y:"M",h:`
 <p class="why">One list of causes serves both pericarditis and effusion, so learn it once.</p>
-<p><b>Layers</b> (outside in): fibrous pericardium, parietal serous layer, <b>pericardial fluid</b> (normally about <span class="k">50 mL</span>), visceral serous layer, myocardium. <b>Functions:</b> stop infection spreading between lungs and heart, hold the heart in position, lubricate its movement.</p>
+<p><b>Layers</b> (outside in): <span class="k">fibrous pericardium, parietal serous layer, <b>pericardial fluid</b> (normally about 50 mL), visceral serous layer</span>, myocardium. <b>Functions:</b> stop infection spreading between lungs and heart, hold the heart in position, lubricate its movement.</p>
 <div class="cmp"><div><h5>Infectious</h5><ul><li><span class="k">Viral most common</span>: enteroviruses, herpesviruses, adenovirus, parvovirus B19, HIV, COVID-19</li><li>Bacterial: <i>M. tuberculosis</i>, <i>Borrelia burgdorferi</i>, pneumococcus, staphylococcus</li><li>Fungal, parasitic: very rare</li></ul></div><div><h5>Non-infectious</h5><ul><li>Autoimmune: lupus, RA</li><li>Malignant: <b>metastatic common</b> (lung, breast, lymphoma); primary rare</li><li>Metabolic: <b>uremia</b>, myxedema</li><li>Traumatic/iatrogenic: penetrating or blunt injury, <b>post-pericardiotomy syndrome</b>, radiation</li><li>Drugs: lupus-like (methyldopa, INH, phenytoin), chemotherapy</li><li>Other: post-MI (acute vs Dressler's), amyloidosis, aortic dissection</li></ul></div></div>
 `},
 {t:"Acute pericarditis: presentation and ECG",lo:[1],y:"H",h:`
 <p class="why">Pleuritic, positional pain with a rub and diffuse ST elevation is the classic stem, and it must be told apart from MI.</p>
-<div class="cmp"><div><h5>Symptoms</h5><ul><li><span class="k">Sharp, pleuritic chest pain</span> (worse on inspiration)</li><li><span class="k">Worse supine, better sitting up and leaning forward</span></li><li>± fever; ± signs of systemic disease (malignancy, autoimmune, hypothyroidism)</li></ul></div><div><h5>Signs</h5><ul><li><span class="k">Pericardial friction rub</span></li><li>↑ WBC; ↑ ESR and CRP</li><li>± ↑ markers of myocardial injury (CK, troponin)</li></ul></div></div>
+<div class="cmp"><div><h5>Symptoms</h5><ul><li>Sharp, pleuritic chest pain (worse on inspiration)</li><li><span class="k">Worse supine, better sitting up and leaning forward</span></li><li>± fever; ± signs of systemic disease (malignancy, autoimmune, hypothyroidism)</li></ul></div><div><h5>Signs</h5><ul><li><span class="k">Pericardial friction rub</span></li><li>↑ WBC; ↑ ESR and CRP</li><li>± ↑ markers of myocardial injury (CK, troponin)</li></ul></div></div>
 <p><b>Friction rub:</b> scratchy, can be transient, and <span class="k">triphasic</span>: atrial contraction (diastole), ventricular expansion (diastole), ventricular contraction (systole).</p>
-<div class="box"><b>ECG:</b> <span class="k">widespread, concave-up ST elevation</span>, <span class="k">PR depression</span>, and <b>PR elevation in aVR</b> (the reciprocal lead).</div>
+<div class="box"><b>ECG:</b> <span class="k">widespread, concave-up ST elevation</span>, PR depression, and <b>PR elevation in aVR</b> (the reciprocal lead).</div>
 <table class="tbl"><tr><th>Stage</th><th>Timing</th><th>ECG</th></tr>
 <tr><td>1</td><td>First 2 weeks</td><td>Widespread STE and PR depression, reciprocal changes in aVR</td></tr>
 <tr><td>2</td><td>1-3 weeks</td><td>ST normalises; generalised T-wave flattening</td></tr>
@@ -2081,10 +2081,10 @@ secs:[
 <tr><td>CXR</td><td>↑ cardiac silhouette if <b>&gt;250 mL</b>; "<b>water bottle heart</b>" if very large</td></tr>
 <tr><td>Echo</td><td>Presence and size of effusion; signs of compression and tamponade</td></tr>
 <tr><td>Others</td><td>Labs and CT for the underlying cause</td></tr></table>
-<ul><li><b>Treat the underlying cause in all; drain some.</b> In tamponade, <span class="k">IV fluids or pressors</span> support BP while drainage is arranged.</li>
+<ul><li><b>Treat the underlying cause in all; drain some.</b> In tamponade, IV fluids or pressors support BP while drainage is arranged.</li>
 <li><b>Drain</b> therapeutically for <span class="k">tamponade</span> or suspected <span class="k">purulent</span> effusion; diagnostically for large effusions when malignancy or infection is suspected.</li>
 <li>How: <b>pericardiocentesis</b> (needle) or a <b>pericardial window</b> (subxiphoid incision or VATS).</li></ul>
-<p><b>Fluid analysis:</b> colour (hemorrhagic, chylous, purulent); CBC (↑ red cells in trauma, malignancy); protein (very high in TB, malignancy); culture and AFB (TB); cytology (malignancy, low yield); glucose (↓ in infection, RA, TB, malignancy); <span class="k">LDH high in fluid but normal in serum suggests malignancy</span>.</p>
+<p><b>Fluid analysis:</b> colour (hemorrhagic, chylous, purulent); CBC (↑ red cells in trauma, malignancy); protein (very high in TB, malignancy); culture and AFB (TB); cytology (malignancy, low yield); glucose (↓ in infection, RA, TB, malignancy); LDH high in fluid but normal in serum suggests malignancy.</p>
 <table class="tbl"><tr><th></th><th>Exudate</th><th>Transudate</th></tr>
 <tr><td>Causes</td><td>Malignancy, infection, post-pericardiotomy, collagen vascular</td><td>Radiation, uremia, hypothyroidism, trauma</td></tr>
 <tr><td>Specific gravity</td><td>&gt;1.015</td><td>&lt;1.015</td></tr><tr><td>Total protein (g/dL)</td><td>&gt;3.0</td><td>&lt;3.0</td></tr>
@@ -2094,20 +2094,20 @@ secs:[
 {t:"Constrictive pericarditis: mechanism and signs",lo:[7],y:"H",h:`
 <p class="why">Constriction looks like heart failure with a normal ejection fraction; the JVP and the history of pericardial injury give it away.</p>
 <ol class="steps"><li>The pericardium becomes <b>thickened, stiff or calcified</b> and loses compliance.</li><li>It cannot expand as the heart fills in diastole → impaired filling.</li><li>High intracardiac pressures with <span class="k">equalisation of pressures in all four chambers</span>.</li></ol>
-<p><b>Causes:</b> <span class="k">idiopathic or after pericarditis (45%)</span>, <span class="k">post-surgical / post-cardiotomy (25%)</span>, <span class="k">chest irradiation (20%)</span>, e.g. mantle radiation for lymphoma; rheumatologic (RA, lupus); end-stage renal disease; malignancy; <b>tuberculosis (most common in developing countries)</b>.</p>
+<p><b>Causes:</b> <span class="k">idiopathic or after pericarditis (45%)</span>, post-surgical / post-cardiotomy (25%), chest irradiation (20%), e.g. mantle radiation for lymphoma; rheumatologic (RA, lupus); end-stage renal disease; malignancy; <b>tuberculosis (most common in developing countries)</b>.</p>
 <p><b>Presentation</b> (from high filling pressures): fatigue, weakness, ↓ exercise tolerance; right heart failure (ascites, pedal edema); left heart failure (exertional dyspnea, orthopnea, PND, cough). Symptoms mimic other heart disease, so keep a high index of suspicion.</p>
-<div class="box"><b>Exam:</b><ul><li>Elevated JVP with a <span class="k">prominent y descent</span></li><li><span class="k">Kussmaul's sign</span>: JVP fails to fall, or rises, on inspiration</li><li><span class="k">Pericardial knock</span>: early diastolic, loud, high-pitched (rapid equalisation of filling pressures)</li><li>Hepatomegaly or features of cirrhosis, ascites, peripheral edema</li></ul></div>
+<div class="box"><b>Exam:</b><ul><li>Elevated JVP with a prominent y descent</li><li><span class="k">Kussmaul's sign</span>: JVP fails to fall, or rises, on inspiration</li><li><span class="k">Pericardial knock</span>: early diastolic, loud, high-pitched (rapid equalisation of filling pressures)</li><li>Hepatomegaly or features of cirrhosis, ascites, peripheral edema</li></ul></div>
 `},
 {t:"Constrictive pericarditis: investigations and treatment",lo:[8],y:"H",h:`
 <p class="why">No single test is diagnostic, so each modality contributes one clue; the catheter signs are the classic ones.</p>
 <table class="tbl"><tr><th>Test</th><th>Findings</th></tr>
 <tr><td>ECG</td><td>No specific findings: LA enlargement, AF, non-specific T changes, low voltage</td></tr>
-<tr><td>Echo</td><td>Pericardial thickness hard to see on TTE; <b>normal systolic function</b>, diastolic dysfunction, <b>plethoric IVC</b>, <span class="k">septal bounce</span>, respirophasic septal motion</td></tr>
+<tr><td>Echo</td><td>Pericardial thickness hard to see on TTE; <b>normal systolic function</b>, diastolic dysfunction, <b>plethoric IVC</b>, septal bounce, respirophasic septal motion</td></tr>
 <tr><td>CXR and CT</td><td><span class="k">Pericardial calcification</span></td></tr>
 <tr><td>Cardiac MRI</td><td>Pericardial thickness, enhancement after gadolinium, respirophasic septal motion</td></tr>
-<tr><td>Hemodynamic catheterization</td><td><span class="k">Elevated, equalised pressures in all four chambers</span>; <span class="k">"square root sign"</span> (dip then plateau of early diastolic filling); <b>ventricular interdependence</b></td></tr></table>
-<p><b>Ventricular interdependence:</b> the fixed shell means one ventricle can only fill at the other's expense. On inspiration more blood enters the RV, the <b>septum bows into the LV</b>, and RV systolic pressure rises as LV pressure falls; expiration reverses it.</p>
-<p><b>Treatment:</b> treat the heart failure (<b>diuretics, low-salt diet</b>); treat inflammation, especially with late gadolinium enhancement on MRI (NSAIDs, colchicine, steroids, anakinra, azathioprine); <span class="k">surgical pericardiectomy, earlier is better</span>.</p>
+<tr><td>Hemodynamic catheterization</td><td>Elevated, equalised pressures in all four chambers; "square root sign" (dip then plateau of early diastolic filling); <b>ventricular interdependence</b></td></tr></table>
+<p><b>Ventricular interdependence:</b> the fixed shell means one ventricle can only fill at the other's expense. On inspiration more blood enters the RV, the <b><span class="k">septum bows into the LV</span></b>, and RV systolic pressure rises as LV pressure falls; expiration reverses it.</p>
+<p><b>Treatment:</b> treat the heart failure (<b>diuretics, low-salt diet</b>); treat inflammation, especially with late gadolinium enhancement on MRI (NSAIDs, colchicine, steroids, anakinra, azathioprine); surgical pericardiectomy, earlier is better.</p>
 `}],
 rr:["Normal pericardial fluid ~50 mL; viral causes most common; metastatic tumour (lung, breast, lymphoma), uremia, post-pericardiotomy, drugs, post-MI also cause disease.","Pericarditis: sharp pleuritic pain, worse supine, better leaning forward; triphasic scratchy rub; ↑ WBC, ESR, CRP; ± troponin.","ECG: widespread concave-up STE, PR depression, PR elevation in aVR; 4 stages over weeks.","ESC 2015: 2 of pleuritic pain, rub, widespread STE or PR depression, effusion; supportive: inflammatory markers, CT/MRI inflammation.","Treatment: NSAIDs 1-2 weeks + colchicine 3 months (fewer recurrences), then steroids, immune modulators, pericardiectomy; exercise restriction 3 months.","Effusion: slow up to 2 L tolerated; fast 200-300 mL can be symptomatic; tamponade in ~30% of large effusions.","Tamponade: Beck's triad (low BP, high JVP, muffled sounds), pulsus paradoxus >10-12 mmHg, prominent x and blunted y descent, electrical alternans.","Large effusion: low voltage (<5 mm limb, <10 mm precordial), Ewart's sign, CXR silhouette ↑ if >250 mL (water bottle).","Drain for tamponade or purulent effusion (therapeutic) or suspected malignancy/infection (diagnostic); pericardiocentesis or window.","Constriction: idiopathic/post-pericarditis 45%, post-cardiotomy 25%, radiation 20%, TB in developing countries; prominent y, Kussmaul, knock; septal bounce, calcification, equalised pressures, square root sign; pericardiectomy early."],
 cards:[
@@ -2153,38 +2153,38 @@ cards:[
 // Week 4 · Ischemia, vessels and congenital heart disease (first half: groups 1 and 2)
 BK.weeks.push({n:4, title:"Ischemia, vessels and congenital heart disease", blurb:"How atherosclerosis narrows and ruptures arteries to cause ischemic heart disease, how an MI is diagnosed, treated and complicated, then congenital and pediatric heart disease, cardiac surgery and rehab, and peripheral vascular disease and aneurysms.", groups:[
 {name:"1 · Atherosclerosis and ischemia", lectures:[
-{id:"c4-vascpath", title:"Pathology of Vascular Disease", who:"Dr. Tweedie", y:3, mins:45,
+{id:"c4-vascpath", title:"Pathology of Vascular Disease", who:"Dr. Tweedie", y:2, mins:45,
 big:"Atherosclerosis is a slow, inflammatory response to endothelial injury in large and medium arteries that builds a fibrofatty plaque over decades and shows up in whichever organ the narrowed artery feeds; when the aortic wall itself weakens or tears you get aneurysms and dissections.",
 los:["Describe the morphology of atherosclerosis","Describe the pathogenesis of atherosclerosis","List the risk factors for atherosclerosis","Describe the clinical manifestations of atherosclerosis (focus on organs other than the heart)","Classify aneurysms","Describe their pathogenesis","Describe their complications","Describe the process of arterial dissection","List complications of aortic dissection"],
 secs:[
-{t:"The atherosclerotic plaque", lo:[1], y:"H", h:`
+{t:"The atherosclerotic plaque", lo:[1], y:"M", h:`
 <p class="why">Every ischemic syndrome this week (angina, MI, stroke, claudication) starts with this lesion, so you need to picture what it is made of and where it sits.</p>
 <p>Atherosclerosis is a <span class="k">disease of large and medium-sized arteries</span>, and it is <b>systemic</b>: one process with different end-organ syndromes. It lives in the <b>intima</b>, the layer just under the endothelium (the artery wall is intima, media, adventitia, separated by the internal and external elastic laminae).</p>
 <table class="tbl"><tr><th>Stage (over decades)</th><th>What happens</th></tr>
 <tr><td>Foam cells → fatty streak</td><td>Lipid-filled macrophages in the intima; the fatty streak is the earliest visible lesion (flat yellow streaks in the aorta)</td></tr>
 <tr><td>Intermediate lesion → atheroma</td><td>Growth <b>mainly by lipid accumulation</b> (decades 1-3)</td></tr>
 <tr><td>Fibrous plaque</td><td>Growth by <b>smooth muscle and collagen</b> (decade 4); a raised plaque</td></tr>
-<tr><td>Complicated lesion</td><td><span class="k">Rupture, thrombosis, hematoma</span> (decade 5 on)</td></tr></table>
-<div class="cmp"><div><h5>Fibrous cap</h5><ul><li>Smooth muscle cells, macrophages, foam cells, lymphocytes</li><li>Collagen, elastin, proteoglycans, new vessels</li></ul></div><div><h5>Necrotic centre</h5><ul><li>Cell debris, <b>cholesterol crystals</b>, foam cells, calcium</li><li>On histology: <span class="k">foamy macrophages and cholesterol clefts</span></li></ul></div></div>
+<tr><td>Complicated lesion</td><td>Rupture, thrombosis, hematoma (decade 5 on)</td></tr></table>
+<div class="cmp"><div><h5>Fibrous cap</h5><ul><li>Smooth muscle cells, macrophages, foam cells, lymphocytes</li><li>Collagen, elastin, proteoglycans, new vessels</li></ul></div><div><h5>Necrotic centre</h5><ul><li>Cell debris, <b>cholesterol crystals</b>, foam cells, calcium</li><li>On histology: foamy macrophages and cholesterol clefts</li></ul></div></div>
 <p>Serial cross-sections show the lumen shrinking from normal to a pinhole as the plaque grows: <b>progressive stenosis</b>.</p>
 `},
-{t:"Pathogenesis: response to injury", lo:[2], y:"H", h:`
+{t:"Pathogenesis: response to injury", lo:[2], y:"M", h:`
 <p class="why">The response-to-injury model explains why every risk factor works the same way: each one injures the endothelium.</p>
 <p>Atherogenesis is <span class="k">started by endothelial injury and driven by an exaggerated repair process (inflammation)</span>. The players: platelets, macrophages, endothelium, smooth muscle cells, extracellular matrix, lipids, growth factors and cytokines.</p>
 <ol class="steps"><li><b>Chronic endothelial "injury":</b> hyperlipidemia, hypertension, smoking, homocysteine, hemodynamic factors, toxins, viruses, immune reactions.</li>
 <li><b>Endothelial dysfunction:</b> more permeability and leukocyte adhesion; <b>monocytes</b> adhere and migrate into the intima. LDL enters and is oxidised.</li>
 <li><b>Smooth muscle cells migrate from the media to the intima</b>; macrophages activate. This is the fatty streak stage.</li>
-<li><span class="k">Macrophages and smooth muscle cells engulf lipid</span> and become foam cells.</li>
+<li>Macrophages and smooth muscle cells engulf lipid and become foam cells.</li>
 <li><b>Smooth muscle proliferation, collagen and other matrix deposition</b>, extracellular lipid: the fibrofatty atheroma.</li></ol>
 <div class="box">Foam cells come from <b>monocytes/macrophages</b> (and smooth muscle cells that take up lipid); the smooth muscle cells' main structural job is to <span class="k">lay down collagen and matrix that build the plaque</span>.</div>
 <p>Summary slide: plaque growth is a <b>slow, dynamic process with superimposed acute events</b>; risk factors accelerate it; pathogenesis is multifactorial and varies between people.</p>
 `},
-{t:"Risk factors", lo:[3], y:"H", h:`
+{t:"Risk factors", lo:[3], y:"M", h:`
 <p class="why">Risk factor lists are a favourite matching question, and the "multiplied, not added" rule explains why we treat every factor in a patient who has several.</p>
 <table class="tbl"><tr><th>Major, non-modifiable</th><th>Major, modifiable</th><th>Others</th></tr>
 <tr><td>Increasing age<br><span class="k">Male sex</span><br>Family history</td><td><span class="k">Hyperlipidemia<br>Hypertension<br>Diabetes mellitus<br>Smoking</span></td><td>Obesity, physical inactivity, stress/type A personality, post-menopausal estrogen deficiency, alcohol, C-reactive protein</td></tr></table>
 <ul><li>Male sex is the risk factor, not female sex: before menopause estrogen is protective, which is why <b>post-menopausal estrogen deficiency</b> is on the list.</li>
-<li><span class="k">When several factors combine, risk is multiplied, not added.</span> The slide's chart: estimated 10-year ischemic heart disease risk for a man is 8.7% with systolic BP 120, cholesterol 220 and HDL 50, and climbs step by step to 57.5% once systolic BP 160, cholesterol 260, HDL 35, diabetes and smoking are all added.</li>
+<li>When several factors combine, risk is multiplied, not added. The slide's chart: estimated 10-year ischemic heart disease risk for a man is 8.7% with systolic BP 120, cholesterol 220 and HDL 50, and climbs step by step to 57.5% once systolic BP 160, cholesterol 260, HDL 35, diabetes and smoking are all added.</li>
 <li>Ways to classify a factor: major or minor, modifiable or not, causation vs association, direct vs indirect.</li></ul>
 `},
 {t:"Clinical manifestations in other organs", lo:[4], y:"M", h:`
@@ -2217,11 +2217,11 @@ secs:[
 <tr><td><b>Mycotic</b> (infected wall)</td><td>Aorta; the wall is full of inflammatory cells</td></tr></table>
 <p>A dissection with re-entry can also form a "dissecting aneurysm".</p>
 `},
-{t:"Complications of aneurysms", lo:[7], y:"M", h:`
+{t:"Complications of aneurysms", lo:[7], y:"L", h:`
 <p class="why">Rupture is what kills; the other complications explain odd presentations like GI bleeding or a cold leg.</p>
-<p><b>AAA complications:</b> <span class="k">RUPTURE</span> (into the retroperitoneum or freely into the peritoneal cavity), fistulization (for example a rare aorto-esophageal fistula), embolization (of the chronic thrombus), infection, and end-organ ischemia.</p>
+<p><b>AAA complications:</b> RUPTURE (into the retroperitoneum or freely into the peritoneal cavity), fistulization (for example a rare aorto-esophageal fistula), embolization (of the chronic thrombus), infection, and end-organ ischemia.</p>
 <p><b>Repair:</b> conventional open graft repair or <b>endovascular stenting</b>.</p>
-<p><b>Berry aneurysm rupture</b> causes a fatal <span class="k">basal subarachnoid hemorrhage</span>.</p>
+<p><b>Berry aneurysm rupture</b> causes a fatal basal subarachnoid hemorrhage.</p>
 `},
 {t:"Arterial and aortic dissection", lo:[8,9], y:"H", h:`
 <p class="why">Dissection is the chest pain you must not give thrombolytics or ASA to; knowing its causes and branch complications lets you spot it.</p>
@@ -2233,7 +2233,7 @@ secs:[
 <tr><td><b>Type B</b></td><td>Descending aorta only (starts beyond the arch vessels)</td></tr></table>
 <p><b>Causes:</b> <span class="k">hypertension</span>, <b>Marfan syndrome</b>, bicuspid/unicuspid aortic valve, trauma (dissection or complete laceration), inflammation (giant cell arteritis, Takayasu disease).</p>
 <div class="box"><b>Marfan syndrome:</b> autosomal dominant <span class="k">fibrillin defect</span> (fibrillin is the scaffold for elastin). Tall, long limbs and fingers, pectus excavatum, joint laxity, lens subluxation; mitral valve prolapse; aortic root dilatation, aortic incompetence and dissection.</div>
-<p><b>Complications:</b> <span class="k">rupture</span> (into the pericardium: <b>hemopericardium and fatal tamponade</b>), extension into branches (<b>carotid → stroke</b>, <b>coronary → MI</b>), and chronic dissection with a persisting true and false lumen.</p>
+<p><b>Complications:</b> rupture (into the pericardium: <b>hemopericardium and fatal tamponade</b>), extension into branches (<b>carotid → stroke</b>, <b>coronary → MI</b>), and chronic dissection with a persisting true and false lumen.</p>
 <p class="small">The slides show graft repair for Type A only; the management of Type B is not covered in this lecture.</p>
 `}],
 rr:["Atherosclerosis: large and medium arteries, intimal disease, systemic with organ-specific syndromes.","Stages: foam cells → fatty streak → atheroma (lipid) → fibrous plaque (smooth muscle, collagen) → complicated lesion (rupture, thrombosis, hematoma).","Fibrofatty plaque = fibrous cap over a necrotic centre; histology shows foamy macrophages and cholesterol clefts.","Response to injury: endothelial injury → dysfunction, monocyte entry → smooth muscle migration → lipid engulfed (foam cells) → smooth muscle proliferation, collagen.","Major non-modifiable: age, male sex, family history. Major modifiable: hyperlipidemia, hypertension, diabetes, smoking.","Combined risk factors multiply risk (men's 10-year IHD risk 8.7% → 57.5% on the slide's chart as factors are added).","Infarction = ischemic necrosis; organ pairs: angina/MI, TIA/stroke, claudication/gangrene, ischemic gut, cholesterol emboli to kidney, AAA.","True aneurysm = all wall layers; false = contained leak. AAA is fusiform and the common one; berry aneurysms at circle of Willis branch points.","AAA complications: rupture, fistula, embolization, infection, end-organ ischemia; berry rupture → subarachnoid hemorrhage.","Dissection: intimal tear → false lumen; Type A involves ascending aorta; causes HTN, Marfan (fibrillin), bicuspid valve, trauma, arteritis; complications rupture/tamponade, stroke, MI."],
@@ -2245,7 +2245,7 @@ los:["Define ischemic heart disease (IHD)","Correlate features of coronary arter
 secs:[
 {t:"Ischemic heart disease and coronary anatomy", lo:[1,2,3], y:"H", h:`
 <p class="why">Matching a wall of the left ventricle to its artery is how you will read every infarct, on a slice of heart or on an ECG.</p>
-<p><b>Ischemic heart disease (IHD)</b> is heart disease from reduced coronary blood supply. Its four manifestations, <span class="k">angina, MI, chronic IHD (congestive heart failure) and sudden cardiac death</span>, share one underlying lesion: <b>coronary atherosclerosis</b>.</p>
+<p><b>Ischemic heart disease (IHD)</b> is heart disease from reduced coronary blood supply. Its four manifestations, angina, MI, chronic IHD (congestive heart failure) and sudden cardiac death, share one underlying lesion: <b>coronary atherosclerosis</b>.</p>
 <table class="tbl"><tr><th>Artery</th><th>Main branches on the slide</th><th>LV territory</th></tr>
 <tr><td><b>LAD</b> (from the left coronary artery)</td><td>Diagonals, septal perforators</td><td><span class="k">Anterior</span> wall (and septum)</td></tr>
 <tr><td><b>Circumflex</b> (from the left coronary artery)</td><td>Marginal branches</td><td><span class="k">Lateral</span> wall</td></tr>
@@ -2262,7 +2262,7 @@ secs:[
 <li>Investigation of angina: <b>treadmill stress testing</b> and <b>coronary angiography</b>. Pathology measures loss of cross-sectional area; angiography sees only the lumen, so the two can differ.</li></ul>
 <table class="tbl"><tr><th>Strategy</th><th>Points on the slides</th></tr>
 <tr><td>Prevention, pharmacotherapy</td><td>Prevention is the best strategy</td></tr>
-<tr><td>Angioplasty and stenting</td><td>Plaques are intentionally ruptured and expanded; stented vessels can <b>re-stenose</b>; <span class="k">drug-coated stents reduce inflammation and slow re-stenosis</span></td></tr>
+<tr><td>Angioplasty and stenting</td><td>Plaques are intentionally ruptured and expanded; stented vessels can <b>re-stenose</b>; drug-coated stents reduce inflammation and slow re-stenosis</td></tr>
 <tr><td>Coronary artery bypass grafting</td><td><b>Internal mammary artery</b> graft and <b>saphenous vein</b> graft from the aorta</td></tr></table>
 `},
 {t:"Coronary thrombosis and the vulnerable plaque", lo:[3,4], y:"H", h:`
@@ -2294,7 +2294,7 @@ secs:[
 <tr><td>III. Granulation tissue</td><td>New vessels; fibroblasts make collagen, proteoglycans, myofibroblasts</td><td>Dead muscle being replaced by fibrous tissue</td></tr>
 <tr><td>IV. Scar</td><td>Collagen remodelling, loss of blood vessels</td><td>Healed infarct: <b>collagen</b> (turquoise on connective tissue stain); a large healed transmural scar thins the wall</td></tr></table>
 `},
-{t:"Complications and sudden cardiac death", lo:[7], y:"H", h:`
+{t:"Complications and sudden cardiac death", lo:[7], y:"M", h:`
 <p class="why">The pathology of each complication is the basis for the clinical complications lecture; sudden cardiac death is the most common way IHD kills.</p>
 <table class="tbl"><tr><th>Complication</th><th>Pathology</th></tr>
 <tr><td>Arrhythmia</td><td>Injured or scarred conducting myocardium</td></tr>
@@ -2303,7 +2303,7 @@ secs:[
 <tr><td>Mural aneurysm</td><td>Chronic thinned scar bulges out</td></tr>
 <tr><td>Mural thrombus</td><td>Forms on the inside of the infarct scar; <b>embolic consequences</b></td></tr>
 <tr><td>Pericarditis</td><td>Inflamed pericardium over a transmural infarct</td></tr></table>
-<div class="box"><b>Sudden cardiac death:</b> common; death <span class="k">within 1 hour of symptoms</span>. Low incidence of MI and of coronary thrombosis, but a <span class="k">high incidence of severe coronary atherosclerosis</span>. Mechanism: <b>arrhythmia (ventricular tachycardia or fibrillation)</b>.</div>
+<div class="box"><b>Sudden cardiac death:</b> common; death <span class="k">within 1 hour of symptoms</span>. Low incidence of MI and of coronary thrombosis, but a high incidence of severe coronary atherosclerosis. Mechanism: <b>arrhythmia (ventricular tachycardia or fibrillation)</b>.</div>
 `}],
 rr:["IHD = reduced coronary supply; four faces (angina, MI, chronic IHD/CHF, sudden death), one lesion: coronary atherosclerosis.","LAD → anterior; circumflex → lateral; RCA → posterior/inferior; territories overlap via collaterals.","Epicardial arteries mean the subendocardium is farthest from supply and dies first.","Angina usually needs >70% narrowing; vessels enlarge first; disease is often proximal and multivessel.","Drug-coated stents slow re-stenosis; CABG uses internal mammary artery and saphenous vein grafts.","Fibrofatty (vulnerable) plaque ruptures and thromboses; mural thrombus → unstable angina/subendocardial MI; occlusive → transmural MI.","Irreversible injury after about 30 minutes; necrosis spreads subendocardium → transmural, so reperfuse fast.","Transmural = ST elevation, Q wave; subendocardial = ST depression, non-Q.","Healing: coagulation necrosis (enzymes leak) → neutrophils peak 2-3 days → macrophages → granulation tissue → collagen scar; no regeneration.","Sudden cardiac death: within 1 h, severe atherosclerosis but often no thrombus or MI; VT/VF."],
 cards:[["Four manifestations of ischemic heart disease?","Angina, myocardial infarction, chronic IHD (congestive heart failure) and sudden cardiac death."],["What single lesion underlies all four?","Coronary atherosclerosis."],["Which artery supplies the anterior LV wall?","The left anterior descending (LAD)."],["Which artery supplies the lateral LV wall?","The circumflex."],["Which artery supplies the posterior (inferior) LV wall?","The right coronary artery (in a right-dominant heart)."],["What defines coronary dominance?","Which artery gives off the posterior descending artery (RCA or circumflex)."],["Why does the subendocardium suffer first in ischemia?","The coronary arteries run on the epicardial surface, so the subendocardium is farthest from the supply."],["Why can a blocked artery sometimes cause little damage?","Overlapping territories through collateral vessels and anastomoses."],["How much narrowing do angina patients usually have?","More than 70%."],["What do vessels do first as plaque grows?","Expand to accommodate it (compensatory enlargement)."],["Why are coronary lesions often treatable?","Disease is often proximal, so vessels are reachable by catheter or surgery."],["Purpose of drug-coated stents?","To reduce inflammation and so slow re-stenosis."],["Two conduits shown for CABG?","Internal mammary artery and saphenous vein graft."],["Which plaque type is more prone to rupture and thrombosis?","Fibrofatty (vulnerable) plaque."],["What is the critical event that causes most MIs?","Coronary thrombosis on a ruptured plaque."],["Mural (non-occlusive) thrombus causes what?","Unstable angina, acute subendocardial MI or sudden death."],["Occlusive thrombus causes what?","Acute transmural MI or sudden death."],["After how long may ischemic myocardium be irreversibly damaged?","About 30 minutes."],["Where does necrosis start and how does it spread?","In the subendocardial zone, spreading outward to become transmural."],["ECG of a transmural vs subendocardial infarct?","Transmural: ST elevation, Q wave. Subendocardial: ST depression, non-Q wave."],["Why do cardiac enzymes rise in MI?","Coagulation necrosis makes cell membranes leaky."],["When is the neutrophil infiltrate maximal?","About 2-3 days after the infarct."],["Which cells remove dead muscle?","Macrophages."],["Four stages of infarct healing?","Ischemic injury, inflammation, granulation tissue, scar."],["Can heart muscle regenerate after MI?","No; it heals by fibrous scar."],["Which MI complication causes hemopericardium?","Free wall rupture of the infarct, leading to cardiac tamponade."],["Where does a mural thrombus form and why does it matter?","On the inside of the infarct scar; it can embolise."],["Define sudden cardiac death.","Death within 1 hour of symptoms."],["Typical coronary finding in sudden cardiac death?","Severe coronary atherosclerosis, often without acute thrombus or MI."],["Mechanism of death in most sudden cardiac death?","Arrhythmia: ventricular tachycardia or ventricular fibrillation."]]},
@@ -2312,7 +2312,7 @@ cards:[["Four manifestations of ischemic heart disease?","Angina, myocardial inf
 big:"Stable chest pain is usually risk-stratified with a non-invasive stress test chosen by whether the patient can exercise and whether the baseline ECG can be read, while an acute coronary syndrome or a high-risk non-invasive result goes straight to cardiac catheterization.",
 los:["Indications for testing for ischemic heart disease","Tests available for ischemic heart disease","Advantages and disadvantages of these tests","Contraindications and risks to each type of test","Case examples"],
 secs:[
-{t:"Why test, and the ischemic cascade", lo:[1,2], y:"M", h:`
+{t:"Why test, and the ischemic cascade", lo:[1,2], y:"H", h:`
 <p class="why">The cascade explains why some tests are more sensitive than others and why a stress test without chest pain can still show ischemia.</p>
 <p><b>Goals of testing</b> (CCS): diagnose or exclude coronary disease, improve symptoms and quality of life, improve prognosis, and <b>identify high-risk patients</b> who may benefit from invasive risk stratification and revascularisation.</p>
 <div class="cmp"><div><h5>Non-invasive</h5><ul><li>Exercise (ECG) stress test (EST, treadmill)</li><li>Stress echocardiogram</li><li>Myocardial perfusion scan (MIBI)</li><li>Cardiac CT</li></ul></div><div><h5>Invasive</h5><ul><li>Cardiac catheterization</li><li>Can treat (stents) and is needed before bypass surgery</li></ul></div></div>
@@ -2321,44 +2321,44 @@ secs:[
 <p><b>Pre-test probability</b> comes from age, sex and the three chest pain criteria (substernal discomfort of typical quality and duration; provoked by exertion or emotional stress; relieved promptly by rest or nitroglycerin): 3 = typical angina, 2 = atypical, 1 = non-anginal. On the CCS table a man aged 50-69 with typical angina is 93-94%; a woman 30-39 with non-anginal pain is 2%.</p>
 <p><b>Baseline work-up:</b> hemoglobin, lipids, fasting glucose, A1C, renal, liver and thyroid tests; 12-lead ECG; <b>transthoracic echo</b> (other causes of angina, regional wall motion, LVEF, diastolic function); chest X-ray if atypical, possible HF or lung disease.</p>
 `},
-{t:"Exercise stress test", lo:[2,3,4], y:"H", h:`
+{t:"Exercise stress test", lo:[2,3,4], y:"M", h:`
 <p class="why">The EST is the cheapest, most available test, and its two "can't use it" situations decide most test-choice questions.</p>
 <p>The patient exercises on a treadmill while you watch the <b>ECG, symptoms, functional capacity (METs), arrhythmias and BP response</b>. A risk score (for example the Duke treadmill score) estimates prognosis.</p>
-<ul><li><b>Target:</b> <span class="k">85% of predicted maximal HR (220 − age)</span>; if not reached, the test is non-diagnostic.</li>
-<li><b>Ischemia shows as ST depression</b>, which <span class="k">does not localise the blockage</span>. ST <b>elevation</b> with exercise is a high-risk feature and often does localise it.</li>
+<ul><li><b>Target:</b> 85% of predicted maximal HR (220 − age); if not reached, the test is non-diagnostic.</li>
+<li><b>Ischemia shows as ST depression</b>, which does not localise the blockage. ST <b>elevation</b> with exercise is a high-risk feature and often does localise it.</li>
 <li><b>High-risk features:</b> ≥2 mm ST depression at low workload (&lt;5 METs) or persisting into recovery; exercise-induced ST elevation; exercise-induced VT/VF; systolic BP failing to rise above 120 or falling &gt;10 mmHg.</li>
 <li>Life-threatening complications (MI, sustained ventricular arrhythmia, death): about <b>1 in 10,000</b>.</li></ul>
 <div class="warn"><b>Two reasons to choose another test:</b> 1) the patient <span class="k">can't exercise</span> (can't walk, claudication, arthritis, severe lung disease); 2) the <span class="k">baseline ECG hides ischemia</span>: LBBB, baseline ST changes, pre-excitation, digoxin.</div>
 <table class="tbl"><tr><th>Indications (selected)</th><th>Contraindications</th></tr>
-<tr><td>Symptoms suggesting ischemia; chest pain after ACS and MI are excluded; recent ACS treated without angiography; known CHD with a change; prior revascularisation; equivocal coronary CT; valve disease; some arrhythmias; pre-op assessment for non-cardiac surgery</td><td><span class="k">Acute MI (within 2 days), ongoing unstable angina</span>, uncontrolled arrhythmia with hemodynamic compromise, symptomatic severe valvular stenosis, decompensated HF, active endocarditis, acute myocarditis or pericarditis, acute aortic dissection, acute PE or DVT, disability preventing safe testing</td></tr></table>
+<tr><td>Symptoms suggesting ischemia; chest pain after ACS and MI are excluded; recent ACS treated without angiography; known CHD with a change; prior revascularisation; equivocal coronary CT; valve disease; some arrhythmias; pre-op assessment for non-cardiac surgery</td><td>Acute MI (within 2 days), ongoing unstable angina, uncontrolled arrhythmia with hemodynamic compromise, symptomatic severe valvular stenosis, decompensated HF, active endocarditis, acute myocarditis or pericarditis, acute aortic dissection, acute PE or DVT, disability preventing safe testing</td></tr></table>
 `},
-{t:"Myocardial perfusion scan", lo:[2,3,4], y:"H", h:`
+{t:"Myocardial perfusion scan", lo:[2,3,4], y:"M", h:`
 <p class="why">The perfusion scan is the answer when the patient can't exercise or the ECG is uninterpretable, so its stress agent and extra contraindications are testable.</p>
 <ul><li>Nuclear medicine test: a radioactive tracer (usually <b>technetium-99m sestamibi</b>) imaged with <b>SPECT or PET</b>, at <b>rest and stress</b>. It uses <span class="k">ionising radiation</span>.</li>
-<li><b>Stress:</b> exercise (tracer injected at peak), or <b>pharmacological</b>: a coronary vasodilator, <span class="k">most commonly dipyridamole</span>, which lets you stress patients who can't exercise.</li>
+<li><b>Stress:</b> exercise (tracer injected at peak), or <b>pharmacological</b>: a coronary vasodilator, most commonly dipyridamole, which lets you stress patients who can't exercise.</li>
 <li>Gives the ECG stress test, the perfusion images and (in some centres) a coronary calcium score (Agatston).</li>
-<li>A defect at stress only = ischemia; a defect at rest too = scar from a prior MI.</li></ul>
-<div class="box"><b>Contraindications:</b> same as EST, plus <span class="k">hypotension (BP &lt;90; vasodilators drop BP), reactive airways (vasodilators worsen bronchospasm) and pregnancy (radiation)</span>.</div>
+<li><span class="k">A defect at stress only = ischemia; a defect at rest too = scar from a prior MI.</span></li></ul>
+<div class="box"><b>Contraindications:</b> same as EST, plus hypotension (BP &lt;90; vasodilators drop BP), reactive airways (vasodilators worsen bronchospasm) and pregnancy (radiation).</div>
 <p><b>High-risk features:</b> severe resting LV dysfunction (LVEF ≤35%) not explained otherwise; resting perfusion defect ≥10% without known MI; stress LVEF &lt;45% or a fall ≥10%; stress defect ≥10% or in several territories; stress-induced LV dilation; increased lung uptake.</p>
 `},
-{t:"Stress echo and coronary CT", lo:[2,3,4], y:"M", h:`
+{t:"Stress echo and coronary CT", lo:[2,3,4], y:"H", h:`
 <p class="why">Each test sees a different step of the cascade: echo sees wall motion, CT sees anatomy.</p>
-<div class="cmp"><div><h5>Stress echocardiogram</h5><ul><li>Ultrasound at baseline, then straight after stress, compared side by side for <span class="k">regional wall motion abnormalities</span></li><li>Stress: exercise (treadmill, bicycle) or pharmacological, <span class="k">typically dobutamine</span></li><li>Also used for myocardial viability, low-gradient aortic stenosis, LVOT gradients</li><li>Contraindications: as EST + tachyarrhythmias, systemic hypertension</li><li>Needs good images: poor endocardial visualisation limits it</li><li>High risk: inducible abnormality in &gt;2 segments or 2 coronary beds, or at low dobutamine dose or HR &lt;120</li></ul></div>
+<div class="cmp"><div><h5>Stress echocardiogram</h5><ul><li>Ultrasound at baseline, then straight after stress, compared side by side for <span class="k">regional wall motion abnormalities</span></li><li>Stress: exercise (treadmill, bicycle) or pharmacological, typically dobutamine</li><li>Also used for myocardial viability, low-gradient aortic stenosis, LVOT gradients</li><li>Contraindications: as EST + tachyarrhythmias, systemic hypertension</li><li>Needs good images: poor endocardial visualisation limits it</li><li>High risk: inducible abnormality in &gt;2 segments or 2 coronary beds, or at low dobutamine dose or HR &lt;120</li></ul></div>
 <div><h5>Coronary CT angiography</h5><ul><li>Best for <b>coronary anatomy</b> and detecting stenosis</li><li><span class="k">High sensitivity 95-99%: good for ruling out obstructive disease</span></li><li>Lower specificity: calcium artefact, motion, high HR (coronaries fill in diastole)</li><li>Contraindications: severe renal insufficiency, iodinated contrast allergy</li><li>High risk: multivessel obstructive CAD or left main stenosis</li></ul></div></div>
 <table class="tbl"><tr><th>Test (CCS table)</th><th>Sensitivity</th><th>Specificity</th></tr>
 <tr><td>Exercise treadmill</td><td>0.68</td><td>0.77</td></tr>
 <tr><td>SPECT (traditional / gated / attenuation-corrected)</td><td>0.84-0.86</td><td>0.71-0.82</td></tr>
 <tr><td>Stress echo (exercise or pharmacological)</td><td>0.79</td><td>0.84</td></tr>
-<tr><td>Cardiac CT angiography</td><td><span class="k">0.96</span></td><td>0.82</td></tr>
+<tr><td>Cardiac CT angiography</td><td>0.96</td><td>0.82</td></tr>
 <tr><td>PET / cardiac MRI perfusion</td><td>0.90 / 0.91</td><td>0.88 / 0.81</td></tr></table>
 <p>The treadmill ECG is the <span class="k">least sensitive</span> test; imaging adds sensitivity.</p>
 `},
-{t:"Choosing a test and going invasive", lo:[1,3,4,5], y:"H", h:`
+{t:"Choosing a test and going invasive", lo:[1,3,4,5], y:"M", h:`
 <p class="why">The case questions all reduce to this algorithm: can they exercise, and can the ECG be read?</p>
 <table class="tbl"><tr><th>Patient (CCS approach)</th><th>Test</th></tr>
-<tr><td>Can exercise, ECG normal</td><td><span class="k">Exercise stress test</span></td></tr>
+<tr><td>Can exercise, ECG normal</td><td>Exercise stress test</td></tr>
 <tr><td>Can exercise, ECG abnormal (ST depression ≥1 mm, LVH, digoxin, pre-excitation), no LBBB/paced rhythm</td><td>Exercise echo or exercise perfusion imaging</td></tr>
-<tr><td>Can exercise, <b>LBBB or ventricular paced rhythm</b></td><td><span class="k">Vasodilator perfusion imaging</span></td></tr>
+<tr><td>Can exercise, <b>LBBB or ventricular paced rhythm</b></td><td>Vasodilator perfusion imaging</td></tr>
 <tr><td>Can't exercise, no LBBB/paced</td><td>Dobutamine or vasodilator echo, or vasodilator perfusion imaging</td></tr>
 <tr><td>Can't exercise, LBBB/paced</td><td>Vasodilator perfusion imaging or coronary CT angiography</td></tr></table>
 <p>Other factors: presentation (stable vs ACS), availability (a remote hospital may only have EST), patient and clinician preference, risks and contraindications, guidelines.</p>
@@ -2382,31 +2382,31 @@ secs:[
 <p><b>Major mechanism: <span class="k">plaque rupture with thrombus formation</span>.</b></p>
 <ul><li>Plaques with a <b>thin fibrous cap and a lot of inflammation</b> are the vulnerable ones.</li>
 <li>Trigger: hemodynamic (shear) stress or immune/inflammatory; sometimes intra-plaque hemorrhage.</li>
-<li><span class="k">Before rupture the plaque need not be flow-limiting.</span></li></ul>
+<li>Before rupture the plaque need not be flow-limiting.</li></ul>
 <table class="tbl"><tr><th>Type</th><th>Mechanism</th></tr>
 <tr><td><b>Type 1</b></td><td>Plaque rupture or erosion with thrombus: <b>occlusive</b> (STEMI) or <b>non-occlusive</b> (NSTEMI)</td></tr>
 <tr><td><b>Type 2</b></td><td><span class="k">Oxygen supply/demand imbalance</span>: fixed atherosclerosis plus imbalance, vasospasm or microvascular dysfunction, non-atherosclerotic coronary dissection, or imbalance alone (for example severe hypertension, sustained tachyarrhythmia)</td></tr></table>
 <p><b>Infrequent causes:</b> a fixed severe narrowing hit by a sudden supply/demand change (hemorrhage with hypotension and tachycardia); primary vasospasm (Prinzmetal's, rare); anomalous coronaries (young person, rare); embolus (LV or LA clot, endocarditis); <b>cocaine</b> (spasm and thrombosis).</p>
 `},
-{t:"Presentation and examination", lo:[3], y:"H", h:`
+{t:"Presentation and examination", lo:[3], y:"M", h:`
 <p class="why">Diagnosis rests on the history first; know which presentations are easy to miss and which exam findings point to a complication or to dissection instead.</p>
-<div class="cmp"><div><h5>Classic</h5><ul><li><span class="k">&gt;15-30 minutes of crushing retrosternal chest pain or tightness</span></li><li>May radiate to shoulder, arm, forearm (L &gt; R)</li><li>± shortness of breath, diaphoresis, nausea and vomiting</li></ul></div><div><h5>Other presentations</h5><ul><li>Back (think <b>aortic dissection</b>), neck or jaw, epigastrium</li><li>Syncope, cardiac arrest, VT/VF, bradyarrhythmias, shock</li><li>Malaise (elderly); <span class="k">silent, especially diabetics</span></li><li>Women, the elderly and diabetics may be atypical</li></ul></div></div>
+<div class="cmp"><div><h5>Classic</h5><ul><li><span class="k">&gt;15-30 minutes of crushing retrosternal chest pain or tightness</span></li><li>May radiate to shoulder, arm, forearm (L &gt; R)</li><li>± shortness of breath, diaphoresis, nausea and vomiting</li></ul></div><div><h5>Other presentations</h5><ul><li>Back (think <b>aortic dissection</b>), neck or jaw, epigastrium</li><li>Syncope, cardiac arrest, VT/VF, bradyarrhythmias, shock</li><li>Malaise (elderly); silent, especially diabetics</li><li>Women, the elderly and diabetics may be atypical</li></ul></div></div>
 <p><b>Exam may be normal.</b></p>
 <ul><li><span class="k">Inferior MI: often bradycardic (parasympathetic); anterior MI: often tachycardic (sympathetic).</span> BP normal, high or low; mild fever possible.</li>
 <li>S3 or S4. A new <b>pansystolic murmur</b> (rare but important): <b>mitral regurgitation</b> (papillary muscle dysfunction) or <b>ventricular septal rupture</b>.</li>
-<li>Murmur of aortic insufficiency, or BP different between arms: <span class="k">exclude aortic dissection</span>.</li>
+<li>Murmur of aortic insufficiency, or BP different between arms: exclude aortic dissection.</li>
 <li>Pericardial rub is a late finding (&gt;24 h). Look for heart failure: JVD, pulmonary rales.</li></ul>
 `},
 {t:"ECG: STEMI vs NSTEMI", lo:[1,4], y:"H", h:`
 <p class="why">The ECG is the fork in the road: ST elevation means an occluded artery that needs opening now; the leads tell you which artery.</p>
-<div class="cmp"><div><h5>ST elevation (STEMI)</h5><ul><li><span class="k">Complete occlusion</span>: thrombus (common) or primary vasospasm (rare)</li><li>Reflects the segment at risk and points to the artery; may show <b>reciprocal ST depression</b></li><li>Q waves develop if reperfusion is delayed</li><li>Diffuse ST elevation in every lead: think <b>pericarditis</b></li></ul></div><div><h5>Non-ST elevation (NSTEMI)</h5><ul><li><span class="k">Partial occlusion</span>: non-occlusive thrombus (common) and/or supply/demand</li><li><b>ST depression or T wave inversion</b> (the ECG may even be normal)</li><li>Few develop Q waves</li></ul></div></div>
+<div class="cmp"><div><h5>ST elevation (STEMI)</h5><ul><li>Complete occlusion: thrombus (common) or primary vasospasm (rare)</li><li>Reflects the segment at risk and points to the artery; may show <b>reciprocal ST depression</b></li><li>Q waves develop if reperfusion is delayed</li><li>Diffuse ST elevation in every lead: think <b>pericarditis</b></li></ul></div><div><h5>Non-ST elevation (NSTEMI)</h5><ul><li>Partial occlusion: non-occlusive thrombus (common) and/or supply/demand</li><li><b>ST depression or T wave inversion</b> (the ECG may even be normal)</li><li>Few develop Q waves</li></ul></div></div>
 <div class="box"><b>STEMI criteria:</b> <span class="k">ST elevation ≥1 mm (0.1 mV) in 2 anatomically contiguous leads (2 mm in V2 and V3), or new LBBB</span>, plus a presentation consistent with ACS. Get a 12-lead ECG <b>within 10 minutes</b> of arrival and repeat every 10 minutes if non-diagnostic but suspicion stays high.</div>
-<p><b>Evolution (Q-wave MI):</b> acute ST elevation with peaked (not inverted) T waves → hours: R wave falls, Q wave begins → day 1-2: T inversion, deeper Q → days: ST normal, T inverted → weeks: ST and T normal, <span class="k">Q wave persists</span>. A <b>pathologic Q wave</b> is <span class="k">&gt;3 mm deep or &gt;⅓ of the R wave height</span> and means permanent necrosis.</p>
+<p><b>Evolution (Q-wave MI):</b> acute ST elevation with peaked (not inverted) T waves → hours: R wave falls, Q wave begins → day 1-2: T inversion, deeper Q → days: ST normal, T inverted → weeks: ST and T normal, Q wave persists. A <b>pathologic Q wave</b> is &gt;3 mm deep or &gt;⅓ of the R wave height and means permanent necrosis.</p>
 <table class="tbl"><tr><th>Infarct</th><th>Leads with ST elevation</th><th>Usual artery</th></tr>
 <tr><td>Anterior</td><td>V1-V3 (often to V4-V6 in a large LAD MI)</td><td><span class="k">LAD</span></td></tr>
 <tr><td>Lateral</td><td>I, aVL, V4-V6</td><td>Circumflex</td></tr>
 <tr><td>Inferior</td><td><span class="k">II, III, aVF</span></td><td><span class="k">RCA</span></td></tr>
-<tr><td>Posterior</td><td>V7-V9; seen on the standard ECG as <span class="k">tall R waves and ST depression in V1-V2</span></td><td>Circumflex</td></tr>
+<tr><td>Posterior</td><td>V7-V9; seen on the standard ECG as tall R waves and ST depression in V1-V2</td><td>Circumflex</td></tr>
 <tr><td>Right ventricle</td><td>V4R</td><td>Proximal RCA</td></tr></table>
 <p class="small">Lead groups are from the Introduction to ECGs module (anterior V1-V3; lateral I, aVL, V4-V6; inferior II, III, aVF). The 15-lead ECG adds posterior V7-V9 (and right-sided RV4).</p>
 <p><b>Pitfalls:</b> false positive ST elevation with early repolarisation, LBBB, pre-excitation, Brugada, peri/myocarditis, PE, subarachnoid hemorrhage, hyperkalemia, cardiomyopathy, misplaced leads and others; false negatives with prior Q-wave MI or persistent ST elevation, RV pacing, LBBB.</p>
@@ -2416,17 +2416,17 @@ secs:[
 <ul><li><span class="k">Biomarkers may not be detectable for several hours after pain onset</span>, so early diagnosis, especially of STEMI, is made from the <b>history and ECG</b>. <span class="k">Do not wait for troponin to treat STEMI.</span></li>
 <li>On the release-pattern graph, <b>troponin</b> in a large MI rises within hours, peaks about day 1 at up to ~50× the cut-off and is still raised a week later; <b>CK-MB</b> peaks lower around day 1 and is back near baseline by about day 3. A small MI may barely cross the cut-off.</li></ul>
 <table class="tbl"><tr><th>Troponin &gt;99th percentile and ...</th><th>Means</th></tr>
-<tr><td><b>Rise and/or fall</b> with acute ischemia</td><td><span class="k">Acute MI</span>: type 1 (plaque rupture or erosion) or type 2 (supply/demand)</td></tr>
+<tr><td><b>Rise and/or fall</b> with acute ischemia</td><td>Acute MI: type 1 (plaque rupture or erosion) or type 2 (supply/demand)</td></tr>
 <tr><td>Rise and/or fall without ischemia</td><td>Acute myocardial injury (acute heart failure, myocarditis)</td></tr>
 <tr><td>Stable level</td><td>Chronic myocardial injury (structural heart disease, chronic kidney disease)</td></tr></table>
-<p><span class="k">Not every troponin rise is an MI</span>: supply/demand causes (arrhythmias, dissection or severe aortic valve disease, HCM, shock, respiratory failure, anemia, hypertension, spasm, embolism); injury without ischemia (contusion, surgery, ablation, pacing or shocks, rhabdomyolysis, myocarditis, anthracyclines, herceptin); multifactorial (heart failure, Takotsubo, severe PE, sepsis, <b>renal failure</b>, stroke or subarachnoid hemorrhage, amyloid, sarcoid, strenuous exercise).</p>
+<p>Not every troponin rise is an MI: supply/demand causes (arrhythmias, dissection or severe aortic valve disease, HCM, shock, respiratory failure, anemia, hypertension, spasm, embolism); injury without ischemia (contusion, surgery, ablation, pacing or shocks, rhabdomyolysis, myocarditis, anthracyclines, herceptin); multifactorial (heart failure, Takotsubo, severe PE, sepsis, <b>renal failure</b>, stroke or subarachnoid hemorrhage, amyloid, sarcoid, strenuous exercise).</p>
 `},
 {t:"Acute STEMI: first steps", lo:[5], y:"H", h:`
 <p class="why">These first minutes are asked as "what do you give, in what order, and when do you hold it".</p>
 <ol class="steps"><li><b>Stabilise:</b> ABCs, O2, cardiac and saturation monitors, <b>2 IV lines</b>; treat sustained ventricular arrhythmia (ACLS).</li>
 <li><b>Aspirin:</b> <span class="k">160-325 mg chewed</span> (162-325 on the algorithm slide), unless aortic dissection is being considered; rectal if oral not feasible; <b>clopidogrel if allergic</b>.</li>
 <li><b>ECG within 10 minutes</b>; focused history (symptoms, risk factors, meds, allergies) and exam, including <b>baseline neurological status</b> if fibrinolysis is likely.</li>
-<li><b>Bloods</b> (troponin, electrolytes, coagulation, hemoglobin) but <span class="k">do not wait for them</span>.</li></ol>
+<li><b>Bloods</b> (troponin, electrolytes, coagulation, hemoglobin) but do not wait for them.</li></ol>
 <table class="tbl"><tr><th>Drug</th><th>Use</th><th>Cautions</th></tr>
 <tr><td><b>Nitroglycerin</b> 0.4 mg SL ×3, 5 min apart; IV if pain, hypertension or HF persists</td><td>Lowers preload (O2 demand); coronary vasodilator</td><td><span class="k">Avoid with hypotension or inferior MI with RV involvement; contraindicated within 24-48 h of a PDE inhibitor (sildenafil)</span>: life-threatening hypotension</td></tr>
 <tr><td><b>Morphine</b> 2-4 mg IV q5-15 min</td><td>Persistent pain or anxiety</td><td>Watch BP, HR, respiratory rate</td></tr>
@@ -2442,21 +2442,21 @@ secs:[
 <tr><td>Within 12 h</td><td>Moderate</td></tr>
 <tr><td>12-24 h</td><td>Mild; case by case</td></tr>
 <tr><td>&gt;24 h</td><td>Generally none</td></tr></table>
-<div class="cmp"><div><h5>Primary PCI</h5><ul><li><span class="k">Preferred</span>, especially large (anterior, marked ST elevation) MI, cardiogenic shock, or contraindication to lysis</li><li>ESC flowchart: if PCI is reachable within <b>120 min</b> of STEMI diagnosis, choose primary PCI</li><li><b>Rescue PCI</b> if lysis fails: ongoing pain or ST elevation &gt;50% of peak persists</li><li>2nd antiplatelet: clopidogrel, ticagrelor or prasugrel</li></ul></div>
-<div><h5>Fibrinolysis</h5><ul><li>When primary PCI is unavailable or too far (&gt;120 min)</li><li>Criteria: 30 min of ischemic pain; &gt;1 mm ST elevation in ≥2 contiguous leads (posterior included) or new LBBB; no bleeding contraindication; <span class="k">within 12 h</span> (24 h if pain and ST elevation persist)</li><li><span class="k">Tenecteplase (TNK)</span>, a single IV bolus, is most used (tPA derivatives; streptokinase no longer used)</li><li>Always with <b>ASA and IV heparin or LMWH</b>; 2nd antiplatelet: clopidogrel</li><li>Full flow in 50-55%; bleeding with ~1% stroke risk</li></ul></div></div>
-<p><b>Signs of reperfusion</b> (30-60 min): pain improves, <span class="k">ST elevation falls &gt;50%</span> (&gt;70% better), <b>accelerated idioventricular rhythm</b> (wide complex, 80-110/min). After successful lysis: beta-blocker within 12-24 h then ACE inhibitor, lifelong ASA, heparin ×48 h, and angiography with PCI of the culprit within 24 h.</p>
+<div class="cmp"><div><h5>Primary PCI</h5><ul><li>Preferred, especially large (anterior, marked ST elevation) MI, cardiogenic shock, or contraindication to lysis</li><li>ESC flowchart: if PCI is reachable within <b>120 min</b> of STEMI diagnosis, choose primary PCI</li><li><b>Rescue PCI</b> if lysis fails: ongoing pain or ST elevation &gt;50% of peak persists</li><li>2nd antiplatelet: clopidogrel, ticagrelor or prasugrel</li></ul></div>
+<div><h5>Fibrinolysis</h5><ul><li>When primary PCI is unavailable or too far (&gt;120 min)</li><li>Criteria: 30 min of ischemic pain; &gt;1 mm ST elevation in ≥2 contiguous leads (posterior included) or new LBBB; no bleeding contraindication; <span class="k">within 12 h</span> (24 h if pain and ST elevation persist)</li><li>Tenecteplase (TNK), a single IV bolus, is most used (tPA derivatives; streptokinase no longer used)</li><li>Always with <b>ASA and IV heparin or LMWH</b>; 2nd antiplatelet: clopidogrel</li><li>Full flow in 50-55%; bleeding with ~1% stroke risk</li></ul></div></div>
+<p><b>Signs of reperfusion</b> (30-60 min): pain improves, ST elevation falls &gt;50% (&gt;70% better), <b>accelerated idioventricular rhythm</b> (wide complex, 80-110/min). After successful lysis: beta-blocker within 12-24 h then ACE inhibitor, lifelong ASA, heparin ×48 h, and angiography with PCI of the culprit within 24 h.</p>
 <table class="tbl"><tr><th>Absolute contraindications to lysis</th><th>Relative</th></tr>
 <tr><td><span class="k">Any prior intracranial bleed</span>; intracranial malignancy; ischemic stroke within 3 months; closed head or facial trauma within 3 months; active bleeding (except menses); <span class="k">aortic dissection or acute pericarditis</span></td><td>BP &gt;180/110; ischemic stroke &gt;3 months ago; surgery &lt;3 weeks or internal bleeding 2-4 weeks; CPR &gt;10 min or non-compressible puncture; active peptic ulcer; prior streptokinase (use TNK/tPA); pregnancy; therapeutic anticoagulation (coumadin)</td></tr></table>
 `},
-{t:"NSTEMI management", lo:[6], y:"H", h:`
+{t:"NSTEMI management", lo:[6], y:"M", h:`
 <p class="why">NSTEMI is not an open-the-artery-now emergency: fibrinolysis has no role, and timing of angiography is set by risk.</p>
 <ul><li>NSTEMI patients are often older, with prior MI, multivessel disease and reinfarction; <b>early mortality is lower than STEMI but 6-month mortality is equal</b>.</li>
-<li><b>Principles:</b> <span class="k">pacify the plaque</span> (antiplatelet + anticoagulant to stop thrombus propagation), <b>control ischemia</b> (beta-blockers, nitroglycerin), correct aggravating factors (hypoxia, anemia, hypotension).</li></ul>
+<li><b>Principles:</b> pacify the plaque (antiplatelet + anticoagulant to stop thrombus propagation), <b>control ischemia</b> (beta-blockers, nitroglycerin), correct aggravating factors (hypoxia, anemia, hypotension).</li></ul>
 <table class="tbl"><tr><th>Anti-ischemic</th><th>Antiplatelet</th><th>Anticoagulant (48-72 h)</th></tr>
 <tr><td>Bed rest, O2, nitrates, morphine, beta-blocker, calcium channel blocker, ACE inhibitor</td><td><span class="k">ASA + clopidogrel or ticagrelor</span></td><td>IV unfractionated heparin, SC LMWH, fondaparinux, or bivalirudin</td></tr></table>
 <p><b>Angiography within 24-48 h</b>, then revascularisation (PCI or CABG) as appropriate; sooner for marked ST deviation, raised troponin, ongoing pain, pulmonary edema or hypotension.</p>
 <table class="tbl"><tr><th>Risk (ESC NSTE-ACS)</th><th>Examples</th><th>Invasive within</th></tr>
-<tr><td>Very high</td><td>Hemodynamic instability or shock, refractory pain, life-threatening arrhythmia or arrest, mechanical complications, acute HF, recurrent dynamic ST-T changes</td><td><span class="k">2 h</span></td></tr>
+<tr><td>Very high</td><td>Hemodynamic instability or shock, refractory pain, life-threatening arrhythmia or arrest, mechanical complications, acute HF, recurrent dynamic ST-T changes</td><td>2 h</td></tr>
 <tr><td>High</td><td>Troponin-confirmed NSTEMI, dynamic ST/T changes, GRACE &gt;140</td><td>24 h</td></tr>
 <tr><td>Intermediate</td><td>Diabetes, renal insufficiency, LVEF &lt;40% or CHF, early post-infarction angina, prior PCI/CABG, GRACE 109-140</td><td>72 h</td></tr></table>
 `},
@@ -2466,16 +2466,16 @@ secs:[
 <table class="tbl"><tr><th>Drug</th><th>Dosing and rules</th></tr>
 <tr><td><b>ASA</b></td><td>160-325 mg at once, then <span class="k">75-162 mg/day indefinitely</span> (75-100 mg with ticagrelor)</td></tr>
 <tr><td><b>Clopidogrel</b></td><td>Load 300 mg (600 mg if invasive strategy within 24 h), then 75 mg/day for <b>12 months</b> with ASA</td></tr>
-<tr><td><b>Ticagrelor</b></td><td>Load 180 mg, then 90 mg bid for 12 months with ASA. Twice daily; <span class="k">dyspnea in 14%</span> (often transient); caution with bradycardia risk (2nd/3rd degree AV block, sick sinus); keep ASA ≤100 mg</td></tr>
+<tr><td><b>Ticagrelor</b></td><td>Load 180 mg, then 90 mg bid for 12 months with ASA. Twice daily; dyspnea in 14% (often transient); caution with bradycardia risk (2nd/3rd degree AV block, sick sinus); keep ASA ≤100 mg</td></tr>
 <tr><td><b>Beta-blocker</b></td><td>Oral, within 24 h unless HF, low output, shock risk, heart block or active asthma; continue long term</td></tr>
 <tr><td><b>ACE inhibitor</b></td><td>Within 24 h to all, <span class="k">especially anterior MI, HF or EF ≤40%</span>; start low and titrate</td></tr>
 <tr><td><b>Eplerenone</b> (aldosterone antagonist)</td><td>Already on ACEi + beta-blocker, EF ≤40% and symptomatic HF or diabetes; start day 3-12; avoid in renal failure, <b>watch K+</b></td></tr>
 <tr><td><b>Statin</b></td><td>Fasting lipids within 24 h; <span class="k">high-intensity statin for all</span>; target LDL-C &lt;1.8 mmol/L</td></tr></table>
 <table class="tbl"><tr><th>P2Y12 inhibitor</th><th>Clopidogrel</th><th>Prasugrel</th><th>Ticagrelor</th></tr>
-<tr><td>Binding</td><td>Irreversible prodrug</td><td>Irreversible prodrug</td><td><span class="k">Reversible, active drug</span></td></tr>
+<tr><td>Binding</td><td>Irreversible prodrug</td><td>Irreversible prodrug</td><td>Reversible, active drug</td></tr>
 <tr><td>Onset / stop before surgery</td><td>2-4 h / 5 days</td><td>30 min / 7 days</td><td>30 min / 5 days</td></tr></table>
 <div class="cmp"><div><h5>Beta-blockers: why</h5><ul><li>↓ O2 demand: slower HR, lower BP (afterload), less contractility</li><li>↑ O2 delivery: longer diastole, more coronary perfusion time</li><li>Less reinfarction; mortality benefit for 2-3 years; anti-ischemic, anti-arrhythmic, antihypertensive</li></ul></div>
-<div><h5>Beta-blockers: when not</h5><ul><li>Absolute: severe bradycardia, high-degree AV block, sick sinus, severe unstable LV failure</li><li>Relative: asthma, severe depression, PVD</li><li><span class="k">Not in Prinzmetal angina</span>; side effects include fatigue, worse claudication, erectile dysfunction</li></ul></div></div>
+<div><h5>Beta-blockers: when not</h5><ul><li>Absolute: severe bradycardia, high-degree AV block, sick sinus, severe unstable LV failure</li><li>Relative: asthma, severe depression, PVD</li><li>Not in Prinzmetal angina; side effects include fatigue, worse claudication, erectile dysfunction</li></ul></div></div>
 <p><b>ACE inhibitors</b> reduce mortality, slow progression to HF and reduce infarct expansion; contraindicated with hypotension, <b>bilateral renal artery stenosis</b>, renal failure (care) and prior ACEi angioedema.</p>
 <p><b>Also:</b> cardiac rehabilitation, risk factors (diabetes, BP, lipids, <b>smoking cessation</b>), adherence plan, diet and activity, driving and work advice; echo to assess LV function and complications.</p>
 <p class="small">The slides differ on a few details: aspirin load 160-325 mg vs 162-325 mg; the discharge table gives eplerenone for LVEF ≤35% and beta-blockers/ACE inhibitors "if LV function depressed", while the guideline slides say EF ≤40% and all patients without contraindications.</p>
@@ -2498,9 +2498,9 @@ secs:[
 ECG: <span class="k">ST elevation in V4R</span>.<br>
 Low cardiac output: give <span class="k">IV fluids, avoid nitroglycerin</span> (the RV depends on preload); PCI of the RCA. RV function recovers in 2-3 days.</div>
 `},
-{t:"Pump failure and cardiogenic shock", lo:[3], y:"H", h:`
+{t:"Pump failure and cardiogenic shock", lo:[3], y:"L", h:`
 <p class="why">The bigger the infarct, the lower the EF and the higher the mortality; Killip class puts a number on it at the bedside.</p>
-<ul><li>A <b>large MI</b> (STEMI or NSTEMI) damaging <span class="k">&gt;⅓ of the LV</span>, typically an <b>anterior MI from the proximal LAD</b>.</li>
+<ul><li>A <b>large MI</b> (STEMI or NSTEMI) damaging &gt;⅓ of the LV, typically an <b>anterior MI from the proximal LAD</b>.</li>
 <li>Treatment: <b>early cath and revascularisation</b>; IV furosemide (Lasix) and IV nitroglycerin.</li>
 <li>LV dysfunction and mortality: 6-month mortality is about 15% at an EF of 25%, about 9% at 35%, and near 2% at 45% or more (GISSI graph).</li></ul>
 <table class="tbl"><tr><th>Killip class</th><th>Findings</th></tr>
@@ -2508,13 +2508,13 @@ Low cardiac output: give <span class="k">IV fluids, avoid nitroglycerin</span> (
 <tr><td>IIa</td><td>JVD, crackles &lt;50% of lung fields, no S3</td></tr>
 <tr><td>IIb</td><td>JVD, crackles &lt;50%, S3</td></tr>
 <tr><td>III</td><td>Crackles &gt;50% (pulmonary edema)</td></tr>
-<tr><td>IV</td><td><span class="k">Shock: SBP &lt;90, cold extremities</span></td></tr></table>
+<tr><td>IV</td><td>Shock: SBP &lt;90, cold extremities</td></tr></table>
 `},
 {t:"Ruptures: papillary muscle, septum, free wall", lo:[3], y:"H", h:`
 <p class="why">Each rupture has a signature murmur or sign; telling them apart at the bedside is a standard exam question.</p>
 <table class="tbl"><tr><th></th><th>Acute mitral regurgitation</th><th>Ventricular septal rupture</th><th>LV free wall rupture</th></tr>
-<tr><td>Setting</td><td><span class="k">Inferior MI</span>: papillary muscle ischemia or rupture (flail MV)</td><td colspan="2"><span class="k">Large transmural MI, late presentation</span>; rare in the era of primary PCI</td></tr>
-<tr><td>Murmur / sign</td><td><span class="k">Soft pansystolic murmur at the apex</span>; CHF</td><td><span class="k">Harsh pansystolic murmur at the left sternal edge</span>; shunt, CHF, shock</td><td><span class="k">Hemopericardium → cardiac tamponade</span>; usually fatal</td></tr>
+<tr><td>Setting</td><td>Inferior MI: papillary muscle ischemia or rupture (flail MV)</td><td colspan="2"><span class="k">Large transmural MI, late presentation</span>; rare in the era of primary PCI</td></tr>
+<tr><td>Murmur / sign</td><td>Soft pansystolic murmur at the apex; CHF</td><td><span class="k">Harsh pansystolic murmur at the left sternal edge</span>; shunt, CHF, shock</td><td><span class="k">Hemopericardium → cardiac tamponade</span>; usually fatal</td></tr>
 <tr><td>Tests</td><td>Echo; right heart cath shows a <b>large V wave on the PCWP</b> tracing</td><td>Echo, coronary angiography; RV gets oxygenated LV blood, so <b>O2 saturation steps up</b></td><td><b>STAT echo</b></td></tr>
 <tr><td>Treat</td><td>IABP, urgent cardiac surgery</td><td>IABP or mechanical support, intubation for CHF, urgent surgery or closure device</td><td>STAT pericardiocentesis and surgical repair</td></tr></table>
 <div class="box"><b>Papillary muscles:</b> the <span class="k">posteromedial muscle has a single supply (PDA)</span>, so it is the one lost in inferior MI; the anterolateral has a dual supply (LAD + circumflex).<br>
@@ -2529,7 +2529,7 @@ Low cardiac output: give <span class="k">IV fluids, avoid nitroglycerin</span> (
 <tr><td>Typical MI</td><td>Large transmural, anterior &gt; inferior</td><td>Large transmural, late presentation</td></tr>
 <tr><td>Risks</td><td>Systolic outward bulge, <b>LV thrombus</b>, ineffective pump (CHF), VT</td><td>Rupture, tamponade; fatal</td></tr>
 <tr><td>Tests</td><td>Contrast echo, MRI or CT for thrombus</td><td>Echo, cardiac MRI</td></tr>
-<tr><td>Treat</td><td><b>Warfarin 3-6 months</b>; aneurysmectomy or endocardial patch</td><td><span class="k">Surgical repair</span></td></tr></table>
+<tr><td>Treat</td><td><b>Warfarin 3-6 months</b>; aneurysmectomy or endocardial patch</td><td>Surgical repair</td></tr></table>
 `},
 {t:"Arrhythmias after MI", lo:[4], y:"H", h:`
 <p class="why">Where the infarct is predicts which conduction problem appears and whether it will recover.</p>
@@ -2540,14 +2540,14 @@ Low cardiac output: give <span class="k">IV fluids, avoid nitroglycerin</span> (
 <tr><td>Pacing</td><td>Usually no temporary pacemaker</td><td>Temporary pacemaker, often permanent</td></tr></table>
 <table class="tbl"><tr><th>Ventricular rhythm</th><th>Features</th><th>Treatment</th></tr>
 <tr><td>Accelerated idioventricular rhythm</td><td>Most common; wide complex, HR 60-100; a reperfusion rhythm</td><td><b>None</b></td></tr>
-<tr><td>VT / VF (acute)</td><td></td><td><span class="k">Electrical cardioversion</span>; beta-blocker or amiodarone</td></tr>
+<tr><td>VT / VF (acute)</td><td></td><td>Electrical cardioversion; beta-blocker or amiodarone</td></tr>
 <tr><td>Monomorphic VT</td><td>Days after MI, <b>due to scar</b></td><td>Beta-blocker or amiodarone; VT ablation or ICD</td></tr></table>
 <p class="small">This lecture gives AIVR a rate of 60-100; the MI lecture gives 80-110 as a sign of reperfusion after lysis.</p>
 `},
 {t:"Pericarditis and the early/late timeline", lo:[5,6], y:"H", h:`
 <p class="why">Pleuritic pain after an MI is usually pericarditis, and when it starts tells you which kind and how to treat it.</p>
 <table class="tbl"><tr><th>Post-MI pericarditis (pleuritic chest pain, rub)</th><th>Early</th><th>Late: Dressler syndrome</th></tr>
-<tr><td>Timing / cause</td><td><span class="k">&lt;5 days</span>, over a transmural MI</td><td>Later; <span class="k">immunological</span></td></tr>
+<tr><td>Timing / cause</td><td><span class="k">&lt;5 days</span>, over a transmural MI</td><td>Later; immunological</td></tr>
 <tr><td>Treatment</td><td>ASA, NSAIDs, colchicine</td><td><span class="k">High-dose ASA and colchicine</span></td></tr></table>
 <table class="tbl"><tr><th>Early</th><th>Late</th></tr>
 <tr><td>Pulmonary edema / cardiogenic shock; RV infarction; VT/VF; acute MR; VSR / LV free wall rupture; LV pseudoaneurysm; cardiac tamponade; post-MI pericarditis</td><td>Heart failure; LV aneurysm; post-MI ischemia; Dressler syndrome</td></tr></table>
@@ -2567,23 +2567,23 @@ secs:[
 {t:"Embryology and fetal circulation", lo:[1], y:"M", h:`
 <p class="small">This module has no objectives slide; the objectives above are built from its four section headings.</p>
 <p class="why">Each lesion is a step of development gone wrong, and the fetal shunts are exactly the holes that cause trouble when they stay open.</p>
-<p><b>Congenital heart disease (CHD)</b> = any alteration in the structural development of the heart. It is the <span class="k">most common congenital defect: 1% of births</span> (not counting bicuspid aortic valve and small muscular VSDs).</p>
+<p><b>Congenital heart disease (CHD)</b> = any alteration in the structural development of the heart. It is the most common congenital defect: 1% of births (not counting bicuspid aortic valve and small muscular VSDs).</p>
 <ol class="steps"><li><b>Day 14:</b> primary heart field in a crescent on the cranial side; rotates to lie ventral and caudal.</li>
 <li><b>Day 20-21:</b> bilateral endocardial tubes (filled with cardiac jelly) bulge together and fuse in the midline.</li>
 <li><b>Day 22:</b> primitive heart tube with precursors of the main structures; secondary heart field cells lengthen it.</li>
-<li><b>Day 24:</b> <span class="k">looping anterior and to the right</span>. <b>Day 35:</b> atria move cranially, then septation, valves, great arteries and veins.</li></ol>
+<li><b>Day 24:</b> looping anterior and to the right. <b>Day 35:</b> atria move cranially, then septation, valves, great arteries and veins.</li></ol>
 <table class="tbl"><tr><th>Fetal shunt</th><th>What it bypasses</th></tr>
 <tr><td><b>Ductus venosus</b></td><td>Placental (oxygenated) blood bypasses the liver</td></tr>
 <tr><td><b>Foramen ovale</b></td><td>Placental blood bypasses the right heart (RA → LA)</td></tr>
-<tr><td><b>Ductus arteriosus</b></td><td>(Deoxygenated) blood bypasses the lungs (PA → aorta)</td></tr></table>
-<p>The fetus runs a more <b>parallel</b> circulation: 100% to the body but only <span class="k">10% to the lungs</span>. Goals: reddest blood to the coronaries and brain, and do not overload the non-aerated lungs. After birth the circulations run in <b>series</b> (100% to body, 100% to lungs).</p>
+<tr><td><b>Ductus arteriosus</b></td><td><span class="k">(Deoxygenated) blood bypasses the lungs (PA → aorta)</span></td></tr></table>
+<p>The fetus runs a more <b>parallel</b> circulation: 100% to the body but only 10% to the lungs. Goals: reddest blood to the coronaries and brain, and do not overload the non-aerated lungs. After birth the circulations run in <b>series</b> (100% to body, 100% to lungs).</p>
 <div class="box"><b>What can go wrong:</b> looping stage → wrong connections or orientation; septal stage → holes; later → valve stenosis or regurgitation, abnormal venous connections, distal aorta and PA abnormalities; and <b>persistent fetal circulation</b>.</div>
 `},
 {t:"The approach: pink or blue, and pulmonary blood flow", lo:[2], y:"H", h:`
 <p class="why">The lecturer's whole framework: colour first, then pulmonary blood flow (PBF), then findings. It narrows any lesion to a short list.</p>
 <p><b>Where does shunted blood go?</b> Flow = ΔP/R, and R = ηL/r⁴. The impact of a shunt depends on the <b>pressure gradient</b> (its location), the <b>resistance of the capillary beds</b> and the size of the hole. Because <span class="k">PVR is much lower than SVR</span>, an isolated hole shunts left to right.</p>
-<ul><li><b>Blue:</b> deoxygenated Hb looks blue; cyanosis appears when <span class="k">deoxygenated Hb &gt;5 g/dL</span>. It needs desaturation, but is <b>less visible with anemia</b> (and more visible with polycythemia). You must have deoxygenated blood in the systemic circulation to be blue.</li>
-<li><b>PBF on CXR:</b> increased = lighter lungs; decreased = darker lungs.</li>
+<ul><li><b>Blue:</b> deoxygenated Hb looks blue; cyanosis appears when deoxygenated Hb &gt;5 g/dL. It needs desaturation, but is <b>less visible with anemia</b> (and more visible with polycythemia). You must have deoxygenated blood in the systemic circulation to be blue.</li>
+<li><b>PBF on CXR:</b> <span class="k">increased = lighter lungs; decreased = darker lungs</span>.</li>
 <li><b>Findings:</b> congestive symptoms; abnormal precordium, pulses, heart sounds, murmurs; ECG and CXR are less specific but available, echo is usually definitive.</li></ul>
 <table class="tbl"><tr><th>Heart failure in</th><th>Symptoms</th><th>Signs</th></tr>
 <tr><td>Infants</td><td><span class="k">Failure to thrive</span>, respiratory distress and sweating with feeds, poor feeding</td><td>Tachypnea, tachycardia, ↑ work of breathing, low weight, pallor, <b>hepatomegaly</b>, hyperdynamic precordium</td></tr>
@@ -2594,10 +2594,10 @@ secs:[
 {t:"Left to right shunts: ASD, VSD, PDA, AVSD", lo:[3], y:"H", h:`
 <p class="why">These are the commonest lesions you will meet; know when each shunts (systole, diastole or both) because that sets the murmur.</p>
 <table class="tbl"><tr><th>Lesion</th><th>Why it shunts</th><th>Key findings</th><th>Course</th></tr>
-<tr><td><b>ASD</b> (10% of CHD; <span class="k">most common CHD presenting in adults</span>, up to 30%)</td><td>↑ RA compliance, ↑ LA pressure; increased <b>flow</b></td><td>Usually asymptomatic as a child. RV heave, <span class="k">wide fixed split S2</span>, blowing SEM at the LUSB (extra flow across the pulmonary valve)</td><td>May close by 2 y; if significant, closed around 5 y (patch or device). Large ones in adults: arrhythmias, pulmonary hypertension, HF</td></tr>
+<tr><td><b>ASD</b> (10% of CHD; most common CHD presenting in adults, up to 30%)</td><td>↑ RA compliance, ↑ LA pressure; increased <b>flow</b></td><td>Usually asymptomatic as a child. RV heave, <span class="k">wide fixed split S2</span>, blowing SEM at the LUSB (extra flow across the pulmonary valve)</td><td>May close by 2 y; if significant, closed around 5 y (patch or device). Large ones in adults: arrhythmias, pulmonary hypertension, HF</td></tr>
 <tr><td><b>VSD</b> (20-30% of CHD)</td><td>Higher LV systolic pressure, low PVR; shunts <b>in systole only</b> (pressures similar in diastole)</td><td>Classically <span class="k">pansystolic murmur</span>; congestion often at <b>6-12 weeks</b></td><td>May close in 1-2 y, but may need earlier surgery</td></tr>
 <tr><td><b>PDA</b> (up to 80% of very premature; 5-10% of CHD at term)</td><td>Aortic pressure above PA in <b>systole and diastole</b></td><td><span class="k">Continuous murmur, left infraclavicular, radiating to the back</span>; diastolic run-off → wide pulse pressure, bounding pulses</td><td>Symptoms depend on size (like VSD)</td></tr>
-<tr><td><b>AVSD</b></td><td>Endocardial cushion defect: atrial and ventricular shunts, not just ASD + VSD</td><td><b>Universal AV valve abnormality</b></td><td><span class="k">Common in Down syndrome</span></td></tr></table>
+<tr><td><b>AVSD</b></td><td>Endocardial cushion defect: atrial and ventricular shunts, not just ASD + VSD</td><td><b>Universal AV valve abnormality</b></td><td>Common in Down syndrome</td></tr></table>
 <table class="tbl"><tr><th>VSD size</th><th>RV/PA pressure</th><th>Flow</th><th>Murmur</th><th>S2</th><th>CHF</th></tr>
 <tr><td>Small</td><td>Normal</td><td>Normal</td><td>Pansystolic</td><td>Normal</td><td>None</td></tr>
 <tr><td>Medium</td><td>Fairly normal</td><td>↑</td><td>Pansystolic</td><td>Narrowly split</td><td>±</td></tr>
@@ -2607,7 +2607,7 @@ secs:[
 {t:"Obstructive lesions: coarctation and valve lesions", lo:[3], y:"M", h:`
 <p class="why">Pink babies with normal PBF: the problem is obstruction, not a hole, and the clue is in the pulses.</p>
 <ul><li>No shunts, so <b>usually normal PBF</b>; isolated valve lesions (bicuspid AV, AS/AR, PS, MR).</li>
-<li><b>Coarctation of the aorta</b> (6-8% of CHD): narrowing <span class="k">where the ductus arteriosus inserted</span>.</li>
+<li><b>Coarctation of the aorta</b> (6-8% of CHD): narrowing where the ductus arteriosus inserted.</li>
 <li>Less flow to the lower body: <span class="k">decreased femoral pulses and lower leg BP than arm BP</span>.</li>
 <li><b>Critical:</b> heart failure as a neonate. <b>Less critical:</b> murmur and <b>hypertension</b> in an older child.</li></ul>
 <p>Symptoms come from valve dysfunction or obstructed flow; intervene if severe enough.</p>
@@ -2615,19 +2615,19 @@ secs:[
 {t:"Cyanotic lesions: the 5 Ts", lo:[4], y:"H", h:`
 <p class="why">Each T has one defining picture and one timing of surgery; these are the classic stems.</p>
 <table class="tbl"><tr><th>Lesion</th><th>Anatomy and physiology</th><th>Presentation</th><th>Surgery</th></tr>
-<tr><td><b>Tetralogy of Fallot</b> (6%; <span class="k">most common cyanotic CHD</span>)</td><td><span class="k">Pulmonary (RV) outflow obstruction, VSD, overriding aorta, eventual RVH</span>; ↓ PBF</td><td>Mild: harsh SEM, subtle or late cyanosis. Severe: newborn cyanosis. <b>Tet spells</b>. CXR: boot-shaped heart</td><td><span class="k">4-6 months</span>: close VSD, open RVOT</td></tr>
-<tr><td><b>Transposition of the great arteries</b> (5%; <span class="k">most common cyanotic CHD presenting as a neonate</span>)</td><td>Circulations in <b>parallel</b>: RV → aorta, LV → PA</td><td><span class="k">Profound newborn cyanosis</span>, minimal respiratory distress for the sats, little or no murmur; life threatening</td><td><b>First week</b>: arterial switch</td></tr>
+<tr><td><b>Tetralogy of Fallot</b> (6%; <span class="k">most common cyanotic CHD</span>)</td><td><span class="k">Pulmonary (RV) outflow obstruction, VSD, overriding aorta, eventual RVH</span>; ↓ PBF</td><td>Mild: harsh SEM, subtle or late cyanosis. Severe: newborn cyanosis. <b>Tet spells</b>. CXR: boot-shaped heart</td><td>4-6 months: close VSD, open RVOT</td></tr>
+<tr><td><b>Transposition of the great arteries</b> (5%; <span class="k">most common cyanotic CHD presenting as a neonate</span>)</td><td>Circulations in <b>parallel</b>: RV → aorta, LV → PA</td><td>Profound newborn cyanosis, minimal respiratory distress for the sats, little or no murmur; life threatening</td><td><b>First week</b>: arterial switch</td></tr>
 <tr><td><b>Tricuspid atresia</b> (3%)</td><td>No tricuspid valve: all venous return crosses an ASD; lungs get blood only via VSD or PDA; usually ↓ PBF</td><td>Hypoplastic RV: a <b>single ventricle</b> lesion</td><td><span class="k">No curative surgery</span>; 2-3 palliative operations in the first 5 y, usually survival into adulthood</td></tr>
 <tr><td><b>TAPVR</b> (~1%)</td><td>Pulmonary veins drain to a systemic vein; all blood mixes in the RA, some crosses an ASD, much goes to the lungs (↑ PBF)</td><td>Unobstructed: like a big ASD + mild cyanosis. <b>Obstructed</b>: marked cyanosis, pulmonary edema with a small heart</td><td>2-3 months; <b>emergency if obstructed</b></td></tr>
 <tr><td><b>Truncus arteriosus</b> (1%)</td><td>One trunk over a large VSD gives aorta and PAs; blood mixes; lungs take flow at the expense of organs</td><td>Cyanosis, pulmonary congestion, then end-organ failure (coronary, gut ischemia)</td><td><b>1-2 weeks</b>: patch VSD, conduit RV → PAs</td></tr></table>
 <div class="mn"><b>Counting the Ts:</b> truncus (1 trunk), transposition (2 arteries swapped), tri-cuspid (3), tetra-logy (4), TAPVR (5 letters).</div>
-<p>On the slide CXRs: Fallot is the <b>boot</b>, TGA the <b>egg</b>, unobstructed TAPVR the <b>snowman</b>.</p>
+<p>On the slide CXRs: Fallot is the <b>boot</b>, TGA the <b>egg</b>, <span class="k">unobstructed TAPVR the <b>snowman</b></span>.</p>
 `},
 {t:"Is the cyanosis cardiac? Hyperoxia test, prostaglandin and the case", lo:[4,5], y:"H", h:`
 <p class="why">A blue newborn is more often a lung or infection problem; the next step and the bridging drug are what get asked.</p>
 <ul><li>Most cyanosis is respiratory or infectious, and management differs completely.</li>
 <li><b>Hyperoxia test:</b> give 100% O2; <span class="k">PaO2 &lt;100-150 suggests a cardiac cause</span>.</li>
-<li><span class="k">All cyanotic CHD needs surgery</span>, usually curative; single ventricle lesions get palliation.</li>
+<li>All cyanotic CHD needs surgery, usually curative; single ventricle lesions get palliation.</li>
 <li><b>Prostaglandin (PGE)</b> keeps the <b>PDA open</b> to buy time: helpful when cyanosis is from <span class="k">decreased PBF</span> (ductal dependent lesions such as Fallot).</li></ul>
 <div class="case"><b>Case:</b> 1-month-old boy, murmur and duskiness, feeding and growing well, family history of Fallot and VSD. First: <b>general inspection (ABCs) and full vitals with O2 sat</b>. Sat 86%, harsh SEM at the LUSB radiating to axilla and back. No echo available → <b>CXR</b> (PBF? lung disease?): dark lungs → <b>Tetralogy of Fallot</b>. Refer to pediatric cardiology; follow for desaturation and tet spells; if sats stay &gt;80%, surgery at 4-6 months.</div>
 <div class="warn"><b>Same murmur at 12 hours old, sats 68% despite O2:</b> get IV access and <span class="k">start prostaglandin</span>. Not outpatient follow-up (too low), not emergency surgery (almost no CHD needs it), not antibiotics (not sepsis), not CPAP (ventilation won't fix cardiac cyanosis). Stabilise, then investigate.</div>
@@ -2650,7 +2650,7 @@ secs:[
 <p>The phonogram slide: ejection murmurs start after S1 once the semilunar valves open; S1-coincident (pansystolic) murmurs start with AV valve closure.</p>
 `},
 {t:"Innocent murmurs: the four to know", lo:[1,3], y:"H", h:`
-<p class="why">Up to <span class="k">80% of children</span> have a murmur at some point but CHD is 1%, so <span class="k">98-99% of murmurs are innocent</span>: normal sounds from blood ejected out of a normal heart.</p>
+<p class="why">Up to 80% of children have a murmur at some point but CHD is 1%, so <span class="k">98-99% of murmurs are innocent</span>: normal sounds from blood ejected out of a normal heart.</p>
 <p>Shared features: <b>systolic ejection, 1-3/6, soft, musical or vibratory, nothing else abnormal, louder supine or with ↑ cardiac output</b> (venous hum is the exception).</p>
 <table class="tbl"><tr><th>Murmur</th><th>Who</th><th>Sound and site</th><th>Tell-tale</th></tr>
 <tr><td><b>Still's</b> (<span class="k">most common</span>, 44% of referrals)</td><td>Classically 2-6 y</td><td>1-3/6 SEM, vibratory, musical, twangy; <b>left lower sternal border</b>, no radiation</td><td>Louder supine</td></tr>
@@ -2671,7 +2671,7 @@ secs:[
 <p>Most murmurs can be called innocent after a careful history and exam; pediatricians do this with reasonable accuracy. For an innocent murmur, <span class="k">reassure the family; no referral, ECG, echo or activity restriction</span>. Pathologic features point to echo and cardiology.</p>
 `},
 {t:"Chest pain in children", lo:[7], y:"H", h:`
-<p class="why">Parents fear a heart attack, but <span class="k">normal children don't have heart attacks</span>; the history sorts the rare cardiac case.</p>
+<p class="why">Parents fear a heart attack, but normal children don't have heart attacks; the history sorts the rare cardiac case.</p>
 <div class="cmp"><div><h5>Non-cardiac: common, relatively benign</h5><ul><li><b>MSK:</b> costochondritis, strain, slipping rib, pectus, Tietze, precordial catch, xiphoid pain</li><li><b>Pulmonary:</b> exercise asthma, bronchitis, pneumonia, pneumothorax, PE, sickle cell</li><li><b>GI:</b> GERD, ulcer, esophagitis, gastritis, cholecystitis</li><li><b>Other:</b> anxiety, hyperventilation, breast tissue, zoster, nerve compression</li></ul></div><div><h5>Cardiac: rare, potentially lethal</h5><ul><li>Inflammatory: pericarditis, myocarditis</li><li>↑ Demand: HCM, LV outflow obstruction, arrhythmia</li><li>↓ Supply: congenital or acquired coronary disease</li><li>Other: aortic dissection, MV prolapse, tumour, pulmonary hypertension, cocaine and stimulants</li></ul></div></div>
 <table class="tbl"><tr><th></th><th>Benign / MSK</th><th>Cardiac</th></tr>
 <tr><td>Aggravating</td><td>Random including rest, pleuritic, body position</td><td><span class="k">Exercise and only exercise</span>, at a predictable exertion</td></tr>
@@ -2702,7 +2702,7 @@ secs:[
 <tr><td>Acute (0-9 days)</td><td>Microvascular angiitis, endarteritis</td><td>Classic signs; thrombocytopenia, aseptic meningitis, sterile pyuria, ↑ CRP; rarely HF, arrhythmia</td></tr>
 <tr><td>Subacute (weeks 2-4)</td><td><span class="k">Coronary panvasculitis: aneurysms and thrombus</span></td><td>Desquamation of hands and feet, fever settles; <b>thrombocytosis</b></td></tr>
 <tr><td>Convalescent and chronic (1 month-4 y)</td><td>Coronary scarring, stenosis, calcification; myocardial fibrosis</td><td>CRP normalises</td></tr></table>
-<ul><li>Coronary aneurysm risk: <span class="k">25% untreated, 4% if treated within 10 days</span> of fever onset (Japanese > Hispanic > Caucasian > African).</li>
+<ul><li>Coronary aneurysm risk: 25% untreated, 4% if treated within 10 days of fever onset (Japanese > Hispanic > Caucasian > African).</li>
 <li><b>Prevent:</b> <span class="k">IVIG</span> (lowers aneurysm risk) + ASA (traditional).</li>
 <li><b>If coronary complications:</b> ongoing antiplatelets, anticoagulation, exercise restriction, lifelong follow-up, possibly stenting or CABG.</li></ul>
 `}],
@@ -2720,7 +2720,7 @@ secs:[
 <li>US 2008: an event every 26 s, a death every 60 s; <b>1 death in 5</b> from CAD; <b>37%</b> of those who have an event die within a year.</li>
 <li>Atherothrombosis shows up as <b>stroke and TIA, angina and MI, and PAD</b> (claudication, rest pain, gangrene).</li></ul>
 <table class="tbl"><tr><th>Symptomatic disease locations (REACH)</th><th>Risk factors only</th><th>1</th><th>2</th><th>3</th></tr>
-<tr><td>1-year CV death, MI, stroke or admission</td><td>5.3%</td><td>12.6%</td><td>21.1%</td><td><span class="k">26.3%</span></td></tr></table>
+<tr><td>1-year CV death, MI, stroke or admission</td><td>5.3%</td><td>12.6%</td><td>21.1%</td><td>26.3%</td></tr></table>
 <p><span class="k">Risk rises sharply with diffuse vascular disease.</span></p>
 `},
 {t:"Which lesions and patients benefit from CABG", lo:[1], y:"H", h:`
@@ -2755,16 +2755,16 @@ secs:[
 <tr><td><b>MI</b></td><td>Listed among the morbidities</td></tr></table>
 <p class="small">The transfusion slide lists "GP IIa/IIIb inhibitors"; the drug class is glycoprotein IIb/IIIa inhibitors.</p>
 `},
-{t:"Long-term results", lo:[1], y:"H", h:`
+{t:"Long-term results", lo:[1], y:"M", h:`
 <p class="why">This is why we operate: CABG is durable, and the late predictors are the risk factors you can still change.</p>
 <table class="tbl"><tr><th></th><th>5 years</th><th>10 years</th></tr>
-<tr><td>Survival</td><td><span class="k">92%</span></td><td><span class="k">81%</span></td></tr>
+<tr><td>Survival</td><td>92%</td><td>81%</td></tr>
 <tr><td>Freedom from angina</td><td>83%</td><td>63%</td></tr></table>
 <p>Fairly constant since the 1970s. Survival falls with worse LV function (good > moderate > severe dysfunction).</p>
 <div class="box"><b>Predictors of late mortality:</b> advanced age, low LVEF, <span class="k">no internal thoracic artery graft</span>, smoking, three vessel or left main disease, hypertension, high cholesterol, incomplete revascularisation, diabetes.</div>
 `},
 {t:"After CABG: medical therapy, and CABG vs PCI", lo:[2], y:"H", h:`
-<p class="why"><span class="k">CABG is not a curative procedure</span>: the drugs and habits afterwards protect the grafts and the native vessels.</p>
+<p class="why">CABG is not a curative procedure: the drugs and habits afterwards protect the grafts and the native vessels.</p>
 <div class="cmp"><div><h5>Lifestyle</h5><ul><li>Weight loss</li><li><b>Smoking cessation</b></li><li>Exercise, cardiac rehabilitation, psychosocial support</li></ul></div><div><h5>Medical management</h5><ul><li><span class="k">ASA</span> (cuts vein graft occlusion early, at 1 year and late)</li><li><b>Ticagrelor or clopidogrel</b></li><li><span class="k">Statin</span></li><li><b>β-blocker</b></li><li><span class="k">ACE inhibitor</span></li></ul></div></div>
 <table class="tbl"><tr><th>Post-CABG intervention</th><th>Class / level</th></tr>
 <tr><td>Antiplatelet therapy, ACE inhibitors, statins</td><td>I / A</td></tr>
@@ -2781,10 +2781,10 @@ cards:[["How does 1-year CV event risk change with the number of diseased vascul
 big:"After a first vascular event the risk of the next one is several times higher, and cardiac rehab (risk factor treatment, adherence, and a FITT exercise prescription set by risk stratification) halves death and readmission while being very safe.",
 los:["Benefits of cardiac rehab and secondary prevention","Review the CR strategy","Reinforce the need for paradigm or system change","Cardiac rehab as an exemplar of chronic CVD management"],
 secs:[
-{t:"Why secondary prevention: risk after a first event", lo:[1], y:"H", h:`
+{t:"Why secondary prevention: risk after a first event", lo:[1], y:"M", h:`
 <p class="why">Secondary prevention matters because the patient who has had one event is the highest risk person you will see.</p>
 <table class="tbl"><tr><th>Initial event</th><th>Future risk of MI</th><th>Future risk of stroke</th></tr>
-<tr><td>Stroke</td><td>2-3×</td><td><span class="k">9×</span></td></tr>
+<tr><td>Stroke</td><td>2-3×</td><td>9×</td></tr>
 <tr><td>MI</td><td><span class="k">5-7×</span></td><td>3-4×</td></tr>
 <tr><td>PVD</td><td>2-3×</td><td>2-3×</td></tr></table>
 <div class="box"><b>Principles of risk reduction, "cardiac rehab for all":</b> includes secondary prevention; actual or virtual program; healthy lifestyles; <span class="k">sensible regular exercise is key</span> (target HR from a treadmill test, <b>10 beats/min below the ischemic threshold</b>); avoid sudden severe stress (wet snow shovelling) and provoking symptoms; <b>address anxiety and depression</b>.</div>
@@ -2798,20 +2798,20 @@ secs:[
 <table class="tbl"><tr><th>Inpatient</th><th colspan="4">Outpatient (about 6 months)</th></tr>
 <tr><td><b>Identify the patient:</b> smoking cessation, initial activity assessment, outpatient referral</td><td><b>Evaluate:</b> history, risk factors, exercise stress test, vocational counselling</td><td><b>Prescribe exercise:</b> aerobic, resistance; on-site or at home</td><td><b>Modify risk factors:</b> education, nutrition, exercise, medication</td><td><b>Long-term goals:</b> physical, vocational, psychological, clinical</td></tr></table>
 <p><b>Mediterranean diet:</b> mainly grains, fruit, beans, vegetables; moderate fish and cheese; plenty of olive oil and garlic; very little red meat; up to 2 glasses of wine a day for men, 1 for women.</p>
-<p><b>Post-ACS pharmacotherapy</b> (CCS): dual antiplatelets (ASA 81 + ticagrelor 90 bid for 1 year), high-dose statin, ACE inhibitor and β-blocker (especially with HF or LVEF &lt;40%), BP and glucose control, and referral to cardiac rehab. Without them about <b>30%</b> have a second MI within 10 years (6 in 20); ASA lowers that risk by about 30%, ACE inhibitor 20%, statin 25% and β-blocker 25%, and <span class="k">all four together leave about 2 in 20</span>, on top of lifestyle change.</p>
+<p><b>Post-ACS pharmacotherapy</b> (CCS): dual antiplatelets (ASA 81 + ticagrelor 90 bid for 1 year), high-dose statin, ACE inhibitor and β-blocker (especially with HF or LVEF &lt;40%), BP and glucose control, and referral to cardiac rehab. Without them about <b>30%</b> have a second MI within 10 years (6 in 20); ASA lowers that risk by about 30%, ACE inhibitor 20%, statin 25% and β-blocker 25%, and all four together leave about 2 in 20, on top of lifestyle change.</p>
 `},
 {t:"The evidence for cardiac rehab", lo:[1,3], y:"H", h:`
 <p class="why">The gap between proven benefit and who actually attends is the "system change" the lecture asks for.</p>
 <ul><li><b>Cochrane meta-analysis</b> (exercise-based CR vs usual care): <span class="k">CV mortality RR 0.74, hospitalisation RR 0.82</span>.</li>
 <li><b>Ontario real world:</b> <span class="k">&gt;50% fewer deaths</span> with CR; high adherence saves about <b>$3,000 per patient per year</b> (Toronto).</li>
-<li><b>London hybrid CR:</b> about 50% fewer deaths or admissions for MI or HF; over 10 years 26% vs 44% had an event, <span class="k">NNT 6</span> to prevent one death or readmission.</li>
+<li><b>London hybrid CR:</b> about 50% fewer deaths or admissions for MI or HF; over 10 years 26% vs 44% had an event, NNT 6 to prevent one death or readmission.</li>
 <li>Closing Ontario's gap (60,000 patients a year not getting CR) could spare about 5,000 deaths or readmissions.</li>
-<li>2017 ESC STEMI guideline: <span class="k">participation in cardiac rehab is class I, level A</span>.</li></ul>
-<p class="small">The rehab trials and registry figures differ: trials give a 20-30% relative reduction, real-world programs report 40-60%.</p>
+<li>2017 ESC STEMI guideline: participation in cardiac rehab is class I, level A.</li></ul>
+<p class="small">The rehab trials and registry figures differ: <span class="k">trials give a 20-30% relative reduction, real-world programs report 40-60%</span>.</p>
 `},
-{t:"Fitness, exertion and risk stratification", lo:[2], y:"M", h:`
+{t:"Fitness, exertion and risk stratification", lo:[2], y:"L", h:`
 <p class="why">Fitness is a vital sign of prognosis, and risk stratification is what makes exercise safe.</p>
-<ul><li><b>Strenuous exertion (&gt;6 METs)</b> raises MI risk within the hour (RR 6 overall), but far less in the habitually active: <span class="k">RR 107 if &lt;1 session a week vs 2.4 if ≥5 a week</span>.</li>
+<ul><li><b>Strenuous exertion (&gt;6 METs)</b> raises MI risk within the hour (RR 6 overall), but far less in the habitually active: RR 107 if &lt;1 session a week vs 2.4 if ≥5 a week.</li>
 <li>Acute triggers act through heavy lifting and straining, anger and anxiety, alcohol, caffeine and drugs (cocaine, marijuana), air pollution and infection → sympathetic activation, BP rise, platelet activation → plaque rupture and thrombosis.</li>
 <li>Low fitness (&lt;5 METs) roughly doubles risk of death across hypertension, COPD, diabetes, smoking, BMI and cholesterol, compared with &gt;8 METs.</li>
 <li><b>Initial CR fitness</b> predicts survival (peak VO2 &gt;6.2 vs &lt;4.2 METs), and <b>improving</b> by &gt;0.7 METs adds more.</li></ul>
@@ -2822,13 +2822,13 @@ secs:[
 <p><span class="k">FITT = Frequency, Intensity, Time, Type</span>. Prescriptions come from risk stratification, by trained and certified staff.</p>
 <table class="tbl"><tr><th></th><th>Aerobic</th><th>Resistance</th></tr>
 <tr><td>Warm-up</td><td colspan="2">5-10 min at about 20-35% of HR reserve</td></tr>
-<tr><td>Frequency</td><td><span class="k">3-5 × per week</span></td><td>2-3 × per week</td></tr>
+<tr><td>Frequency</td><td>3-5 × per week</td><td>2-3 × per week</td></tr>
 <tr><td>Intensity</td><td><span class="k">40-85% of HRR</span> (50-80% of VO2max, HRmax or HRR)</td><td>Upper body 30-40% of 1RM; <span class="k">lower body 50-60% of 1RM</span></td></tr>
 <tr><td>Time</td><td>20-40 min</td><td>1-3 sets of 12-15 reps</td></tr>
 <tr><td>Type</td><td>Aerobic activities</td><td>6-10 exercises, upper and lower body</td></tr>
 <tr><td>Cool-down</td><td colspan="2">5-10 min at &lt;60% of maximum HR</td></tr></table>
 <div class="box"><b>Target HR by heart rate reserve (preferred):</b> <span class="k">(intensity factor) × (peak HR − rest HR) + rest HR</span>. Start deconditioned patients at 50%, target 70%. Time and type depend on exercise tolerance, functional capacity, disease burden and symptoms.</div>
-<p><b>Safety:</b> <span class="k">exercise is very, very safe</span>: in 3,300 CR patients over 16 years there were 5 serious cardiac events, under 1 per 50,000 hours of exercise.</p>
+<p><b>Safety:</b> exercise is very, very safe: in 3,300 CR patients over 16 years there were 5 serious cardiac events, under 1 per 50,000 hours of exercise.</p>
 `}],
 rr:["After MI: 5-7× risk of another MI; after stroke: 9× risk of another stroke; after PVD: 2-3× both.","Exercise target HR from a treadmill test: 10 beats/min below the ischemic threshold; avoid sudden severe exertion.","CR = risk factor therapy + behaviour change and adherence + therapeutic exercise; inpatient identification then a 6-month outpatient phase.","Mediterranean diet: grains, fruit, beans, vegetables, fish, olive oil; little red meat; wine 2/day men, 1/day women.","Cochrane: CR cuts CV mortality (RR 0.74) and admissions (RR 0.82); Ontario >50% fewer deaths; $3,000/patient/year saved.","London hybrid CR NNT 6; CR is class I, level A (ESC 2017).","Strenuous exertion MI risk: RR 107 if sedentary vs 2.4 if exercising ≥5×/week.","Duke Treadmill Score = time − 5×ST − 4×angina index; annual death <2% low, >5% high.","FITT aerobic: 3-5×/wk, 40-85% HRR, 20-40 min. Resistance: 2-3×/wk, upper 30-40% and lower 50-60% 1RM, 12-15 reps.","HRR target = factor × (peak − rest) + rest; start 50%, aim 70%. <1 serious event per 50,000 exercise hours."],
 cards:[["Future MI risk after a first MI?","5-7 times the primary prevention risk."],["Future stroke risk after a first stroke?","9 times."],["How is the exercise target heart rate set in CR?","From a treadmill test: 10 beats/min below the ischemic threshold."],["Name an activity cardiac patients should avoid.","Sudden severe exertion, e.g. shovelling wet snow."],["Three components of cardiac rehabilitation?","Targeted risk factor therapies, behaviour modification (lifestyle and adherence), therapeutic exercise."],["How long is the outpatient phase of CR?","About 6 months."],["Five stages of the CR strategy?","Identify the patient (inpatient), evaluate, prescribe exercise, modify risk factors, set long-term goals."],["Wine allowance in the Mediterranean diet slide?","2 glasses a day for men, 1 for women."],["Cochrane CR effect on CV mortality and hospitalisation?","RR 0.74 and 0.82."],["Relative risk reduction in mortality from CR in trials vs real world?","About 20-30% in trials; 40-60% in real-world programs."],["Cost saving with high CR adherence (Toronto)?","About $3,000 per patient per year."],["NNT for London hybrid CR to prevent one death or readmission?","6."],["ESC class and level for cardiac rehab after STEMI?","Class I, level A."],["MI risk in the hour after >6 MET exertion in a sedentary vs very active person?","RR 107 (<1/week) vs 2.4 (≥5/week)."],["Four 'life saving' drugs after MI and their approximate risk reductions?","ASA ~30%, ACE inhibitor ~20%, statin ~25%, β-blocker ~25%; together they cut 10-year second MI risk from about 6 in 20 to 2 in 20."],["Fitness thresholds tied to survival at CR entry?","Peak VO2 above 6.2 METs vs below 4.2 METs."],["Fitness gain in CR that predicts better survival?","More than 0.7 METs."],["Duke Treadmill Score formula?","Exercise time − (5 × max ST depression) − (4 × angina index)."],["DTS annual death risk categories?","Low <2%, intermediate 2-5%, high >5%."],["What does FITT stand for?","Frequency, Intensity, Time, Type."],["Aerobic training frequency and intensity?","3-5 times a week at 40-85% of heart rate reserve."],["Aerobic training session length?","20-40 minutes."],["Resistance training intensity?","Upper body 30-40% of 1RM; lower body 50-60% of 1RM."],["Resistance training sets and reps?","1-3 sets of 12-15 repetitions, 6-10 exercises."],["Heart rate reserve target formula?","(Intensity factor) × (peak HR − rest HR) + rest HR."],["Starting and target intensity factor?","Start at 50% if deconditioned; target 70%."],["Warm-up and cool-down intensities?","Warm-up 20-35% of HRR; cool-down below 60% of max HR."],["How safe is supervised CR exercise?","Very safe: under 1 serious event per 50,000 hours."]]}
@@ -2842,7 +2842,7 @@ secs:[
 <p class="why">The lecture opens with a riddle: whose leg survives longer, the fit 50-year-old marathoner with atrial fibrillation and a popliteal embolus, or the 50-year-old smoker with longstanding claudication who occludes a tight popliteal stenosis? <span class="k">The smoker's</span>, because his collaterals were already built.</p>
 <div class="tree"><b>Limb ischemia</b><ul><li><b>Acute:</b> embolic or thrombotic</li><li><b>Chronic:</b> functional (intermittent claudication) or limb threatening (critical limb ischemia: rest pain, tissue loss, gangrene)</li></ul></div>
 <table class="tbl"><tr><th></th><th>Embolic</th><th>Thrombotic</th></tr>
-<tr><td>Where</td><td>Lodges at an <span class="k">arterial bifurcation</span> where vessels narrow; the common femoral is the most common site (about a third), then popliteal and iliac</td><td>Clot forms on progressive atherosclerotic narrowing in the leg arteries</td></tr>
+<tr><td>Where</td><td>Lodges at an arterial bifurcation where vessels narrow; the common femoral is the most common site (about a third), then popliteal and iliac</td><td>Clot forms on progressive atherosclerotic narrowing in the leg arteries</td></tr>
 <tr><td>Collaterals</td><td><span class="k">None</span>: often a normal artery, so catastrophic</td><td><b>Robust</b>, so less dramatic</td></tr>
 <tr><td>Picture</td><td>Acute <b>white leg</b> with complete neurosensory deficit; progressive as secondary thrombus forms above and below</td><td>Usually a history of claudication; critical ischemia is the end result</td></tr>
 <tr><td>Causes</td><td><span class="k">Cardiac source most common</span>: AF (left atrial appendage thrombus), mural thrombus after acute MI, mechanical valves (mitral highest risk), endocarditis, cardiac tumour (send to pathology if young). Paradoxical: DVT through a PFO. Also aneurysms and atheroma</td><td>Atherosclerosis; also hypercoagulability, arterial dissection, bypass graft occlusion</td></tr></table>
@@ -2850,7 +2850,7 @@ secs:[
 {t:"Acute limb ischemia: the 6 Ps and first steps", lo:[3,4], y:"H", h:`
 <p class="why">The clock is the point: <span class="k">irreversible muscle necrosis within 6-8 hours</span>, so duration is the most important part of the history.</p>
 <div class="mn"><b>6 Ps</b> (sudden embolic SFA occlusion): <b>Pulseless</b>, <b>Paresthesia</b>, <b>Pain</b>, <b>Paresis</b>, <b>Polar</b> (cold), <b>Pallor</b>.</div>
-<ul><li>Tissues fail in order of sensitivity: sensory nerves (paresthesia, pain; <span class="k">numbness is an early sign</span>) → motor nerves (paresis) → skin (polar, pallor) → muscle (<span class="k">tenderness is a late sign</span>).</li>
+<ul><li>Tissues fail in order of sensitivity: sensory nerves (paresthesia, pain; numbness is an early sign) → motor nerves (paresis) → skin (polar, pallor) → muscle (tenderness is a late sign).</li>
 <li>A thrombotic SFA occlusion may be asymptomatic; the picture depends on artery size and collaterals, and causes can be mixed.</li>
 <li>Ask about claudication and AF. <span class="k">Normal pulses in the other leg point to embolism.</span> A strong pulse can still sit over an occlusion (water-hammer effect).</li></ul>
 <table class="tbl"><tr><th>Initial management</th><th>Detail</th></tr>
@@ -2858,12 +2858,12 @@ secs:[
 <tr><td>Oxygen</td><td>By facemask</td></tr>
 <tr><td>IV hydration</td><td>Monitor urine output</td></tr>
 <tr><td>Analgesia; thrombophilia screen if indicated</td><td></td></tr></table>
-<p><b>Investigations:</b> ultrasound, CT angiogram, angiography. <b>Endovascular:</b> thrombolysis, angioplasty, stenting. <b>Open:</b> thromboembolectomy, bypass, fasciotomy, amputation. It is a serious problem: <span class="k">mortality 25%, amputation 20%</span>.</p>
-<p><b>Compartment syndrome:</b> the slide shows swollen leg compartments and the pressures along the circulation (artery 100, capillary bed 5-7, vein 4-0 mmHg); once swelling after reperfusion raises compartment pressure past capillary pressure, tissue flow stops, which is what <b>fasciotomy</b> releases.</p>
+<p><b>Investigations:</b> ultrasound, CT angiogram, angiography. <b>Endovascular:</b> thrombolysis, angioplasty, stenting. <b>Open:</b> thromboembolectomy, bypass, fasciotomy, amputation. It is a serious problem: mortality 25%, amputation 20%.</p>
+<p><b>Compartment syndrome:</b> the slide shows swollen leg compartments and the pressures along the circulation (artery 100, capillary bed 5-7, vein 4-0 mmHg); once swelling after reperfusion raises compartment pressure past capillary pressure, tissue flow stops, which is what <span class="k"><b>fasciotomy</b></span> releases.</p>
 `},
 {t:"Chronic disease: claudication and the ABI", lo:[1,2,4], y:"H", h:`
 <p class="why">Claudication is common, rarely costs the leg, but marks a patient likely to die of coronary disease.</p>
-<ul><li><b>Risk factors:</b> <span class="k">smoking, diabetes, hypertension, hyperlipidemia</span>, genetics. Operative risk comes from CAD, CVD and COPD.</li>
+<ul><li><b>Risk factors:</b> smoking, diabetes, hypertension, hyperlipidemia, genetics. Operative risk comes from CAD, CVD and COPD.</li>
 <li><b>Claudication:</b> pain in a functional muscle group brought on by a <span class="k">predictable exertion and promptly relieved by rest</span> (reproducible); typically the calf, sometimes thigh or buttock.</li>
 <li><b>Investigations:</b> non-invasive flow studies such as the <b>ABI</b>; then CT angiography or angiography.</li>
 <li><b>Treatment:</b> <span class="k">medical management first</span>, the slide's "ABCDE'S" (antiplatelet, blood pressure, cholesterol, diabetes, exercise, smoking cessation).</li></ul>
@@ -2872,20 +2872,20 @@ secs:[
 <tr><td><span class="k">&lt;0.5</span></td><td>Severe: <b>ischemic rest pain</b></td></tr>
 <tr><td><span class="k">&lt;0.3</span></td><td>Severe ischemia: <b>tissue loss, gangrene</b></td></tr></table>
 <p class="small">The slide's ABI bands overlap (0.7-0.9 and 0.6-0.8) and leave 0.5-0.6 unassigned; learn the anchors: about 1 normal, &lt;0.5 rest pain, &lt;0.3 tissue loss. The slide gives ABCDE'S only as a mnemonic; the letters here are filled in from its risk factor and medical therapy slides.</p>
-<div class="box"><b>Claudication outcomes:</b> symptoms stay the same, improve or worsen; only <b>5% need surgery over 5 years</b>; <span class="k">amputation about 2% over 5-10 years</span>; but <span class="k">mortality 30%, 50%, 70% at 5, 10, 15 years</span> from coexisting CAD.</div>
+<div class="box"><b>Claudication outcomes:</b> symptoms stay the same, improve or worsen; only <b>5% need surgery over 5 years</b>; amputation about 2% over 5-10 years; but mortality 30%, 50%, 70% at 5, 10, 15 years from coexisting CAD.</div>
 `},
 {t:"Critical limb ischemia and who gets intervention", lo:[1,5], y:"H", h:`
 <p class="why">Intervention is for limbs at risk; the line between that and lifestyle-limiting pain is where the debate sits.</p>
 <p><b>Critical limb ischemia</b> = <span class="k">ischemic rest pain or tissue loss (ulcer, gangrene)</span>. Same investigations: flow studies, then CT or catheter angiography.</p>
 <p><b>Management:</b> medical therapy still matters (risk factor modification, <b>antiplatelet therapy</b>) plus revascularisation: open bypass or endovascular.</p>
 <div class="cmp"><div><h5>Critical limb ischemia</h5><ul><li>Rest pain, tissue loss</li><li><span class="k">Intervention: no controversy</span></li><li>Unless "saving the limb" would "threaten life"</li></ul></div><div><h5>Disabling claudication</h5><ul><li>"Economic claudicants" (can't work)</li><li><b>More controversial</b></li><li>Risk of worsening ischemia; cost</li></ul></div></div>
-<p><b>Bypass or endovascular depends on:</b> age, <span class="k">anatomy</span> (the slide's capitals), availability of vein conduit, comorbidities and life expectancy, indication, patient preference.</p>
+<p><b>Bypass or endovascular depends on:</b> age, anatomy (the slide's capitals), availability of vein conduit, comorbidities and life expectancy, indication, patient preference.</p>
 `},
 {t:"Open bypass vs endovascular revascularisation", lo:[6], y:"M", h:`
 <p class="why">The two are complementary; the trade is durability against invasiveness.</p>
 <p><b>Bypass anatomy:</b> inflow usually the <b>common femoral artery</b>; outflow the popliteal (above or below knee) or anterior tibial, posterior tibial or peroneal; conduit <span class="k">autogenous vein</span> (long or small saphenous, arm vein) or synthetic (Gore-Tex).</p>
 <table class="tbl"><tr><th></th><th>Open surgical bypass</th><th>Percutaneous (angioplasty, stent, atherectomy)</th></tr>
-<tr><td>Good</td><td>Effective, <span class="k">durable</span> (good anatomy and quality vein), long track record, inexpensive unless complications</td><td>Effective short to mid term, <span class="k">minimally invasive</span>, no incision or wound problems, local anaesthetic, outpatient, minimal infection risk</td></tr>
+<tr><td>Good</td><td>Effective, <span class="k">durable</span> (good anatomy and quality vein), long track record, inexpensive unless complications</td><td>Effective short to mid term, minimally invasive, no incision or wound problems, local anaesthetic, outpatient, minimal infection risk</td></tr>
 <tr><td>Bad</td><td>General anaesthetic, long hospital stay, prolonged recovery, wound complications</td><td>Secondary re-interventions ("touch-ups"), less durable than vein bypass, cost debatable</td></tr>
 <tr><td>Ugly</td><td>Graft thrombosis (thrombolysis, redo surgery), infected grafts: high limb loss and mortality</td><td>Puncture site: expanding hematoma, pseudoaneurysm, arterial thrombosis; distal embolisation; may rarely limit later surgery</td></tr></table>
 `}],
@@ -2898,14 +2898,14 @@ los:["Define aneurysm","Outline where aneurysms occur","Discuss the pathophysiol
 secs:[
 {t:"Definition, sites and classification", lo:[1,2,4], y:"H", h:`
 <p class="why">Whether a dilated vessel counts as an aneurysm is pure arithmetic against its normal size, and the classification decides how it is treated.</p>
-<div class="box"><b>Aneurysm</b> = <span class="k">persistent, focal dilatation of a vessel to ≥50% above its normal diameter</span>, anywhere in the arterial or venous system. <b>Ectasia</b> = enlarged but &lt;50% (e.g. infrarenal aorta 2-3 cm).</div>
+<div class="box"><b>Aneurysm</b> = <span class="k">persistent, focal dilatation of a vessel to ≥50% above its normal diameter</span>, anywhere in the arterial or venous system. <b>Ectasia</b> = <span class="k">enlarged but &lt;50%</span> (e.g. infrarenal aorta 2-3 cm).</div>
 <table class="tbl"><tr><th>Vessel</th><th>Normal</th><th>Aneurysm</th></tr>
 <tr><td>Descending thoracic aorta</td><td>2.5 cm</td><td>3.75 cm</td></tr>
-<tr><td>Infrarenal (abdominal) aorta</td><td>2 cm</td><td><span class="k">3 cm</span></td></tr>
+<tr><td>Infrarenal (abdominal) aorta</td><td>2 cm</td><td>3 cm</td></tr>
 <tr><td>Common iliac</td><td>1.2 cm</td><td>1.8 cm</td></tr>
 <tr><td>Popliteal</td><td></td><td>&gt;1.5 cm</td></tr></table>
 <table class="tbl"><tr><th>Scheme</th><th>Types</th></tr>
-<tr><td>Layers involved</td><td><b>True</b> (all three layers) vs <span class="k">pseudoaneurysm</span>: a localised disruption of the wall walled off by adventitia or perivascular tissue and inflammation; often saccular</td></tr>
+<tr><td>Layers involved</td><td><b>True</b> (all three layers) vs pseudoaneurysm: a localised disruption of the wall walled off by adventitia or perivascular tissue and inflammation; often saccular</td></tr>
 <tr><td>Morphology</td><td><b>Fusiform</b> (usually degenerative) vs <b>saccular</b> (often traumatic or infectious)</td></tr>
 <tr><td>Cause</td><td><span class="k">Degenerative (most common)</span>; rarer: infectious, traumatic, inflammatory, post-dissection, connective tissue (Marfan's)</td></tr>
 <tr><td>Relation to renals (AAA)</td><td>Infrarenal, juxtarenal, pararenal, suprarenal: <b>the closer to the renals, the harder to treat</b></td></tr>
@@ -2914,15 +2914,15 @@ secs:[
 `},
 {t:"Why degenerative aneurysms form", lo:[3], y:"M", h:`
 <p class="why">The same risk factors as atherosclerosis, acting for years on a susceptible wall.</p>
-<div class="cmp"><div><h5>Chronic arterial stressor</h5><ul><li><span class="k">Cigarette smoking</span> (collagenase)</li><li>Hypertension</li><li>Inflammation</li></ul></div><div><h5>Genetically susceptible person</h5><ul><li>Matrix metalloproteinases (<b>MMP-9</b>)</li><li>Inherited connective tissue disease (Marfan's)</li></ul></div></div>
+<div class="cmp"><div><h5>Chronic arterial stressor</h5><ul><li>Cigarette smoking (collagenase)</li><li>Hypertension</li><li>Inflammation</li></ul></div><div><h5>Genetically susceptible person</h5><ul><li>Matrix metalloproteinases (<b>MMP-9</b>)</li><li>Inherited connective tissue disease (Marfan's)</li></ul></div></div>
 <p>Over <b>years</b> these produce slowly growing, usually <b>fusiform</b> aneurysms of major vessels (sometimes called atherosclerotic).</p>
-<p><b>AAA:</b> prevalence about <span class="k">4-5% of men aged 50-79</span>. Risk factors: <span class="k">smoking (5×)</span>, family history, high cholesterol, hypertension, male sex, age, Caucasian.</p>
+<p><b>AAA:</b> prevalence about 4-5% of men aged 50-79. Risk factors: <span class="k">smoking (5×)</span>, family history, high cholesterol, hypertension, male sex, age, Caucasian.</p>
 <p><b>Family history:</b> 15-25% of patients having AAA repair have a first-degree relative with one (more often in women, multiple aneurysms, younger patients); sibling risk 7%, or 12% if the proband is a woman.</p>
 `},
 {t:"Presentation, imaging and screening", lo:[5,6,7], y:"H", h:`
 <p class="why">Aneurysms are silent until they rupture, so finding them depends on the right test in the right group.</p>
 <ul><li><span class="k">Most are asymptomatic</span>; pain and embolic events are very rare for aortic aneurysms.</li>
-<li><b>What repair prevents:</b> <span class="k">rupture for aortic aneurysms</span>; <span class="k">embolisation and thrombosis (limb loss) for peripheral ones</span> (popliteal, femoral).</li>
+<li><b>What repair prevents:</b> rupture for aortic aneurysms; embolisation and thrombosis (limb loss) for peripheral ones (popliteal, femoral).</li>
 <li><b>Natural history:</b> they <span class="k">never regress</span>; degenerative ones are stable or grow <b>1-3 mm/year</b>, faster when larger; saccular, pseudo and infected ones grow faster and rupture smaller.</li></ul>
 <table class="tbl"><tr><th>Test</th><th>Role</th></tr>
 <tr><td>Physical exam</td><td>Misses about half of 3.5-6 cm aneurysms; poor for size</td></tr>
@@ -2935,23 +2935,23 @@ secs:[
 {t:"Rupture risk and when to repair", lo:[8,9], y:"H", h:`
 <p class="why">Repair is prophylactic, so it only makes sense when rupture risk outweighs operative risk and the patient will live long enough to benefit.</p>
 <table class="tbl"><tr><th>AAA diameter</th><th>Annual rupture risk</th></tr>
-<tr><td>&lt;5 cm</td><td>&lt;1%</td></tr><tr><td>5.5 cm</td><td>5-10%</td></tr><tr><td>6-6.5 cm</td><td>10-15%</td></tr><tr><td>6.5-6.9 cm</td><td>15-20%</td></tr><tr><td>&gt;7 cm</td><td><span class="k">30%</span></td></tr></table>
-<div class="box"><b>Repair an infrarenal AAA when:</b> <span class="k">diameter ≥5.5 cm in men, 5 cm in women</span>; growth &gt;1 cm in a year; symptoms; rupture; saccular shape. The patient must be fit (no severe CHF, COPD, ESRD, cirrhosis), decided case by case.</div>
-<ul><li>Four RCTs (ADAM, UKSAT open; CAESAR, PIVOTAL endovascular) of 4-5.4 cm aneurysms: <span class="k">no survival benefit from earlier repair</span>, even endovascular.</li>
+<tr><td>&lt;5 cm</td><td>&lt;1%</td></tr><tr><td>5.5 cm</td><td>5-10%</td></tr><tr><td>6-6.5 cm</td><td>10-15%</td></tr><tr><td>6.5-6.9 cm</td><td>15-20%</td></tr><tr><td>&gt;7 cm</td><td>30%</td></tr></table>
+<div class="box"><b>Repair an infrarenal AAA when:</b> <span class="k">diameter ≥5.5 cm in men, 5 cm in women</span>; <span class="k">growth &gt;1 cm in a year</span>; symptoms; rupture; saccular shape. The patient must be fit (no severe CHF, COPD, ESRD, cirrhosis), decided case by case.</div>
+<ul><li>Four RCTs (ADAM, UKSAT open; CAESAR, PIVOTAL endovascular) of 4-5.4 cm aneurysms: no survival benefit from earlier repair, even endovascular.</li>
 <li><b>Pseudoaneurysms and mycotic (infected) aneurysms</b>: <span class="k">repair regardless of size</span>; 5.5 cm applies only to degenerative ones.</li>
-<li><b>Medical therapy:</b> CV events (MI, stroke, death), not rupture, are the <span class="k">leading cause of death during surveillance</span>. Stop smoking and control BP (modest effect on rupture). Doxycycline, statins, β-blockers and ACEi have equivocal evidence for slowing growth, but most patients should be on ASA (or clopidogrel), β-blocker, ACEi and a statin for CV risk anyway. Nothing shrinks an aneurysm.</li></ul>
+<li><b>Medical therapy:</b> CV events (MI, stroke, death), not rupture, are the leading cause of death during surveillance. Stop smoking and control BP (modest effect on rupture). Doxycycline, statins, β-blockers and ACEi have equivocal evidence for slowing growth, but most patients should be on ASA (or clopidogrel), β-blocker, ACEi and a statin for CV risk anyway. Nothing shrinks an aneurysm.</li></ul>
 <p class="small">The slide spells the endovascular trial "CAESER"; it is CAESAR.</p>
 `},
-{t:"Open repair vs EVAR", lo:[8,10], y:"H", h:`
+{t:"Open repair vs EVAR", lo:[8,10], y:"M", h:`
 <p class="why">Most patients now choose EVAR; the price is lifelong imaging because of endoleaks.</p>
 <table class="tbl"><tr><th></th><th>Open repair</th><th>EVAR (endovascular)</th></tr>
 <tr><td>How</td><td>Long abdominal incision; graft sewn into the aorta, aneurysm excluded</td><td>Stent graft placed from inside the vessel under X-ray guidance; anatomy must suit</td></tr>
-<tr><td>Perioperative mortality</td><td>3-5%</td><td><span class="k">0.5-1%</span></td></tr>
+<tr><td>Perioperative mortality</td><td>3-5%</td><td>0.5-1%</td></tr>
 <tr><td>Major morbidity</td><td>20-30%</td><td>Minimal</td></tr>
 <tr><td>Stay</td><td>7 days</td><td>1-2 days</td></tr>
-<tr><td>Follow-up</td><td>No surveillance imaging</td><td><span class="k">Yearly CT or US</span>; 5-15% need secondary intervention</td></tr></table>
+<tr><td>Follow-up</td><td>No surveillance imaging</td><td>Yearly CT or US; 5-15% need secondary intervention</td></tr></table>
 <p class="small">The slides give EVAR re-intervention as 5-15% on the comparison table and 10-20% on the next slide.</p>
-<p><span class="k">Mortality is equivalent at 3-4 years.</span> Open repair is mostly for patients whose anatomy doesn't suit EVAR; a frail patient (CHF, CAD, COPD) is better served by EVAR.</p>
+<p><span class="k">Mortality is equivalent at 3-4 years.</span> Open repair is mostly for patients whose anatomy doesn't suit EVAR; <span class="k">a frail patient (CHF, CAD, COPD) is better served by EVAR</span>.</p>
 <table class="tbl"><tr><th>Endoleak (blood filling the sac around the stent)</th><th>Action</th></tr>
 <tr><td>Type I and III (major)</td><td>Usually always repaired</td></tr>
 <tr><td>Type II: backfilling from patent sac branches (lumbar arteries, IMA)</td><td>Often observed</td></tr></table>
@@ -2959,11 +2959,11 @@ secs:[
 `},
 {t:"Ruptured AAA, thoracic and popliteal aneurysms", lo:[10], y:"H", h:`
 <p class="why">Rupture is the catastrophe screening tries to prevent, and each other site has its own threshold and goal.</p>
-<div class="warn"><b>Ruptured AAA:</b> overall mortality <span class="k">80%</span>; 40-50% even for those who reach hospital. <span class="k">Triad: hypotension, abdominal pain radiating to the back, pulsatile abdominal mass.</span> There is no "stable" or "leaking" aneurysm: all are ruptured until proven otherwise. Median survival without repair 6-8 h. CT if relatively stable to check EVAR suitability; EVAR preferred if anatomy fits.</div>
+<div class="warn"><b>Ruptured AAA:</b> overall mortality <span class="k">80%</span>; 40-50% even for those who reach hospital. Triad: hypotension, abdominal pain radiating to the back, pulsatile abdominal mass. There is no "stable" or "leaking" aneurysm: all are ruptured until proven otherwise. Median survival without repair 6-8 h. CT if relatively stable to check EVAR suitability; EVAR preferred if anatomy fits.</div>
 <table class="tbl"><tr><th>Site</th><th>Key facts</th><th>Repair</th></tr>
 <tr><td><b>Thoracic aorta</b></td><td>Less common; more likely in women, aortic dissection, connective tissue disease, family history, multiple aneurysms</td><td><span class="k">6-6.5 cm</span>; endovascular even more beneficial (less death, morbidity, paraplegia)</td></tr>
 <tr><td><b>Thoracoabdominal</b></td><td>Very difficult to treat by either route</td><td>Open mortality 10-20%, paraplegia 10-20%</td></tr>
-<tr><td><b>Popliteal</b></td><td><span class="k">30-50% also have an AAA: screen them all</span>. Concern is embolism or thrombosis: thrombosed popliteal aneurysm → <b>&gt;30% limb loss</b></td><td>Thrombus load, previous embolisation, <b>size &gt;3-4 cm</b>; usually <b>open bypass</b> (endovascular occludes)</td></tr>
+<tr><td><b>Popliteal</b></td><td><span class="k">30-50% also have an AAA: screen them all</span>. Concern is embolism or thrombosis: thrombosed popliteal aneurysm → <b>&gt;30% limb loss</b></td><td>Thrombus load, previous embolisation, <b>size &gt;3-4 cm</b>; <span class="k">usually <b>open bypass</b></span> (endovascular occludes)</td></tr>
 <tr><td><b>Isolated iliac</b></td><td></td><td>4 cm</td></tr></table>
 <p class="small">The slides list post-dissection aneurysms and aortic dissection as a thoracic aneurysm risk but do not teach dissection itself.</p>
 `}],
@@ -2980,41 +2980,41 @@ BK.weeks.push({n:5, title:"Heart failure", blurb:"Why a damaged heart fails and 
 big:"When the left ventricle cannot pump enough, the body reads it as low blood pressure and fires the sympathetic system, RAAS and vasopressin; these hold pressure up in the short term but retain salt and water, squeeze the arteries and remodel the ventricle, and every top-line HFrEF drug works by breaking that loop.",
 los:["Define heart failure and list its main causes","Describe the four NYHA classes and the four universal classes and stages of heart failure","Distinguish left-sided, right-sided and biventricular heart failure, and systolic (HFrEF) from diastolic (HFpEF) left-sided failure","Define preload and afterload, and explain cor pulmonale and its causes","Describe the neurohormonal responses to decreased cardiac output in HFrEF and how they cause the features of the disease","Compare concentric and eccentric remodeling of the left ventricle, including sarcomere organisation","Name the four top-line therapies for HFrEF in Canada and describe the mechanism of each"],
 secs:[
-{t:"What heart failure is, and how big the problem is", lo:[1,2], y:"M", h:`
+{t:"What heart failure is, and how big the problem is", lo:[1,2], y:"L", h:`
 <p class="small">This lecture has no objectives slide; the objectives above come from its outline and its "readiness questions".</p>
 <p class="why">Every later lecture this week builds on one plain definition and one staging scheme; get these straight and the classifications in the next lecture slot in easily.</p>
-<p>Heart failure (HF) is a <span class="k">chronic, progressive disease in which the heart cannot pump enough blood for the body's needs</span>, so tissues are short of oxygen and nutrients. Acute HF also happens, but this lecture is about the chronic condition.</p>
-<div class="cmp"><div><h5>Heart failure in Canada</h5><ul><li><b>600,000</b> people affected today; 40 million worldwide</li><li><span class="k">50% die within 5 years</span> of diagnosis</li><li>No. 1 driver of unplanned hospital admission; about $10 billion a year in hospital costs</li><li>Yearly HF deaths exceed breast, colon and prostate cancer combined</li></ul></div><div><h5>Causes on the slide</h5><ul><li><b>MI, coronary artery disease, chronic hypertension</b>, valve disease, arrhythmias, chronic lung disease, diabetes, obesity</li><li>Cardiotoxins, idiopathic, viral or bacterial cardiomyopathy, myocarditis, pericarditis</li><li>Congenital heart disease, thyroid disease, pregnancy, septic shock</li></ul></div></div>
+<p>Heart failure (HF) is a chronic, progressive disease in which the heart cannot pump enough blood for the body's needs, so tissues are short of oxygen and nutrients. Acute HF also happens, but this lecture is about the chronic condition.</p>
+<div class="cmp"><div><h5>Heart failure in Canada</h5><ul><li><b>600,000</b> people affected today; 40 million worldwide</li><li>50% die within 5 years of diagnosis</li><li>No. 1 driver of unplanned hospital admission; about $10 billion a year in hospital costs</li><li>Yearly HF deaths exceed breast, colon and prostate cancer combined</li></ul></div><div><h5>Causes on the slide</h5><ul><li><b>MI, coronary artery disease, chronic hypertension</b>, valve disease, arrhythmias, chronic lung disease, diabetes, obesity</li><li>Cardiotoxins, idiopathic, viral or bacterial cardiomyopathy, myocarditis, pericarditis</li><li>Congenital heart disease, thyroid disease, pregnancy, septic shock</li></ul></div></div>
 <p><b>Universal classes and stages of HF (2021).</b> These run in one direction, like the ACC/AHA stages in the next lecture:</p>
 <table class="tbl"><tr><th>Stage</th><th>Meaning</th><th>Examples</th></tr>
 <tr><td><b>A · At risk</b></td><td>No current or prior signs/symptoms, no structural, biomarker or genetic markers of heart disease</td><td>HTN, CVD, diabetes, obesity, cardiotoxins, family history of cardiomyopathy</td></tr>
 <tr><td><b>B · Pre-HF</b></td><td>No signs/symptoms, but at least one of: structural heart disease, abnormal cardiac function, raised natriuretic peptide or troponin (with cardiotoxins)</td><td>Old MI with low EF, no symptoms</td></tr>
-<tr><td><b>C · Heart failure</b></td><td><span class="k">Current or prior symptoms caused by a structural or functional cardiac abnormality</span></td><td>Either <b>persistent HF</b> or <b>HF in remission</b></td></tr>
+<tr><td><b>C · Heart failure</b></td><td>Current or prior symptoms caused by a structural or functional cardiac abnormality</td><td>Either <b>persistent HF</b> or <b>HF in remission</b></td></tr>
 <tr><td><b>D · Advanced</b></td><td>Severe symptoms at rest, recurrent admissions despite GDMT, or refractory/intolerant to GDMT</td><td>Needs transplant, mechanical circulatory support or palliative care</td></tr></table>
 <p>The slide's NYHA scale grades symptoms instead: I no limitation, II slight limitation in ordinary activity, III comfortable only at rest, IV symptoms at rest (details in the next lecture).</p>
 `},
 {t:"Preload, afterload and the types of failure", lo:[3,4], y:"H", h:`
 <p class="why">"Left or right? Systolic or diastolic?" is the first question in any HF stem, and each answer predicts the symptoms, the echo and the drugs.</p>
 <ul><li><b>Cardiac output</b> = stroke volume × heart rate.</li>
-<li><span class="k">Preload</span> is the loading condition at the end of filling (diastole), just before contraction: the degree of end-diastolic fibre stretch and end-diastolic volume. It depends on venous return, vascular tone and the stiffness of the wall.</li>
-<li><span class="k">Afterload</span> is the pressure the ventricle must generate to eject blood; it rises with systemic (or pulmonary) vascular resistance and tracks mean arterial pressure.</li></ul>
+<li>Preload is the loading condition at the end of filling (diastole), just before contraction: the degree of end-diastolic fibre stretch and end-diastolic volume. It depends on venous return, vascular tone and the stiffness of the wall.</li>
+<li>Afterload is the pressure the ventricle must generate to eject blood; it rises with systemic (or pulmonary) vascular resistance and tracks mean arterial pressure.</li></ul>
 <table class="tbl"><tr><th></th><th>Left-sided: diastolic (HFpEF)</th><th>Left-sided: systolic (HFrEF)</th><th>Right-sided</th></tr>
 <tr><td>Problem</td><td>LV <b>does not relax fully</b> between beats; walls thickened</td><td>LV walls <b>thin and lose the ability to contract</b>; myocardium enlarged</td><td>RV cannot pump the venous return forward</td></tr>
 <tr><td>Result</td><td>Less filling (<b>decreased preload</b>), so stroke volume falls</td><td>Less ejection force (<b>increased afterload</b> in the slide's terms)</td><td>Congestion in the body: legs, ankles, abdomen</td></tr>
-<tr><td>EF</td><td><span class="k">Preserved</span></td><td><span class="k">Reduced</span></td><td>n/a</td></tr></table>
+<tr><td>EF</td><td>Preserved</td><td>Reduced</td><td>n/a</td></tr></table>
 <ul><li><span class="k">Right-sided failure is most commonly the result of left-sided failure</span>: raised pressure is passed back through the lungs to the right ventricle. <b>Biventricular</b> failure means both sides are affected.</li>
 <li><b>Cor pulmonale</b> is right-sided failure caused by <span class="k">pulmonary hypertension from chronic lung disease</span> (COPD, pulmonary embolism, pulmonary fibrosis, sleep apnea, myasthenia gravis, poliomyelitis), producing RV dilation and RV hypertrophy.</li></ul>
 <p class="small">The slide pairs HFpEF with decreased preload and HFrEF with increased afterload, and this lecture's readiness question asks exactly that, so answer it that way here. Many texts describe it from the other side (the dilated HFrEF ventricle has a high end-diastolic volume; HFpEF usually follows pressure overload from hypertension); both views appear in the other lectures. The slide also says right-sided congestion is in the "peripheral artery beds"; it is venous congestion.</p>
 <p><b>Classification by LVEF:</b> <span class="k">HFpEF ≥50%; HFmrEF 41-49%; HFrEF ≤40%</span>.</p>
 `},
-{t:"The neurohormonal response in HFrEF", lo:[5], y:"H", h:`
+{t:"The neurohormonal response in HFrEF", lo:[5], y:"M", h:`
 <p class="why">This loop explains both the symptoms (edema, breathlessness) and the treatment: each GDMT drug blocks one arm of it.</p>
 <p>Low cardiac output lowers the <b>effective arterial blood volume</b>. Baroreceptors and chemoreceptors stop working normally (<b>baroreceptor dysfunction</b>), so fewer inhibitory signals reach the vasomotor centre, and three systems switch on:</p>
 <table class="tbl"><tr><th>System</th><th>What it does</th><th>Why it hurts in HF</th></tr>
 <tr><td><b>Sympathetic nervous system</b></td><td>↑ HR and inotropy, redistributes blood volume, raises BP; ↓ limb and renal blood flow</td><td>More work for a failing heart; drives renin release</td></tr>
 <tr><td><b>RAAS</b></td><td>Low BP at the kidney → renin → angiotensin I → ACE (lungs) → <span class="k">angiotensin II</span>: vasoconstriction, ADH, aldosterone, kidney Na+ and water reabsorption</td><td>More afterload and more volume</td></tr>
 <tr><td><b>Vasopressin (ADH)</b></td><td>Water reabsorption and higher BP</td><td>More volume</td></tr></table>
-<ul><li><b>Aldosterone</b> keeps sodium in and releases potassium; too much causes high BP and <span class="k">fluid build-up in the tissues</span>.</li>
+<ul><li><b>Aldosterone</b> keeps sodium in and releases potassium; too much causes high BP and fluid build-up in the tissues.</li>
 <li><b>ANP</b>, released by atrial stretch, is the main counter-regulatory hormone: it increases Na+ and water excretion, lowers renin, aldosterone and ADH, and relaxes vascular smooth muscle. The slide lists "decreased activation of ANP" as an effect of SNS activation in HFrEF.</li></ul>
 <div class="box"><b>The end result:</b> high Na+ and water reabsorption → <span class="k">venous congestion → high capillary hydrostatic pressure → fluid leaks into the interstitium</span> (Starling forces) → peripheral edema, pulmonary edema, pleural effusion, ascites. Arterial flow is maintained, at the cost of congestion.</div>
 <p class="small">Natriuretic peptide levels are actually high in HF (BNP is the diagnostic marker in the Clinical Presentation lecture); read the slide as "their effect is overwhelmed", not "they are low".</p>
@@ -3037,7 +3037,7 @@ secs:[
 <ul><li>Switching from an ACEi to an ARNI needs a <span class="k">36-hour washout</span>.</li>
 <li>The MRA's benefit is aldosterone blockade, so a plain potassium-sparing diuretic such as <b>amiloride</b> would not be expected to give the same benefit.</li>
 <li>SGLT2 inhibitors were found by accident: diabetes outcome trials showed fewer HF events, and later trials without diabetes confirmed it.</li>
-<li><b>HFpEF and HFmrEF:</b> no consensus in Canada on treatment. For suspected HFpEF, <span class="k">control hypertension</span>, its major cause. HFmrEF is hard to diagnose: EF measurement varies between and within observers, and EF is load dependent and changes over time.</li></ul>
+<li><b>HFpEF and HFmrEF:</b> no consensus in Canada on treatment. For suspected HFpEF, control hypertension, its major cause. HFmrEF is hard to diagnose: EF measurement varies between and within observers, and EF is load dependent and changes over time.</li></ul>
 <p class="small">The β-blocker slide calls carvedilol an "alpha-1 receptor blocker"; carvedilol blocks β and α1 receptors, which is why it is listed with bisoprolol as a β-blocker in GDMT.</p>
 `}],
 rr:["HF: chronic progressive inability to pump enough blood for the body's needs; 600,000 Canadians; 50% die within 5 years.","Universal stages 2021: A at risk, B pre-HF (structure, function or biomarkers abnormal, no symptoms), C HF (persistent or in remission), D advanced.","HFrEF ≤40%, HFmrEF 41-49%, HFpEF ≥50%.","HFpEF: stiff thick LV that does not relax, small cavity, concentric (sarcomeres in parallel). HFrEF: thin dilated LV, eccentric (sarcomeres in series).","Right HF is most often caused by left HF; cor pulmonale = right HF from pulmonary hypertension due to chronic lung disease.","Low CO → baroreceptor dysfunction → SNS, RAAS and vasopressin all up → Na+ and water retention, vasoconstriction.","Congestion → high capillary hydrostatic pressure → edema, pulmonary edema, effusions, ascites.","GDMT for HFrEF: ARNI (or ACEi/ARB) + β-blocker + MRA + SGLT2i; diuretics at lowest dose for congestion.","Sacubitril inhibits neprilysin (more natriuretic peptide); valsartan blocks AT1; 36 h washout from an ACEi.","HFpEF: no consensus treatment in Canada; control hypertension."],
@@ -3053,7 +3053,7 @@ secs:[
 <tr><td>63 million with HF; <b>42% mortality within 5 years</b>; 74% have ≥1 comorbidity; <span class="k">#1 reason for hospitalisation over age 65</span>; 27% re-hospitalised within 30 days</td><td>&gt;600,000 living with HF and rising; &gt;50,000 diagnosed each year; costs &gt;$2.8 billion a year; long, frequent admissions; <b>no cure</b>; caregivers often overwhelmed</td></tr></table>
 <p>HF is chronic and progressive. Over time, damage to any part of the heart (ventricles and atria, coronaries, valves, electrical system, pericardium, and the pulmonary arteries and lungs) can lead to it. The development runs over weeks, months or years:</p>
 <ol class="steps"><li><b>Injury</b>: all at once (MI, inflammation) or slowly through risk factors and genetics.</li>
-<li><b>Cellular</b> changes leading to anatomic change: <span class="k">cardiac remodeling</span>.</li>
+<li><b>Cellular</b> changes leading to anatomic change: cardiac remodeling.</li>
 <li><b>Functional</b>: cardiac dysfunction and physiological responses.</li>
 <li><b>Symptomatic HF</b>: clinical signs and symptoms come last.</li></ol>
 <p>After the index event the course has a sharp dip, recovery, then <b>decompensations</b>, a risk of sudden death throughout, and eventually <b>pump failure</b>. The transition to advanced HF (oral therapies failing) is a time for major decisions: mechanical support or transplant if eligible, or a care plan led by palliation.</p>
@@ -3069,7 +3069,7 @@ secs:[
 <li>None of these definitions mentions <b>ejection fraction</b>; the better clinical definition only applies once symptoms are apparent.</li>
 <li>LV dysfunction on its own is not the same as heart failure.</li></ul>
 `},
-{t:"Causes: what damages the heart", lo:[5], y:"H", h:`
+{t:"Causes: what damages the heart", lo:[5], y:"M", h:`
 <p class="why">Finding the cause matters because some are reversible, and "most common cause" is a favourite question.</p>
 <p>The ESC groups the aetiologies into three families:</p>
 <table class="tbl"><tr><th>Family</th><th>Examples</th></tr>
@@ -3090,7 +3090,7 @@ secs:[
 <table class="tbl"><tr><th>Type</th><th>What you see</th><th>Causes on the slides</th></tr>
 <tr><td><b>Dilated (DCM)</b></td><td><span class="k">Chamber enlargement and systolic dysfunction with normal wall thickness</span>; progressive HF, arrhythmias, conduction disease, thromboembolism, sudden death</td><td>Idiopathic (<b>up to 30% familial/genetic</b>); inflammatory (myocarditis, infectious or not; granulomatous, e.g. sarcoidosis); peripartum; metabolic (thyroid, diabetes, hemochromatosis); toxic (anthracycline, alcohol, radiation); tachycardia induced. Viruses: parvovirus B19, HHV6, coxsackievirus, influenza, adenovirus, echovirus, CMV, HIV</td></tr>
 <tr><td><b>Hypertrophic (HCM)</b></td><td>Thick, stiff ventricle with a small cavity (massive septum on the pathology slide)</td><td>Genetic</td></tr>
-<tr><td><b>Restrictive (RCM)</b></td><td>Stiff ventricles</td><td><b>Cardiac amyloidosis</b>; idiopathic restrictive CM</td></tr></table>
+<tr><td><b>Restrictive (RCM)</b></td><td><span class="k">Stiff ventricles</span></td><td><b>Cardiac amyloidosis</b>; idiopathic restrictive CM</td></tr></table>
 <ul><li>DCM incidence 5-8 per 100,000, prevalence 36 per 100,000 (probably underestimated); usually found when symptoms are already severe.</li>
 <li>In practice North American clinicians split dilated CM into <span class="k">ischemic dilated CM</span> (underlying ischemic heart disease) and <b>non-ischemic dilated CM</b> (idiopathic, ≥30% possibly familial, or secondary, e.g. SLE). Strictly, by the ESC definition, "ischemic cardiomyopathy" is a clinical label, not a true cardiomyopathy.</li></ul>
 `},
@@ -3106,7 +3106,7 @@ secs:[
 <table class="tbl"><tr><th>ESC 2016</th><th>HFrEF</th><th>HFmrEF</th><th>HFpEF</th></tr>
 <tr><td>1</td><td colspan="3">Symptoms ± signs</td></tr>
 <tr><td>2</td><td>LVEF &lt;40%</td><td>LVEF 40-49%</td><td>LVEF ≥50%</td></tr>
-<tr><td>3</td><td>(none)</td><td colspan="2"><span class="k">Raised natriuretic peptides</span> plus relevant structural heart disease (LVH and/or LA enlargement) or diastolic dysfunction</td></tr></table>
+<tr><td>3</td><td>(none)</td><td colspan="2">Raised natriuretic peptides plus relevant structural heart disease (LVH and/or LA enlargement) or diastolic dysfunction</td></tr></table>
 <ul><li>Of clinical HF, roughly <span class="k">40% is HFrEF and 60% HFpEF</span>. HFrEF is ~65% ischemic, ~25% non-ischemic, ~10% other; HFpEF has a wide differential.</li>
 <li>The diagnostic algorithm is the same for both, but <span class="k">treatment is evidence based for HFrEF and not for HFpEF</span>.</li></ul>
 <p class="small">EF cut-offs differ across this week's slides: this lecture shows HFrEF &lt;40% and HFpEF "45-50%" on one slide and the ESC 2016 table (&lt;40, 40-49, ≥50) on another; the Physiology and Medical Treatment lectures use the current Canadian terms (≤40%, 41-49%, ≥50%). Use ≤40 / 41-49 / ≥50. The share split also appears as 65/25/10 and 66/24/10.</p>
@@ -3115,7 +3115,7 @@ secs:[
 <p class="why">The classic exam twist: a patient improves on treatment, and you must say their NYHA class went down but their stage did not.</p>
 <table class="tbl"><tr><th>ACC/AHA stage</th><th>NYHA functional class</th></tr>
 <tr><td><b>A</b>: high risk, no structural disease or symptoms</td><td>None</td></tr>
-<tr><td><b>B</b>: structural heart disease, no signs or symptoms</td><td><b>I</b>: no limitation; ordinary activity causes no HF symptoms</td></tr>
+<tr><td><b>B</b>: <span class="k">structural heart disease, no signs or symptoms</span></td><td><b>I</b>: no limitation; ordinary activity causes no HF symptoms</td></tr>
 <tr><td rowspan="3"><b>C</b>: structural heart disease with <span class="k">prior or current</span> HF symptoms</td><td><b>I</b> (if symptoms have resolved)</td></tr>
 <tr><td><b>II</b>: slight limitation; comfortable at rest, ordinary activity causes symptoms</td></tr>
 <tr><td><b>III</b>: marked limitation; comfortable at rest, less than ordinary activity causes symptoms</td></tr>
@@ -3132,7 +3132,7 @@ rr:["HF is a clinical syndrome (symptoms and signs plus structural heart disease
 cards:[["Is heart failure a disease or a syndrome?","A clinical syndrome: a constellation of signs and symptoms plus some type of structural heart disease."],["ESC practical definition of HF: three criteria?","Symptoms of HF; objective evidence (preferably echo) of cardiac dysfunction; response to HF treatment where the diagnosis is in doubt."],["Which ESC criteria must always be met?","Criteria 1 and 2: symptoms and objective evidence of dysfunction."],["Do the definitions of HF require an ejection fraction?","No."],["Four stages of HF development, in order?","Injury, cellular (remodeling), functional (dysfunction and physiological responses), symptomatic HF."],["In HF development, when do symptoms appear?","Last."],["Most common reason for hospital admission in patients over 65?","Heart failure."],["Proportion of HF patients re-hospitalised within 30 days?","27%."],["Canadians diagnosed with HF each year?","More than 50,000."],["Most common cause of HF with reduced LV function?","Ischemic heart disease (~65%)."],["Three ESC aetiology families of HF?","Diseased myocardium, abnormal loading conditions, arrhythmias."],["Name four high-output states that can cause HF.","Severe anemia, sepsis, thyrotoxicosis, Paget's disease, AV fistula, pregnancy (any four)."],["Name three drug or toxin causes of HF.","Alcohol, cocaine, anthracyclines, trastuzumab, radiation (any three)."],["Define cardiomyopathy (ESC).","Structurally and functionally abnormal heart muscle without CAD, hypertension, valve or congenital disease sufficient to explain it."],["Three major types of cardiomyopathy?","Dilated, hypertrophic, restrictive."],["Features of dilated cardiomyopathy?","Ventricular enlargement and systolic dysfunction with normal LV wall thickness."],["What fraction of idiopathic DCM may be familial?","Up to 30%."],["Name four viruses that cause DCM.","Parvovirus B19, HHV6, coxsackievirus, influenza, adenovirus, echovirus, CMV, HIV (any four)."],["Classic cause of restrictive cardiomyopathy?","Cardiac amyloidosis."],["How do clinicians split dilated cardiomyopathy in practice?","Ischemic dilated CM vs non-ischemic dilated CM (idiopathic or secondary)."],["Normal vs diseased heart weight?","~250-300 g vs ~500-1000 g."],["How does hypertension lead to HF with normal EF?","Concentric LVH → stiff ventricle → symptomatic HF with normal EF."],["Share of clinical HF that is HFpEF?","About 60%."],["For which EF group is treatment evidence based?","HFrEF."],["Extra ESC criteria for HFmrEF and HFpEF?","Raised natriuretic peptides plus structural heart disease (LVH/LA enlargement) or diastolic dysfunction."],["Key difference between NYHA class and ACC/AHA stage?","NYHA class waxes and wanes; stages are progressive and cannot go backwards."],["NYHA III?","Marked limitation: comfortable at rest, but less than ordinary activity causes symptoms."],["Stage B?","Structural heart disease without signs or symptoms of HF."],["Old MI, LVEF 45%, never symptomatic: stage, class, EF group?","Stage B, NYHA I, HFmrEF."],["NYHA IV patient treated to NYHA II: stage?","Still stage C (stages don't go backwards)."],["Routine drugs for stage C HFrEF on the ACC/AHA chart?","Diuretics, ACEi or ARB, β-blockers, aldosterone antagonists."]]}
 ]},
 {name:"2 · Recognising heart failure", lectures:[
-{id:"c5-hfclin", title:"Heart Failure Clinical Presentation", who:"Dr. De", y:3, mins:35,
+{id:"c5-hfclin", title:"Heart Failure Clinical Presentation", who:"Dr. De", y:2, mins:35,
 big:"Heart failure shows itself in two ways, congestion behind the failing ventricle and poor perfusion in front of it; you confirm it with a natriuretic peptide and an echo, and you sort the sick patient into warm or cold, wet or dry to choose treatment and predict outcome.",
 los:["Understand the clinical presentation of heart failure (HF)","Examine how to diagnose HF","Explore the pathophysiology of HF"],
 secs:[
@@ -3142,32 +3142,32 @@ secs:[
 <tr><td rowspan="2"><b>Left</b></td><td>Reduced <b>forward flow</b> to the body</td><td>Fatigue, reduced exercise tolerance, lightheadedness, low BP</td></tr>
 <tr><td>Reduced filling from the lung (blood backs up into it)</td><td><span class="k">Shortness of breath, orthopnea, PND</span></td></tr>
 <tr><td><b>Right</b> (left and right failure)</td><td><b>Venous congestion</b> of the body</td><td><span class="k">Anorexia, high JVP, hepatic congestion, edema</span></td></tr></table>
-<p><b>Simplified pathophysiology of systolic HF:</b> LV dysfunction → ↓ cardiac output → <span class="k">neurohormonal activation</span>, which causes vasoconstriction (less skeletal muscle blood flow), ↓ renal blood flow and Na+ retention, LV dilatation and hypertrophy, and arrhythmias. The four end results are <b>exercise intolerance, edema/congestion, sudden death and pump failure</b>; metabolic factors and deconditioning add to exercise intolerance.</p>
+<p><b>Simplified pathophysiology of systolic HF:</b> LV dysfunction → ↓ cardiac output → neurohormonal activation, which causes vasoconstriction (less skeletal muscle blood flow), ↓ renal blood flow and Na+ retention, LV dilatation and hypertrophy, and arrhythmias. The four end results are <b>exercise intolerance, edema/congestion, sudden death and pump failure</b>; metabolic factors and deconditioning add to exercise intolerance.</p>
 <p>Renal function falls along the HF continuum (eGFR from about 60 to 45, then 30 to below 15 in end-stage disease).</p>
 `},
-{t:"History: what to ask", lo:[1,2], y:"M", h:`
+{t:"History: what to ask", lo:[1,2], y:"L", h:`
 <p class="why">The history finds the cause, sets the NYHA class and flags the bad-prognosis features.</p>
 <table class="tbl"><tr><th>Ask about</th><th>Why</th></tr>
 <tr><td>Clues to etiology</td><td>Family history (familial cardiomyopathy)</td></tr>
 <tr><td>Duration</td><td>Recent-onset systolic HF may recover over time</td></tr>
 <tr><td>Severity and triggers of dyspnea and fatigue; chest pain; exercise capacity</td><td>NYHA class; symptoms of ischemia</td></tr>
-<tr><td>Anorexia, early satiety, weight loss</td><td>GI congestion; <span class="k">cardiac cachexia means a poor prognosis</span></td></tr>
+<tr><td>Anorexia, early satiety, weight loss</td><td>GI congestion; cardiac cachexia means a poor prognosis</td></tr>
 <tr><td>Palpitations, (pre)syncope, ICD shocks</td><td>Paroxysmal AF, VT, ICD shocks: bad prognosis</td></tr>
 <tr><td>TIA or thromboembolism</td><td>Anticoagulation?</td></tr>
 <tr><td>Peripheral edema or ascites</td><td>Volume overload</td></tr>
 <tr><td>Disordered breathing, sleep problems</td><td>Treating sleep apnea may improve cardiac function and pulmonary HTN</td></tr>
-<tr><td>Recent or frequent HF admissions; stopping HF medications</td><td><span class="k">Both predict a bad 1-year prognosis</span></td></tr>
+<tr><td>Recent or frequent HF admissions; stopping HF medications</td><td>Both predict a bad 1-year prognosis</td></tr>
 <tr><td>Medications that worsen HF; diet; adherence</td><td>Stopping them is a therapeutic opportunity; sodium and fluid restriction; access, family support, follow-up, cultural sensitivity</td></tr></table>
 `},
-{t:"Symptoms and signs", lo:[1], y:"H", h:`
+{t:"Symptoms and signs", lo:[1], y:"M", h:`
 <p class="why">Stems list a few findings; you need to know which are typical, which are specific, and which only hint.</p>
-<div class="cmp"><div><h5>Typical symptoms</h5><ul><li><span class="k">Breathlessness, orthopnea, PND</span></li><li>Reduced exercise tolerance</li><li>Fatigue, tiredness, slow recovery after exercise</li><li>Ankle swelling</li></ul></div><div><h5>More specific signs</h5><ul><li><span class="k">Raised JVP</span>, hepatojugular reflux</li><li><span class="k">Third heart sound (gallop)</span></li><li>Laterally displaced apical impulse</li><li>Cardiac murmur</li></ul></div></div>
+<div class="cmp"><div><h5>Typical symptoms</h5><ul><li><span class="k">Breathlessness, orthopnea, PND</span></li><li>Reduced exercise tolerance</li><li>Fatigue, tiredness, slow recovery after exercise</li><li>Ankle swelling</li></ul></div><div><h5>More specific signs</h5><ul><li><span class="k">Raised JVP</span>, hepatojugular reflux</li><li>Third heart sound (gallop)</li><li>Laterally displaced apical impulse</li><li>Cardiac murmur</li></ul></div></div>
 <div class="cmp"><div><h5>Less typical symptoms</h5><ul><li>Nocturnal cough, wheezing</li><li>Weight gain (&gt;2 kg/week), or weight loss in advanced HF</li><li>Bloated feeling, loss of appetite</li><li>Confusion (especially elderly), depression, palpitations, syncope</li></ul></div><div><h5>Less specific signs</h5><ul><li>Peripheral edema (ankle, sacral, scrotal)</li><li>Pulmonary crepitations; dull, quiet lung bases (pleural effusion)</li><li>Tachycardia, irregular pulse, tachypnea (&gt;16/min)</li><li>Hepatomegaly, ascites, tissue wasting (cachexia)</li></ul></div></div>
 <p>The hallmark findings on the slide are a distended jugular vein and pitting edema of the feet.</p>
 `},
 {t:"Congestion and perfusion profiles", lo:[1,3], y:"H", h:`
 <p class="why">Two bedside questions (is the patient congested? are they perfused?) give a four-box profile that guides acute treatment and predicts survival.</p>
-<div class="cmp"><div><h5>Evidence of congestion ("wet")</h5><ul><li>Orthopnea/PND, JVP distension</li><li>Bilateral peripheral edema, congested hepatomegaly, ascites</li><li>Pulmonary congestion; rales (rare in chronic HF)</li><li>Hepatojugular (abdominojugular) reflux, Valsalva square wave</li></ul></div><div><h5>Evidence of low perfusion ("cold")</h5><ul><li><span class="k">Narrow pulse pressure</span>, cool sweaty extremities</li><li>Oliguria, mental confusion, sleepy or obtunded, dizziness</li><li>Hypotension with an ACE inhibitor, low serum sodium</li><li><span class="k">Worsening renal function</span> (one cause)</li></ul></div></div>
+<div class="cmp"><div><h5>Evidence of congestion ("wet")</h5><ul><li>Orthopnea/PND, JVP distension</li><li>Bilateral peripheral edema, congested hepatomegaly, ascites</li><li>Pulmonary congestion; rales (rare in chronic HF)</li><li>Hepatojugular (abdominojugular) reflux, Valsalva square wave</li></ul></div><div><h5>Evidence of low perfusion ("cold")</h5><ul><li><span class="k">Narrow pulse pressure</span>, <span class="k">cool sweaty extremities</span></li><li>Oliguria, mental confusion, sleepy or obtunded, dizziness</li><li>Hypotension with an ACE inhibitor, low serum sodium</li><li><span class="k">Worsening renal function</span> (one cause)</li></ul></div></div>
 <table class="tbl"><tr><th>Profile</th><th>Meaning</th><th>Management (ESC)</th></tr>
 <tr><td><b>A · warm-dry</b></td><td>Perfused and compensated</td><td>Adjust oral therapy</td></tr>
 <tr><td><b>B · warm-wet</b></td><td>Congested but perfused (the largest group in the slide's study)</td><td>Hypertension predominant: vasodilators, diuretics. Congestion predominant: diuretics, vasodilators, ultrafiltration if diuretic resistant</td></tr>
@@ -3184,9 +3184,9 @@ secs:[
 <li><b>Echocardiogram</b> → if abnormal, HF likely; treat accordingly. Add catheterisation, cardiopulmonary exercise testing, MRI, MIBI, CT as needed.</li></ol>
 <table class="tbl"><tr><th>Test</th><th>What it shows</th></tr>
 <tr><td><b>ECG</b></td><td>Infarction (Q waves), LV hypertrophy. <span class="k">HF is unlikely (&lt;2%) if a patient presenting acutely has a normal ECG</span></td></tr>
-<tr><td><b>Chest X-ray</b></td><td>Heart size (cardiomegaly when the cardiothoracic ratio a/b &gt;0.5) and pulmonary congestion or edema; finds a lung cause instead. <b>Significant LV systolic dysfunction can exist without cardiomegaly</b></td></tr>
+<tr><td><b>Chest X-ray</b></td><td><span class="k">Heart size (cardiomegaly when the cardiothoracic ratio a/b &gt;0.5) and pulmonary congestion or edema</span>; finds a lung cause instead. <b>Significant LV systolic dysfunction can exist without cardiomegaly</b></td></tr>
 <tr><td><b>Bloods</b></td><td>Glucose, creatinine/eGFR, urea, liver tests, electrolytes (including Ca and Mg), fasting lipids, CBC, TSH, urinalysis</td></tr>
-<tr><td><b>Natriuretic peptides</b></td><td>Released by atrial stretch (ANP) and ventricular volume overload (BNP); help <span class="k">separate HF from other causes of breathlessness</span>. Low BNP with a normal ECG excludes chronic HF</td></tr>
+<tr><td><b>Natriuretic peptides</b></td><td>Released by atrial stretch (ANP) and ventricular volume overload (BNP); help separate HF from other causes of breathlessness. <span class="k">Low BNP with a normal ECG excludes chronic HF</span></td></tr>
 <tr><td><b>Echocardiogram</b></td><td>LV and RV function, diastolic function, chamber size, hypertrophy, pericardium, valves; e.g. LA appendage thrombus in AF, severe RV dysfunction, severe MR</td></tr></table>
 `},
 {t:"Ejection fraction and finding the cause", lo:[2,3], y:"M", h:`
@@ -3194,15 +3194,15 @@ secs:[
 <div class="box"><b>EF = (EDV − ESV) / EDV × 100</b>; stroke volume = EDV − ESV; CO = SV × HR.</div>
 <table class="tbl"><tr><th>Slide example</th><th>EDV / ESV</th><th>EF</th><th>SV</th><th>CO</th></tr>
 <tr><td>Normal</td><td>180 / 80 mL</td><td>56%</td><td>100 mL</td><td>6.0 L/min at 60 bpm</td></tr>
-<tr><td>Dilated failing LV</td><td>400 / 340 mL</td><td><span class="k">15%</span></td><td>60 mL</td><td>5.4 L/min at 90 bpm</td></tr></table>
-<p>The dilated ventricle keeps a near-normal CO by <span class="k">dilating (bigger EDV) and speeding up</span>, at an EF of only 15%. A real echo report from the slides: LVEF 10%, LV internal diameter 7.1 cm, moderately reduced RV function, severe MR, mild-moderate TR.</p>
-<p>EF groups and who is in them: <b>HFpEF</b> patients are more often older, female and have more comorbidity; <b>HFrEF</b> patients more often have CAD, and only HFrEF has class I evidence for ACEi, ARB, ARNI, β-blocker and MRA.</p>
+<tr><td>Dilated failing LV</td><td>400 / 340 mL</td><td>15%</td><td>60 mL</td><td>5.4 L/min at 90 bpm</td></tr></table>
+<p>The dilated ventricle keeps a near-normal CO by dilating (bigger EDV) and speeding up, at an EF of only 15%. A real echo report from the slides: LVEF 10%, LV internal diameter 7.1 cm, moderately reduced RV function, severe MR, mild-moderate TR.</p>
+<p>EF groups and who is in them: <b>HFpEF</b> patients are <span class="k">more often older, female and have more comorbidity</span>; <b>HFrEF</b> patients more often have CAD, and only HFrEF has class I evidence for ACEi, ARB, ARNI, β-blocker and MRA.</p>
 <table class="tbl"><tr><th>Further test</th><th>Use</th></tr>
 <tr><td>Nuclear perfusion scan; cardiac MRI; coronary angiography</td><td>Look for CAD; MRI also measures <b>scar burden</b> and gives more precise ventricular function</td></tr>
 <tr><td>Pulmonary artery (Swan-Ganz) catheter</td><td>Invasive haemodynamics: RA, RV, PA and wedge (PCWP) pressures; e.g. large v waves in severe MR</td></tr>
 <tr><td>Endomyocardial biopsy</td><td>Diagnose cardiomyopathic processes (e.g. myocarditis, infiltrative disease)</td></tr></table>
 <p>Structural causes to look for: ischemic CM (post-MI remodeling), dilated CM (familial, idiopathic), endocrine/metabolic (obesity, diabetes, thyrotoxicosis), toxic (alcohol, cocaine, chemotherapy), tachycardia, myocarditis (post-infectious, HIV), non-infectious inflammation (peripartum, hypersensitivity, connective tissue disease), <b>stress cardiomyopathy</b>, iron overload, amyloidosis, sarcoidosis.</p>
-<p>Summary slide: HF is a syndrome diagnosed from history, exam and many tests; EF guides therapy; <span class="k">recognising congestion and perfusion is the key to the clinical diagnosis</span>.</p>
+<p>Summary slide: HF is a syndrome diagnosed from history, exam and many tests; EF guides therapy; recognising congestion and perfusion is the key to the clinical diagnosis.</p>
 `}],
 rr:["Left HF: forward (fatigue, low BP, poor exercise tolerance) + backward into lungs (dyspnea, orthopnea, PND).","Right HF: venous congestion (high JVP, hepatic congestion, anorexia, edema).","Typical symptoms: breathlessness, orthopnea, PND, fatigue, ankle swelling. Specific signs: raised JVP, hepatojugular reflux, S3, displaced apex, murmur.","Bad prognosis on history: cachexia, AF/VT/ICD shocks, frequent admissions, stopping HF meds.","Congestion: orthopnea, JVP, edema, ascites, hepatomegaly, HJR. Low perfusion: narrow pulse pressure, cool limbs, oliguria, confusion, worsening renal function.","Profiles: warm-dry, warm-wet, cold-dry, cold-wet; cold-wet has the worst prognosis.","NT-proBNP >125 or BNP >50 pg/mL → echo; below → look for another cause.","Normal ECG in an acute presentation: HF <2% likely. CXR cardiomegaly: a/b >0.5; LV dysfunction can exist without it.","EF = (EDV − ESV)/EDV; dilated LV 400/340 mL gives EF 15% but CO 5.4 L/min at HR 90.","MRI: scar burden; Swan-Ganz: haemodynamics; endomyocardial biopsy: cardiomyopathic processes."],
 cards:[["Left HF: symptoms from reduced forward flow?","Fatigue, reduced exercise tolerance, lightheadedness, low BP."],["Left HF: symptoms from blood backing up into the lungs?","Shortness of breath, orthopnea, PND."],["Signs of right-sided venous congestion?","High JVP, hepatic congestion, anorexia, peripheral edema (ascites)."],["Which finding points to right rather than left HF: PND, orthopnea, crackles or liver congestion/ascites?","Liver congestion/ascites."],["Four end results of neurohormonal activation in systolic HF?","Exercise intolerance, edema/congestion, sudden death, pump failure."],["Name the more specific signs of HF.","Raised JVP, hepatojugular reflux, third heart sound, laterally displaced apex, murmur."],["Two history items linked to a bad 1-year prognosis?","Recent or frequent HF hospitalisations; discontinuation of HF medications."],["What does cardiac cachexia indicate?","A poor prognosis."],["Weight gain threshold listed as an HF symptom?","More than 2 kg per week."],["List four signs of low perfusion.","Narrow pulse pressure, cool extremities, oliguria, confusion/sleepiness (also low Na, worsening renal function, hypotension on ACEi)."],["Is a slow heart rate a sign of poor perfusion?","No; narrow pulse pressure and worsening renal function are."],["Which perfusion/congestion profile has the worst prognosis?","Cold and wet."],["Cold extremities and pulmonary congestion: which profile?","Cold-wet (profile C)."],["Management of a warm-wet patient?","Diuretics and vasodilators (ultrafiltration if diuretic resistant)."],["Management of a cold-dry patient?","Consider a fluid challenge, then inotropes if still hypoperfused."],["Cold-wet with SBP <90: management?","Inotrope (vasopressor if refractory), diuretics, mechanical support if drug refractory."],["Natriuretic peptide cut-offs that send a patient to echo?","NT-proBNP >125 pg/mL or BNP >50 pg/mL."],["What does a low BNP mean in suspected HF?","HF is unlikely; look for another cause of symptoms."],["Likelihood of HF in an acute presentation with a normal ECG?","Less than 2%."],["Two ECG findings relevant to HF?","Q waves (old infarction) and LV hypertrophy."],["Chest X-ray definition of cardiomegaly?","Cardiothoracic ratio (a/b) greater than 0.5."],["Can significant LV systolic dysfunction exist without cardiomegaly on CXR?","Yes."],["Single most useful test to confirm HF and measure EF?","Echocardiogram."],["Calculate EF for EDV 180 mL and ESV 80 mL.","(180 − 80)/180 = 56%."],["EDV 400 mL, ESV 340 mL, HR 90: EF and CO?","EF 15%; SV 60 mL; CO 5.4 L/min."],["How does a dilated failing LV keep CO near normal?","A larger end-diastolic volume and a faster heart rate."],["What does cardiac MRI add in HF?","Scar burden and more precise ventricular function."],["What does a pulmonary artery catheter measure?","RA, RV, PA and pulmonary capillary wedge pressures (haemodynamics)."],["Which EF group is more often older and female?","HFpEF."]]}
@@ -3212,20 +3212,20 @@ cards:[["Left HF: symptoms from reduced forward flow?","Fatigue, reduced exercis
 big:"HFrEF treatment is built in layers: diuretics for congestion, then ACE inhibitor (or ARB), β-blocker and MRA started low and doubled to target while you watch potassium, creatinine, BP and HR, then ARNI, ivabradine and SGLT2 inhibitors for those still symptomatic, and an ICD or CRT if the EF stays ≤35%.",
 los:["Define heart failure, ejection fraction terms, NYHA class and stages of HF","Describe the burden and prognosis of heart failure in Canada","Outline the general treatment strategies for HF and the role of diuretics","Use ACE inhibitors, β-blockers, aldosterone antagonists and ARBs: indications, contraindications, doses, monitoring and problem solving","Explain the newer therapies: ARNI, ivabradine and SGLT2 inhibitors","Describe device therapy (ICD, CRT), the treatment algorithm for HFrEF and an integrated model of care"],
 secs:[
-{t:"EF, prognosis and the goals of treatment", lo:[1,2,3], y:"M", h:`
+{t:"EF, prognosis and the goals of treatment", lo:[1,2,3], y:"L", h:`
 <p class="small">This lecture has no objectives slide; the objectives above are written from its section headings.</p>
 <p class="why">The goals and the EF terms frame every drug decision that follows, and the prognosis explains why the drugs matter.</p>
 <ul><li>HF does <b>not require an EF measurement</b> to diagnose. <b>EF = (EDV − ESV)/EDV</b>, the proportion of blood pumped out per beat; it depends on preload, afterload and contractility, so it is not a pure measure of cardiac function.</li>
-<li>Terms: HFpEF ≥50%, HFmrEF 41-49%, HFrEF ≤40%, and <span class="k">HF with recovered EF: previous HFrEF now &gt;50%</span>.</li>
+<li>Terms: HFpEF ≥50%, HFmrEF 41-49%, HFrEF ≤40%, and HF with recovered EF: previous HFrEF now &gt;50%.</li>
 <li>Stages (this lecture's wording): A high risk; B asymptomatic LV hypertrophy or dysfunction; C LV dysfunction with current or past symptoms; D severe, end-stage HF.</li>
 <li>Prevalence keeps rising (better diagnosis, ageing, better survival from other conditions): about 500,000 Canadians with HF, <b>50,000 new each year</b>, 1.4 million hospital days a year.</li>
-<li>HF is <span class="k">"more malignant than cancer"</span>: 5-year survival is worse than breast, bowel or prostate cancer, and survival in Ontario is similarly poor for HFpEF and HFrEF.</li></ul>
-<div class="box"><b>General strategy:</b> improve quantity and quality of life; reduce symptoms and hospitalisation; coordinated, patient-centred, evidence-based care; <span class="k">seek reversible causes in every patient</span>; plan around comorbidities, systolic dysfunction and presenting symptoms; involve other health professionals; vaccinate.</div>
+<li>HF is "more malignant than cancer": 5-year survival is worse than breast, bowel or prostate cancer, and survival in Ontario is similarly poor for HFpEF and HFrEF.</li></ul>
+<div class="box"><b>General strategy:</b> improve quantity and quality of life; reduce symptoms and hospitalisation; coordinated, patient-centred, evidence-based care; seek reversible causes in every patient; plan around comorbidities, systolic dysfunction and presenting symptoms; involve other health professionals; vaccinate.</div>
 <p class="small">The prevalence slide (2006 data) says 500,000 Canadians; the other lectures say more than 600,000. The drugs, in order of arrival: digoxin and mercurial diuretics, loop diuretics, ACEi, spironolactone, β-blockers, ARBs, eplerenone.</p>
 `},
-{t:"Diuretics", lo:[3], y:"H", h:`
+{t:"Diuretics", lo:[3], y:"M", h:`
 <p class="why">Diuretics relieve congestion fast but do not change prognosis, and their side effects are classic exam material.</p>
-<ul><li><span class="k">Important in acute congestion</span>; a "necessary evil" in chronic HF because they <b>increase neurohormonal activation</b>.</li>
+<ul><li>Important in acute congestion; a "necessary evil" in chronic HF because they <b>increase neurohormonal activation</b>.</li>
 <li>Can cause <span class="k">hyponatremia and hypokalemia</span>.</li>
 <li>Use the <b>lowest dose for stable symptoms and weight</b>; <span class="k">loop diuretics are best for symptomatic HF</span>; combinations may be needed.</li></ul>
 <table class="tbl"><tr><th>Site (nephron)</th><th>Drug</th><th>Action</th></tr>
@@ -3245,26 +3245,26 @@ secs:[
 <tr><td>Cautions (specialist advice)</td><td>K+ &gt;5.0 mmol/L; creatinine &gt;221 µmol/L; symptomatic or severe hypotension (SBP &lt;90)</td></tr>
 <tr><td>Interactions</td><td>K+ supplements or K+-sparing diuretics, aldosterone antagonists, ARB, NSAIDs, "low salt" substitutes high in K+</td></tr>
 <tr><td>Doses (start → target)</td><td>Ramipril 2.5 mg od → 5 mg bid or 10 mg od; enalapril 2.5 mg bid → 10-20 mg bid; lisinopril 2.5-5 mg od → 20-35 mg od; captopril 6.25 mg tid → 50 mg tid; trandolapril 0.5 → 4 mg od</td></tr></table>
-<ul><li><b>How:</b> start low, <b>double the dose no sooner than every 2 weeks</b>, aim for target or highest tolerated (<span class="k">some ACEi is better than none</span>); check bloods 2 weeks after each dose change; mostly started in the community.</li>
+<ul><li><b>How:</b> start low, <b>double the dose no sooner than every 2 weeks</b>, aim for target or highest tolerated (some ACEi is better than none); check bloods 2 weeks after each dose change; mostly started in the community.</li>
 <li><b>Tell patients:</b> benefits; symptoms improve over weeks to months; report adverse effects; avoid over-the-counter NSAIDs and K+ salt substitutes.</li></ul>
 <table class="tbl"><tr><th>Problem</th><th>What to do</th></tr>
 <tr><td>Asymptomatic low BP</td><td>Usually no change</td></tr>
 <tr><td>Symptomatic low BP</td><td>Reassess nitrates, CCBs, other vasodilators; if not congested, lower the diuretic</td></tr>
 <tr><td>Cough</td><td>Common and often from comorbidity or worsening HF; rarely needs stopping; <span class="k">if troublesome and ACEi related, switch to an ARB</span></td></tr>
-<tr><td>Worsening renal function</td><td><span class="k">Creatinine rise up to 50% above baseline or to 266 µmol/L (whichever is smaller) and K+ up to 5.5 mmol/L are acceptable</span>. More: stop nephrotoxins (NSAIDs) and K+ supplements, lower diuretic; if it persists, halve the ACEi and recheck in 1-2 weeks</td></tr></table>
+<tr><td>Worsening renal function</td><td>Creatinine rise up to 50% above baseline or to 266 µmol/L (whichever is smaller) and K+ up to 5.5 mmol/L are acceptable. More: stop nephrotoxins (NSAIDs) and K+ supplements, lower diuretic; if it persists, halve the ACEi and recheck in 1-2 weeks</td></tr></table>
 `},
-{t:"Beta-blockers", lo:[4], y:"H", h:`
+{t:"Beta-blockers", lo:[4], y:"M", h:`
 <p class="why">β-blockers save lives in HFrEF but can make a patient feel worse first, so the starting rules and problem solving are high yield.</p>
 <p>Sympathetic activation drives HF progression: cardiac β1 and β2 stimulation causes <b>myocyte hypertrophy and death, ventricular dilation, ischemia and arrhythmias</b>, and α1 stimulation of kidneys and vessels causes vasoconstriction and sodium retention. In MERIT-HF, metoprolol CR/XL cut mortality by <b>34%</b>.</p>
 <table class="tbl"><tr><th></th><th>β-blocker</th></tr>
 <tr><td>Indications</td><td>Potentially all <b>stable</b> mild to moderate HF; <span class="k">1st line with an ACEi in NYHA II-III</span>; refer NYHA IV to a specialist</td></tr>
 <tr><td>Contraindication</td><td><span class="k">Asthma</span></td></tr>
-<tr><td>Cautions</td><td>NYHA IV; current or recent HF exacerbation; <span class="k">heart block or HR &lt;60</span>; persistent severe congestion; SBP &lt;90</td></tr>
+<tr><td>Cautions</td><td>NYHA IV; current or recent HF exacerbation; heart block or HR &lt;60; persistent severe congestion; SBP &lt;90</td></tr>
 <tr><td>Interactions</td><td>Verapamil/diltiazem; digoxin, amiodarone</td></tr>
 <tr><td>Doses (start → target)</td><td><b>Bisoprolol 1.25 → 10 mg od</b>; carvedilol 3.125 mg bid → 25-50 mg bid; metoprolol CR/XL 12.5-25 → 200 mg od</td></tr></table>
-<ul><li><b>Where:</b> in the community in stable patients; <span class="k">not in unstable patients admitted with worsening HF</span>.</li>
+<ul><li><b>Where:</b> in the community in stable patients; not in unstable patients admitted with worsening HF.</li>
 <li><b>How:</b> start low, <b>double every 2-4 weeks</b>; some β-blocker is better than none; monitor BP, HR and clinical status.</li>
-<li><b>Tell patients:</b> improvement may take <span class="k">3-6 months, with some early deterioration</span>; don't stop without advice; <b>weigh daily</b> and increase the diuretic if weight rises 1.5-2.0 kg over &gt;2 days.</li></ul>
+<li><b>Tell patients:</b> improvement may take 3-6 months, with some early deterioration; don't stop without advice; <b>weigh daily</b> and increase the diuretic if weight rises 1.5-2.0 kg over &gt;2 days.</li></ul>
 <table class="tbl"><tr><th>Problem</th><th>What to do</th></tr>
 <tr><td>More congestion</td><td>Increase diuretic and/or halve the β-blocker</td></tr>
 <tr><td>Marked fatigue or bradycardia</td><td>Halve the β-blocker; review in 1-2 weeks; serious deterioration → halve or stop, specialist</td></tr>
@@ -3282,7 +3282,7 @@ secs:[
 <tr><td>Doses (start → target)</td><td>Spironolactone 25 mg od or alternate days → 25-50 mg od; eplerenone 25 → 50 mg od</td></tr></table>
 <ul><li><b>Monitor bloods</b> at 1, 4, 8 and 12 weeks; 6, 9 and 12 months; then every 6 months.</li>
 <li><span class="k">K+ &gt;5.5 or Cr &gt;221 → reduce to 25 mg alternate days; K+ ≥6.0 or Cr &gt;310 → stop immediately</span>, specialist.</li>
-<li><b>Tell patients:</b> improvement in weeks to months; avoid NSAIDs and salt substitutes; <span class="k">stop the drug and call if diarrhea or vomiting</span> (dehydration raises K+ and Cr).</li>
+<li><b>Tell patients:</b> improvement in weeks to months; avoid NSAIDs and salt substitutes; stop the drug and call if diarrhea or vomiting (dehydration raises K+ and Cr).</li>
 <li>Main concern is <b>hyperkalemia (K+ ≥6.0)</b>, and the risk is greater when spironolactone is combined with an ACEi <i>and</i> an ARB. Men may get <span class="k">breast discomfort or gynaecomastia</span> with spironolactone.</li></ul>
 `},
 {t:"ARBs", lo:[4], y:"M", h:`
@@ -3308,7 +3308,7 @@ secs:[
 <p class="why">The algorithm ties every drug and device together, and "who gets an ICD or CRT" (LVEF ≤35%) is a stock question.</p>
 <ul><li><b>ICD</b> (implantable cardioverter-defibrillator) for "at-risk" systolic HF: in SCD-HeFT (LVEF ≤35%), primary-prevention ICD lowered all-cause mortality compared with amiodarone or placebo; it <span class="k">prevents sudden death from ventricular arrhythmia</span>.</li>
 <li><b>LBBB / intraventricular conduction delay</b> occurs in 15% of the general HF population and &gt;30% of moderate-severe HF, and predicts worse outcomes. Asynchronous LV activation causes abnormal septal motion, reduced dP/dt, pulse pressure, EF and CO, shorter diastolic filling and longer MR.</li>
-<li><b>CRT</b> (cardiac resynchronisation) adds an LV lead placed in a mid-lateral coronary vein so both ventricles are paced together. In RAFT, <span class="k">ICD-CRT reduced death or HF admission compared with ICD alone</span> in NYHA II and III.</li></ul>
+<li><b>CRT</b> (cardiac resynchronisation) adds an LV lead placed in a mid-lateral coronary vein so both ventricles are paced together. In RAFT, ICD-CRT reduced death or HF admission compared with ICD alone in NYHA II and III.</li></ul>
 <ol class="steps"><li><b>LVEF ≤40% with symptoms</b> → triple therapy: <span class="k">ACEi (or ARB if intolerant), β-blocker, MRA</span>, titrated to target or maximum tolerated dose.</li>
 <li>Reassess symptoms. NYHA I: continue. NYHA II-IV in sinus rhythm with HR ≥70: <b>add ivabradine</b> and switch ACEi/ARB to <b>ARNI</b> for eligible patients. NYHA II-IV with HR &lt;70, AF or a pacemaker: switch to ARNI.</li>
 <li>Reassess symptoms and LVEF. NYHA I or LVEF &gt;35%: continue, reassess every 1-3 years. <span class="k">NYHA I-III with LVEF ≤35%: refer for ICD/CRT</span>. NYHA IV: consider hydralazine/nitrates, advanced HF therapy (mechanical support, transplant) and palliative care.</li></ol>
@@ -3322,10 +3322,10 @@ cards:[["Define HF with recovered EF.","Previous HFrEF that has recovered to an 
 big:"A patient approaching stage D tells you (I NEED HELP); at that point standard drugs may stop helping, and the options become inotropes, a ventricular assist device or a transplant as a bridge or destination, with palliative care brought in earlier than it usually is.",
 los:["Review definitions of advanced heart failure","Identify when a patient is approaching end-stage heart failure","Discuss therapies for advanced heart failure including mechanical circulatory support and transplant","Outline the importance of palliative care in end-stage heart failure"],
 secs:[
-{t:"What advanced heart failure is", lo:[1], y:"M", h:`
+{t:"What advanced heart failure is", lo:[1], y:"L", h:`
 <p class="why">Recognising stage D matters because the options (and the conversation with the patient) change completely.</p>
-<ul><li>The lecturer's definition: <b>the inability of the heart to provide adequate flow to the organs</b>. It cannot deal with what it is supplied, so you get <b>congestion</b> and <b>poor perfusion</b> (the warm/cold, wet/dry profiles from the Clinical Presentation lecture). The <span class="k">"cold" patient</span> (low perfusion at rest) marks advanced disease.</li>
-<li><b>ACC/AHA stage D</b>: advanced disease needing hospital-based support, including heart transplant or palliative care. Stage D is <span class="k">1-5% of the HF population</span> at any time; its treatment staircase adds inotropes, then VAD or transplantation, then hospice.</li></ul>
+<ul><li>The lecturer's definition: <b>the inability of the heart to provide adequate flow to the organs</b>. It cannot deal with what it is supplied, so you get <b>congestion</b> and <b>poor perfusion</b> (the warm/cold, wet/dry profiles from the Clinical Presentation lecture). The "cold" patient (low perfusion at rest) marks advanced disease.</li>
+<li><b>ACC/AHA stage D</b>: advanced disease needing hospital-based support, including heart transplant or palliative care. Stage D is 1-5% of the HF population at any time; its treatment staircase adds inotropes, then VAD or transplantation, then hospice.</li></ul>
 <p><b>Why it matters to recognise stage D:</b> it acknowledges your limits with a complex condition; it lets the patient be considered for specialised therapies concentrated in a few centres; and it informs the patient about the seriousness and prognosis.</p>
 `},
 {t:"Recognising the approach to end stage: I NEED HELP", lo:[2], y:"H", h:`
@@ -3341,7 +3341,7 @@ secs:[
 <tr><td><b>E</b></td><td>Edema / escalating diuretics</td><td>Persistent edema or frequent diuretic changes</td></tr>
 <tr><td><b>L</b></td><td>Low blood pressure</td><td>Consistently SBP &lt;90 mmHg</td></tr>
 <tr><td><b>P</b></td><td>Prognostic medications</td><td><span class="k">Need to reduce, or inability to up-titrate, GDMT</span></td></tr></table>
-<p>Once identified, refer to a centre offering advanced care (VAD, transplant). <span class="k">Being referred or seen at a transplant centre does not mean being "listed"</span>; very few advanced HF patients are eventually listed.</p>
+<p>Once identified, refer to a centre offering advanced care (VAD, transplant). Being referred or seen at a transplant centre does not mean being "listed"; very few advanced HF patients are eventually listed.</p>
 `},
 {t:"Inotropes when standard therapy fails", lo:[2,3], y:"M", h:`
 <p class="why">Inotropes feel like the obvious fix for a weak heart, but they don't prolong life; knowing their role avoids a common trap.</p>
@@ -3357,7 +3357,7 @@ secs:[
 <li><b>After transplant:</b> intensive rehabilitation (patients are frail); <span class="k">immunosuppression, most often tacrolimus + mycophenolate + prednisone</span>; prophylaxis against opportunistic infection (pneumocystis, CMV); <b>routine endomyocardial biopsies to look for rejection</b>.</li></ul>
 <table class="tbl"><tr><th>Deaths after transplant</th><th>Causes</th></tr>
 <tr><td>Early</td><td>Infection, rejection, vasoplegia, cerebrovascular events</td></tr>
-<tr><td>Late</td><td><span class="k">Cardiac allograft vasculopathy</span>, malignancy, infection/rejection</td></tr></table>
+<tr><td>Late</td><td>Cardiac allograft vasculopathy, malignancy, infection/rejection</td></tr></table>
 <p>Registry survival curves show median survival of about 8.4 years for 1982-1991 transplants and 10.7 years for 1992-2001, improving with each era; US transplant numbers have risen to over 3,000 a year.</p>
 `},
 {t:"Ventricular assist devices", lo:[3], y:"H", h:`
@@ -3366,7 +3366,7 @@ secs:[
 <div class="cmp"><div><h5>Axial flow</h5><ul><li>Blood travels in the same direction as the rotor</li><li>Blood contacts static parts (stators)</li><li>Less sensitive to afterload</li><li>May offload the ventricle better</li></ul></div><div><h5>Centrifugal flow</h5><ul><li>Blood enters perpendicular to the rotor</li><li>Rotor can float without contact (magnetic levitation)</li><li>More sensitive to afterload</li><li>Physiological changes affect offloading</li></ul></div></div>
 <p>A VAD needs four things to work: a well-positioned, unimpeded pump (inflow cannula, rotor, outflow cannula); an intact <b>driveline</b> (power and information); a functioning <b>controller</b>; and a <b>power supply</b> (battery or mains).</p>
 <ul><li><b>Indications</b> (same logic as inotropes): <span class="k">bridge to another therapy or decision, or destination therapy</span>. A patient with a contraindication to transplant may still be a VAD candidate.</li>
-<li><b>Complications</b> (most to least common): <span class="k">driveline infection</span>, GI bleeding, stroke/intracranial hemorrhage, device thrombosis, pump malfunction.</li></ul>
+<li><b>Complications</b> (most to least common): <span class="k">driveline infection</span>, GI bleeding, <span class="k">stroke/intracranial hemorrhage</span>, device thrombosis, pump malfunction.</li></ul>
 `},
 {t:"Palliative care in heart failure", lo:[4], y:"M", h:`
 <p class="why">Every advanced HF patient needs this conversation, and the reason it comes late is the testable point.</p>
@@ -5696,10 +5696,10 @@ const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" ${o.a?`text-anchor="${o.a}"`:''} 
 /* ================= WEEK 1 VISUALS: the normal heart ================= */
 Object.assign(VTXT,{
 c1ap:['Action potentials and their channels','Pick a cell type, then a phase. The trace highlights that phase and the panel shows which channels are open and which way the ions move.','Ventricular cells rest at about −90 mV (K+ leak). Phase 0 is fast Na+ in, phase 2 is the plateau where slow Ca2+ in balances K+ out, phase 3 is K+ out. SA node cells rest at −55 to −60 mV and leak positive ions in until they fire at about −40 mV; skeletal muscle has the Na+ spike but no plateau.'],
-c1ecg:['ECG paper: rate, intervals and ST changes','Drag the slider to change the gap between beats (in large boxes). Pick an interval to measure it on the first complex, and a pattern to see how ischemia and infarction change the complex.','Small box 40 ms, large box 0.2 s: HR = 300 ÷ large boxes = 60 ÷ RR (s). Normal PR 120-200 ms, QRS 80-120 ms, QTc ≤ 440 (male) or ≤ 460 (female). ST elevation = transmural infarction, ST depression = subendocardial ischemia, T inversion = ischemia or evolving infarct, Q waves = completed infarct.'],
-c1wig:['The cardiac cycle, one phase at a time','Press a phase (or let it play). The shaded band marks that phase on the pressure, volume, ECG and heart-sound traces; the panel lists valves and markers.','All four valves are closed in isovolumetric contraction and relaxation. S1 (AV valves close) starts isovolumetric contraction; S2 (aortic and pulmonary close) starts isovolumetric relaxation, at the dicrotic notch. The ECG comes slightly before the mechanical event it triggers.'],
+c1ecg:['ECG paper: rate, intervals and ST changes','Pick a pattern to see how ischemia and infarction change the complex, then an interval to measure on the first complex. Drag the slider to change the gap between beats (in large boxes).','Small box 40 ms, large box 0.2 s: HR = 300 ÷ large boxes = 60 ÷ RR (s). Normal PR 120-200 ms, QRS 80-120 ms, QTc ≤ 440 (male) or ≤ 460 (female). ST elevation = transmural infarction, ST depression = subendocardial ischemia, T inversion = ischemia or evolving infarct, Q waves = completed infarct.'],
+c1wig:['The cardiac cycle, one phase at a time','Pick a phase, or let it play. The shaded band marks that phase on the pressure, volume, ECG and heart-sound traces; the panel lists valves and markers.','All four valves are closed in isovolumetric contraction and relaxation. S1 (AV valves close) starts isovolumetric contraction; S2 (aortic and pulmonary close) starts isovolumetric relaxation, at the dicrotic notch. The ECG comes slightly before the mechanical event it triggers.'],
 c1pv:['Pressure-volume loop: preload, afterload, contractility','Pick a preset or drag the sliders. The grey loop is normal for comparison; the dashed lines are the filling (diastolic) curve and the end-systolic line.','The loop runs counter-clockwise and its width is the stroke volume. Systolic failure (weak contractility) shifts the loop right with a low EF; diastolic failure (stiff ventricle) keeps the EF but needs a much higher filling pressure, which backs up into the lungs.'],
-c1fs:['Frank-Starling curves and afterload','Drag preload (EDV). Compare the normal heart, the failing heart and the heart with more contractility, then switch afterload to high.','More stretch gives more stroke volume until the curve flattens. The failing heart\'s curve is low and flat, so extra volume mostly adds congestion; more contractility lifts the curve. A normal heart barely notices a rise in afterload, but the failing heart\'s stroke volume falls sharply.']
+c1fs:['Frank-Starling curves and afterload','Pick a heart (normal, failing or more contractile), then drag preload (EDV) and switch afterload to high.','More stretch gives more stroke volume until the curve flattens. The failing heart\'s curve is low and flat, so extra volume mostly adds congestion; more contractility lifts the curve. A normal heart barely notices a rise in afterload, but the failing heart\'s stroke volume falls sharply.']
 });
 
 const c1cl=(v,a,z)=>Math.min(z,Math.max(a,isNaN(v)?a:v));
@@ -5715,35 +5715,35 @@ V.c1ap=el=>{
  const M=[
   {n:'Ventricular muscle',pts:[[0,-90],[40,-90],[44,22],[50,10],[60,4],[150,1],[230,-7],[250,-18],[270,-42],[290,-70],[305,-85],[320,-90],[400,-90]],
    ph:[
-    {n:'4',t:'Phase 4: resting potential',r:[[0,40],[320,400]],ch:[['Na+ (fast)','closed, ready',SHUT,''],['Ca2+ (slow)','closed',SHUT,''],['K+ (leak)','open',OPEN,'out']],tx:'K+ leak channels (and the Na+/K+ pump) hold the cell at about −90 mV, negative inside.'},
-    {n:'0',t:'Phase 0: depolarization',r:[[40,44]],ch:[['Na+ (fast)','OPEN',OPEN,'in'],['Ca2+ (slow)','starting to open',SHUT,''],['K+','mostly closed',SHUT,'']],tx:'At threshold the fast voltage-gated Na+ channels open and Na+ rushes in: the rapid upstroke.'},
-    {n:'1',t:'Phase 1: early repolarization',r:[[44,60]],ch:[['Na+ (fast)','inactivated',INACT,''],['Ca2+ (slow)','opening',SHUT,''],['K+','open',OPEN,'out']],tx:'The fast Na+ channels close (inactivate) and K+ channels open, so K+ leaves: a small notch.'},
-    {n:'2',t:'Phase 2: plateau',r:[[60,240]],ch:[['Na+ (fast)','inactivated',INACT,''],['Ca2+ (slow)','OPEN',OPEN,'in'],['K+','open',OPEN,'out']],tx:'Slow Ca2+ channels let Ca2+ in at the same rate K+ leaves, so the voltage stays flat. This plateau is what skeletal muscle lacks, and its Ca2+ triggers contraction.'},
-    {n:'3',t:'Phase 3: late repolarization',r:[[240,320]],ch:[['Na+ (fast)','recovering',SHUT,''],['Ca2+ (slow)','closed',SHUT,''],['K+','open',OPEN,'out']],tx:'The Ca2+ channels close while K+ keeps flowing out, so the cell returns to −90 mV.'}]},
+    {n:'4',at:[360,-80],t:'Phase 4: resting potential',r:[[0,40],[320,400]],ch:[['Na+ (fast)','closed, ready',SHUT,''],['Ca2+ (slow)','closed',SHUT,''],['K+ (leak)','open',OPEN,'out']],tx:'K+ leak channels (and the Na+/K+ pump) hold the cell at about −90 mV, negative inside.'},
+    {n:'0',at:[42,30],t:'Phase 0: depolarization',r:[[40,44]],ch:[['Na+ (fast)','OPEN',OPEN,'in'],['Ca2+ (slow)','starting to open',SHUT,''],['K+','mostly closed',SHUT,'']],tx:'At threshold the fast voltage-gated Na+ channels open and Na+ rushes in: the rapid upstroke.'},
+    {n:'1',at:[52,20],t:'Phase 1: early repolarization',r:[[44,60]],ch:[['Na+ (fast)','inactivated',INACT,''],['Ca2+ (slow)','opening',SHUT,''],['K+','open',OPEN,'out']],tx:'The fast Na+ channels close (inactivate) and K+ channels open, so K+ leaves: a small notch.'},
+    {n:'2',at:[150,14],t:'Phase 2: plateau',r:[[60,240]],ch:[['Na+ (fast)','inactivated',INACT,''],['Ca2+ (slow)','OPEN',OPEN,'in'],['K+','open',OPEN,'out']],tx:'Slow Ca2+ channels let Ca2+ in at the same rate K+ leaves, so the voltage stays flat. This plateau is what skeletal muscle lacks, and its Ca2+ triggers contraction.'},
+    {n:'3',at:[283,-48],t:'Phase 3: late repolarization',r:[[240,320]],ch:[['Na+ (fast)','recovering',SHUT,''],['Ca2+ (slow)','closed',SHUT,''],['K+','open',OPEN,'out']],tx:'The Ca2+ channels close while K+ keeps flowing out, so the cell returns to −90 mV.'}]},
   {n:'SA node',pts:[[0,-60],[60,-57],[150,-51],[220,-44],[240,-40],[255,-28],[270,-10],[285,3],[295,6],[305,3],[320,-10],[340,-30],[355,-48],[370,-58],[385,-60],[400,-59]],
    ph:[
-    {n:'4',t:'Phase 4: pacemaker drift',r:[[0,240],[370,400]],ch:[['Na+/Ca2+ leak','open',OPEN,'in'],['Ca2+ (voltage-gated)','closed',SHUT,''],['K+','closing',SHUT,'']],tx:'No true rest: starting near −55 to −60 mV, a leak of Na+ and Ca2+ into the cell makes the voltage drift up toward threshold (about −40 mV). This is rhythmicity.'},
-    {n:'0',t:'Phase 0: nodal upstroke',r:[[240,295]],ch:[['Na+/Ca2+ leak','open',OPEN,'in'],['Ca2+ (voltage-gated)','OPEN',OPEN,'in'],['K+','closed',SHUT,'']],tx:'At about −40 mV voltage-gated Ca2+ channels open and fire the action potential; the upstroke is slower than in muscle.'},
-    {n:'3',t:'Phase 3: repolarization',r:[[295,370]],ch:[['Na+/Ca2+ leak','reduced',SHUT,''],['Ca2+ (voltage-gated)','closed',SHUT,''],['K+','open',OPEN,'out']],tx:'Inward channels close and voltage-gated K+ channels open, returning the cell toward −60 mV, and the drift starts again.'}]},
+    {n:'4',at:[130,-64],t:'Phase 4: pacemaker drift',r:[[0,240],[370,400]],ch:[['Na+/Ca2+ leak','open',OPEN,'in'],['Ca2+ (voltage-gated)','closed',SHUT,''],['K+','closing',SHUT,'']],tx:'No true rest: starting near −55 to −60 mV, a leak of Na+ and Ca2+ into the cell makes the voltage drift up toward threshold (about −40 mV). This is rhythmicity.'},
+    {n:'0',at:[252,-10],t:'Phase 0: nodal upstroke',r:[[240,295]],ch:[['Na+/Ca2+ leak','open',OPEN,'in'],['Ca2+ (voltage-gated)','OPEN',OPEN,'in'],['K+','closed',SHUT,'']],tx:'At about −40 mV voltage-gated Ca2+ channels open and fire the action potential; the upstroke is slower than in muscle.'},
+    {n:'3',at:[350,-24],t:'Phase 3: repolarization',r:[[295,370]],ch:[['Na+/Ca2+ leak','reduced',SHUT,''],['Ca2+ (voltage-gated)','closed',SHUT,''],['K+','open',OPEN,'out']],tx:'Inward channels close and voltage-gated K+ channels open, returning the cell toward −60 mV, and the drift starts again.'}]},
   {n:'Skeletal muscle',pts:[[0,-90],[40,-90],[41.5,30],[43,5],[45,-78],[48,-93],[56,-90],[400,-90]],
    ph:[
-    {n:'Rest',t:'Resting',r:[[0,40],[56,400]],ch:[['Na+ (fast)','closed, ready',SHUT,''],['Ca2+','none at the membrane',SHUT,''],['K+ (leak)','open',OPEN,'out']],tx:'Rests near −90 mV like cardiac muscle.'},
-    {n:'Depol',t:'Depolarization',r:[[40,41.5]],ch:[['Na+ (fast)','OPEN',OPEN,'in'],['Ca2+','no plateau channel',SHUT,''],['K+','closed',SHUT,'']],tx:'The same fast Na+ spike as cardiac muscle...'},
-    {n:'Repol',t:'Repolarization',r:[[41.5,56]],ch:[['Na+ (fast)','inactivated',INACT,''],['Ca2+','no plateau channel',SHUT,''],['K+','open',OPEN,'out']],tx:'...but repolarization follows at once: no plateau, so the action potential lasts only a few milliseconds.'}]}];
+    {n:'Rest',at:[200,-80],t:'Resting',r:[[0,40],[56,400]],ch:[['Na+ (fast)','closed, ready',SHUT,''],['Ca2+','none at the membrane',SHUT,''],['K+ (leak)','open',OPEN,'out']],tx:'Rests near −90 mV like cardiac muscle.'},
+    {n:'Depol',at:[46,24,'start'],t:'Depolarization',r:[[40,41.5]],ch:[['Na+ (fast)','OPEN',OPEN,'in'],['Ca2+','no plateau channel',SHUT,''],['K+','closed',SHUT,'']],tx:'The same fast Na+ spike as cardiac muscle...'},
+    {n:'Repol',at:[52,-58,'start'],t:'Repolarization',r:[[41.5,56]],ch:[['Na+ (fast)','inactivated',INACT,''],['Ca2+','no plateau channel',SHUT,''],['K+','open',OPEN,'out']],tx:'...but repolarization follows at once: no plateau, so the action potential lasts only a few milliseconds.'}]}];
  let m=0,p=0;
- b.innerHTML=`<svg viewBox="0 0 480 220" class="vz"></svg><div class="vctl">${pills(M.map(x=>x.n),0,'pm')}</div><div class="vctl pph"></div><div class="vinfo"></div>`;
+ b.innerHTML=`<div class="vctl"><span class="small">Cell:</span>${pills(M.map(x=>x.n),0,'pm')}</div><div class="vctl pph"></div><svg viewBox="0 0 480 220" class="vz"></svg><div class="vinfo"></div>`;
  const sv=b.querySelector('svg'),info=b.querySelector('.vinfo'),pp=b.querySelector('.pph');
  const X=t=>40+t/400*290,Y=v=>195-(v+100)/140*175;
- const drawPills=()=>{pp.innerHTML=pills(M[m].ph.map(x=>m===2?x.t:'Phase '+x.n),p,'pq');pp.querySelectorAll('.pill').forEach(q=>q.onclick=()=>{p=+q.dataset.i;setPills(pp,p);draw();});};
+ const drawPills=()=>{pp.innerHTML='<span class="small">Phase:</span>'+pills(M[m].ph.map(x=>m===2?x.t:x.n),p,'pq');pp.querySelectorAll('.pill').forEach(q=>q.onclick=()=>{p=+q.dataset.i;setPills(pp,p);draw();});};
  const draw=()=>{
   const C=M[m],P=C.ph[p];
   let g=T(40,12,'Membrane potential (mV)',{s:11.5,w:700});
-  [-90,-60,-40,0,20].forEach(v=>{g+=`<line x1="40" x2="330" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" ${v===-40&&m===1?'stroke-dasharray="5 4"':''}/>`+T(35,Y(v)+4,v,{a:'end',s:10,c:'var(--mute)'});});
-  if(m===1)g+=T(328,Y(-40)-4,'threshold ≈ −40',{a:'end',s:10,c:'var(--mute)'});
-  g+=T(185,214,m===2?'time (a few ms shown on the same axis)':'time (one beat)',{a:'middle',s:10,c:'var(--mute)'});
+  [-90,-60,-40,0,20].forEach(v=>{g+=`<line x1="40" x2="330" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" ${v===-40&&m===1?'stroke-dasharray="5 4"':''}/>`+T(35,Y(v)+4,v,{a:'end',s:9.5,c:'var(--mute)'});});
+  if(m===1)g+=T(328,Y(-40)-4,'threshold ≈ −40',{a:'end',s:10.5,c:'var(--mute)'});
+  g+=T(185,214,'Time (one cardiac beat; the skeletal spike lasts a few ms)',{a:'middle',s:10.5,c:'var(--mute)'});
   g+=`<path d="${c1path(C.pts,X,Y)}" fill="none" stroke="var(--line)" stroke-width="3"/>`;
   P.r.forEach(r=>{g+=`<path d="${c1path(c1seg(C.pts,r[0],r[1]),X,Y)}" fill="none" stroke="var(--vio)" stroke-width="4.5" stroke-linecap="round"/>`;});
-  if(m===0){[['0',42,30],['1',52,20],['2',150,14],['3',283,-48],['4',360,-80]].forEach(a=>{g+=T(X(a[1]),Y(a[2]),a[0],{a:'middle',s:12,w:800,c:'var(--mute)',h:1});});}
+  C.ph.forEach(q=>{g+=T(X(q.at[0]),Y(q.at[1]),q.n,{a:q.at[2]||'middle',s:12,w:800,c:'var(--mute)',h:1});});
   // channel panel
   g+=T(405,12,'Channels',{a:'middle',s:11.5,w:700});
   P.ch.forEach((c,i)=>{const y0=30+i*58;
@@ -5768,9 +5768,9 @@ V.c1ecg=el=>{
   {n:'Q waves',tx:'<b>Q waves</b> = a completed transmural infarction; they persist on later ECGs.'}];
  const INT=[{n:'None'},{n:'PR',a:0,z:160,txt:'PR 160 ms (4 small boxes): normal 120-200 ms'},{n:'QRS',a:160,z:260,txt:'QRS 100 ms (2.5 small boxes): normal 80-120 ms'},{n:'QT',a:160,z:520,txt:'QT 360 ms: corrected QT normal ≤ 440 (male), ≤ 460 (female)'}];
  let boxes=4,mo=0,iv=0;
- b.innerHTML=`<svg viewBox="0 0 480 196" class="vz"></svg>
- <div><label class="small" style="display:block;margin-top:4px">Large boxes between beats: <b class="bxv"></b></label><input type="range" min="2.75" max="7" step="0.25" value="${boxes}" class="rng2 rbx" aria-label="Large boxes between beats"></div>
- <div class="vctl">${pills(MORPH.map(x=>x.n),0,'pmo')}</div><div class="vctl"><span class="small">Measure:</span>${pills(INT.map(x=>x.n),0,'piv')}</div><div class="vinfo"></div>`;
+ b.innerHTML=`<div class="vctl"><span class="small">Pattern:</span>${pills(MORPH.map(x=>x.n),0,'pmo')}</div><div class="vctl"><span class="small">Measure:</span>${pills(INT.map(x=>x.n),0,'piv')}</div>
+ <div class="vctl" style="flex-direction:column;align-items:stretch;gap:0"><label class="small">Large boxes between beats: <b class="bxv"></b></label><input type="range" min="2.75" max="7" step="0.25" value="${boxes}" class="rng2 rbx" aria-label="Large boxes between beats"></div>
+ <svg viewBox="0 0 480 196" class="vz"></svg><div class="vinfo"></div>`;
  const sv=b.querySelector('svg'),info=b.querySelector('.vinfo');
  const SB=6,x0=14,base=128,MV=10*SB; // 1 small box = 6 px; 1 mV = 10 mm
  const msX=ms=>x0+40+ms/40*SB; // calibration pulse takes the first ~40 px
@@ -5789,17 +5789,17 @@ V.c1ecg=el=>{
   for(let j=0;j<=28;j++){const y=20+j*SB;g+=`<line x1="${x0}" x2="${x0+W}" y1="${y}" y2="${y}" stroke="var(--rose-bg)" stroke-width="${j%5?0.6:1.4}"/>`;}
   g+=`<path d="M${x0} ${base} L${x0+6} ${base} L${x0+6} ${base-MV} L${x0+18} ${base-MV} L${x0+18} ${base} L${x0+40} ${base}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>`+T(x0+12,base-MV-5,'1 mV',{a:'middle',s:9.5,c:'var(--mute)'});
   const I=INT[iv];
-  if(iv){g+=`<rect x="${msX(I.a)}" y="22" width="${msX(I.z)-msX(I.a)}" height="164" fill="var(--saf-bg)" opacity=".85"/>`+T((msX(I.a)+msX(I.z))/2,34,I.n,{a:'middle',s:12,w:800,c:'var(--saf)',h:1});}
+  if(iv){g+=`<rect x="${msX(I.a)}" y="22" width="${msX(I.z)-msX(I.a)}" height="164" fill="var(--vio-bg)" opacity=".85"/>`+T((msX(I.a)+msX(I.z))/2,34,I.n,{a:'middle',s:12,w:800,c:'var(--vio)',h:1});}
   let d='';const tmax=(W-40)/SB*40;
   for(let t=0;t<=tmax;t+=4){const tb=t%RR,v=complex(tb,mo);d+=(t?'L':'M')+msX(t).toFixed(1)+' '+(base-v*MV).toFixed(1);}
   g+=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
   // RR marker between first two R waves
   const r1=msX(200),r2=msX(200+RR);
   if(r2<x0+W-4){g+=`<line x1="${r1}" x2="${r2}" y1="176" y2="176" stroke="var(--vio)" stroke-width="2"/><line x1="${r1}" x2="${r1}" y1="170" y2="182" stroke="var(--vio)" stroke-width="2"/><line x1="${r2}" x2="${r2}" y1="170" y2="182" stroke="var(--vio)" stroke-width="2"/>`+T((r1+r2)/2,172,'RR = '+boxes+' large boxes',{a:'middle',s:10.5,w:700,c:'var(--vio)',h:1});}
-  g+=T(x0,14,'25 mm/s · small box 40 ms, 0.1 mV · large box 0.2 s',{s:10.5,c:'var(--mute)'});
+  g+=T(x0,14,'25 mm/s · small box 40 ms, 0.1 mV · large box 0.2 s',{s:11.5,w:700});
   sv.innerHTML=g;
   b.querySelector('.bxv').textContent=boxes;
-  info.innerHTML=`<b>RR = ${boxes} large boxes = ${(RR/1000).toFixed(2)} s → HR = 60 ÷ ${(RR/1000).toFixed(2)} = ${Math.round(hr)} bpm</b> (300 ÷ ${boxes}).<div class="rx">${MORPH[mo].tx}</div>${iv?`<div class="small" style="margin-top:4px">${I.txt}</div>`:''}`;
+  info.innerHTML=`<b>RR = ${boxes} large boxes = ${(RR/1000).toFixed(2)} s → HR = 60 ÷ ${(RR/1000).toFixed(2)} = ${Math.round(hr)} bpm</b> (300 ÷ ${boxes}).<div class="rx">${MORPH[mo].tx}</div>${iv?`<p class="small" style="margin:6px 0 0">${I.txt}</p>`:''}`;
  };
  b.querySelector('.rbx').oninput=e=>{boxes=c1cl(+e.target.value,2.75,7);draw();};
  b.querySelectorAll('.pmo .pill').forEach(q=>q.onclick=()=>{mo=+q.dataset.i;setPills(b.querySelector('.pmo'),mo);draw();});
@@ -5817,15 +5817,15 @@ V.c1wig=el=>{
  const VOL=[[0,108],[0.05,110],[0.13,122],[0.18,122],[0.29,68],[0.42,52],[0.49,52],[0.62,98],[0.85,108]];
  const ecg=t=>{let v=0;if(t<0.07)v+=0.15*Math.sin(Math.PI*t/0.07);if(t>=0.11&&t<0.15)v+=c1lerp([[0.11,0],[0.115,-0.1],[0.125,1],[0.135,-0.25],[0.15,0]],t);if(t>=0.30&&t<0.40)v+=0.3*Math.sin(Math.PI*(t-0.30)/0.10);return v;};
  const PH=[
-  {s:'1 Atrial systole',n:'Atrial systole',r:[[0.05,0.13]],av:'open',sl:'closed',tx:'The atria contract and top up the ventricle (a small share at rest, more with fast rates or a stiff ventricle). Lost in atrial fibrillation.',mk:'P wave just before; <b>a</b> wave; S4 if the ventricle is stiff'},
-  {s:'2 Isovol. contraction',n:'Isovolumetric contraction',r:[[0.13,0.18]],av:'closed',sl:'closed',tx:'The ventricle contracts with <b>all valves closed</b>: pressure shoots up, volume stays at the end-diastolic volume (about 120 mL).',mk:'QRS; AV valves close = <b>S1</b>; <b>c</b> wave'},
-  {s:'3 Rapid ejection',n:'Rapid ejection',r:[[0.18,0.29]],av:'closed',sl:'open',tx:'LV pressure exceeds aortic pressure, the aortic valve opens and most of the stroke volume leaves; LV and aortic pressures are almost equal.',mk:'Atria filling behind closed AV valves'},
-  {s:'4 Reduced ejection',n:'Reduced ejection',r:[[0.29,0.42]],av:'closed',sl:'open',tx:'Ejection slows and the ventricles repolarize; volume falls toward the end-systolic volume (about 50 mL).',mk:'T wave; <b>v</b> wave building'},
-  {s:'5 Isovol. relaxation',n:'Isovolumetric relaxation',r:[[0.42,0.49]],av:'closed',sl:'closed',tx:'Aortic pressure is now above LV pressure, so the aortic valve shuts; with <b>all valves closed</b> the ventricle relaxes (an active, energy-using step) at constant volume.',mk:'Aortic and pulmonary valves close = <b>S2</b>; dicrotic notch'},
-  {s:'6 Rapid filling',n:'Rapid filling',r:[[0.49,0.62]],av:'open',sl:'closed',tx:'LV pressure falls below atrial pressure, the mitral valve opens and the full atrium empties quickly into the ventricle.',mk:'S3 if the ventricle is dilated; y descent'},
-  {s:'7 Diastasis',n:'Reduced filling (diastasis)',r:[[0.62,0.85],[0,0.05]],av:'open',sl:'closed',tx:'Slow filling with a gradual rise in ventricular pressure; then the cycle starts again with atrial systole.',mk:'Quiet: no sounds'}];
+  {s:'1. Atrial systole',n:'Atrial systole',r:[[0.05,0.13]],av:'open',sl:'closed',tx:'The atria contract and top up the ventricle (a small share at rest, more with fast rates or a stiff ventricle). Lost in atrial fibrillation.',mk:'P wave just before; <b>a</b> wave; S4 if the ventricle is stiff'},
+  {s:'2. Isovol. contraction',n:'Isovolumetric contraction',r:[[0.13,0.18]],av:'closed',sl:'closed',tx:'The ventricle contracts with <b>all valves closed</b>: pressure shoots up, volume stays at the end-diastolic volume (about 120 mL).',mk:'QRS; AV valves close = <b>S1</b>; <b>c</b> wave'},
+  {s:'3. Rapid ejection',n:'Rapid ejection',r:[[0.18,0.29]],av:'closed',sl:'open',tx:'LV pressure exceeds aortic pressure, the aortic valve opens and most of the stroke volume leaves; LV and aortic pressures are almost equal.',mk:'Atria filling behind closed AV valves'},
+  {s:'4. Reduced ejection',n:'Reduced ejection',r:[[0.29,0.42]],av:'closed',sl:'open',tx:'Ejection slows and the ventricles repolarize; volume falls toward the end-systolic volume (about 50 mL).',mk:'T wave; <b>v</b> wave building'},
+  {s:'5. Isovol. relaxation',n:'Isovolumetric relaxation',r:[[0.42,0.49]],av:'closed',sl:'closed',tx:'Aortic pressure is now above LV pressure, so the aortic valve shuts; with <b>all valves closed</b> the ventricle relaxes (an active, energy-using step) at constant volume.',mk:'Aortic and pulmonary valves close = <b>S2</b>; dicrotic notch'},
+  {s:'6. Rapid filling',n:'Rapid filling',r:[[0.49,0.62]],av:'open',sl:'closed',tx:'LV pressure falls below atrial pressure, the mitral valve opens and the full atrium empties quickly into the ventricle.',mk:'S3 if the ventricle is dilated; y descent'},
+  {s:'7. Diastasis',n:'Reduced filling (diastasis)',r:[[0.62,0.85],[0,0.05]],av:'open',sl:'closed',tx:'Slow filling with a gradual rise in ventricular pressure; then the cycle starts again with atrial systole.',mk:'Quiet: no sounds'}];
  let ph=1;
- b.innerHTML=`<svg viewBox="0 0 480 300" class="vz"></svg><div class="vctl">${pills(PH.map(x=>x.s),ph,'pw')}</div><div class="vinfo"></div>`;
+ b.innerHTML=`<div class="vctl">${pills(PH.map(x=>x.s),ph,'pw')}</div><svg viewBox="0 0 480 300" class="vz"></svg><div class="vinfo"></div>`;
  const sv=b.querySelector('svg'),info=b.querySelector('.vinfo');
  const X=t=>62+t/TT*404,YP=p=>150-p*0.98,YV=v=>222-(v-50)*0.72,YE=v=>262-v*22;
  const line=(pts,Y,f)=>{let d='';for(let i=0;i<=170;i++){const t=i/170*TT;d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(f(pts,t)).toFixed(1);}return d;};
@@ -5833,7 +5833,7 @@ V.c1wig=el=>{
   const P=PH[ph];let g='';
   P.r.forEach(r=>{g+=`<rect x="${X(r[0])}" y="16" width="${X(r[1])-X(r[0])}" height="280" fill="var(--vio-bg)"/>`;});
   [0,40,80,120].forEach(v=>{g+=`<line x1="62" x2="466" y1="${YP(v)}" y2="${YP(v)}" stroke="var(--line)"/>`+T(57,YP(v)+4,v,{a:'end',s:9.5,c:'var(--mute)'});});
-  g+=T(4,24,'mmHg',{s:10,c:'var(--mute)'})+T(4,170,'mL',{s:10,c:'var(--mute)'});
+  g+=T(4,24,'mmHg',{s:11.5,w:700})+T(4,170,'mL',{s:11.5,w:700});
   [60,90,120].forEach(v=>{g+=`<line x1="62" x2="466" y1="${YV(v)}" y2="${YV(v)}" stroke="var(--line)" stroke-dasharray="2 4"/>`+T(57,YV(v)+4,v,{a:'end',s:9.5,c:'var(--mute)'});});
   g+=`<path d="${line(AO,YP,c1smooth)}" fill="none" stroke="var(--bad)" stroke-width="2.2"/>`;
   g+=`<path d="${line(LV,YP,c1smooth)}" fill="none" stroke="var(--ink)" stroke-width="2.2"/>`;
@@ -5844,7 +5844,7 @@ V.c1wig=el=>{
   g+=T(470,YP(86),'Aorta',{a:'end',s:10.5,w:700,c:'var(--bad)',h:1})+T(X(0.25),YP(124),'LV',{a:'middle',s:10.5,w:700,c:'var(--ink)',h:1})+T(470,YP(9),'LA',{a:'end',s:10.5,w:700,c:'var(--sky)',h:1})+T(470,YV(112),'LV volume',{a:'end',s:10.5,w:700,c:'var(--vio)',h:1})+T(470,YE(0.55),'ECG',{a:'end',s:10.5,w:700,c:'var(--saf)',h:1});
   [['S4',0.11,1],['S1',0.16,0],['S2',0.425,0],['S3',0.53,1]].forEach(s=>{const x=X(s[1]);g+=`<line x1="${x}" x2="${x}" y1="282" y2="297" stroke="var(--mute)" stroke-width="${s[2]?1.2:2.4}" ${s[2]?'stroke-dasharray="2 2"':''}/>`+T(x,280,s[0],{a:'middle',s:10.5,w:800,c:s[2]?'var(--mute)':'var(--ink)'});});
   [['a',0.09,10],['c',0.16,8],['v',0.46,12]].forEach(w=>{g+=T(X(w[1]),YP(w[2])-5,w[0],{a:'middle',s:10,w:800,c:'var(--sky)',h:1});});
-  g+=T(X(0.435)+4,YP(104),'notch',{s:9.5,c:'var(--bad)',h:1});
+  g+=T(X(0.435)+4,YP(104),'notch',{s:10.5,c:'var(--bad)',h:1});
   sv.innerHTML=g;
   const st=(v,n)=>`<b style="color:${v==='open'?'var(--ok)':'var(--bad)'}">${n} ${v}</b>`;
   info.innerHTML=`<b>${P.n}.</b> ${P.tx}<div style="margin-top:4px">${st(P.av,'AV (mitral, tricuspid)')} · ${st(P.sl,'semilunar (aortic, pulmonary)')}</div><div class="rx">${P.mk}</div>`;
@@ -5861,11 +5861,11 @@ V.c1pv=el=>{
   {n:'Systolic failure (HFrEF)',edv:165,ao:75,ees:0.9,A:0.6,k:0.03,tx:'Systolic failure: weak contractility (flat end-systolic line), so the ventricle dilates (↑EDV, ↑ESV), EDP rises and SV and EF fall.'},
   {n:'Diastolic failure (HFpEF)',edv:112,ao:85,ees:2.6,A:1.0,k:0.04,tx:'Diastolic failure: a stiff ventricle (steep filling curve) needs a much higher EDP for the same volume; SV and EF are preserved.'}];
  let s=Object.assign({},PRE[0]),pi=0;const V0=10,VD=40;
- b.innerHTML=`<svg viewBox="0 0 480 240" class="vz"></svg>
- <div><label class="small" style="display:block;margin-top:4px">Preload (EDV): <b class="pv1"></b> mL</label><input type="range" min="80" max="200" step="1" class="rng2 r1" aria-label="End-diastolic volume">
- <label class="small" style="display:block">Afterload (aortic pressure when the valve opens): <b class="pv2"></b> mmHg</label><input type="range" min="50" max="130" step="1" class="rng2 r2" aria-label="Afterload">
- <label class="small" style="display:block">Contractility (end-systolic slope): <b class="pv3"></b></label><input type="range" min="0.6" max="4" step="0.1" class="rng2 r3" aria-label="Contractility"></div>
- <div class="vctl">${pills(PRE.map(x=>x.n),0,'ppv')}</div><div class="vinfo"></div>`;
+ b.innerHTML=`<div class="vctl"><span class="small">Preset:</span>${pills(PRE.map(x=>x.n),0,'ppv')}</div>
+ <div class="vctl" style="flex-direction:column;align-items:stretch;gap:0"><label class="small">Preload (EDV): <b class="pv1"></b> mL</label><input type="range" min="80" max="200" step="1" class="rng2 r1" aria-label="End-diastolic volume">
+ <label class="small">Afterload (aortic pressure when the valve opens): <b class="pv2"></b> mmHg</label><input type="range" min="50" max="130" step="1" class="rng2 r2" aria-label="Afterload">
+ <label class="small">Contractility (end-systolic slope): <b class="pv3"></b></label><input type="range" min="0.6" max="4" step="0.1" class="rng2 r3" aria-label="Contractility"></div>
+ <svg viewBox="0 0 480 240" class="vz"></svg><div class="vinfo"></div>`;
  const sv=b.querySelector('svg'),info=b.querySelector('.vinfo');
  const X=v=>50+(v-0)/230*410,Y=p=>215-p/170*200;
  const edp=(v,q)=>Math.max(0,q.A*(Math.exp(q.k*(v-VD))-1));
@@ -5879,14 +5879,14 @@ V.c1pv=el=>{
   const L=loop(s),N=loop(PRE[0]);let g='';
   [0,50,100,150].forEach(p=>{g+=`<line x1="50" x2="460" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)"/>`+T(45,Y(p)+4,p,{a:'end',s:9.5,c:'var(--mute)'});});
   [50,100,150,200].forEach(v=>{g+=T(X(v),230,v,{a:'middle',s:9.5,c:'var(--mute)'});});
-  g+=T(255,240,'LV volume (mL)',{a:'middle',s:10.5,c:'var(--mute)'})+T(50,12,'LV pressure (mmHg)',{s:10.5,c:'var(--mute)'});
+  g+=T(255,240,'LV volume (mL)',{a:'middle',s:10.5,c:'var(--mute)'})+T(50,12,'LV pressure (mmHg)',{s:11.5,w:700});
   let d='';for(let v=VD;v<=215;v+=3){const p=edp(v,s);if(p>165)break;d+=(d?'L':'M')+X(v).toFixed(1)+' '+Y(p).toFixed(1);}
   g+=`<path d="${d}" fill="none" stroke="var(--sky)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
   const vE=Math.min(215,V0+165/s.ees);g+=`<line x1="${X(V0)}" y1="${Y(0)}" x2="${X(vE)}" y2="${Y((vE-V0)*s.ees)}" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
   if(pi||s.edv!==120||s.ao!==80||s.ees!==2.5)g+=`<path d="${c1path(N.pts,X,Y)}Z" fill="none" stroke="var(--mute)" stroke-width="1.5" opacity=".6"/>`;
   g+=`<path d="${c1path(L.pts,X,Y)}Z" fill="var(--vio-bg)" stroke="var(--vio)" stroke-width="2.6"/>`;
   g+=T((X(L.esv)+X(s.edv))/2,Y(L.esp+30)-4,'SV '+Math.round(L.sv)+' mL',{a:'middle',s:11.5,w:800,c:'var(--saf)',h:1});
-  g+=T(X(s.edv)+5,Y(L.edpv)-4,'EDV',{s:10,w:700,c:'var(--vio)',h:1})+T(X(L.esv)-5,Y(L.esp)-4,'ESV',{a:'end',s:10,w:700,c:'var(--vio)',h:1});
+  g+=T(X(s.edv)+5,Y(L.edpv)-4,'EDV',{s:10.5,w:700,c:'var(--vio)',h:1})+T(X(L.esv)-5,Y(L.esp)-4,'ESV',{a:'end',s:10.5,w:700,c:'var(--vio)',h:1});
   sv.innerHTML=g;
   b.querySelector('.pv1').textContent=s.edv;b.querySelector('.pv2').textContent=s.ao;b.querySelector('.pv3').textContent=s.ees.toFixed(1);
   b.querySelector('.r1').value=s.edv;b.querySelector('.r2').value=s.ao;b.querySelector('.r3').value=s.ees;
@@ -5904,17 +5904,17 @@ V.c1fs=el=>{
  const b=frame(el,{t:'Frank-Starling curves and afterload'});
  const H=[{n:'Normal heart',mx:120,tau:65,af:0.93,c:'var(--ok)'},{n:'Failing heart',mx:55,tau:50,af:0.6,c:'var(--bad)'},{n:'↑ Contractility',mx:150,tau:60,af:0.95,c:'var(--vio)'}];
  let edv=120,h=0,hiA=0;
- b.innerHTML=`<svg viewBox="0 0 480 220" class="vz"></svg>
- <div><label class="small" style="display:block;margin-top:4px">Preload (EDV): <b class="fv"></b> mL</label><input type="range" min="70" max="240" step="1" value="${edv}" class="rng2 rf" aria-label="Preload"></div>
- <div class="vctl">${pills(H.map(x=>x.n),0,'ph')}</div><div class="vctl"><span class="small">Afterload:</span>${pills(['Normal','High'],0,'pa')}</div><div class="vinfo"></div>`;
+ b.innerHTML=`<div class="vctl"><span class="small">Heart:</span>${pills(H.map(x=>x.n),0,'ph')}</div><div class="vctl"><span class="small">Afterload:</span>${pills(['Normal','High'],0,'pa')}</div>
+ <div class="vctl" style="flex-direction:column;align-items:stretch;gap:0"><label class="small">Preload (EDV): <b class="fv"></b> mL</label><input type="range" min="70" max="240" step="1" value="${edv}" class="rng2 rf" aria-label="Preload"></div>
+ <svg viewBox="0 0 480 232" class="vz"></svg><div class="vinfo"></div>`;
  const sv=b.querySelector('svg'),info=b.querySelector('.vinfo');
  const X=v=>50+(v-60)/190*400,Y=s=>200-s/160*180;
  const SV=(q,v)=>Math.max(0,q.mx*(1-Math.exp(-(v-60)/q.tau)))*(hiA?q.af:1);
  const draw=()=>{
-  let g=`<rect x="${X(185)}" y="18" width="${X(250)-X(185)}" height="182" fill="var(--bad-bg)" opacity=".7"/>`+T((X(185)+X(250))/2,182,'congestion',{a:'middle',s:11,w:700,c:'var(--bad)'})+T((X(185)+X(250))/2,195,'(high filling pressure)',{a:'middle',s:9.5,c:'var(--bad)'});
+  let g=`<rect x="${X(185)}" y="18" width="${X(250)-X(185)}" height="182" fill="var(--bad-bg)" opacity=".7"/>`+T((X(185)+X(250))/2,182,'congestion',{a:'middle',s:10.5,w:700,c:'var(--bad)'})+T((X(185)+X(250))/2,195,'(high filling pressure)',{a:'middle',s:10.5,c:'var(--bad)'});
   [0,40,80,120,160].forEach(s=>{g+=`<line x1="50" x2="450" y1="${Y(s)}" y2="${Y(s)}" stroke="var(--line)"/>`+T(45,Y(s)+4,s,{a:'end',s:9.5,c:'var(--mute)'});});
   [80,120,160,200,240].forEach(v=>{g+=T(X(v),214,v,{a:'middle',s:9.5,c:'var(--mute)'});});
-  g+=T(50,12,'Stroke volume (mL)',{s:10.5,c:'var(--mute)'})+T(450,12,'preload: EDV (mL) →',{a:'end',s:10.5,c:'var(--mute)'});
+  g+=T(50,12,'Stroke volume (mL)',{s:11.5,w:700})+T(250,230,'Preload: EDV (mL)',{a:'middle',s:10.5,c:'var(--mute)'});
   H.forEach((q,i)=>{let d='';for(let v=60;v<=250;v+=4)d+=(v>60?'L':'M')+X(v).toFixed(1)+' '+Y(SV(q,v)).toFixed(1);g+=`<path d="${d}" fill="none" stroke="${q.c}" stroke-width="${i===h?3.2:1.6}" opacity="${i===h?1:.45}"/>`;g+=T(X(244),Y(SV(q,244))-6,q.n,{a:'end',s:10.5,w:700,c:q.c,h:1});});
   const q=H[h],y=SV(q,edv);
   g+=`<line x1="${X(edv)}" x2="${X(edv)}" y1="${Y(0)}" y2="${Y(y)}" stroke="var(--mute)" stroke-dasharray="3 3"/><circle cx="${X(edv)}" cy="${Y(y)}" r="6" fill="${q.c}" stroke="var(--panel)" stroke-width="2"/>`;
@@ -5939,9 +5939,9 @@ VMAPX['c1-pump']=Object.assign(VMAPX['c1-pump']||{},{'Preload and the Frank-Star
 
 /* ================= WEEK 2 VISUALS: heart rhythm ================= */
 Object.assign(VTXT,{
-c2avb:['AV block on a rhythm strip','Pick a rhythm. P waves are marked in blue and QRS complexes in red; PR intervals are labelled in ms and non-conducted P waves are circled.','First degree only lengthens the PR. Mobitz I lengthens the PR until a beat drops (AV node, usually benign); Mobitz II drops a beat with a fixed PR (infranodal, pacemaker). In complete block P waves and QRSs march independently and a slow escape keeps the ventricles going.'],
-c2reentry:['How a re-entry circuit starts','Choose a beat and watch the impulse (yellow) run through the two limbs. The β limb has the longer refractory period; red means refractory, green means ready.','A sinus beat runs down both limbs and the waves cancel. An early beat blocks in the β limb; only if the α limb conducts slowly enough does β recover in time, so the impulse turns back up β and loops: re-entry. Each lap sends a beat to the ventricle.'],
-c2wct:['Fast heart rate: what to do first','Answer three questions about the patient and the ECG. The path through the ACLS-style decision lights up with the likely rhythms and first treatment from the slides.','Stable → drugs, unstable → electricity, pulseless → CPR, shocks and drugs. A narrow regular rhythm gets vagal manoeuvres or adenosine; a wide one is VT until proven otherwise, and an IV calcium channel blocker is never given for it.'],
+c2avb:['AV block on a rhythm strip','Pick a rhythm. P waves are marked in teal and QRS complexes in red; PR intervals are labelled in ms and non-conducted P waves are circled.','First degree only lengthens the PR. Mobitz I lengthens the PR until a beat drops (AV node, usually benign); Mobitz II drops a beat with a fixed PR (infranodal, pacemaker). In complete block P waves and QRSs march independently and a slow escape keeps the ventricles going.'],
+c2reentry:['How a re-entry circuit starts','Pick a beat, then watch the impulse (the moving dot) run through the two limbs. The β limb has the longer refractory period; red means refractory, green means ready.','A sinus beat runs down both limbs and the waves cancel. An early beat blocks in the β limb; only if the α limb conducts slowly enough does β recover in time, so the impulse turns back up β and loops: re-entry. Each lap sends a beat to the ventricle.'],
+c2wct:['Fast heart rate: what to do first','Pick the patient\'s state, then the QRS width and the rhythm. The path through the ACLS-style decision lights up with the likely rhythms and first treatment from the slides.','Stable → drugs, unstable → electricity, pulseless → CPR, shocks and drugs. A narrow regular rhythm gets vagal manoeuvres or adenosine; a wide one is VT until proven otherwise, and an IV calcium channel blocker is never given for it.'],
 c2vw:['Vaughan Williams classes on the action potential','Pick a drug class. The dashed line shows how it changes the ventricular action potential (top) or the pacemaker cell (bottom), and the ECG strip shows what you would see.','Class I slows phase 0 and widens the QRS; Class III lengthens the plateau and the QT; Classes II and IV act on pacemaker cells, slowing the sinus rate and AV node. Adenosine and digoxin sit outside the classes but also block the AV node.'],
 c2chads:['CHADS-65: who needs an anticoagulant in AF','Tick what applies to the patient. The pathway is worked top to bottom and stops at the first yes.','Age 65 or more, or any CHADS2 factor (stroke/TIA, hypertension, CHF, diabetes), means an oral anticoagulant, DOAC preferred. Under 65 with only coronary or peripheral arterial disease means ASA 81 mg. Mechanical valves and moderate-severe mitral stenosis are outside the algorithm and get warfarin.']
 });
@@ -5959,7 +5959,7 @@ V.c2avb=el=>{
   {n:'3rd (nodal)',pp:700,av:1300,wide:false,tx:'Complete block in the AV node: P waves march through at their own rate, QRSs are regular and narrow (junctional escape, faster than 40 bpm), PR varies: AV dissociation.',v:'Pacemaker even if asymptomatic (sudden death risk).',vc:'var(--bad)'},
   {n:'3rd (infranodal)',pp:700,av:1750,wide:true,tx:'Complete block below the AV node: a slow wide ventricular escape (under 40 bpm) with P waves unrelated to the QRSs.',v:'Pacemaker even if asymptomatic; slow rates also lengthen the QT (torsade risk).',vc:'var(--bad)'}];
  let k=2;
- b.innerHTML=`${pills(R.map(r=>r.n),k,'pr')}<svg viewBox="0 0 480 200" class="vz"></svg><div class="vinfo"></div>`;
+ b.innerHTML=`<div class="vctl">${pills(R.map(r=>r.n),k,'pr')}</div><svg viewBox="0 0 480 200" class="vz"></svg><div class="vinfo"></div>`;
  const sv=b.querySelector('svg'),info=b.querySelector('.vinfo');
  const W=6000,X=t=>20+t/W*440,Y0=112;
  const g=(t,c,w,a)=>a*Math.exp(-((t-c)*(t-c))/(2*w*w));
@@ -5980,7 +5980,7 @@ V.c2avb=el=>{
    if(p.c)m+=`<line x1="${X(p.t)}" x2="${X(p.t+p.pr)}" y1="150" y2="150" stroke="var(--vio)" stroke-width="2"/>`+T((X(p.t)+X(p.t+p.pr))/2,166,p.pr,{a:'middle',s:10.5,w:700,c:'var(--vio)'});});
   Q.forEach(q=>{m+=`<line x1="${X(q.t)}" x2="${X(q.t)}" y1="172" y2="182" stroke="var(--bad)" stroke-width="2.5"/>`;});
   const hr=r.av?Math.round(60000/r.av):Math.round(60000/r.pp*Q.length/P.length);
-  sv.innerHTML=T(20,18,'P waves',{s:11,w:700,c:'var(--sky)'})+T(90,18,'QRS',{s:11,w:700,c:'var(--bad)'})+T(460,18,`atrial ${Math.round(60000/r.pp)} · ventricular ≈${hr} bpm`,{a:'end',s:11,c:'var(--mute)'})+gr+`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>`+m+(r.av?T(240,166,'PR varies: AV dissociation',{a:'middle',s:11,w:700,c:'var(--vio)'}):'');
+  sv.innerHTML=T(20,18,'P waves',{s:10.5,w:700,c:'var(--sky)'})+T(90,18,'QRS',{s:10.5,w:700,c:'var(--bad)'})+T(460,18,`atrial ${Math.round(60000/r.pp)} · ventricular ≈${hr} bpm`,{a:'end',s:10.5,c:'var(--mute)'})+gr+`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>`+m+(r.av?T(240,166,'PR varies: AV dissociation',{a:'middle',s:10.5,w:700,c:'var(--vio)'}):'');
   info.innerHTML=`<b>${r.n}.</b> ${r.tx}<div class="rx" style="color:${r.vc}">${r.v}</div>`;
  };
  b.querySelectorAll('.pr .pill').forEach(p=>p.onclick=()=>{k=+p.dataset.i;setPills(b.querySelector('.pr'),k);draw();});
@@ -5994,7 +5994,7 @@ V.c2reentry=el=>{
   {n:'Early beat, normal speed',tx:'A premature beat finds the β limb (long refractory period) still refractory and blocks there. It runs down α at normal speed, but when it reaches the bottom of β, β is still refractory: the impulse dies. Not enough slowing, no re-entry.'},
   {n:'Early beat + slow α',tx:'The premature beat blocks in β (uni-directional block) and creeps slowly down α. By the time it reaches the bottom, β has recovered, so it travels back up β and re-enters α, which has also recovered. The loop keeps going, firing the ventricle on every lap: tachycardia.'}];
  let k=2,beats=0,lastLap=-1;
- b.innerHTML=`${pills(S.map(s=>s.n),k,'rs')}<svg viewBox="0 0 480 230" class="vz"></svg><div class="vinfo"></div>`;
+ b.innerHTML=`<div class="vctl">${pills(S.map(s=>s.n),k,'rs')}</div><svg viewBox="0 0 480 230" class="vz"></svg><div class="vinfo"></div>`;
  const sv=b.querySelector('svg'),info=b.querySelector('.vinfo');
  const cx=240,cy=118,rr=58;
  // limb position: f 0 = top junction, 1 = bottom junction
@@ -6029,11 +6029,11 @@ V.c2reentry=el=>{
   if(s===2)g+=`<path d="${zig}" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`;
   g+=`<circle cx="${cx}" cy="${cy}" r="24" fill="var(--ink)"/>`;
   g+=T(cx-rr-14,cy+4,'α',{a:'end',s:18,w:800})+T(cx+rr+14,cy+4,'β',{s:18,w:800});
-  g+=T(cx-rr-14,cy+22,s===2?'slow':'fast',{a:'end',s:11,c:'var(--mute)'})+T(cx+rr+14,cy+22,'long refractory',{s:11,c:'var(--mute)'});
-  g+=T(cx+10,20,s===0?'sinus beat':'premature beat',{s:11.5,w:700,c:'var(--mute)'});
+  g+=T(cx-rr-14,cy+22,s===2?'slow':'fast',{a:'end',s:10.5,c:'var(--mute)'})+T(cx+rr+14,cy+22,'long refractory',{s:10.5,c:'var(--mute)'});
+  g+=T(cx+10,20,s===0?'Sinus beat':'Premature beat',{s:11.5,w:700});
   blocks.forEach(p=>{g+=`<line x1="${p[0]-9}" x2="${p[0]+9}" y1="${p[1]}" y2="${p[1]}" stroke="var(--bad)" stroke-width="4"/>`;});
   dots.forEach(p=>{g+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="7" fill="var(--saf)" stroke="var(--ink)" stroke-width="1.2"/>`;});
-  if(msg)g+=T(470,222,msg,{a:'end',s:11.5,w:700,c:s===2?'var(--bad)':'var(--mute)'});
+  if(msg)g+=T(470,222,msg,{a:'end',s:10.5,w:700,c:s===2?'var(--bad)':'var(--mute)'});
   sv.innerHTML=g;
  };
  const L=loop(el,t=>frameAt(t));
@@ -6046,9 +6046,9 @@ V.c2reentry=el=>{
 V.c2wct=el=>{
  const b=frame(el,{t:'Fast heart rate: what to do first'});
  let st=0,wd=0,rg=0;
- b.innerHTML=`<div class="vctl"><span class="small">Patient:</span>${pills(['Stable','Unstable','No pulse'],st,'q1 sm')}</div>
- <div class="vctl"><span class="small">QRS:</span>${pills(['Narrow','Wide (≥0.12 s)'],wd,'q2 sm')}</div>
- <div class="vctl"><span class="small">Rhythm:</span>${pills(['Regular','Irregular'],rg,'q3 sm')}</div>
+ b.innerHTML=`<div class="vctl"><span class="small">Patient:</span>${pills(['Stable','Unstable','No pulse'],st,'q1')}</div>
+ <div class="vctl"><span class="small">QRS:</span>${pills(['Narrow','Wide (≥0.12 s)'],wd,'q2')}</div>
+ <div class="vctl"><span class="small">Rhythm:</span>${pills(['Regular','Irregular'],rg,'q3')}</div>
  <svg viewBox="0 0 420 250" class="vz"></svg><div class="vinfo"></div>`;
  const sv=b.querySelector('svg'),info=b.querySelector('.vinfo');
  const OUT={
@@ -6074,10 +6074,10 @@ V.c2wct=el=>{
   g+=box(250,150,90,28,'Narrow',s0&&!wd,'sky')+box(350,150,64,28,'Wide',s0&&wd,'bad');
   g+=ln(295,178,250,200,s0&&!wd&&!rg)+ln(295,178,304,200,s0&&!wd&&rg)+ln(382,178,350,200,s0&&wd&&!rg)+ln(382,178,396,200,s0&&wd&&rg);
   g+=box(222,200,56,40,'SVT',key==='nr','sky')+box(282,200,44,40,'AF',key==='ni','sky')+box(330,200,40,40,'VT',key==='wr','bad')+box(374,200,44,40,'PVT',key==='wi','bad');
-  g+=T(12,176,'Then: regular or irregular?',{s:11,c:'var(--mute)'});
+  g+=T(12,176,'Then: regular or irregular?',{s:10.5,c:'var(--mute)'});
   sv.innerHTML=g;
   const O=OUT[key];
-  info.innerHTML=`<b>${O[0]}</b><div class="rx">${O[1]}</div><p class="small" style="margin:6px 0 0">${O[2]}</p>`;
+  info.innerHTML=`<b>${O[0]}.</b><div class="rx">${O[1]}</div><p class="small" style="margin:6px 0 0">${O[2]}</p>`;
   b.querySelectorAll('.q2 .pill,.q3 .pill').forEach(p=>{p.style.opacity=st===0?1:.45;});
  };
  const hook=(c,f)=>b.querySelectorAll('.'+c+' .pill').forEach(p=>p.onclick=()=>{f(+p.dataset.i);setPills(b.querySelector('.'+c),+p.dataset.i);draw();});
@@ -6096,7 +6096,7 @@ V.c2vw=el=>{
   {n:'Adenosine',pm:{mdp:-12},ecg:{block:true},hl:'pm',d:'Outside the classes',tx:'A1 receptors open K+ channels and hyperpolarize nodal cells (more negative starting point), blocking the AV node for a few seconds.',use:'Ends AVNRT/AVRT; transiently slows AF or flutter for diagnosis; useless in VT.'},
   {n:'Digoxin',pm:{slope:0.85},ecg:{pr:1.35,rate:0.9},hl:'pm',d:'Outside the classes',tx:'Na+/K+ ATPase block raises intracellular Ca2+ (mild inotropy); an indirect vagal effect slows the AV node. In toxicity, Ca2+ overload causes delayed afterdepolarizations.',use:'AF rate control (not conversion), useful with heart failure; renal clearance, narrow therapeutic index.'}];
  let k=0;
- b.innerHTML=`${pills(C.map(c=>c.n),k,'vw sm')}<svg viewBox="0 0 480 300" class="vz"></svg><div class="vinfo"></div>`;
+ b.innerHTML=`<div class="vctl">${pills(C.map(c=>c.n),k,'vw')}</div><svg viewBox="0 0 480 300" class="vz"></svg><div class="vinfo"></div>`;
  const sv=b.querySelector('svg'),info=b.querySelector('.vinfo');
  const myAP=(o={})=>{const up=o.up||2,pl=(o.pl||1)*230;return t=>{if(t<0)return -90;if(t<up)return -90+110*t/up;if(t<up+12)return 20-15*(t-up)/12;if(t<up+12+pl)return 5-15*(t-up-12)/pl;const r=t-up-12-pl;if(r<110)return -10-80*(1-Math.cos(Math.PI*r/110))/2;return -90;};};
  const pmAP=(o={})=>{const s=(o.slope||1)*0.045,th=-40+(o.th||0),mdp=-60+(o.mdp||0);return t=>{const v=mdp;let tt=t;for(let n=0;n<6;n++){const d4=(th-mdp)/s;if(tt<d4)return mdp+s*tt;tt-=d4;if(tt<60)return th+50*Math.sin(Math.PI/2*tt/60);tt-=60;if(tt<150)return 10-(10-mdp)*tt/150;tt-=150;}return v;};};
@@ -6106,17 +6106,17 @@ V.c2vw=el=>{
   const Xp=t=>40+t*0.25,Yp=v=>150+(20-v)*0.9;
   let g=T(40,14,'Ventricular myocyte',{s:11.5,w:700,c:c.hl==='my'?'var(--vio)':'var(--mute)'})+T(40,142,'Pacemaker (nodal) cell',{s:11.5,w:700,c:c.hl==='pm'?'var(--vio)':'var(--mute)'});
   let d1='',d2='';for(let t=-10;t<=440;t+=3){d1+=(t>-10?'L':'M')+Xm(t).toFixed(1)+' '+Ym(base(t)).toFixed(1);d2+=(t>-10?'L':'M')+Xm(t).toFixed(1)+' '+Ym(drug(t)).toFixed(1);}
-  g+=`<g opacity="${c.hl==='my'?1:.45}"><line x1="40" x2="440" y1="${Ym(-90)}" y2="${Ym(-90)}" stroke="var(--line)"/>`+T(36,Ym(-90)+4,'−90',{a:'end',s:9.5,c:'var(--mute)'})+T(36,Ym(20)+4,'+20',{a:'end',s:9.5,c:'var(--mute)'})+`<path d="${d1}" fill="none" stroke="var(--sla)" stroke-width="2"/>`+(c.my?`<path d="${d2}" fill="none" stroke="var(--bad)" stroke-width="2.2" stroke-dasharray="6 4"/>`:'')+T(Xm(4)-6,Ym(-40),'0',{a:'end',s:10,c:'var(--mute)'})+T(Xm(120),Ym(10),'2',{s:10,c:'var(--mute)'})+T(Xm(290),Ym(-55),'3',{s:10,c:'var(--mute)'})+T(Xm(400),Ym(-84),'4',{s:10,c:'var(--mute)'})+`</g>`;
+  g+=`<g opacity="${c.hl==='my'?1:.45}"><line x1="40" x2="440" y1="${Ym(-90)}" y2="${Ym(-90)}" stroke="var(--line)"/>`+T(36,Ym(-90)+4,'−90',{a:'end',s:9.5,c:'var(--mute)'})+T(36,Ym(20)+4,'+20',{a:'end',s:9.5,c:'var(--mute)'})+`<path d="${d1}" fill="none" stroke="var(--sla)" stroke-width="2"/>`+(c.my?`<path d="${d2}" fill="none" stroke="var(--bad)" stroke-width="2.2" stroke-dasharray="6 4"/>`:'')+T(Xm(4)-6,Ym(-40),'0',{a:'end',s:12,w:800,c:'var(--mute)',h:1})+T(Xm(120),Ym(10),'2',{s:12,w:800,c:'var(--mute)',h:1})+T(Xm(290),Ym(-55),'3',{s:12,w:800,c:'var(--mute)',h:1})+T(Xm(400),Ym(-84),'4',{s:12,w:800,c:'var(--mute)',h:1})+`</g>`;
   // pacemaker panel at x from 40, width ~400 over 1600 ms
   let p1='',p2='';for(let t=0;t<=1600;t+=8){p1+=(t?'L':'M')+Xp(t).toFixed(1)+' '+Yp(pb(t)).toFixed(1);p2+=(t?'L':'M')+Xp(t).toFixed(1)+' '+Yp(pd(t)).toFixed(1);}
-  g+=`<g opacity="${c.hl==='pm'?1:.45}"><line x1="40" x2="440" y1="${Yp(-40)}" y2="${Yp(-40)}" stroke="var(--line)" stroke-dasharray="3 3"/>`+T(444,Yp(-40)+4,'threshold',{s:9.5,c:'var(--mute)'})+`<path d="${p1}" fill="none" stroke="var(--sla)" stroke-width="2"/>`+(c.pm?`<path d="${p2}" fill="none" stroke="var(--bad)" stroke-width="2.2" stroke-dasharray="6 4"/>`:'')+`</g>`;
+  g+=`<g opacity="${c.hl==='pm'?1:.45}"><line x1="40" x2="440" y1="${Yp(-40)}" y2="${Yp(-40)}" stroke="var(--line)" stroke-dasharray="3 3"/>`+T(440,Yp(-40)-4,'threshold',{a:'end',s:10.5,c:'var(--mute)'})+`<path d="${p1}" fill="none" stroke="var(--sla)" stroke-width="2"/>`+(c.pm?`<path d="${p2}" fill="none" stroke="var(--bad)" stroke-width="2.2" stroke-dasharray="6 4"/>`:'')+`</g>`;
   // ECG strip
   const e=c.ecg||{},Y0=268,rate=e.rate||1,rr=800/rate,pr=160*(e.pr||1),qw=(e.qrs||1),qt=(e.qt||1);
   const gs=(t,m,w,a)=>a*Math.exp(-((t-m)*(t-m))/(2*w*w));
   const beatsOf=mod=>{const r0=mod?rr:800,out=[];for(let t=80;t<2000;t+=r0)out.push(t);return out;};
   const ecg=(t,mod)=>{let s=0;beatsOf(mod).forEach((b0,i)=>{const P=mod?pr:160,q=mod?qw:1,Q=mod?qt:1;s+=gs(t,b0,30,5);if(mod&&e.block&&i>0)return;s+=gs(t,b0+P,9*q,30)+gs(t,b0+P+22*q,9*q,-7)+gs(t,b0+P+260*Q,45*Q,8);});return s;};
   let e1='',e2='';const Xe=t=>40+t*0.2;for(let t=0;t<=2000;t+=5){e1+=(t?'L':'M')+Xe(t).toFixed(1)+' '+(Y0-ecg(t,false)).toFixed(1);e2+=(t?'L':'M')+Xe(t).toFixed(1)+' '+(Y0-ecg(t,true)).toFixed(1);}
-  g+=T(40,234,'ECG: baseline (grey) vs drug (red)',{s:11,w:700,c:'var(--mute)'})+`<path d="${e1}" fill="none" stroke="var(--sla)" stroke-width="1.5" opacity=".7"/><path d="${e2}" fill="none" stroke="var(--bad)" stroke-width="1.8"/>`;
+  g+=T(40,234,'ECG: baseline (grey) vs drug (red)',{s:11.5,w:700})+`<path d="${e1}" fill="none" stroke="var(--sla)" stroke-width="1.5" opacity=".7"/><path d="${e2}" fill="none" stroke="var(--bad)" stroke-width="1.8"/>`;
   sv.innerHTML=g;
   const ecgTx=e.qrs?'wider QRS':e.qt?'longer QT':e.block?'P waves with no QRS for a few seconds (transient AV block)':'slower rate and longer PR';
   info.innerHTML=`<b>${c.n}: ${c.d}.</b> ${c.tx}<div class="rx">ECG: ${ecgTx}.</div><p class="small" style="margin:6px 0 0">${c.use}</p>`;
@@ -6159,9 +6159,9 @@ VMAPX['c2-af']=Object.assign(VMAPX['c2-af']||{},{'Stroke prevention: CHADS-65':[
 
 /* ================= WEEK 3 VISUALS: heart sounds and valve lesions ================= */
 Object.assign(VTXT,{
-c3timing:['Where each murmur sits in the cardiac cycle','Pick a sound or a lesion: the phonocardiogram shows S1, S2, any extra sound and the murmur across two beats, with a playhead. Press Listen for a rough synthetic version (turn the volume down first). "Compare four" stacks AS, MR, AR and MS.','Systolic murmurs sit between S1 and S2 (AS rises and falls, MR fills all of systole, MVP starts after a click); diastolic murmurs sit after S2 (AR is a high-pitched decrescendo, MS a low rumble after an opening snap). S3 follows S2; S4 comes just before S1.'],
-c3schema:['Name the murmur in four steps','Step 1: choose when the murmur happens. Step 2: tap where it is loudest on the chest. Step 3: the three possibilities appear. Step 4: tap the findings you have; lesions that do not fit fade out.','When → where → three possibilities → one clue. Inspiration separates TR at the border, the S2 separates AS and ASD at the base, the click and character separate MR and MVP at the apex, and location, pitch and opening snap separate AR from MS.'],
-c3as:['Grading aortic stenosis','Drag the valve area. The pressure tracing shows the LV-aortic gradient (grey), the phonocardiogram shows the murmur peak and A2, and the panel gives the echo grade. Then pick a symptom to see the prognosis and plan.','As the valve narrows the gradient grows, the murmur peaks later and A2 fades. Severe AS is a valve area under 1.0 cm² or a mean gradient over 40 mmHg. Symptoms, not numbers alone, set the clock: 50% survival 5 years with angina, 3 with syncope, 2 with dyspnea, so symptomatic severe AS needs valve replacement.']
+c3timing:['Where each murmur sits in the cardiac cycle','Pick a sound or a lesion, or Compare four to stack AS, MR, AR and MS. The phonocardiogram shows S1, S2, any extra sound and the murmur across two beats with a playhead; press Listen for a rough synthetic version (turn the volume down first).','Systolic murmurs sit between S1 and S2 (AS rises and falls, MR fills all of systole, MVP starts after a click); diastolic murmurs sit after S2 (AR is a high-pitched decrescendo, MS a low rumble after an opening snap). S3 follows S2; S4 comes just before S1.'],
+c3schema:['Name the murmur in four steps','Pick when the murmur happens (1), then tap where it is loudest on the chest (2) to see the three possibilities (3). Tap the findings you have (4) and lesions that do not fit fade out.','When → where → three possibilities → one clue. Inspiration separates TR at the border, the S2 separates AS and ASD at the base, the click and character separate MR and MVP at the apex, and location, pitch and opening snap separate AR from MS.'],
+c3as:['Grading aortic stenosis','Pick a symptom, then drag the valve area. The pressure tracing shows the LV-aortic gradient (grey), the phonocardiogram the murmur peak and A2, and the panel the echo grade, prognosis and plan.','As the valve narrows the gradient grows, the murmur peaks later and A2 fades. Severe AS is a valve area under 1.0 cm² or a mean gradient over 40 mmHg. Symptoms, not numbers alone, set the clock: 50% survival 5 years with angina, 3 with syncope, 2 with dyspnea, so symptomatic severe AS needs valve replacement.']
 });
 SIDE.add('c3schema');
 
@@ -6202,21 +6202,21 @@ V.c3timing=el=>{
  const tri=(p,a,pk,z)=>p<a||p>z?0:(p<pk?(p-a)/(pk-a):(z-p)/(z-pk));
  // each entry: n name, s sounds [[phase,height,label,freq,gain]], m(phase)→amp, f pitch, c colour, tx info
  const L=[
-  {n:'Normal',s:[[0,1,'S1',110,1],[S2,0.85,'S2',140,0.85]],m:()=>0,f:0,c:'var(--mute)',tx:'<b>Normal:</b> S1 (mitral and tricuspid close) starts systole; S2 (aortic and pulmonary close) ends it. Diastole is the longer gap.'},
-  {n:'S3',s:[[0,1,'S1',110,1],[S2,0.85,'S2',140,0.85],[0.49,0.55,'S3',75,0.7]],m:()=>0,f:0,c:'var(--sky)',tx:'<b>S3 ("Ken-tuc-ky"):</b> early diastole, just after S2. <b>Volume-loaded ventricle</b>; in the schema with MR and AR (AR once in CHF).'},
-  {n:'S4',s:[[0.93,0.55,'S4',75,0.7],[0,1,'S1',110,1],[S2,0.85,'S2',140,0.85]],m:()=>0,f:0,c:'var(--sky)',tx:'<b>S4 ("Ten-nes-see"):</b> late diastole, just before S1. <b>Stiff, non-compliant ventricle</b>; with AS and HCM.'},
-  {n:'AS',s:[[0,1,'S1',110,1],[S2,0.45,'S2 soft',140,0.4],[0.93,0.5,'S4',75,0.6]],m:p=>0.95*tri(p,0.04,0.2,0.35),f:320,c:'var(--bad)',tx:'<b>Aortic stenosis:</b> systolic <b>ejection (crescendo-decrescendo)</b> murmur at the base, radiating to the <b>carotids</b>; S2 soft or single; ± S4; sustained apex; pulsus parvus et tardus. The later it peaks, the more severe.'},
-  {n:'MR',s:[[0,0.9,'S1',110,0.9],[S2,0.85,'S2',140,0.85],[0.49,0.55,'S3',75,0.7]],m:p=>p>0.02&&p<S2?0.7:0,f:520,c:'var(--vio)',tx:'<b>Mitral regurgitation:</b> <b>holosystolic</b>, high-pitched, blowing murmur at the <b>apex</b>, radiating to the <b>axilla</b>; ± S3; displaced apex; normal carotid upstroke. Loudest in left lateral decubitus.'},
-  {n:'MVP',s:[[0,1,'S1',110,1],[0.19,0.5,'click',320,0.55],[S2,0.85,'S2',140,0.85]],m:p=>p>0.21&&p<S2?0.25+0.6*(p-0.21)/(S2-0.21):0,f:480,c:'var(--vio)',tx:'<b>Mitral valve prolapse:</b> <b>mid-systolic click</b> then a <b>late-peaking</b> systolic murmur at the apex (± axilla); normal apex beat.'},
-  {n:'AR',s:[[0,1,'S1',110,1],[S2,0.85,'S2',140,0.85]],m:p=>p>S2+0.01&&p<0.78?0.75*Math.pow(1-(p-S2-0.01)/(0.78-S2-0.01),1.3):0,f:650,c:'var(--saf)',tx:'<b>Aortic regurgitation:</b> soft, <b>high-pitched decrescendo diastolic</b> murmur starting at S2, at the <b>border</b> (3rd ICS), best leaning forward at end-expiration; displaced apex; ± S3. Its <b>length</b>, not loudness, tracks severity.'},
-  {n:'MS',s:[[0,1.15,'S1 loud',110,1.2],[S2,0.95,'S2 (P2)',150,0.95],[0.46,0.55,'OS',260,0.6]],m:p=>p>0.48&&p<0.88?0.55*(1-0.55*(p-0.48)/0.4):0,f:85,c:'var(--ok)',tx:'<b>Mitral stenosis:</b> <b>opening snap</b> after S2, then a low-pitched diastolic <b>rumble</b> at the <b>apex</b>; S1 loud early; loud P2 with pulmonary hypertension; apex hard to feel.'},
-  {n:'Rub',s:[[0,0.8,'S1',110,0.8],[S2,0.7,'S2',140,0.7]],m:p=>tri(p,0.05,0.18,0.32)*0.6+tri(p,0.43,0.52,0.62)*0.5+tri(p,0.8,0.88,0.97)*0.5,f:900,c:'var(--iod)',tx:'<b>Pericardial rub:</b> <b>triphasic, scratchy</b> sound in both systole and diastole, loudest at the <b>border</b>.'}
+  {n:'Normal',s:[[0,1,'S1',110,1],[S2,0.85,'S2',140,0.85]],m:()=>0,f:0,c:'var(--mute)',tx:'<b>Normal.</b> S1 (mitral and tricuspid close) starts systole; S2 (aortic and pulmonary close) ends it. Diastole is the longer gap.'},
+  {n:'S3',s:[[0,1,'S1',110,1],[S2,0.85,'S2',140,0.85],[0.49,0.55,'S3',75,0.7]],m:()=>0,f:0,c:'var(--sky)',tx:'<b>S3 ("Ken-tuc-ky").</b> early diastole, just after S2. <b>Volume-loaded ventricle</b>; in the schema with MR and AR (AR once in CHF).'},
+  {n:'S4',s:[[0.93,0.55,'S4',75,0.7],[0,1,'S1',110,1],[S2,0.85,'S2',140,0.85]],m:()=>0,f:0,c:'var(--sky)',tx:'<b>S4 ("Ten-nes-see").</b> late diastole, just before S1. <b>Stiff, non-compliant ventricle</b>; with AS and HCM.'},
+  {n:'AS',s:[[0,1,'S1',110,1],[S2,0.45,'S2 soft',140,0.4],[0.93,0.5,'S4',75,0.6]],m:p=>0.95*tri(p,0.04,0.2,0.35),f:320,c:'var(--bad)',tx:'<b>Aortic stenosis.</b> systolic <b>ejection (crescendo-decrescendo)</b> murmur at the base, radiating to the <b>carotids</b>; S2 soft or single; ± S4; sustained apex; pulsus parvus et tardus. The later it peaks, the more severe.'},
+  {n:'MR',s:[[0,0.9,'S1',110,0.9],[S2,0.85,'S2',140,0.85],[0.49,0.55,'S3',75,0.7]],m:p=>p>0.02&&p<S2?0.7:0,f:520,c:'var(--vio)',tx:'<b>Mitral regurgitation.</b> <b>holosystolic</b>, high-pitched, blowing murmur at the <b>apex</b>, radiating to the <b>axilla</b>; ± S3; displaced apex; normal carotid upstroke. Loudest in left lateral decubitus.'},
+  {n:'MVP',s:[[0,1,'S1',110,1],[0.19,0.5,'click',320,0.55],[S2,0.85,'S2',140,0.85]],m:p=>p>0.21&&p<S2?0.25+0.6*(p-0.21)/(S2-0.21):0,f:480,c:'var(--vio)',tx:'<b>Mitral valve prolapse.</b> <b>mid-systolic click</b> then a <b>late-peaking</b> systolic murmur at the apex (± axilla); normal apex beat.'},
+  {n:'AR',s:[[0,1,'S1',110,1],[S2,0.85,'S2',140,0.85]],m:p=>p>S2+0.01&&p<0.78?0.75*Math.pow(1-(p-S2-0.01)/(0.78-S2-0.01),1.3):0,f:650,c:'var(--saf)',tx:'<b>Aortic regurgitation.</b> soft, <b>high-pitched decrescendo diastolic</b> murmur starting at S2, at the <b>border</b> (3rd ICS), best leaning forward at end-expiration; displaced apex; ± S3. Its <b>length</b>, not loudness, tracks severity.'},
+  {n:'MS',s:[[0,1.15,'S1 loud',110,1.2],[S2,0.95,'S2 (P2)',150,0.95],[0.46,0.55,'OS',260,0.6]],m:p=>p>0.48&&p<0.88?0.55*(1-0.55*(p-0.48)/0.4):0,f:85,c:'var(--ok)',tx:'<b>Mitral stenosis.</b> <b>opening snap</b> after S2, then a low-pitched diastolic <b>rumble</b> at the <b>apex</b>; S1 loud early; loud P2 with pulmonary hypertension; apex hard to feel.'},
+  {n:'Rub',s:[[0,0.8,'S1',110,0.8],[S2,0.7,'S2',140,0.7]],m:p=>tri(p,0.05,0.18,0.32)*0.6+tri(p,0.43,0.52,0.62)*0.5+tri(p,0.8,0.88,0.97)*0.5,f:900,c:'var(--iod)',tx:'<b>Pericardial rub.</b> <b>triphasic, scratchy</b> sound in both systole and diastole, loudest at the <b>border</b>.'}
  ];
  const CMP=[3,4,6,7];
  let cur=3,cmp=false;
- b.innerHTML=`<div class="pills pk">${L.map((x,i)=>`<button class="pill ${i===cur?'on':''}" data-i="${i}">${x.n}</button>`).join('')}<button class="pill cm" data-i="99">Compare four</button></div>
- <svg viewBox="0 0 480 230" class="vz"></svg>
- <div class="vctl"><button class="pill lis" aria-label="Play synthetic heart sounds">▶ Listen</button></div><div class="vinfo"></div>`;
+ b.innerHTML=`<div class="vctl">${pills(L.map(x=>x.n).concat(['Compare four']),cur,'pk')}</div>
+ <div class="vctl"><button class="pill lis" aria-label="Play synthetic heart sounds">▶ Listen</button></div>
+ <svg viewBox="0 0 480 230" class="vz"></svg><div class="vinfo"></div>`;
  const sv=b.querySelector('svg'),info=b.querySelector('.vinfo');
  const x0=30,W=430,BEATS=2,PX=p=>x0+p/BEATS*W;
  const row=(Lx,y0,h,lab)=>{
@@ -6228,26 +6228,26 @@ V.c3timing=el=>{
    for(const [p,ht,lb] of Lx.s){const x=PX(k+p),hh=ht*h;g+=`<rect x="${(x-3).toFixed(1)}" y="${(y0-hh).toFixed(1)}" width="6" height="${(hh+4).toFixed(1)}" rx="1.5" fill="var(--ink)"/>`;if(k===0)g+=T(x,y0+18,lb,{a:'middle',s:10.5,w:700,c:'var(--mute)'});}
   }
   g+=`<line x1="${x0}" x2="${x0+W}" y1="${y0+4}" y2="${y0+4}" stroke="var(--line)"/>`;
-  if(lab)g+=T(x0-4,y0-h/2,lab,{a:'end',s:11,w:800,c:Lx.c});
+  if(lab)g+=T(x0-4,y0-h/2,lab,{a:'end',s:10.5,w:800,c:Lx.c});
   return g;
  };
  let ph=0;
  const draw=()=>{
   let g='';
   if(!cmp){
-   g+=T(PX(S2/2),16,'systole',{a:'middle',s:11,c:'var(--mute)'})+T(PX(S2+(1-S2)/2),16,'diastole',{a:'middle',s:11,c:'var(--mute)'});
+   g+=T(PX(S2/2),16,'Systole',{a:'middle',s:11.5,w:700})+T(PX(S2+(1-S2)/2),16,'Diastole',{a:'middle',s:11.5,w:700});
    g+=row(L[cur],150,95,'');
    info.innerHTML=L[cur].tx;
   }else{
    CMP.forEach((ix,j)=>{g+=row(L[ix],58+j*50,30,L[ix].n);});
-   g+=T(PX(S2/2),14,'systole',{a:'middle',s:11,c:'var(--mute)'})+T(PX(S2+(1-S2)/2),14,'diastole',{a:'middle',s:11,c:'var(--mute)'});
-   info.innerHTML='<b>Compare:</b> <span style="color:var(--bad)">AS</span> rises and falls in systole; <span style="color:var(--vio)">MR</span> fills all of systole; <span style="color:var(--saf)">AR</span> falls away after S2; <span style="color:var(--ok)">MS</span> rumbles after the opening snap. Systolic lesions: AS (base) and MR (apex). Diastolic: AR (border) and MS (apex).';
+   g+=T(PX(S2/2),16,'Systole',{a:'middle',s:11.5,w:700})+T(PX(S2+(1-S2)/2),16,'Diastole',{a:'middle',s:11.5,w:700});
+   info.innerHTML='<b>Compare four.</b> <span style="color:var(--bad)">AS</span> rises and falls in systole; <span style="color:var(--vio)">MR</span> fills all of systole; <span style="color:var(--saf)">AR</span> falls away after S2; <span style="color:var(--ok)">MS</span> rumbles after the opening snap. Systolic lesions: AS (base) and MR (apex). Diastolic: AR (border) and MS (apex).';
   }
   g+=`<line class="ph" x1="${PX(ph)}" x2="${PX(ph)}" y1="24" y2="222" stroke="var(--vio)" stroke-width="1.5" opacity=".7"/>`;
   sv.innerHTML=g;
  };
  loop(el,t=>{ph=(t%BEATS);const l=sv.querySelector('.ph');if(l){const x=PX(ph).toFixed(1);l.setAttribute('x1',x);l.setAttribute('x2',x);}});
- b.querySelectorAll('.pk .pill').forEach(p=>p.onclick=()=>{const i=+p.dataset.i;if(i===99){cmp=true;b.querySelectorAll('.pk .pill').forEach(q=>q.classList.toggle('on',q===p));}else{cmp=false;cur=i;b.querySelectorAll('.pk .pill').forEach(q=>q.classList.toggle('on',+q.dataset.i===i));}draw();});
+ b.querySelectorAll('.pk .pill').forEach(p=>p.onclick=()=>{const i=+p.dataset.i;if(i===L.length){cmp=true;}else{cmp=false;cur=i;}setPills(b.querySelector('.pk'),i);draw();});
  b.querySelector('.lis').onclick=()=>{
   const Lx=cmp?L[3]:L[cur];
   const ok=c3play(p=>({amp:Lx.m(p),f:Lx.f||300}),Lx.s.map(s=>[s[0],s[4],s[3]]),4);
@@ -6268,15 +6268,15 @@ V.c3schema=el=>{
  };
  const WHEN=['Systolic','Diastolic','Systolic + diastolic'];
  let w=0,site='base',pick={};
- b.innerHTML=`<div class="pills pw">${WHEN.map((x,i)=>`<button class="pill ${i===w?'on':''}" data-i="${i}">1 · ${x}</button>`).join('')}</div>
+ b.innerHTML=`<div class="vctl"><span class="small">1 · When:</span>${pills(WHEN,w,'pw')}</div>
  <svg viewBox="0 0 220 180" class="vz chest" style="max-height:190px"></svg><div class="tblw"></div><div class="vinfo"></div>`;
  const sv=b.querySelector('.chest'),tw=b.querySelector('.tblw'),info=b.querySelector('.vinfo');
  const SPOT={base:[96,52,'Base'],border:[104,100,'Border'],apex:[150,128,'Apex']};
  const drawChest=()=>{
   let g=`<path d="M40 20 Q110 0 180 20 L190 170 L30 170 Z" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/><rect x="100" y="22" width="20" height="110" rx="6" fill="var(--soft)" stroke="var(--line)"/>`;
-  g+=T(110,16,'2 · tap where it is loudest',{a:'middle',s:10.5,c:'var(--mute)'});
+  g+=T(110,16,'2 · Tap where it is loudest',{a:'middle',s:11.5,w:700});
   if(w===0){Object.entries(SPOT).forEach(([k,[x,y,lb]])=>{const on=k===site;g+=`<g class="spot" data-k="${k}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${on?13:10}" fill="${on?'var(--vio)':'var(--vio-bg)'}" stroke="var(--vio)" stroke-width="2"/>${T(x+(k==='apex'?0:-18),y+(k==='apex'?28:4),lb,{a:k==='apex'?'middle':'end',s:11,w:800,c:on?'var(--vio)':'var(--ink)',h:1})}</g>`;});}
-  else g+=T(110,95,w===1?'AR at the border, MS at the apex':'Rub: loudest at the border',{a:'middle',s:11,w:700,c:'var(--mute)',h:1});
+  else g+=T(110,95,w===1?'AR at the border, MS at the apex':'Rub: loudest at the border',{a:'middle',s:10.5,w:700,c:'var(--mute)',h:1});
   sv.innerHTML=g;
   sv.querySelectorAll('.spot').forEach(s=>s.onclick=()=>{site=s.dataset.k;pick={};render();});
  };
@@ -6307,9 +6307,9 @@ V.c3as=el=>{
   {n:'Syncope',tx:'Exertional syncope: <b>50% survival at 3 years</b>. Severe AS with symptoms → <b>valve replacement</b>.'},
   {n:'Dyspnea (CHF)',tx:'Dyspnea / heart failure: <b>50% survival at 2 years</b>, the worst prognosis. Severe AS with symptoms → <b>valve replacement</b>.'}];
  let area=1.2,sy=0;
- b.innerHTML=`<svg viewBox="0 0 480 236" class="vz"></svg>
- <div><label class="small" style="display:block;margin-top:4px">Aortic valve area: <b class="av"></b> cm²</label><input type="range" min="0.5" max="4" step="0.05" value="${area}" class="rng2 ra" aria-label="Aortic valve area"></div>
- <div class="vctl"><span class="small">Symptoms:</span>${pills(SYM.map(s=>s.n),sy,'ps')}</div><div class="vinfo"></div>`;
+ b.innerHTML=`<div class="vctl"><span class="small">Symptoms:</span>${pills(SYM.map(s=>s.n),sy,'ps')}</div>
+ <div class="vctl" style="flex-direction:column;align-items:stretch;gap:0"><label class="small">Aortic valve area: <b class="av"></b> cm²</label><input type="range" min="0.5" max="4" step="0.05" value="${area}" class="rng2 ra" aria-label="Aortic valve area"></div>
+ <svg viewBox="0 0 480 236" class="vz"></svg><div class="vinfo"></div>`;
  const sv=b.querySelector('svg'),info=b.querySelector('.vinfo');
  const draw=()=>{
   const g0=grad(area),gm=Math.round(g0);
@@ -6327,11 +6327,11 @@ V.c3as=el=>{
   for(let i=0;i<=160;i++){const p=i/160,[l,o]=P(p),x=(x0+p*w).toFixed(1);lvPk=Math.max(lvPk,l);
    lv+=(i?'L':'M')+x+' '+Y(l).toFixed(1);ao+=(i?'L':'M')+x+' '+Y(o).toFixed(1);
    if(p>=E0&&p<=E1){up.push(x+' '+Y(l).toFixed(1));dn.unshift(x+' '+Y(o).toFixed(1));}}
-  let g=T(x0,12,'Pressure (mmHg)',{s:11.5,w:700})+T(x0+w,12,`LV peak ≈ ${Math.round(lvPk)}, aortic peak ≈ 120`,{a:'end',s:11,c:'var(--mute)'});
-  [0,100,200].forEach(v=>{g+=`<line x1="${x0}" x2="${x0+w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/>`+T(x0-5,Y(v)+4,v,{a:'end',s:10,c:'var(--mute)'});});
+  let g=T(x0,12,'Pressure (mmHg)',{s:11.5,w:700})+T(x0+w,12,`LV peak ≈ ${Math.round(lvPk)}, aortic peak ≈ 120`,{a:'end',s:10.5,c:'var(--mute)'});
+  [0,100,200].forEach(v=>{g+=`<line x1="${x0}" x2="${x0+w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/>`+T(x0-5,Y(v)+4,v,{a:'end',s:9.5,c:'var(--mute)'});});
   if(up.length)g+=`<path d="M${up.join(' L')} L${dn.join(' L')} Z" fill="var(--mute)" opacity=".28"/>`;
   g+=`<path d="${lv}" fill="none" stroke="var(--bad)" stroke-width="2.2"/><path d="${ao}" fill="none" stroke="var(--ok)" stroke-width="2.2"/>`;
-  g+=T(x0+w*0.22,Y(Math.min(lvPk,230))+2,'LV',{a:'end',s:11,w:800,c:'var(--bad)',h:1})+T(x0+w*0.75,Y(90)-6,'Aorta',{a:'middle',s:11,w:800,c:'var(--ok)',h:1});
+  g+=T(x0+w*0.22,Y(Math.min(lvPk,230))+2,'LV',{a:'end',s:10.5,w:700,c:'var(--bad)',h:1})+T(x0+w*0.75,Y(90)-6,'Aorta',{a:'middle',s:10.5,w:700,c:'var(--ok)',h:1});
   // phonocardiogram (bottom): peak later as area falls; A2 softer and later
   const sev=c3cl((3.0-area)/2.5,0,1),pk=0.3+0.45*sev,y0=212,h=48;
   const PX=p=>x0+p*w;
@@ -6343,7 +6343,7 @@ V.c3as=el=>{
   g+=T(a2x+(sev>0.5?8:-8),y0+16,'A2',{a:sev>0.5?'start':'end',s:10.5,w:800,c:'var(--saf)'})+T(p2x+(sev>0.5?-6:6),y0+16,'P2',{a:sev>0.5?'end':'start',s:10.5,w:800,c:'var(--sky)'});
   g+=`<line x1="${x0}" x2="${x0+w}" y1="${y0+4}" y2="${y0+4}" stroke="var(--line)"/>`;
   sv.innerHTML=g;
-  info.innerHTML=`<b style="color:${cat[1]}">${cat[0]} AS</b>: valve area ${area.toFixed(2)} cm², mean gradient about ${gm} mmHg (illustrative, at normal flow).<br>Cut-offs: mild &gt; 1.5 cm² / &lt; 25 mmHg; moderate 1.0-1.5 / 25-40; <b>severe &lt; 1.0 / &gt; 40</b>; critical &lt; 0.6 cm².<div class="rx">${SYM[sy].tx}${sy>0&&area>=1.0?' (Valve replacement is for severe AS; this valve is not yet severe, so look for another cause and follow closely.)':''}</div>`;
+  info.innerHTML=`<b style="color:${cat[1]}">${cat[0]} AS.</b> Valve area ${area.toFixed(2)} cm², mean gradient about ${gm} mmHg (illustrative, at normal flow).<br>Cut-offs: mild &gt; 1.5 cm² / &lt; 25 mmHg; moderate 1.0-1.5 / 25-40; <b>severe &lt; 1.0 / &gt; 40</b>; critical &lt; 0.6 cm².<div class="rx">${SYM[sy].tx}${sy>0&&area>=1.0?' (Valve replacement is for severe AS; this valve is not yet severe, so look for another cause and follow closely.)':''}</div>`;
  };
  b.querySelector('.ra').oninput=e=>{area=c3cl(+e.target.value,0.5,4);draw();};
  b.querySelectorAll('.ps .pill').forEach(p=>p.onclick=()=>{sy=+p.dataset.i;setPills(b.querySelector('.ps'),sy);draw();});
@@ -6355,9 +6355,9 @@ VMAPX['c3-as']=Object.assign(VMAPX['c3-as']||{},{'Diagnosis and grading severity
 
 /* ================= WEEK 3 (second half) VISUALS: hypertension and the pericardium ================= */
 Object.assign(VTXT,{
-c3xdx:['Is it hypertension? Walk the diagnostic pathway','Set the office reading and its method, then choose the out-of-office test and drag its reading. The boxes on the path you took light up.','A very high office reading (≥180/110) makes the diagnosis at once. Otherwise a high office reading only triggers out-of-office measurement (ABPM preferred): daytime ABPM or HBPM ≥135/85, or 24-hour ABPM ≥130/80, confirms hypertension; a normal result means white coat hypertension.'],
+c3xdx:['Is it hypertension? Walk the diagnostic pathway','Pick the office method and the out-of-office test, then drag the two readings. The boxes on the path you took light up.','A very high office reading (≥180/110) makes the diagnosis at once. Otherwise a high office reading only triggers out-of-office measurement (ABPM preferred): daytime ABPM or HBPM ≥135/85, or 24-hour ABPM ≥130/80, confirms hypertension; a normal result means white coat hypertension.'],
 c3xlever:['Which lever does each drug pull?','Pick a first drug, then a second (or none). The four levers show what each class does to heart rate, volume/preload, afterload and contractility, and the verdict says whether the pair is one the slides recommend.','BP = CO × TPR. Most classes lower afterload; beta blockers instead slow the heart and raise afterload. Effective pairs take one drug that stimulates the RAS (diuretic, CCB) and one that inhibits it (ACEi, ARB, BB); adding a second class beats doubling one.'],
-c3xperi:['Pericarditis, tamponade or constriction?','Choose a syndrome. The drawing shows what the pericardium is doing, the trace shows the JVP, and the panel lists the signature findings.','Inflammation gives pain, a rub and diffuse ST elevation with a normal JVP. Fluid under pressure (tamponade) stops filling: Beck\'s triad, pulsus paradoxus, blunted y descent, electrical alternans. A rigid shell (constriction) gives a high JVP with a prominent y descent, Kussmaul\'s sign and a knock.']
+c3xperi:['Pericarditis, tamponade or constriction?','Pick a syndrome. The drawing shows what the pericardium is doing, the trace shows the JVP, and the panel lists the signature findings.','Inflammation gives pain, a rub and diffuse ST elevation with a normal JVP. Fluid under pressure (tamponade) stops filling: Beck\'s triad, pulsus paradoxus, blunted y descent, electrical alternans. A rigid shell (constriction) gives a high JVP with a prominent y descent, Kussmaul\'s sign and a knock.']
 });
 SIDE.add('c3xperi');
 
@@ -6367,14 +6367,15 @@ const c3xcl=(v,a,z)=>Math.min(z,Math.max(a,isNaN(v)?a:v));
 V.c3xdx=el=>{
  const b=frame(el,{t:'Is it hypertension? Walk the diagnostic pathway'});
  const METH=['AOBP (automated office)','OBPM (manual office)'];
- const OUT=['Daytime ABPM or HBPM','24-hour ABPM','Not available: repeat office visits'];
+ const OUT=['Daytime ABPM or HBPM','24-hour ABPM','Repeat office visits'];
  let m=0,o=0,os=150,od=92,xs=142,xd=88;
  b.innerHTML=`<div class="vctl"><span class="small">Office method:</span>${pills(METH,m,'pm')}</div><div class="vctl"><span class="small">Out-of-office test:</span>${pills(OUT,o,'po')}</div>
- <svg viewBox="0 0 480 250" class="vz"></svg>
- <div><label class="small" style="display:block;margin-top:4px">Office reading: <b class="ov"></b> mmHg</label><input type="range" min="110" max="200" step="1" value="${os}" class="rng2 ros" aria-label="Office systolic"><input type="range" min="60" max="125" step="1" value="${od}" class="rng2 rod" aria-label="Office diastolic">
- <label class="small xl" style="display:block">Out-of-office reading: <b class="xv"></b> mmHg</label><input type="range" min="100" max="190" step="1" value="${xs}" class="rng2 rxs" aria-label="Out-of-office systolic"><input type="range" min="55" max="120" step="1" value="${xd}" class="rng2 rxd" aria-label="Out-of-office diastolic"></div><div class="vinfo"></div>`;
+ 
+ <div class="vctl" style="flex-direction:column;align-items:stretch;gap:0"><label class="small">Office reading: <b class="ov"></b> mmHg</label><input type="range" min="110" max="200" step="1" value="${os}" class="rng2 ros" aria-label="Office systolic"><input type="range" min="60" max="125" step="1" value="${od}" class="rng2 rod" aria-label="Office diastolic">
+ <label class="small xl">Out-of-office reading: <b class="xv"></b> mmHg</label><input type="range" min="100" max="190" step="1" value="${xs}" class="rng2 rxs" aria-label="Out-of-office systolic"><input type="range" min="55" max="120" step="1" value="${xd}" class="rng2 rxd" aria-label="Out-of-office diastolic"></div>
+ <svg viewBox="0 0 480 250" class="vz"></svg><div class="vinfo"></div>`;
  const sv=b.querySelector('svg'),info=b.querySelector('.vinfo');
- const box=(x,y,w,h,t1,t2,on,col)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${on?col+'-bg)':'var(--panel)'}" stroke="${on?col+')':'var(--line)'}" stroke-width="${on?2:1}" class="tr"/>`+T(x+w/2,y+(t2?17:h/2+4),t1,{a:'middle',s:11.5,w:800,c:on?col+')':'var(--mute)'})+(t2?T(x+w/2,y+32,t2,{a:'middle',s:10,c:'var(--mute)'}):'');
+ const box=(x,y,w,h,t1,t2,on,col)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${on?col+'-bg)':'var(--panel)'}" stroke="${on?col+')':'var(--line)'}" stroke-width="${on?2:1}" class="tr"/>`+T(x+w/2,y+(t2?17:h/2+4),t1,{a:'middle',s:11.5,w:800,c:on?col+')':'var(--mute)'})+(t2?T(x+w/2,y+32,t2,{a:'middle',s:10.5,c:'var(--mute)'}):'');
  const arr=(x1,y1,x2,y2,on)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on?'var(--ink)':'var(--line)'}" stroke-width="${on?2:1.2}"/>`;
  const draw=()=>{
   if(od>=os-15)od=os-15;if(xd>=xs-15)xd=xs-15;
@@ -6410,7 +6411,7 @@ V.c3xdx=el=>{
    g+=box(10,170,150,40,'≥160/100','HTN at visit 3',v3,'var(--bad');
    g+=box(165,170,150,40,'≥140/90','HTN at visits 4-5',v45,'var(--bad');
    g+=box(320,170,150,40,'&lt;140/90','no hypertension',no,'var(--ok');}
-  g+=T(240,240,res,{a:'middle',s:15,w:800,c:col+')'});
+  g+=T(240,240,res,{a:'middle',s:15,w:800,c:col+')',h:1});
   sv.innerHTML=g;
   info.innerHTML=`<b>${res}.</b> ${why}<div class="rx">${m===1?'Manual office BP is the less accurate method; AOBP thresholds are 5 mmHg lower.':'ABPM is the preferred out-of-office test; night-time ABPM predicts CV risk best.'}</div>`;
  };
@@ -6436,12 +6437,12 @@ V.c3xlever=el=>{
  const col=s=>s==='↑'?'var(--bad)':s==='↔'?'var(--mute)':'var(--sky)';
  const ras=r=>r==='s'?['stimulates the RAS','var(--iod)']:r==='i'?['inhibits the RAS','var(--vio)']:['not in either column','var(--mute)'];
  const draw=()=>{
-  let g=T(240,18,'BP = cardiac output × total peripheral resistance',{a:'middle',s:13,w:800});
-  g+=T(240,36,'CO = heart rate × stroke volume (preload, contractility); TPR ≈ afterload',{a:'middle',s:11,c:'var(--mute)'});
+  let g=T(240,18,'BP = cardiac output × total peripheral resistance',{a:'middle',s:11.5,w:700});
+  g+=T(240,36,'CO = heart rate × stroke volume (preload, contractility); TPR ≈ afterload',{a:'middle',s:10.5,c:'var(--mute)'});
   const ds=c<6&&c!==a?[a,c]:[a];
   L.forEach((l,i)=>{const x=10+i*118;
    g+=`<rect x="${x}" y="50" width="108" height="${ds.length>1?104:78}" rx="10" fill="var(--panel)" stroke="var(--line)"/>`+T(x+54,68,l,{a:'middle',s:11.5,w:700});
-   ds.forEach((d,j)=>{const s=D[d].e[i];g+=T(x+54,96+j*36,s,{a:'middle',s:s.length>2?14:22,w:800,c:col(s)})+T(x+54,110+j*36,D[d].n,{a:'middle',s:9.5,c:'var(--mute)'});});});
+   ds.forEach((d,j)=>{const s=D[d].e[i];g+=T(x+54,96+j*36,s,{a:'middle',s:s.length>2?14:22,w:800,c:col(s)})+T(x+54,110+j*36,D[d].n,{a:'middle',s:10.5,c:'var(--mute)'});});});
   const y0=ds.length>1?176:150;
   ds.forEach((d,j)=>{const R=ras(D[d].r);g+=`<rect x="${10+j*240}" y="${y0}" width="220" height="26" rx="13" fill="var(--soft)" stroke="${R[1]}"/>`+T(120+j*240,y0+17,`${D[d].n} ${R[0]}`,{a:'middle',s:11.5,w:700,c:R[1]});});
   sv.innerHTML=g;
@@ -6474,7 +6475,7 @@ V.c3xperi=el=>{
   {n:'Constriction',jvp:[[0,14],[40,40],[80,12],[140,36],[165,-8],[195,22],[240,24]],off:26,lab:'High JVP, prominent y (Kussmaul)',
    f:[['Symptoms','Right and left heart failure, fatigue, ↓ exercise tolerance'],['Exam','Prominent y descent, Kussmaul\'s sign, pericardial knock, ascites, edema'],['Imaging','Septal bounce, plethoric IVC, normal systolic function; calcification on CXR/CT'],['Catheter','Equalised pressures in all four chambers, square root sign'],['Treatment','Diuretics, low salt, anti-inflammatories; early pericardiectomy']]}];
  let k=0;
- b.innerHTML=pills(S.map(x=>x.n),k,'pk')+`<svg viewBox="0 0 480 230" class="vz"></svg><div class="vinfo"></div>`;
+ b.innerHTML=`<div class="vctl">${pills(S.map(x=>x.n),k,'pk')}</div><svg viewBox="0 0 480 230" class="vz"></svg><div class="vinfo"></div>`;
  const sv=b.querySelector('svg'),info=b.querySelector('.vinfo');
  const path=(pts,x0,y0,sx,sy)=>{const P=pts.map(([x,y])=>[x0+x*sx,y0-y*sy]);let d='M'+P[0][0].toFixed(1)+' '+P[0][1].toFixed(1);
   for(let i=1;i<P.length;i++){const p0=P[Math.max(0,i-2)],p1=P[i-1],p2=P[i],p3=P[Math.min(P.length-1,i+1)];
@@ -6482,20 +6483,20 @@ V.c3xperi=el=>{
    d+=` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;}
   return d;};
  const draw=()=>{
-  const s=S[k],cx=100,cy=110;let g=T(cx,16,'Pericardium',{a:'middle',s:12,w:700});
+  const s=S[k],cx=100,cy=110;let g=T(cx,16,'Pericardium',{a:'middle',s:11.5,w:700});
   if(k===2){g+=`<circle cx="${cx}" cy="${cy}" r="80" fill="var(--sky-bg)" stroke="var(--sla)" stroke-width="2"/>`+T(cx,cy-66,'fluid',{a:'middle',s:10.5,c:'var(--sky)'})+`<circle cx="${cx}" cy="${cy}" r="44" fill="var(--rose-bg)" stroke="var(--rose)" stroke-width="2"/>`;}
   else if(k===3){g+=`<circle cx="${cx}" cy="${cy}" r="66" fill="none" stroke="var(--sla)" stroke-width="10"/>`;for(let i=0;i<10;i++){const t=i/10*Math.PI*2;g+=`<circle cx="${(cx+66*Math.cos(t)).toFixed(1)}" cy="${(cy+66*Math.sin(t)).toFixed(1)}" r="3" fill="var(--ink)"/>`;}g+=`<circle cx="${cx}" cy="${cy}" r="58" fill="var(--rose-bg)" stroke="var(--rose)" stroke-width="2"/>`+T(cx,cy+92,'thick, stiff, calcified',{a:'middle',s:10.5,c:'var(--mute)'});}
   else{g+=`<circle cx="${cx}" cy="${cy}" r="66" fill="none" stroke="${k===1?'var(--bad)':'var(--sla)'}" stroke-width="${k===1?4:2}" ${k===1?'stroke-dasharray="5 3"':''}/><circle cx="${cx}" cy="${cy}" r="62" fill="var(--rose-bg)" stroke="var(--rose)" stroke-width="2"/>`+T(cx,cy+92,k===1?'inflamed (rub)':'thin, ~50 mL fluid',{a:'middle',s:10.5,c:k===1?'var(--bad)':'var(--mute)'});}
   g+=`<line x1="${cx}" y1="${cy-(k===2?40:54)}" x2="${cx}" y2="${cy+(k===2?40:54)}" stroke="var(--rose)" stroke-width="2"/>`+T(cx-(k===2?20:28),cy+4,'RV',{a:'middle',s:11,w:700,c:'var(--rose)'})+T(cx+(k===2?20:28),cy+4,'LV',{a:'middle',s:11,w:700,c:'var(--rose)'});
   const x0=215,base=170,sx=1.05,sy=1.4,yb=base-s.off;
-  g+=T(x0,16,'JVP',{s:12,w:700})+T(x0+36,16,s.lab,{s:11,c:'var(--mute)'});
-  g+=`<line x1="${x0}" x2="${x0+255}" y1="${base}" y2="${base}" stroke="var(--line)"/>`+T(x0+255,base+14,'normal level',{a:'end',s:9.5,c:'var(--mute)'});
-  if(s.off)g+=`<line x1="${x0}" x2="${x0+255}" y1="${yb}" y2="${yb}" stroke="var(--line)" stroke-dasharray="4 3"/>`+T(x0+255,yb-4,'raised',{a:'end',s:9.5,c:'var(--bad)'});
+  g+=T(x0,16,'JVP',{s:11.5,w:700})+T(x0+36,16,s.lab,{s:10.5,c:'var(--mute)'});
+  g+=`<line x1="${x0}" x2="${x0+255}" y1="${base}" y2="${base}" stroke="var(--line)"/>`+T(x0+255,base+14,'normal level',{a:'end',s:10.5,c:'var(--mute)'});
+  if(s.off)g+=`<line x1="${x0}" x2="${x0+255}" y1="${yb}" y2="${yb}" stroke="var(--line)" stroke-dasharray="4 3"/>`+T(x0+255,yb-4,'raised',{a:'end',s:10.5,c:'var(--bad)'});
   g+=`<path d="${path(s.jvp,x0,yb-20,sx,sy)}" fill="none" stroke="${k>=2?'var(--bad)':'var(--vio)'}" stroke-width="2.6"/>`;
-  const lab=k===3?[[1,'a'],[2,'x'],[3,'v'],[4,'y']]:[[1,'a'],[2,'x'],[3,'v'],[4,'y']];
+  const lab=[[1,'a'],[2,'x'],[3,'v'],[4,'y']];
   lab.forEach(([i,t])=>{const [x,y]=s.jvp[i];const up=t==='a'||t==='v';g+=T(x0+x*sx,yb-20-y*sy+(up?-6:15),t,{a:'middle',s:12,w:800,c:((k===2&&(t==='x'||t==='y'))||(k===3&&t==='y'))?'var(--bad)':'var(--ink)'});});
   sv.innerHTML=g;
-  info.innerHTML=`<b>${s.n}</b><table class="tbl">${s.f.map(([a,b2])=>`<tr><td><b>${a}</b></td><td>${b2}</td></tr>`).join('')}</table>`;
+  info.innerHTML=`<b>${s.n}.</b><table class="tbl" style="margin-top:6px">${s.f.map(([a,b2])=>`<tr><td><b>${a}</b></td><td>${b2}</td></tr>`).join('')}</table>`;
  };
  b.querySelectorAll('.pk .pill').forEach(p=>p.onclick=()=>{k=+p.dataset.i;setPills(b.querySelector('.pk'),k);draw();});
  draw();
@@ -6507,8 +6508,8 @@ VMAPX['c3-pericard']=Object.assign(VMAPX['c3-pericard']||{},{'Constrictive peric
 
 /* ================= WEEK 4 VISUALS (first half): ischemia and MI ================= */
 Object.assign(VTXT,{
-c4ecg:['STEMI territory map: leads to arteries','Pick an infarct territory. The 12-lead (plus posterior V7-V9 and right-sided V4R) shows which leads lift the ST segment (red) and which show ST depression (blue); the LV cross-section lights up the wall and names the artery.','Contiguous leads look at one wall: II, III, aVF = inferior (RCA); V1-V3 = anterior (LAD); I, aVL, V4-V6 = lateral (circumflex). The posterior wall has no standard lead, so a posterior STEMI shows as tall R waves and ST depression in V1-V2; confirm with V7-V9. An inferior MI should prompt V4R for RV involvement.'],
-c4trop:['After the artery blocks: biomarkers, ECG and the value of reperfusion','Drag the time since onset (or tap a preset). Read the troponin and CK-MB curves (shapes read from the lecture graph), the ECG stage, the benefit of reperfusion at that moment and what the muscle looks like.','Biomarkers are not detectable for several hours, so STEMI is diagnosed from the history and ECG and treated without waiting. Troponin stays raised for about a week; CK-MB is back near baseline by about day 3. Reperfusion within 1 hour may abort the infarct; after 24 hours there is generally no benefit.'],
+c4ecg:['STEMI territory map: leads to arteries','Pick an infarct territory. The 12-lead (plus posterior V7-V9 and right-sided V4R) shows which leads lift the ST segment (red) and which show ST depression (teal); the LV cross-section lights up the wall and names the artery.','Contiguous leads look at one wall: II, III, aVF = inferior (RCA); V1-V3 = anterior (LAD); I, aVL, V4-V6 = lateral (circumflex). The posterior wall has no standard lead, so a posterior STEMI shows as tall R waves and ST depression in V1-V2; confirm with V7-V9. An inferior MI should prompt V4R for RV involvement.'],
+c4trop:['After the artery blocks: biomarkers, ECG and the value of reperfusion','Pick a time since onset, or drag the slider. Read the troponin and CK-MB curves (shapes read from the lecture graph), the ECG stage, the benefit of reperfusion at that moment and what the muscle looks like.','Biomarkers are not detectable for several hours, so STEMI is diagnosed from the history and ECG and treated without waiting. Troponin stays raised for about a week; CK-MB is back near baseline by about day 3. Reperfusion within 1 hour may abort the infarct; after 24 hours there is generally no benefit.'],
 c4comp:['MI complications by site and timing','Pick an infarct type to light up the complications it predicts, then tap any complication for its clue, test and treatment. Early complications are on the left, late ones on the right.','Inferior MI (RCA): RV infarct, bradycardia and reversible AV block, acute MR from the posteromedial papillary muscle. Anterior MI (LAD): pump failure and shock, Mobitz II needing a pacemaker, LV aneurysm. Large transmural MI with late presentation: the ruptures (septum, free wall, pseudoaneurysm).']
 });
 SIDE.add('c4comp');
@@ -6548,7 +6549,7 @@ V.c4ecg=el=>{
    g+=T(x+5,y+13,ld,{s:10.5,w:700,c:on?'var(--ink)':'var(--mute)'});
    g+=beat(x+4,y+32,cw-12,t);
   }));
-  g+=T(x0,y0+3*ch+6,'Extra leads (15-lead ECG and right-sided):',{s:10,c:'var(--mute)'});
+  g+=T(x0,y0+3*ch+6,'Extra leads (15-lead ECG and right-sided):',{s:10.5,c:'var(--mute)'});
   // LV cross-section (short axis): segments as arcs
   const cx=380,cy=112,ro=58,ri=34;
   const seg=(a0,a1,col,sw)=>{const P=(a,r)=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];const [x1,y1]=P(a0,ro),[x2,y2]=P(a1,ro),[x3,y3]=P(a1,ri),[x4,y4]=P(a0,ri);const L=(a1-a0)>180?1:0;return `<path d="M${x1} ${y1} A${ro} ${ro} 0 ${L} 1 ${x2} ${y2} L${x3} ${y3} A${ri} ${ri} 0 ${L} 0 ${x4} ${y4}Z" fill="${col}" stroke="var(--panel)" stroke-width="${sw}"/>`;};
@@ -6558,10 +6559,10 @@ V.c4ecg=el=>{
   // RV crescent on the left
   g+=`<path d="M${cx-48} ${cy-48} Q${cx-104} ${cy} ${cx-48} ${cy+48} Q${cx-74} ${cy} ${cx-48} ${cy-48}Z" fill="${X.wall==='rv'?'var(--bad)':'var(--rose-bg)'}" stroke="var(--rose)" class="tr"/>`;
   Object.entries(W).forEach(([w,[a0,a1]])=>{g+=seg(a0,a1,w===hot?'var(--bad)':'var(--rose-bg)',2);});
-  g+=T(cx,cy-ro-6,'anterior',{a:'middle',s:10.5,c:'var(--mute)'})+T(cx+ro+4,cy+4,'lateral',{s:10.5,c:'var(--mute)'})+T(cx,cy+ro+14,X.wall==='post'?'posterior':'inferior/posterior',{a:'middle',s:10.5,c:'var(--mute)'})+T(cx-ro+2,cy+4,'septal',{s:10,c:'var(--mute)',a:'start',h:1});
+  g+=T(cx,cy-ro-6,'anterior',{a:'middle',s:10.5,c:'var(--mute)'})+T(cx+ro+4,cy+4,'lateral',{s:10.5,c:'var(--mute)'})+T(cx,cy+ro+14,X.wall==='post'?'posterior':'inferior/posterior',{a:'middle',s:10.5,c:'var(--mute)'})+T(cx-ro+2,cy+4,'septal',{s:10.5,c:'var(--mute)',a:'start',h:1});
   g+=T(cx-92,cy+4,'RV',{s:10.5,w:700,c:'var(--mute)'});
   g+=T(cx,cy+4,X.art,{a:'middle',s:12.5,w:800,c:'var(--bad)'});
-  g+=`<g font-size="10">${T(300,236,'■ ST elevation',{s:10.5,c:'var(--bad)'})}${T(392,236,'■ ST depression',{s:10.5,c:'var(--sky)'})}</g>`;
+  g+=T(300,236,'■ ST elevation',{s:10.5,w:700,c:'var(--bad)'})+T(392,236,'■ ST depression',{s:10.5,w:700,c:'var(--sky)'});
   sv.innerHTML=g;
   info.innerHTML=`<b>${X.n} STEMI → ${X.art}.</b> ${X.tx}<div class="rx">STEMI criteria: ≥1 mm ST elevation in 2 contiguous leads (2 mm in V2-V3), or new LBBB, with an ACS presentation.</div>`;
  };
@@ -6580,9 +6581,9 @@ V.c4trop=el=>{
  const lerp=(P,d)=>{if(d<=P[0][0])return P[0][1];for(let i=1;i<P.length;i++)if(d<=P[i][0]){const [a,va]=P[i-1],[z,vz]=P[i];const f=(d-a)/(z-a);return Math.exp(Math.log(va)+(Math.log(vz)-Math.log(va))*f);}return P[P.length-1][1];};
  const PRE=[['1 h',1],['6 h',6],['12 h',12],['1 day',24],['2 days',48],['4 days',96],['1 week',168]];
  let h=6;
- b.innerHTML=`<svg viewBox="0 0 480 220" class="vz" role="img" aria-label="Troponin and CK-MB over time"></svg>
- <div><label class="small" style="display:block;margin-top:4px">Time since onset: <b class="hv"></b></label><input type="range" min="0" max="192" step="1" value="${h}" class="rng2 rh" aria-label="Hours since onset"></div>
- <div class="vctl">${pills(PRE.map(x=>x[0]),1,'pp')}</div><div class="vinfo"></div>`;
+ b.innerHTML=`<div class="vctl"><span class="small">Preset:</span>${pills(PRE.map(x=>x[0]),1,'pp')}</div>
+ <div class="vctl" style="flex-direction:column;align-items:stretch;gap:0"><label class="small">Time since onset: <b class="hv"></b></label><input type="range" min="0" max="192" step="1" value="${h}" class="rng2 rh" aria-label="Hours since onset"></div>
+ <svg viewBox="0 0 480 220" class="vz" role="img" aria-label="Troponin and CK-MB over time"></svg><div class="vinfo"></div>`;
  const sv=b.querySelector('svg'),info=b.querySelector('.vinfo');
  const x0=46,w=330,y0=186,hgt=160,LMIN=Math.log(0.05),LMAX=Math.log(60);
  const X=d=>x0+d/8*w,Y=v=>y0-(Math.log(Math.max(v,0.05))-LMIN)/(LMAX-LMIN)*hgt;
@@ -6597,19 +6598,19 @@ V.c4trop=el=>{
   [0.1,0.5,1,2,5,10,20,50].forEach(v=>{g+=`<line x1="${x0}" x2="${x0+w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/>`+T(x0-5,Y(v)+4,v,{a:'end',s:9.5,c:'var(--mute)'});});
   for(let i=0;i<=8;i++)g+=T(X(i),y0+14,i,{a:'middle',s:9.5,c:'var(--mute)'});
   g+=T(x0+w/2,y0+28,'Days after onset',{a:'middle',s:10.5,c:'var(--mute)'});
-  g+=`<line x1="${x0}" x2="${x0+w}" y1="${Y(CUT)}" y2="${Y(CUT)}" stroke="var(--mute)" stroke-dasharray="5 4"/>`+T(x0+w+4,Y(CUT)+4,'99th %ile',{s:9.5,c:'var(--mute)'});
+  g+=`<line x1="${x0}" x2="${x0+w}" y1="${Y(CUT)}" y2="${Y(CUT)}" stroke="var(--mute)" stroke-dasharray="5 4"/>`+T(x0+w+4,Y(CUT)+4,'99th %ile',{s:10.5,c:'var(--mute)'});
   g+=`<path d="${path(TL)}" fill="none" stroke="var(--bad)" stroke-width="2.4"/><path d="${path(CK)}" fill="none" stroke="var(--sky)" stroke-width="2.2"/><path d="${path(TS)}" fill="none" stroke="var(--vio)" stroke-width="2" stroke-dasharray="2 3"/>`;
-  g+=T(X(1.7),Y(40),'Troponin (large MI)',{s:10.5,w:700,c:'var(--bad)',h:1})+T(X(1.15),Y(3.6),'CK-MB',{s:10.5,w:700,c:'var(--sky)',h:1})+T(X(5.2),Y(0.95),'Troponin (small MI)',{s:10,c:'var(--vio)',h:1});
+  g+=T(X(1.7),Y(40),'Troponin (large MI)',{s:10.5,w:700,c:'var(--bad)',h:1})+T(X(1.15),Y(3.6),'CK-MB',{s:10.5,w:700,c:'var(--sky)',h:1})+T(X(5.2),Y(0.95),'Troponin (small MI)',{s:10.5,w:700,c:'var(--vio)',h:1});
   const xt=X(Math.min(d,8));
-  g+=`<line x1="${xt}" x2="${xt}" y1="${y0}" y2="${y0-hgt}" stroke="var(--saf)" stroke-width="2"/>`;
+  g+=`<line x1="${xt}" x2="${xt}" y1="${y0}" y2="${y0-hgt}" stroke="var(--vio)" stroke-width="2"/>`;
   const vt=lerp(TL,d),vc=lerp(CK,d);
   g+=`<circle cx="${xt}" cy="${Y(vt)}" r="4.5" fill="var(--bad)"/><circle cx="${xt}" cy="${Y(vc)}" r="4" fill="var(--sky)"/>`;
   const E=ecg(h),R=rep(h);
-  g+=T(x0+w+8,30,'Detectable?',{s:10.5,w:700})+T(x0+w+8,46,vt>CUT?'Troponin: yes':'Troponin: not yet',{s:10.5,c:vt>CUT?'var(--bad)':'var(--mute)'})+T(x0+w+8,61,vc>CUT?'CK-MB: yes':'CK-MB: no',{s:10.5,c:vc>CUT?'var(--sky)':'var(--mute)'});
-  g+=T(x0+w+8,86,'Reperfusion',{s:10.5,w:700})+T(x0+w+8,101,R[0],{s:11,w:800,c:R[2]});
+  g+=T(x0+w+8,30,'Detectable?',{s:11.5,w:700})+T(x0+w+8,46,vt>CUT?'Troponin: yes':'Troponin: not yet',{s:10.5,c:vt>CUT?'var(--bad)':'var(--mute)'})+T(x0+w+8,61,vc>CUT?'CK-MB: yes':'CK-MB: no',{s:10.5,c:vc>CUT?'var(--sky)':'var(--mute)'});
+  g+=T(x0+w+8,86,'Reperfusion',{s:11.5,w:700})+T(x0+w+8,101,R[0],{s:10.5,w:800,c:R[2]});
   sv.innerHTML=g;
   const lv=v=>v<CUT?'below the 99th percentile line':v<2*CUT?'just above the line':v<10?'clearly raised':'very high';
-  info.innerHTML=`<b>${h<48?h+' hours':d.toFixed(1)+' days'} after onset.</b> Troponin (large MI): ${lv(vt)}; CK-MB: ${lv(vc)}.<div class="rx">ECG (${E[0]}): ${E[1]}.</div><div class="rx">Reperfusion benefit: ${R[0]}${R[1]?' ('+R[1]+')':''}.</div><div class="rx">Myocardium: ${path2(h)}.</div><p class="small">Curve shapes are approximate, read from the lecture's biomarker graph; values are multiples of the MI cut-off, not lab units.</p>`;
+  info.innerHTML=`<b>${h<48?h+' hours':d.toFixed(1)+' days'} after onset.</b> Troponin (large MI): ${lv(vt)}; CK-MB: ${lv(vc)}.<div class="rx">ECG (${E[0]}): ${E[1]}.</div><div class="rx">Reperfusion benefit: ${R[0]}${R[1]?' ('+R[1]+')':''}.</div><div class="rx">Myocardium: ${path2(h)}.</div><p class="small" style="margin:6px 0 0">Curve shapes are approximate, read from the lecture's biomarker graph; values are multiples of the MI cut-off, not lab units.</p>`;
   const pi=PRE.findIndex(p=>p[1]===h);setPills(b.querySelector('.pp'),pi);
  };
  b.querySelector('.rh').oninput=e=>{h=c4cl(+e.target.value,0,192);draw();};
@@ -6645,7 +6646,7 @@ V.c4comp=el=>{
   const col=w=>`<div><div class="small" style="font-weight:700;margin-bottom:4px">${w==='e'?'Early (first days)':'Late (weeks on)'}</div><div style="display:flex;flex-direction:column;gap:5px">${C.map((x,i)=>x.w!==w?'':`<button class="pill c4c${i===sel?' on':''}" data-c="${i}" style="text-align:left;border-radius:10px;${f&&x.s.includes(tag[f])?'border-color:var(--bad);border-width:2px;':''}${f&&!x.s.includes(tag[f])&&i!==sel?'opacity:.45;':''}">${x.n}</button>`).join('')}</div></div>`;
   grid.innerHTML=col('e')+col('l');
   const X=C[sel];
-  info.innerHTML=`<b>${X.n}</b> <span class="small">(${X.g}${X.w==='e'?', early':', late'})</span><div style="margin-top:4px">${X.c}</div><div class="rx">${X.t}</div>`;
+  info.innerHTML=`<b>${X.n}.</b> <span class="small">(${X.g}${X.w==='e'?', early':', late'})</span><div style="margin-top:4px">${X.c}</div><div class="rx">${X.t}</div>`;
   grid.querySelectorAll('.c4c').forEach(p=>p.onclick=()=>{sel=+p.dataset.c;draw();});
  };
  b.querySelectorAll('.pf .pill').forEach(p=>p.onclick=()=>{f=+p.dataset.i;setPills(b.querySelector('.pf'),f);const m=C.findIndex(x=>f&&x.s.includes(tag[f]));if(m>=0&&!(C[sel].s.includes(tag[f])))sel=m;draw();});
@@ -6657,9 +6658,9 @@ VMAPX['c4-micomp']=Object.assign(VMAPX['c4-micomp']||{},{'Pericarditis and the e
 
 /* ================= WEEK 4 (second half) VISUALS: congenital lesions, ABI, AAA decisions ================= */
 Object.assign(VTXT,{
-c4xshunt:['Where does the blood go? Congenital lesions one by one','Pick a lesion. Red arrows carry oxygenated blood left to right, blue arrows deoxygenated blood right to left; the face shows pink or blue and the meter shows pulmonary blood flow.','Holes shunt left to right (higher left pressures, PVR far below SVR), so ASD, VSD, PDA and AVSD are pink with increased PBF. A baby is blue only when deoxygenated blood reaches the body: right to left past an obstruction (Fallot, tricuspid atresia: decreased PBF), mixing (TAPVR, truncus) or parallel circuits (TGA).'],
-c4xabi:['Ankle-brachial index interpreter','Drag the ankle and arm systolic pressures, or pick a patient. The marker shows the ABI on the slide\'s bands and what it means clinically.','ABI = ankle systolic ÷ arm systolic. About 0.9-1.0 is normal; claudication sits in the mild to moderate range; below 0.5 means ischemic rest pain and below 0.3 tissue loss or gangrene: critical limb ischemia, the clear indication to revascularise.'],
-c4xaaa:['AAA: aneurysm or not, rupture risk and when to repair','Drag the diameter, then choose the sex and the type of aneurysm. The aorta redraws, and the panel shows the classification, annual rupture risk and the decision the slides teach.','An infrarenal aorta is aneurysmal at 3 cm (50% above its normal 2 cm). Degenerative AAAs are repaired at 5.5 cm in men and 5 cm in women (or with growth over 1 cm a year, symptoms or saccular shape), because rupture risk climbs steeply with size; mycotic and pseudoaneurysms are repaired at any size.']
+c4xshunt:['Where does the blood go? Congenital lesions one by one','Pick a lesion. Red arrows carry oxygenated blood left to right, teal arrows deoxygenated blood right to left; the face shows pink or blue and the meter shows pulmonary blood flow.','Holes shunt left to right (higher left pressures, PVR far below SVR), so ASD, VSD, PDA and AVSD are pink with increased PBF. A baby is blue only when deoxygenated blood reaches the body: right to left past an obstruction (Fallot, tricuspid atresia: decreased PBF), mixing (TAPVR, truncus) or parallel circuits (TGA).'],
+c4xabi:['Ankle-brachial index interpreter','Pick a patient, or drag the ankle and arm systolic pressures. The marker shows the ABI on the slide\'s bands and what it means clinically.','ABI = ankle systolic ÷ arm systolic. About 0.9-1.0 is normal; claudication sits in the mild to moderate range; below 0.5 means ischemic rest pain and below 0.3 tissue loss or gangrene: critical limb ischemia, the clear indication to revascularise.'],
+c4xaaa:['AAA: aneurysm or not, rupture risk and when to repair','Pick the sex and the type of aneurysm, then drag the diameter. The aorta redraws, and the panel shows the classification, annual rupture risk and the decision the slides teach.','An infrarenal aorta is aneurysmal at 3 cm (50% above its normal 2 cm). Degenerative AAAs are repaired at 5.5 cm in men and 5 cm in women (or with growth over 1 cm a year, symptoms or saccular shape), because rupture risk climbs steeply with size; mycotic and pseudoaneurysms are repaired at any size.']
 });
 SIDE.add('c4xabi');SIDE.add('c4xaaa');
 
@@ -6681,10 +6682,10 @@ V.c4xshunt=el=>{
   {n:'TAPVR',blue:1,pbf:2,a:[[198,62,222,62,'b']],tapvr:1,o:['PA → lungs','Ao → body'],sh:'Pulmonary veins drain to a systemic vein, so <b>all blood mixes in the RA</b>; some crosses an ASD, much returns to the lungs.',f:'Unobstructed: like a big ASD + mild cyanosis (snowman CXR). <b>Obstructed</b>: severe cyanosis, pulmonary edema, small heart.',tx:'Re-route the veins at 2-3 months; <b>emergency surgery if obstructed</b>.'},
   {n:'Truncus',blue:1,pbf:2,a:[[222,145,198,145,'v']],o:'trunk',sh:'One trunk over a large VSD gives the aorta and pulmonary arteries; blood <b>mixes as it leaves</b>, and the lungs take flow from the organs.',f:'Cyanosis, pulmonary congestion, then end-organ ischemia (coronary, gut).',tx:'Surgery in the first 1-2 weeks (patch VSD, conduit RV → PAs).'}];
  let c=0;
- b.innerHTML=`${pills(L.map(x=>x.n),c,'pl')}<svg viewBox="0 0 480 250" class="vz"></svg><div class="vinfo"></div>`;
+ b.innerHTML=`<div class="vctl">${pills(L.map(x=>x.n),c,'pl')}</div><svg viewBox="0 0 480 250" class="vz"></svg><div class="vinfo"></div>`;
  const sv=b.querySelector('svg'),info=b.querySelector('.vinfo');
  const COL={r:'var(--bad)',b:'var(--sky)',v:'var(--vio)'};
- const box=(x,y,w,h,t,fill,st)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}" stroke="${st}" stroke-width="2"/>`+T(x+w/2,y+h/2+5,t,{a:'middle',s:13,w:700});
+ const box=(x,y,w,h,t,fill,st)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}" stroke="${st}" stroke-width="2"/>`+T(x+w/2,y+h/2+5,t,{a:'middle',s:11.5,w:700});
  const draw=()=>{
   const X=L[c];
   let g=`<defs>${['r','b','v'].map(k=>`<marker id="c4xm${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${COL[k]}"/></marker>`).join('')}</defs>`;
@@ -6693,7 +6694,7 @@ V.c4xshunt=el=>{
   if(X.o==='trunk'){g+=box(100,200,220,28,'Truncus → aorta + pulmonary arteries','var(--vio-bg)','var(--vio)');}
   else{
    const narrow=X.rvot?`<rect x="135" y="200" width="30" height="28" rx="6" fill="var(--sky-bg)" stroke="var(--sky)" stroke-width="2"/>`+T(150,244,'obstructed',{a:'middle',s:10.5,c:'var(--bad)',w:700}):'';
-   g+=X.rvot?narrow+T(118,219,'PA',{a:'middle',s:12,w:700}):box(100,200,100,28,X.o[0],X.par?'var(--rose-bg)':'var(--sky-bg)',X.par?'var(--rose)':'var(--sky)');
+   g+=X.rvot?narrow+T(118,219,'PA',{a:'middle',s:11.5,w:700}):box(100,200,100,28,X.o[0],X.par?'var(--rose-bg)':'var(--sky-bg)',X.par?'var(--rose)':'var(--sky)');
    g+=box(220,200,100,28,X.o[1],X.par?'var(--sky-bg)':'var(--rose-bg)',X.par?'var(--sky)':'var(--rose)');
    if(X.coarc)g+=`<rect x="300" y="196" width="12" height="36" fill="var(--panel)"/><path d="M300 200 Q306 214 300 228 M312 200 Q306 214 312 228" stroke="var(--bad)" stroke-width="3" fill="none"/>`+T(306,246,'coarctation',{a:'middle',s:10.5,c:'var(--bad)',w:700});
   }
@@ -6703,12 +6704,12 @@ V.c4xshunt=el=>{
   X.a.forEach(([x1,y1,x2,y2,k])=>{g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${COL[k]}" stroke-width="4" marker-end="url(#c4xm${k})"/>`;});
   // baby colour and PBF meter
   const fc=X.blue?'var(--sky)':'var(--rose)';
-  g+=`<circle cx="410" cy="62" r="28" fill="${X.blue?'var(--sky-bg)':'var(--rose-bg)'}" stroke="${fc}" stroke-width="3"/><circle cx="400" cy="56" r="3" fill="var(--ink)"/><circle cx="420" cy="56" r="3" fill="var(--ink)"/><path d="M398 72 Q410 80 422 72" stroke="var(--ink)" stroke-width="2" fill="none"/>`+T(410,108,X.blue?'Blue (cyanotic)':'Pink (acyanotic)',{a:'middle',s:12,w:800,c:fc});
+  g+=`<circle cx="410" cy="62" r="28" fill="${X.blue?'var(--sky-bg)':'var(--rose-bg)'}" stroke="${fc}" stroke-width="3"/><circle cx="400" cy="56" r="3" fill="var(--ink)"/><circle cx="420" cy="56" r="3" fill="var(--ink)"/><path d="M398 72 Q410 80 422 72" stroke="var(--ink)" stroke-width="2" fill="none"/>`+T(410,108,X.blue?'Blue (cyanotic)':'Pink (acyanotic)',{a:'middle',s:11.5,w:800,c:fc});
   const lab=['↓ PBF','normal','↑ PBF'];
-  g+=T(410,132,'Pulmonary blood flow',{a:'middle',s:11,c:'var(--mute)'});
-  lab.forEach((t,i)=>{const y=140+i*26,on=(2-i)===X.pbf;g+=`<rect x="370" y="${y}" width="80" height="22" rx="6" fill="${on?'var(--iod-bg)':'var(--soft)'}" stroke="${on?'var(--iod)':'var(--line)'}" stroke-width="${on?2.5:1}"/>`+T(410,y+15,lab[2-i],{a:'middle',s:11.5,w:on?800:400});});
+  g+=T(410,132,'Pulmonary blood flow',{a:'middle',s:11.5,w:700});
+  lab.forEach((t,i)=>{const y=140+i*26,on=(2-i)===X.pbf;g+=`<rect x="370" y="${y}" width="80" height="22" rx="6" fill="${on?'var(--iod-bg)':'var(--soft)'}" stroke="${on?'var(--iod)':'var(--line)'}" stroke-width="${on?2.5:1}"/>`+T(410,y+15,lab[2-i],{a:'middle',s:10.5,w:on?800:400,c:on?'var(--ink)':'var(--mute)'});});
   sv.innerHTML=g;
-  info.innerHTML=`<b>${X.n}</b>: ${X.blue?'blue':'pink'}, ${['decreased','normal','increased'][X.pbf]} PBF.<div style="margin-top:6px">${X.sh}</div><div style="margin-top:6px">${X.f}</div><div class="rx">${X.tx}</div>`;
+  info.innerHTML=`<b>${X.n}.</b> ${X.blue?'Blue':'Pink'}, ${['decreased','normal','increased'][X.pbf]} PBF.<div style="margin-top:6px">${X.sh}</div><div style="margin-top:6px">${X.f}</div><div class="rx">${X.tx}</div>`;
  };
  b.querySelectorAll('.pl .pill').forEach(p=>p.onclick=()=>{c=+p.dataset.i;setPills(b.querySelector('.pl'),c);draw();});
  draw();
@@ -6719,8 +6720,9 @@ V.c4xabi=el=>{
  const b=frame(el,{t:'Ankle-brachial index interpreter'});
  const P=[{n:'Healthy',a:128,r:125},{n:'Claudicant',a:96,r:140},{n:'Rest pain',a:62,r:150},{n:'Gangrene',a:38,r:150}];
  let an=128,ar=125,cur=0;
- b.innerHTML=`${pills(P.map(x=>x.n),cur,'pp')}<svg viewBox="0 0 480 170" class="vz"></svg>
- <div><label class="small" style="display:block;margin-top:4px">Ankle systolic: <b class="anv"></b> mmHg</label><input type="range" min="20" max="200" step="1" value="${an}" class="rng2 ran" aria-label="Ankle systolic pressure"><label class="small" style="display:block">Arm (brachial) systolic: <b class="arv"></b> mmHg</label><input type="range" min="90" max="200" step="1" value="${ar}" class="rng2 rar" aria-label="Arm systolic pressure"></div><div class="vinfo"></div>`;
+ b.innerHTML=`<div class="vctl"><span class="small">Patient:</span>${pills(P.map(x=>x.n),cur,'pp')}</div>
+ <div class="vctl" style="flex-direction:column;align-items:stretch;gap:0"><label class="small">Ankle systolic: <b class="anv"></b> mmHg</label><input type="range" min="20" max="200" step="1" value="${an}" class="rng2 ran" aria-label="Ankle systolic pressure"><label class="small">Arm (brachial) systolic: <b class="arv"></b> mmHg</label><input type="range" min="90" max="200" step="1" value="${ar}" class="rng2 rar" aria-label="Arm systolic pressure"></div>
+ <svg viewBox="0 0 480 170" class="vz"></svg><div class="vinfo"></div>`;
  const sv=b.querySelector('svg'),info=b.querySelector('.vinfo');
  const x0=30,w=420,MAX=1.3,X=v=>x0+Math.min(v,MAX)/MAX*w;
  const BANDS=[[0,0.3,'var(--bad)','severe'],[0.3,0.5,'var(--saf)','severe'],[0.5,0.7,'var(--iod)','moderate'],[0.7,0.9,'var(--mint)','mild'],[0.9,1.3,'var(--ok)','normal']];
@@ -6733,18 +6735,18 @@ V.c4xabi=el=>{
  const draw=()=>{
   b.querySelector('.anv').textContent=an;b.querySelector('.arv').textContent=ar;
   const v=an/ar,r=read(v);
-  let g=T(x0,18,'ABI = ankle systolic ÷ arm systolic',{s:12,w:700});
+  let g=T(x0,18,'ABI = ankle systolic ÷ arm systolic',{s:11.5,w:700});
   BANDS.forEach(([a,z,col,t])=>{g+=`<rect x="${X(a)}" y="40" width="${X(z)-X(a)}" height="34" fill="${col}" opacity=".28"/>`+T((X(a)+X(z))/2,62,t,{a:'middle',s:10.5,w:700});});
-  [0,0.3,0.5,0.7,0.9,1.0,1.3].forEach(t=>{g+=`<line x1="${X(t)}" x2="${X(t)}" y1="74" y2="80" stroke="var(--mute)"/>`+T(X(t),94,t===1.3?'1.3+':t.toFixed(1),{a:'middle',s:10,c:'var(--mute)'});});
+  [0,0.3,0.5,0.7,0.9,1.0,1.3].forEach(t=>{g+=`<line x1="${X(t)}" x2="${X(t)}" y1="74" y2="80" stroke="var(--mute)"/>`+T(X(t),94,t===1.3?'1.3+':t.toFixed(1),{a:'middle',s:9.5,c:'var(--mute)'});});
   g+=`<line x1="${X(v)}" x2="${X(v)}" y1="32" y2="82" stroke="var(--ink)" stroke-width="3"/><circle cx="${X(v)}" cy="32" r="6" fill="${r[1]}" stroke="var(--ink)"/>`;
   g+=T(Math.min(Math.max(X(v),70),410),124,'ABI '+v.toFixed(2),{a:'middle',s:15,w:800,c:r[1],h:1});
   g+=T(x0,152,'tissue loss',{s:10.5,c:'var(--bad)'})+T(X(0.4),152,'rest pain',{a:'middle',s:10.5,c:'var(--saf)'})+T(X(0.7),152,'claudication',{a:'middle',s:10.5,c:'var(--iod)'})+T(X(1.1),152,'normal',{a:'middle',s:10.5,c:'var(--ok)'});
   sv.innerHTML=g;
   let note='';
-  if(v>=0.6&&v<0.9)note='<div class="small" style="margin-top:6px">The slide\'s mild (0.7-0.9) and moderate (0.6-0.8) bands overlap here.</div>';
-  else if(v>=0.5&&v<0.6)note='<div class="small" style="margin-top:6px">The slide gives no band for 0.5-0.6; shown here as moderate.</div>';
-  else if(v>1.0)note='<div class="small" style="margin-top:6px">The slide\'s normal range stops at 1.0.</div>';
-  info.innerHTML=`<b>${an} ÷ ${ar} = ${v.toFixed(2)}: <span style="color:${r[1]}">${r[0]}</span></b><div class="rx">${r[2]}</div>${note}`;
+  if(v>=0.6&&v<0.9)note='<p class="small" style="margin:6px 0 0">The slide\'s mild (0.7-0.9) and moderate (0.6-0.8) bands overlap here.</p>';
+  else if(v>=0.5&&v<0.6)note='<p class="small" style="margin:6px 0 0">The slide gives no band for 0.5-0.6; shown here as moderate.</p>';
+  else if(v>1.0)note='<p class="small" style="margin:6px 0 0">The slide\'s normal range stops at 1.0.</p>';
+  info.innerHTML=`<b>${an} ÷ ${ar} = ${v.toFixed(2)}: <span style="color:${r[1]}">${r[0]}</span>.</b><div class="rx">${r[2]}</div>${note}`;
  };
  const setP=i=>{cur=i;an=P[i].a;ar=P[i].r;b.querySelector('.ran').value=an;b.querySelector('.rar').value=ar;setPills(b.querySelector('.pp'),i);draw();};
  b.querySelector('.ran').oninput=e=>{an=c4xcl(+e.target.value,20,200);draw();};
@@ -6758,8 +6760,9 @@ V.c4xaaa=el=>{
  const b=frame(el,{t:'AAA: aneurysm or not, rupture risk and when to repair'});
  let d=4.5,sx=0,ty=0;
  const TY=['Degenerative, fusiform','Degenerative, saccular','Mycotic or pseudoaneurysm'];
- b.innerHTML=`<div class="vctl"><span class="small">Patient:</span>${pills(['Man','Woman'],sx,'ps')}</div><div class="vctl"><span class="small">Type:</span>${pills(TY,ty,'pt')}</div><svg viewBox="0 0 480 210" class="vz"></svg>
- <div><label class="small" style="display:block;margin-top:4px">Infrarenal aortic diameter: <b class="dv"></b> cm</label><input type="range" min="1.5" max="8" step="0.1" value="${d}" class="rng2 rd" aria-label="Aortic diameter"></div><div class="vinfo"></div>`;
+ b.innerHTML=`<div class="vctl"><span class="small">Patient:</span>${pills(['Man','Woman'],sx,'ps')}</div><div class="vctl"><span class="small">Type:</span>${pills(TY,ty,'pt')}</div>
+ <div class="vctl" style="flex-direction:column;align-items:stretch;gap:0"><label class="small">Infrarenal aortic diameter: <b class="dv"></b> cm</label><input type="range" min="1.5" max="8" step="0.1" value="${d}" class="rng2 rd" aria-label="Aortic diameter"></div>
+ <svg viewBox="0 0 480 210" class="vz"></svg><div class="vinfo"></div>`;
  const sv=b.querySelector('svg'),info=b.querySelector('.vinfo');
  const risk=x=>x<5?['under 1% a year','var(--ok)']:x<5.5?['not given on the slide (between the under 1% and 5-10% bands)','var(--iod)']:x<6?['5-10% a year','var(--saf)']:x<6.5?['10-15% a year','var(--bad)']:x<7?['15-20% a year','var(--bad)']:['about 30% a year','var(--bad)'];
  const draw=()=>{
@@ -6779,19 +6782,19 @@ V.c4xaaa=el=>{
   if(sac){path=`M${cx-neck} ${top} L${cx-neck} ${bot} L${cx+neck} ${bot} L${cx+neck} ${mid+h/2} Q${cx+neck+2*(R-neck)} ${mid+h/2+6} ${cx+neck+2*(R-neck)} ${mid} Q${cx+neck+2*(R-neck)} ${mid-h/2-6} ${cx+neck} ${mid-h/2} L${cx+neck} ${top} Z`;}
   else{path=`M${cx-neck} ${top} L${cx-neck} ${mid-h} Q${cx-R} ${mid-h/2} ${cx-R} ${mid} Q${cx-R} ${mid+h/2} ${cx-neck} ${mid+h} L${cx-neck} ${bot} L${cx+neck} ${bot} L${cx+neck} ${mid+h} Q${cx+R} ${mid+h/2} ${cx+R} ${mid} Q${cx+R} ${mid-h/2} ${cx+neck} ${mid-h} L${cx+neck} ${top} Z`;}
   let g=`<path d="${path}" fill="var(--rose-bg)" stroke="var(--rose)" stroke-width="2.5"/>`;
-  g+=`<line x1="${cx-50}" x2="${cx-neck}" y1="${top+14}" y2="${top+14}" stroke="var(--rose)" stroke-width="4"/><line x1="${cx+neck}" x2="${cx+50}" y1="${top+14}" y2="${top+14}" stroke="var(--rose)" stroke-width="4"/>`+T(cx,top-6,'renal arteries',{a:'middle',s:10,c:'var(--mute)'});
+  g+=`<line x1="${cx-50}" x2="${cx-neck}" y1="${top+14}" y2="${top+14}" stroke="var(--rose)" stroke-width="4"/><line x1="${cx+neck}" x2="${cx+50}" y1="${top+14}" y2="${top+14}" stroke="var(--rose)" stroke-width="4"/>`+T(cx,top-6,'renal arteries',{a:'middle',s:10.5,c:'var(--mute)'});
   // scale bar
   const sx0=282,sw=185,S=v=>sx0+(v-1.5)/(8-1.5)*sw;
   g+=T(sx0,26,'Diameter (cm)',{s:11.5,w:700});
   [[1.5,3,'var(--ok)'],[3,thr,'var(--iod)'],[thr,8,'var(--bad)']].forEach(([a,z,col])=>{g+=`<rect x="${S(a)}" y="36" width="${S(z)-S(a)}" height="16" fill="${col}" opacity=".3"/>`;});
-  [2,3,4,5,6,7,8].forEach(t=>{g+=`<line x1="${S(t)}" x2="${S(t)}" y1="52" y2="58" stroke="var(--mute)"/>`+T(S(t),70,t,{a:'middle',s:10,c:'var(--mute)'});});
+  [2,3,4,5,6,7,8].forEach(t=>{g+=`<line x1="${S(t)}" x2="${S(t)}" y1="52" y2="58" stroke="var(--mute)"/>`+T(S(t),70,t,{a:'middle',s:9.5,c:'var(--mute)'});});
   g+=`<line x1="${S(thr)}" x2="${S(thr)}" y1="30" y2="58" stroke="var(--bad)" stroke-width="2" stroke-dasharray="4 3"/>`+T(S(thr),86,'repair '+thr,{a:'middle',s:10.5,c:'var(--bad)',w:700});
   g+=`<circle cx="${S(d)}" cy="44" r="7" fill="var(--ink)"/>`;
-  g+=T(sx0,118,d.toFixed(1)+' cm',{s:20,w:800});
+  g+=T(sx0,118,d.toFixed(1)+' cm',{s:15,w:800});
   g+=T(sx0,140,cls[0].split(' (')[0],{s:12.5,w:800,c:cls[1]});
-  g+=T(sx0,162,'Rupture risk:',{s:11.5,c:'var(--mute)'})+T(sx0,180,d>=3?rk[0].split(' (')[0]:'not applicable',{s:12.5,w:700,c:d>=3?rk[1]:'var(--mute)'});
+  g+=T(sx0,162,'Rupture risk:',{s:10.5,c:'var(--mute)'})+T(sx0,180,d>=3?rk[0].split(' (')[0]:'not applicable',{s:12.5,w:700,c:d>=3?rk[1]:'var(--mute)'});
   sv.innerHTML=g;
-  info.innerHTML=`<b style="color:${cls[1]}">${cls[0]}</b><div style="margin-top:6px">Annual rupture risk: <b>${d>=3?rk[0]:'not applicable'}</b>.</div><div class="rx" style="color:${dc}">${dec}</div><div class="small" style="margin-top:6px">Degenerative AAAs never regress and grow about 1-3 mm a year, faster when larger.</div>`;
+  info.innerHTML=`<b style="color:${cls[1]}">${cls[0]}.</b><div style="margin-top:6px">Annual rupture risk: <b>${d>=3?rk[0]:'not applicable'}</b>.</div><div class="rx" style="color:${dc}">${dec}</div><p class="small" style="margin:6px 0 0">Degenerative AAAs never regress and grow about 1-3 mm a year, faster when larger.</p>`;
  };
  b.querySelector('.rd').oninput=e=>{d=c4xcl(+e.target.value,1.5,8);draw();};
  b.querySelectorAll('.ps .pill').forEach(p=>p.onclick=()=>{sx=+p.dataset.i;setPills(b.querySelector('.ps'),sx);draw();});
@@ -6807,8 +6810,8 @@ VMAPX['c4-aneur']=Object.assign(VMAPX['c4-aneur']||{},{'Rupture risk and when to
 Object.assign(VTXT,{
 c5cycle:['The neurohormonal vicious cycle, and where each drug cuts it','Pick a drug to see which arm of the loop it blocks (red ×), helps (green ✓) or stirs up (amber !). Arrows leaving a blocked step go quiet.','Low output is read as low blood pressure, so the SNS, RAAS and vasopressin fire; they retain salt and water and squeeze the arteries, which loads the failing heart further. ACEi/ARB/ARNI, β-blockers and MRAs each cut one arm; diuretics only drain the congestion and stir the hormones up.'],
 c5lv:['Ejection fraction in a normal, dilated and stiff ventricle','Pick a ventricle, or drag end-diastolic volume, end-systolic volume and heart rate. Watch the cross-section beat and the EF, stroke volume and cardiac output update.','EF = (EDV − ESV)/EDV. The dilated ventricle on the slide (400/340 mL) has an EF of only 15% yet keeps cardiac output at 5.4 L/min by holding more blood and beating faster; a stiff ventricle keeps a normal EF while filling too little.'],
-c5stage:['One patient: NYHA class goes up and down, stage only goes forward','Step through the story. The top track is the ACC/AHA stage; the bottom track is the NYHA functional class.','NYHA class waxes and wanes with symptom control, so a treated patient can return to class I. The stage records how far the disease has progressed and never moves back: once symptomatic, always at least stage C.'],
-c5prof:['Warm or cold, wet or dry: the bedside profile','Tap the findings you have on exam. Congestion findings make the patient wet; low-perfusion findings make them cold. For a cold-wet patient, choose the systolic BP.','Two questions sort acute HF: is the patient congested, and are they perfused? Warm-dry has the best outlook and cold-wet the worst; the profile picks the treatment (diuretics and vasodilators when wet and warm, fluid then inotropes when cold and dry, inotropes or support when cold and wet with low BP).']
+c5stage:['One patient: NYHA class goes up and down, stage only goes forward','Pick a step in the story. The top track is the ACC/AHA stage; the bottom track is the NYHA functional class.','NYHA class waxes and wanes with symptom control, so a treated patient can return to class I. The stage records how far the disease has progressed and never moves back: once symptomatic, always at least stage C.'],
+c5prof:['Warm or cold, wet or dry: the bedside profile','Tap the findings you have on exam: congestion findings make the patient wet, low-perfusion findings make them cold. For a cold-wet patient, pick the systolic BP.','Two questions sort acute HF: is the patient congested, and are they perfused? Warm-dry has the best outlook and cold-wet the worst; the profile picks the treatment (diuretics and vasodilators when wet and warm, fluid then inotropes when cold and dry, inotropes or support when cold and wet with low BP).']
 });
 SIDE.add('c5prof');
 
@@ -6816,7 +6819,7 @@ const c5cl=(v,a,z)=>Math.min(z,Math.max(a,isNaN(v)?a:v));
 
 /* ---- neurohormonal cycle with drug sites ---- */
 V.c5cycle=el=>{
- const b=frame(el,{t:'The neurohormonal vicious cycle'});
+ const b=frame(el,{t:'The neurohormonal vicious cycle, and where each drug cuts it'});
  const N={lv:[240,24,'Failing LV|↓ cardiac output'],baro:[240,80,'Baroreceptor|dysfunction'],avp:[90,140,'↑ Vasopressin|(ADH)'],ang:[240,140,'↑ Renin → Ang II|vasoconstriction'],sns:[390,140,'↑ Sympathetic|drive'],h2o:[90,200,'Water|reabsorption'],ald:[240,200,'↑ Aldosterone|Na+ kept, K+ lost'],hr:[390,200,'↑ HR, inotropy|vasoconstriction'],cong:[90,264,'Congestion|edema, effusions'],np:[240,264,'ANP/BNP brake|neprilysin breaks down'],work:[390,264,'↑ Afterload|remodeling, fibrosis']};
  const W=136,H=36;
  const E=[['lv','baro'],['baro','avp'],['baro','ang'],['baro','sns'],['sns','ang'],['avp','h2o'],['ang','ald'],['sns','hr'],['h2o','cong'],['ald','cong'],['ald','work'],['hr','work']];
@@ -6831,7 +6834,7 @@ V.c5cycle=el=>{
   {n:'Loop diuretic',x:[],ok:['cong'],w:['ang','sns'],tx:'Furosemide drains the congestion and relieves symptoms fast, but the volume loss increases neurohormonal activation and can drop Na+ and K+: a "necessary evil", given at the lowest dose that keeps the patient dry.'},
   {n:'Ivabradine',x:['hr'],ok:[],w:[],tx:'Blocks the If current in the sinus node, slowing HR only. For symptomatic HFrEF on GDMT with resting HR >70 in sinus rhythm and an HF admission within 12 months.'}];
  let d=0;
- b.innerHTML=`<div class="vctl">${pills(DR.map(x=>x.n),d,'pd sm')}</div><svg viewBox="0 0 480 290" class="vz"></svg><div class="vinfo"></div>`;
+ b.innerHTML=`<div class="vctl">${pills(DR.map(x=>x.n),d,'pd')}</div><svg viewBox="0 0 480 290" class="vz"></svg><div class="vinfo"></div>`;
  const sv=b.querySelector('svg'),info=b.querySelector('.vinfo');
  const edge=(a,c)=>{const A=N[a],C=N[c];let x1=A[0],y1=A[1]+H/2,x2=C[0],y2=C[1]-H/2;
   if(A[1]===C[1]){y1=A[1];y2=C[1];x1=A[0]+(C[0]>A[0]?W/2:-W/2);x2=C[0]+(C[0]>A[0]?-W/2:W/2);}
@@ -6845,7 +6848,7 @@ V.c5cycle=el=>{
   g+=`<path d="M22 264 H12 V24 H172" fill="none" stroke="var(--saf)" stroke-width="2" marker-end="url(#c5ah)" stroke-dasharray="6 6" class="flow"/>`;
   g+=`<path d="M458 264 H470 V24 H308" fill="none" stroke="var(--saf)" stroke-width="2" marker-end="url(#c5ah)" stroke-dasharray="6 6" class="flow"/>`;
   g+=`<line x1="${N.np[0]-W/2}" y1="264" x2="${N.cong[0]+W/2+2}" y2="264" stroke="var(--ok)" stroke-width="1.8" stroke-dasharray="3 4" marker-end="url(#c5ah)"/>`;
-  g+=T(18,14,'↑ preload',{s:10,c:'var(--saf)',w:700})+T(464,14,'↑ afterload',{s:10,c:'var(--saf)',a:'end',w:700});
+  g+=T(18,14,'↑ preload',{s:10.5,c:'var(--saf)',w:700})+T(464,14,'↑ afterload',{s:10.5,c:'var(--saf)',a:'end',w:700});
   Object.entries(N).forEach(([k,[x,y,l]])=>{
    const bx=D.x.includes(k),ok=D.ok.includes(k),wn=D.w.includes(k);
    const st=bx?'var(--bad)':ok?'var(--ok)':wn?'var(--iod)':(k==='lv'?'var(--saf)':k==='np'?'var(--ok)':'var(--line)');
@@ -6856,7 +6859,7 @@ V.c5cycle=el=>{
    if(ls.length===1)g+=T(x,y+4,ls[0],{a:'middle',s:10.5,w:700});
    else g+=T(x,y-3,ls[0],{a:'middle',s:10.5,w:700})+T(x,y+11,ls[1],{a:'middle',s:9,c:'var(--mute)'});
    if(bx||ok||wn){const cx=x+w/2-4,cy=y-H/2+2,c=bx?'var(--bad)':ok?'var(--ok)':'var(--iod)';
-    g+=`<circle cx="${cx}" cy="${cy}" r="9" fill="${c}"/>`+T(cx,cy+4,bx?'×':ok?'✓':'!',{a:'middle',s:12,w:800,c:'#fff'});}
+    g+=`<circle cx="${cx}" cy="${cy}" r="9" fill="${c}"/>`+T(cx,cy+4,bx?'×':ok?'✓':'!',{a:'middle',s:12,w:800,c:'var(--panel)'});}
   });
   sv.innerHTML=g;
   info.innerHTML=`<b>${D.n}.</b> ${D.tx}`;
@@ -6867,15 +6870,16 @@ V.c5cycle=el=>{
 
 /* ---- beating ventricle: EF, SV, CO ---- */
 V.c5lv=el=>{
- const b=frame(el,{t:'Ejection fraction'});
+ const b=frame(el,{t:'Ejection fraction in a normal, dilated and stiff ventricle'});
  const TY=[{n:'Normal',edv:180,esv:80,hr:60,wall:2600,c:'var(--ok)',tx:'Slide example: EDV 180 mL, ESV 80 mL, HR 60.'},
   {n:'Dilated (HFrEF)',edv:400,esv:340,hr:90,wall:2300,c:'var(--bad)',tx:'Slide example: a dilated, thin-walled ventricle (eccentric remodeling). EDV 400 mL, ESV 340 mL, HR 90.'},
   {n:'Stiff (HFpEF)',edv:110,esv:45,hr:75,wall:5200,c:'var(--iod)',tx:'Illustrative numbers (not from the slides): a thick, stiff ventricle (concentric hypertrophy) with a small cavity. EF stays normal, but it fills little, so stroke volume is low.'}];
  let t=0,edv=180,esv=80,hr=60,wall=2600,ph=0;
- b.innerHTML=`<div class="vctl">${pills(TY.map(x=>x.n),t,'pt')}</div><svg viewBox="0 0 480 200" class="vz"></svg>
- <div><label class="small" style="display:block">End-diastolic volume: <b class="ev"></b> mL</label><input type="range" min="60" max="450" step="5" class="rng2 re" aria-label="End-diastolic volume">
- <label class="small" style="display:block">End-systolic volume: <b class="sv2"></b> mL</label><input type="range" min="20" max="420" step="5" class="rng2 rs" aria-label="End-systolic volume">
- <label class="small" style="display:block">Heart rate: <b class="hv"></b> bpm</label><input type="range" min="40" max="140" step="1" class="rng2 rh" aria-label="Heart rate"></div><div class="vinfo"></div>`;
+ b.innerHTML=`<div class="vctl"><span class="small">Ventricle:</span>${pills(TY.map(x=>x.n),t,'pt')}</div>
+ <div class="vctl" style="flex-direction:column;align-items:stretch;gap:0"><label class="small">End-diastolic volume: <b class="ev"></b> mL</label><input type="range" min="60" max="450" step="5" class="rng2 re" aria-label="End-diastolic volume">
+ <label class="small">End-systolic volume: <b class="sv2"></b> mL</label><input type="range" min="20" max="420" step="5" class="rng2 rs" aria-label="End-systolic volume">
+ <label class="small">Heart rate: <b class="hv"></b> bpm</label><input type="range" min="40" max="140" step="1" class="rng2 rh" aria-label="Heart rate"></div>
+ <svg viewBox="0 0 480 200" class="vz"></svg><div class="vinfo"></div>`;
  const sv=b.querySelector('svg'),info=b.querySelector('.vinfo');
  const rE=b.querySelector('.re'),rS=b.querySelector('.rs'),rH=b.querySelector('.rh');
  const R=v=>Math.sqrt(v)*3.4; // cavity radius from volume (display scale)
@@ -6886,19 +6890,19 @@ V.c5lv=el=>{
   const ef=Math.round((edv-esv)/edv*100),svv=edv-esv,co=(svv*hr/1000);
   const cls=ef<=40?['HFrEF range (≤40%)','var(--bad)']:ef<50?['HFmrEF range (41-49%)','var(--iod)']:['Preserved (≥50%)','var(--ok)'];
   const cx=110,cy=100;
-  let g=T(cx,14,'LV cross-section',{a:'middle',s:12,w:700});
+  let g=T(cx,14,'LV cross-section',{a:'middle',s:11.5,w:700});
   g+=`<circle cx="${cx}" cy="${cy}" r="${ro.toFixed(1)}" fill="var(--rose-bg)" stroke="var(--rose)" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${ri.toFixed(1)}" fill="var(--bad-bg)" stroke="var(--bad)" stroke-width="1.2"/>`;
-  g+=T(cx,192,`${Math.round(vol)} mL now`,{a:'middle',s:11,c:'var(--mute)'});
+  g+=T(cx,192,`${Math.round(vol)} mL now`,{a:'middle',s:10.5,c:'var(--mute)'});
   // bars
-  const X0=232,BW=180,mx=450,bar=(y,l,v,c)=>`<rect x="${X0}" y="${y}" width="${BW}" height="16" rx="4" fill="var(--soft)"/><rect x="${X0}" y="${y}" width="${(v/mx*BW).toFixed(1)}" height="16" rx="4" fill="${c}"/>`+T(X0-6,y+12,l,{a:'end',s:11,w:700})+T(X0+BW+6,y+12,v+' mL',{s:11,c:'var(--mute)'});
+  const X0=232,BW=180,mx=450,bar=(y,l,v,c)=>`<rect x="${X0}" y="${y}" width="${BW}" height="16" rx="4" fill="var(--soft)"/><rect x="${X0}" y="${y}" width="${(v/mx*BW).toFixed(1)}" height="16" rx="4" fill="${c}"/>`+T(X0-6,y+12,l,{a:'end',s:10.5,w:700})+T(X0+BW+6,y+12,v+' mL',{s:10.5,c:'var(--mute)'});
   g+=bar(24,'EDV',edv,'var(--sky)')+bar(48,'ESV',esv,'var(--sla)')+bar(72,'SV',svv,'var(--vio)');
   // EF gauge
   const gx=X0,gy=118,gw=BW;
-  g+=T(X0-6,gy+12,'EF',{a:'end',s:12,w:800});
+  g+=T(X0-6,gy+12,'EF',{a:'end',s:10.5,w:700});
   g+=`<rect x="${gx}" y="${gy}" width="${gw*0.40}" height="16" fill="var(--bad-bg)"/><rect x="${gx+gw*0.40}" y="${gy}" width="${gw*0.10}" height="16" fill="var(--iod-bg)"/><rect x="${gx+gw*0.50}" y="${gy}" width="${gw*0.50}" height="16" fill="var(--ok-bg)"/>`;
   g+=`<line x1="${gx+gw*ef/100}" x2="${gx+gw*ef/100}" y1="${gy-4}" y2="${gy+20}" stroke="${cls[1]}" stroke-width="3"/>`+T(gx+gw*ef/100,gy+34,ef+'%',{a:'middle',s:13,w:800,c:cls[1],h:1});
   [40,50].forEach(v=>{g+=T(gx+gw*v/100,gy-6,v,{a:'middle',s:9.5,c:'var(--mute)'});});
-  g+=T(X0,186,`CO = ${svv} mL × ${hr} bpm = ${co.toFixed(1)} L/min`,{s:12,w:700});
+  g+=T(X0,186,`CO = ${svv} mL × ${hr} bpm = ${co.toFixed(1)} L/min`,{s:11.5,w:700});
   sv.innerHTML=g;
   const key=`${edv}|${esv}|${hr}|${t}`;
   if(key!==lastSpan){lastSpan=key;
@@ -6916,7 +6920,7 @@ V.c5lv=el=>{
 
 /* ---- stage vs NYHA timeline ---- */
 V.c5stage=el=>{
- const b=frame(el,{t:'NYHA class vs ACC/AHA stage'});
+ const b=frame(el,{t:'One patient: NYHA class goes up and down, stage only goes forward'});
  const ST=[
   {lab:'Risk factors',st:0,ny:0,tx:'55 years old with hypertension and diabetes; heart structurally normal, no symptoms.',why:'At high risk, no structural disease or symptoms: stage A. NYHA does not apply yet.',rx:'Healthy lifestyle; prevent vascular disease; ACEi or ARB for vascular disease or diabetes; statins.'},
   {lab:'Anterior MI',st:1,ny:1,tx:'An anterior MI; echo afterwards shows LVEF 35%. Feels well.',why:'Structural heart disease without signs or symptoms of HF: stage B, NYHA I.',rx:'ACEi or ARB and β-blocker; in selected patients ICD, revascularisation or valve surgery.'},
@@ -6925,13 +6929,13 @@ V.c5stage=el=>{
   {lab:'On GDMT',st:2,ny:1,tx:'Six months on full therapy: walks the dog and does housework with no symptoms.',why:'NYHA has fallen to I, but the stage stays C: stages never go backwards.',rx:'Continue GDMT; reassess LVEF; ICD/CRT if NYHA I-III and LVEF ≤35%.'},
   {lab:'Refractory',st:3,ny:4,tx:'Two admissions this year despite GDMT; SBP 85, cannot up-titrate, symptoms at rest.',why:'Refractory HF needing specialised intervention: stage D, NYHA IV (I NEED HELP criteria met).',rx:'Refer for advanced therapy: inotropes as bridge or palliation, VAD, transplant; palliative care.'}];
  let k=0;
- b.innerHTML=`<div class="vctl">${pills(ST.map((x,i)=>(i+1)+'. '+x.lab),k,'ps sm')}</div><svg viewBox="0 0 480 230" class="vz"></svg><div class="vinfo"></div>`;
+ b.innerHTML=`<div class="vctl">${pills(ST.map((x,i)=>(i+1)+'. '+x.lab),k,'ps')}</div><svg viewBox="0 0 480 230" class="vz"></svg><div class="vinfo"></div>`;
  const sv=b.querySelector('svg'),info=b.querySelector('.vinfo');
  const X=i=>70+i*76;
  const draw=()=>{
-  let g=T(8,16,'ACC/AHA stage',{s:12,w:700})+T(8,128,'NYHA class',{s:12,w:700});
+  let g=T(8,16,'ACC/AHA stage',{s:11.5,w:700})+T(8,128,'NYHA class',{s:11.5,w:700});
   const SY=i=>96-i*22,NY=i=>212-i*18;
-  ['A','B','C','D'].forEach((s,i)=>{g+=`<line x1="58" x2="460" y1="${SY(i)}" y2="${SY(i)}" stroke="var(--line)"/>`+T(50,SY(i)+4,s,{a:'end',s:11,w:700,c:'var(--mute)'});});
+  ['A','B','C','D'].forEach((s,i)=>{g+=`<line x1="58" x2="460" y1="${SY(i)}" y2="${SY(i)}" stroke="var(--line)"/>`+T(50,SY(i)+4,s,{a:'end',s:10.5,w:700,c:'var(--mute)'});});
   ['none','I','II','III','IV'].forEach((s,i)=>{g+=`<line x1="58" x2="460" y1="${NY(i)}" y2="${NY(i)}" stroke="var(--line)"/>`+T(50,NY(i)+4,s,{a:'end',s:10.5,w:700,c:'var(--mute)'});});
   let ps='',pn='';
   ST.forEach((s,i)=>{if(i>k)return;ps+=i?` H${X(i)} V${SY(s.st)}`:`M${X(0)} ${SY(s.st)}`;pn+=(i?' L':'M')+X(i)+' '+NY(s.ny);});
@@ -6940,7 +6944,7 @@ V.c5stage=el=>{
   ST.forEach((s,i)=>{const on=i===k,past=i<=k;
    g+=`<circle cx="${X(i)}" cy="${SY(s.st)}" r="${on?7:5}" fill="${past?'var(--vio)':'var(--panel)'}" stroke="var(--vio)" stroke-width="2" opacity="${past?1:.35}"/>`;
    g+=`<circle cx="${X(i)}" cy="${NY(s.ny)}" r="${on?7:5}" fill="${past?'var(--sky)':'var(--panel)'}" stroke="var(--sky)" stroke-width="2" opacity="${past?1:.35}"/>`;
-   g+=T(X(i),116,i+1,{a:'middle',s:10,c:on?'var(--ink)':'var(--mute)',w:on?800:400});});
+   g+=T(X(i),116,i+1,{a:'middle',s:10.5,c:on?'var(--ink)':'var(--mute)',w:on?800:400});});
   sv.innerHTML=g;
   const S=ST[k];
   info.innerHTML=`<b>${k+1}. ${S.tx}</b> ${S.why}<div class="rx">Management: ${S.rx}</div>`;
@@ -6951,12 +6955,11 @@ V.c5stage=el=>{
 
 /* ---- warm/cold, wet/dry ---- */
 V.c5prof=el=>{
- const b=frame(el,{t:'Warm or cold, wet or dry'});
+ const b=frame(el,{t:'Warm or cold, wet or dry: the bedside profile'});
  const WET=['Orthopnea / PND','Raised JVP','Peripheral edema','Ascites or congested liver','Hepatojugular reflux','Pulmonary rales'];
  const COLD=['Narrow pulse pressure','Cool, sweaty extremities','Sleepy or confused','Oliguria','Low serum sodium','Worsening renal function'];
  const on=new Set(),SB=['SBP < 90','SBP ≥ 90'];let sb=1;
- const tg=(arr,cls)=>`<div class="pills sm ${cls}">${arr.map((a,i)=>`<button class="pill" data-i="${i}">${a}</button>`).join('')}</div>`;
- b.innerHTML=`<div><p class="small" style="margin:0 0 2px"><b>Congestion</b> (wet)</p>${tg(WET,'pw')}<p class="small" style="margin:4px 0 2px"><b>Low perfusion</b> (cold)</p>${tg(COLD,'pc')}<div class="vctl">${pills(SB,sb,'pb sm')}</div></div><svg viewBox="0 0 300 258" class="vz"></svg><div class="vinfo"></div>`;
+ b.innerHTML=`<div class="vctl"><span class="small">Congestion (wet):</span>${pills(WET,-1,'pw')}</div><div class="vctl"><span class="small">Low perfusion (cold):</span>${pills(COLD,-1,'pc')}</div><div class="vctl pbr"><span class="small">Cold and wet, systolic BP:</span>${pills(SB,sb,'pb')}</div><svg viewBox="0 0 300 258" class="vz"></svg><div class="vinfo"></div>`;
  const sv=b.querySelector('svg'),info=b.querySelector('.vinfo');
  const PR={
   A:{n:'A · Warm and dry',m:'Adequately perfused and haemodynamically compensated: adjust oral therapy.',c:'var(--ok)'},
@@ -6968,7 +6971,7 @@ V.c5prof=el=>{
   const p=c?(w?'C':'L'):(w?'B':'A');
   b.querySelectorAll('.pw .pill').forEach(x=>x.classList.toggle('on',on.has('w'+x.dataset.i)));
   b.querySelectorAll('.pc .pill').forEach(x=>x.classList.toggle('on',on.has('c'+x.dataset.i)));
-  b.querySelector('.pb').style.display=p==='C'?'':'none';
+  b.querySelectorAll('.pb .pill').forEach(x=>{x.style.opacity=p==='C'?1:.45;});
   const Q={A:[70,40],B:[180,40],L:[70,140],C:[180,140]};
   let g=T(180,20,'Congestion at rest',{a:'middle',s:11.5,w:700})+T(125,36,'No (dry)',{a:'middle',s:10.5,c:'var(--mute)'})+T(235,36,'Yes (wet)',{a:'middle',s:10.5,c:'var(--mute)'});
   g+=`<text x="16" y="140" transform="rotate(-90 16 140)" text-anchor="middle" fill="var(--ink)" style="font-size:calc(11.5px + var(--fb,0px))" font-weight="700">Low perfusion at rest</text>`;
@@ -6976,8 +6979,8 @@ V.c5prof=el=>{
   g+=T(60,107,'(warm)',{a:'end',s:9.5,c:'var(--mute)'})+T(60,207,'(cold)',{a:'end',s:9.5,c:'var(--mute)'});
   Object.entries(Q).forEach(([k,[x,y]])=>{const P=PR[k],sel=k===p;
    g+=`<rect x="${x}" y="${y+4}" width="104" height="94" rx="10" fill="${sel?P.c:'var(--soft)'}" opacity="${sel?.9:1}" stroke="${P.c}" stroke-width="${sel?3:1.2}" class="tr"/>`;
-   g+=T(x+52,y+48,k,{a:'middle',s:26,w:800,c:sel?'#fff':P.c});
-   g+=T(x+52,y+72,P.n.split('· ')[1],{a:'middle',s:10.5,w:700,c:sel?'#fff':'var(--mute)'});});
+   g+=T(x+52,y+48,k,{a:'middle',s:26,w:800,c:sel?'var(--panel)':P.c});
+   g+=T(x+52,y+72,P.n.split('· ')[1],{a:'middle',s:10.5,w:700,c:sel?'var(--panel)':'var(--mute)'});});
   g+=T(180,252,'Survival: A best → C worst',{a:'middle',s:10.5,c:'var(--mute)'});
   sv.innerHTML=g;
   const P=PR[p];

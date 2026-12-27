@@ -513,6 +513,7 @@
 .med .hsl{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:3px}
 .med .vtop{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:14px}
 .med .vtop .pills,.med .vtop .vctl{margin:0;justify-content:flex-start}
+.med .vtop>.pills,.med .vtop>.vctl{flex:1 1 100%}
 .med .vrow{display:flex;flex-direction:column;gap:14px}
 .med .viz.vsplit .vrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,1fr);gap:20px;align-items:center}
 .med .vside{display:flex;flex-direction:column;gap:8px}
