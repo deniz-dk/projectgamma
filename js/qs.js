@@ -26,12 +26,12 @@ const QS_STEPS = [1, 3, 7, 16, 35]; // days until a question comes back for revi
 const DAY = 86400000;
 
 /* ---------- courses and blocks: Gamma's notes, plus blocks that have questions but no notes yet ---------- */
-const QS_EXTRA = [{ course: "pom", ctitle: "Principles of Medicine", id: "pom-cardiology", title: "Cardiology", sub: "Principles of Medicine 1", weeks: [1, 2, 3, 4, 5] }];
+const QS_EXTRA = [{ course: "principles-of-medicine-1", ctitle: "Principles of Medicine 1", id: "pom-cardiology", title: "Cardiology", sub: "Principles of Medicine 1", weeks: [1, 2, 3, 4, 5] }];
 function qsCourses() {
   const out = [];
   for (const s of GM_SUBJECTS) {
     if (!s.courses.length) continue;
-    out.push({ id: s.short === "FoM" ? "fom" : s.id, title: s.title, blocks: s.courses.map((c) => ({ id: c.id, title: c.title, sub: c.sub || "", c, weeks: c.units.map((u) => u.wk || u.n) })) });
+    out.push({ id: s.id, title: s.title, blocks: s.courses.map((c) => ({ id: c.id, title: c.title, sub: c.sub || "", c, weeks: c.units.map((u) => u.wk || u.n) })) });
   }
   for (const x of QS_EXTRA) {
     let co = out.find((c) => c.id === x.course);
@@ -71,9 +71,11 @@ const qsCB = () => (QS_CB && QS_CB.c === qsCo() && QS_CB.n === QS.bank.length ? 
 const qsCourseOf = (ids) => { for (const id of ids || []) if (QS.byId[id]) return QS.byId[id].course; return null; };
 
 /* ---------- loading ---------- */
+// A question's course is the Gamma course its block sits in (so the suite and the notes agree)
+const qsSubjOf = (block) => { const s = GM_SUBJECTS.find((x) => x.courses.some((c) => c.id === block)); if (s) return s.id; const x = QS_EXTRA.find((e) => e.id === block); return x ? x.course : null; };
 function qsNorm(r) {
   const b = r.body || r;
-  return { id: r.id, course: r.course || (String(r.block).startsWith("pom-") ? "pom" : "fom"), block: r.block, wk: b.lwk || r.wk || b.wk || 0, lec: r.lec || null,
+  return { id: r.id, course: qsSubjOf(r.block) || r.course, block: r.block, wk: b.lwk || r.wk || b.wk || 0, lec: r.lec || null,
     secI: r.sec_i != null ? r.sec_i : r.secI != null ? r.secI : null, src: r.src, skill: r.skill, kind: r.kind,
     secT: b.secT || "", lead: b.lead || "", stem: b.stem || "", opts: b.opts || [], ans: b.ans || [], key: b.key || "", exp: b.exp || "", sec: b.sec || "", n: b.n, also: b.also || [] };
 }

@@ -24,7 +24,7 @@ def main():
     rows = []
     for q in Q:
         body = {k: q[k] for k in BODY if q.get(k) not in (None, '', [])}
-        course = 'pom' if q['block'].startswith('pom-') else 'fom'
+        course = 'principles-of-medicine-1' if q['block'].startswith('pom-') else 'foundations-of-medicine'  # Gamma's course ids (content/med/catalog.json)
         wk = q.get('lwk') or q.get('wk')
         rows.append('(' + ','.join([
             lit(q['id']), lit(course), lit(q['block']), str(int(wk)) if wk else 'null',
