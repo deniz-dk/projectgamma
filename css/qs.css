@@ -478,3 +478,24 @@ body[data-page="qs"] main { max-width: 1480px; }
 .qsd .qscob.on span { color: rgba(6, 34, 15, 0.86); }
 /* rings on plain panels keep a soft green track instead of grey */
 .qsd .qrbg { stroke: color-mix(in srgb, var(--scrub) 16%, var(--line)); }
+
+/* ---------- ruling out answers (strikethrough) ---------- */
+.qorow { display: flex; align-items: stretch; gap: 6px; }
+.qorow .qopt { flex: 1; min-width: 0; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.qx { flex: none; width: 42px; display: grid; place-items: center; border: 1.5px solid transparent; border-radius: 12px; background: none; color: var(--muted); cursor: pointer; opacity: 0.55; transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+.qx .ico { width: 20px; height: 20px; }
+.qorow:hover .qx, .qx:focus-visible { opacity: 1; border-color: var(--line); }
+.qx[aria-pressed="true"] { opacity: 1; color: var(--ink); background: var(--bg); border-color: var(--line); }
+@media (hover: hover) { .qx:hover { opacity: 1; color: var(--ink); background: var(--bg); } }
+@media (hover: none) { .qx { opacity: 0.8; } }
+.qx:focus-visible { outline: 2px solid var(--gm-green); outline-offset: 1px; }
+.qopt.struck { background: var(--bg); border-style: dashed; }
+.qopt.struck span { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: color-mix(in srgb, var(--ink) 55%, transparent); color: var(--muted); }
+.qopt.struck b { opacity: 0.45; }
+/* hide weeks */
+.qbhide h3 .ico { width: 18px; height: 18px; color: var(--scrub); align-self: center; }
+.qbhide .note { margin: -2px 0 10px; font-size: 0.85rem; }
+.qs .chip.qhide .ico { width: 16px; height: 16px; color: var(--scrub); }
+.qs .chip.qhide.hid .ico { color: var(--muted); }
+.qs .chip.qhide.hid { background: var(--bg); color: var(--muted); border-style: dashed; box-shadow: none; text-decoration: line-through; }
+.qs .chip.qhide.hid i { background: var(--surface); }

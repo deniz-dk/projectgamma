@@ -73,7 +73,24 @@ function qsSetCo(id) {
   QS.statB = null;
 }
 let QS_CB = null;
-const qsCB = () => (QS_CB && QS_CB.c === qsCo() && QS_CB.n === QS.bank.length ? QS_CB.list : (QS_CB = { c: qsCo(), n: QS.bank.length, list: QS.bank.filter((q) => q.course === qsCo()) }).list);
+/* ---------- hidden weeks: left out of every set, exam, review, count and chart in that course (kept on this device) ---------- */
+let QS_HIDMEM = {};
+const qsHidKey = (q) => q.block + ":" + qsWeek(q);
+function qsHidden(co = qsCo()) {
+  try { const all = JSON.parse(localStorage.getItem("gm-qs-hide") || "null"); if (all) return all[co] || []; } catch (e) {}
+  return QS_HIDMEM[co] || [];
+}
+function qsSetHidden(list, co = qsCo()) {
+  QS_HIDMEM[co] = list;
+  try { const all = JSON.parse(localStorage.getItem("gm-qs-hide") || "{}"); all[co] = list; localStorage.setItem("gm-qs-hide", JSON.stringify(all)); } catch (e) {}
+  QS_CB = null;
+}
+const qsCB = () => {
+  const co = qsCo(), hid = qsHidden(co), h = hid.join("|");
+  if (QS_CB && QS_CB.c === co && QS_CB.n === QS.bank.length && QS_CB.h === h) return QS_CB.list;
+  const hs = new Set(hid);
+  return (QS_CB = { c: co, n: QS.bank.length, h, list: QS.bank.filter((q) => q.course === co && !hs.has(qsHidKey(q))) }).list;
+};
 const qsCourseOf = (ids) => { for (const id of ids || []) if (QS.byId[id]) return QS.byId[id].course; return null; };
 
 /* ---------- loading ---------- */
@@ -258,9 +275,10 @@ const qsSecs = (ms) => { const s = Math.round(ms / 1000); return s < 60 ? s + " 
 /* ---------- picking questions ---------- */
 function qsMatch(f) {
   const S = qsStats(), now = Date.now(), srcOk = (q) => !f.src || !f.src.length || QS_SRC.some(([k, , t]) => f.src.includes(k) && t(q));
-  const course = f.course || qsCo();
+  const course = f.course || qsCo(), hid = f.sec ? new Set() : new Set(qsHidden(course));
   return QS.bank.filter((q) => {
     if (q.course !== course) return false;
+    if (hid.size && hid.has(qsHidKey(q))) return false;
     if (f.blocks && f.blocks.length && !f.blocks.includes(q.block)) return false;
     if (f.weeks && f.weeks.length && !f.weeks.includes(q.block + ":" + qsWeek(q))) return false;
     if (f.lecs && f.lecs.length && !f.lecs.includes(q.lec)) return false;
@@ -306,7 +324,9 @@ function qsRunSave(run) {
 }
 function qsStart(name, qs, opt = {}) {
   qs = qs.filter((q) => q && QS.byId[q.id]);
-  if (!qs.length) return qsToast("No questions match that yet.");
+  const had = qs.length;
+  if (!(opt.spec && opt.spec.quiz) && qs.length) { const hid = new Set(qsHidden(qs[0].course)); if (hid.size) qs = qs.filter((q) => !hid.has(qsHidKey(q))); }
+  if (!qs.length) return qsToast(had ? "Those questions are all in weeks you've hidden." : "No questions match that yet.");
   if (qs[0].course !== qsCo()) qsSetCo(qs[0].course);
   const run = { id: qsUUID(), name, qids: qs.map((q) => q.id), mode: opt.mode || "tutor", per: opt.per || 0, i: 0, ans: {}, flags: {}, at: Date.now(), made: Date.now(), done: false,
     set: opt.set || null, exam: opt.exam || null, spec: opt.spec || {}, el: 0 };
@@ -365,6 +385,9 @@ const QS_ICO = {
   spark: '<path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z" fill="currentColor"/>',
   stats: '<path d="M4.5 19.5h15M7 16.5V11M11 16.5V6.5M15 16.5v-4M19 16.5V8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   lib: '<path d="M5 4.5h3.5v15H5zM10.5 4.5H14v15h-3.5zM16 5.3l3.3-.8 3 14.6-3.3.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+  eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  eyeoff: '<path d="M4 4l16 16M9.9 5.8A9.9 9.9 0 0 1 12 5.5C18 5.5 21.5 12 21.5 12a17 17 0 0 1-3.1 3.9M6.2 7.6A16.6 16.6 0 0 0 2.5 12S6 18.5 12 18.5a9.6 9.6 0 0 0 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  strike: '<path d="M4 12h16M8 7.5c.6-1.5 2.1-2.5 4.1-2.5 2.4 0 4 1.3 4.4 3M16 15.5c0 2-1.8 3.5-4.2 3.5-2.3 0-4-1.1-4.6-2.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
   build: '<path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/>',
 };
 const qico = (k, cls = "") => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${QS_ICO[k] || ICO[k] || ""}</svg>`;
@@ -454,7 +477,7 @@ function qsShell(tab, body, acts = "") {
       <a class="qsbrand" href="#qs">${qico("suite")}<span><b>Question Suite</b><em>${qsCB().length.toLocaleString()} questions</em></span></a>
       <div class="qsco" role="group" aria-label="Course"><span class="qscol">Course</span>${C.map((c) => `<button type="button" class="qscob${c.id === co.id ? " on" : ""}" aria-pressed="${c.id === co.id}" data-qco="${c.id}"><b>${esc(c.title)}</b><span>${c.blocks.filter((b) => QS.bank.some((q) => q.block === b.id)).map((b) => esc(b.title)).join(", ")}</span></button>`).join("")}</div>
       <nav class="qsnav" role="tablist" aria-label="Suite pages">${QS_TABS.map(([k, t, ic]) => `<button type="button" role="tab" class="qsnb" aria-selected="${k === tab}" data-qtab="${k}">${qico(ic)}<span>${t}</span>${badge[k] || ""}</button>`).join("")}</nav>
-      <div class="qssfoot"><button type="button" class="btn qsgo" data-quick="new">${qico("spark")}20 new questions</button><p>Everything here stays inside ${co ? esc(co.title) : "this course"}.</p></div>
+      <div class="qssfoot"><button type="button" class="btn qsgo" data-quick="new">${qico("spark")}20 new questions</button><p>Everything here stays inside ${co ? esc(co.title) : "this course"}.${qsHidden().length ? ` <a class="lnk" href="#qs/build" data-hidelink>${qsHidden().length} ${qsHidden().length === 1 ? "week" : "weeks"} hidden</a>` : ""}</p></div>
     </aside>
     <section class="qsmain">${demo}
       <header class="qstop"><div><p class="qskick">${co ? esc(co.title) : ""}</p><h1>${h}</h1><p class="qssub">${sub}</p></div>${acts ? `<div class="qstopacts">${acts}</div>` : ""}</header>
@@ -464,6 +487,8 @@ function qsShell(tab, body, acts = "") {
 function qsWireTabs() {
   document.querySelectorAll("#main [data-qtab]").forEach((b) => (b.onclick = () => go("#qs" + (b.dataset.qtab === "home" ? "" : "/" + b.dataset.qtab))));
   document.querySelectorAll("#main [data-qco]").forEach((b) => (b.onclick = () => { if (b.dataset.qco !== qsCo()) { QS_F = null; qsSetCo(b.dataset.qco); render(); } }));
+  document.querySelectorAll("#main [data-hidelink]").forEach((a) => (a.onclick = () => { QS.toHide = true; }));
+  if (QS.toHide && $("#qbhide")) { QS.toHide = false; setTimeout(() => { const el = $("#qbhide"); if (el && el.scrollIntoView) el.scrollIntoView({ block: "start", behavior: "smooth" }); }, 60); }
   document.querySelectorAll("#main .qsside [data-quick], #main .qstop [data-quick]").forEach((a) => (a.onclick = (e) => { e.preventDefault(); qsQuick(a.dataset.quick, a); }));
 }
 function qsGate() {
@@ -596,7 +621,8 @@ function qsBuild() {
   if (!QS_F) { try { QS_F = Object.assign(qsFdef(), JSON.parse(localStorage.getItem("gm-qs-f-" + qsCo()) || "{}")); } catch (e) { QS_F = qsFdef(); } }
   const f = QS_F, C = qsCourses(), co = C.find((c) => c.id === qsCo()) || C[0];
   f.course = co.id;
-  const inCourse = QS.bank.filter((q) => q.course === co.id);
+  const allCourse = QS.bank.filter((q) => q.course === co.id), inCourse = qsCB(), hidden = qsHidden(co.id);
+  f.weeks = f.weeks.filter((w) => !hidden.includes(w));
   const blocks = co.blocks.filter((b) => inCourse.some((q) => q.block === b.id));
   const selB = f.blocks.length ? blocks.filter((b) => f.blocks.includes(b.id)) : blocks;
   const weeks = selB.flatMap((b) => [...new Set(inCourse.filter((q) => q.block === b.id).map(qsWeek))].sort((x, y) => x - y).map((w) => [b, w]));
@@ -608,7 +634,7 @@ function qsBuild() {
   }
   const pool = qsMatch(Object.assign({}, f, { course: co.id }));
   const nMax = Math.min(pool.length, 200), nPick = Math.min(f.n === "all" ? nMax : f.n, nMax);
-  const count = (fn) => QS.bank.filter((q) => q.course === co.id && fn(q)).length;
+  const count = (fn) => inCourse.filter(fn).length;
   $("#main").innerHTML = qsShell("build", `
   <div class="qsbuild"><div class="qbcol">
     ${blocks.length < 2 ? "" : `<section class="qp qbs"><h3>Blocks <span>none picked means all</span></h3><div class="chips">${blocks.map((b) => chip(f.blocks.includes(b.id), `data-bl="${b.id}"`, esc(b.title) + (b.sub ? `<small>${esc(b.sub)}</small>` : ""), count((q) => q.block === b.id))).join("")}</div></section>`}
@@ -618,6 +644,10 @@ function qsBuild() {
     <section class="qp qbs"><h3>Questions</h3><div class="chips">${[["all", "All"], ["new", "New"], ["wrong", "Got wrong"], ["flagged", "Flagged"], ["due", "Due for review"]].map(([k, t]) => chip(f.status === k, `data-st="${k}"`, t)).join("")}</div></section>
     <section class="qp qbs"><h3>Skill</h3><div class="chips">${Object.entries(QS_SKILL).map(([k, t]) => chip(f.skills.includes(k), `data-sk="${k}"`, t, count((q) => q.skill === k))).join("")}</div></section>
     <section class="qp qbs"><h3>Source</h3><div class="chips">${QS_SRC.map(([k, t, fn]) => [k, t, count(fn)]).filter((x) => x[2]).map(([k, t, n]) => chip(f.src.includes(k), `data-src="${k}"`, t, n)).join("")}</div></section>
+    <section class="qp qbs qbhide" id="qbhide"><h3>${qico("eyeoff")}Hide weeks <span>${hidden.length ? `${hidden.length} hidden` : "none hidden"}</span></h3>
+      <p class="note">Tap a week you don't want to see yet. Its questions stay out of every set, exam, review and your dashboard until you tap it again. This is saved on this device.</p>
+      <div class="chips">${co.blocks.filter((b) => allCourse.some((q) => q.block === b.id)).flatMap((b) => [...new Set(allCourse.filter((q) => q.block === b.id).map(qsWeek))].sort((x, y) => x - y).map((w) => { const k = b.id + ":" + w, on = hidden.includes(k); return `<button type="button" class="chip qhide${on ? " hid" : ""}" aria-pressed="${on}" data-hide="${k}">${qico(on ? "eyeoff" : "eye")}${co.blocks.length > 1 ? esc(b.title) + " · " : ""}${w ? "Week " + w : "No week"}<i>${allCourse.filter((q) => q.block === b.id && qsWeek(q) === w).length}</i></button>`; })).join("")}</div>
+      ${hidden.length ? `<p class="qsacts"><button type="button" class="btn sm ghost" data-hide="*">Show all weeks</button></p>` : ""}</section>
   </div>
   <aside class="qp qbaside"><p class="qbk">Your set</p><p class="qbcount"><b>${pool.length.toLocaleString()}</b><span>${pool.length === 1 ? "question matches" : "questions match"}</span></p>
     ${qsBar(pool.length / Math.max(1, inCourse.length), "cov")}<p class="qsmini">${pct(pool.length / Math.max(1, inCourse.length))} of ${esc(co.title)}</p>
@@ -639,6 +669,12 @@ function qsBuild() {
   M.querySelectorAll("[data-md]").forEach((b) => (b.onclick = () => { f.mode = b.dataset.md; save(); }));
   M.querySelectorAll("[data-per]").forEach((b) => (b.onclick = () => { f.per = +b.dataset.per; save(); }));
   M.querySelectorAll("[data-or]").forEach((b) => (b.onclick = () => { f.order = b.dataset.or; save(); }));
+  M.querySelectorAll("[data-hide]").forEach((b) => (b.onclick = () => {
+    const k = b.dataset.hide, h = qsHidden(co.id);
+    qsSetHidden(k === "*" ? [] : h.includes(k) ? h.filter((x) => x !== k) : [...h, k], co.id);
+    f.open = "hide"; save();
+    const el = $("#qbhide"); if (el && el.scrollIntoView) el.scrollIntoView({ block: "nearest" });
+  }));
   const r = $("#qbn");
   if (r) { r.oninput = () => { $("#qbno").textContent = r.value; $("#qbgo").textContent = "Start " + r.value; }; r.onchange = () => { f.n = +r.value; try { localStorage.setItem("gm-qs-f-" + qsCo(), JSON.stringify(QS_F)); } catch (e) {} }; }
   $("#qbreset").onclick = () => { QS_F = qsFdef(); save(); };
@@ -798,7 +834,8 @@ function qsRunPage(id) {
   const optHTML = q.opts.map((o) => {
     const on = a.p.includes(o.k), right = (q.ans || []).includes(o.k);
     const cls = locked && !self ? (right ? " right" : on ? " wrong" : " dim") : on ? " on" : "";
-    return `<button type="button" class="qopt${cls}" data-o="${esc(o.k)}" aria-pressed="${on}" ${locked || self ? "disabled" : ""}><b>${esc(o.k)}</b><span>${esc(o.t)}</span>${locked && !self && right ? ico("check", "qok") : ""}</button>`;
+    const x = (a.x || []).includes(o.k) && !(locked && right);
+    return `<div class="qorow${x ? " struck" : ""}"><button type="button" class="qopt${cls}${x ? " struck" : ""}" data-o="${esc(o.k)}" aria-pressed="${on}" ${locked || self ? "disabled" : ""}><b>${esc(o.k)}</b><span>${esc(o.t)}</span>${locked && !self && right ? ico("check", "qok") : ""}</button>${self || locked ? "" : `<button type="button" class="qx" data-x="${esc(o.k)}" aria-pressed="${x}" aria-label="${x ? "Put back" : "Rule out"} ${esc(o.k)}" title="${x ? "Put it back" : "Rule it out (or right-click, or long-press the answer)"}">${qico("strike")}</button>`}</div>`;
   }).join("");
   const L = q.lec && qsLec(q.lec), secT = L && q.secI != null && L.l ? qsSecTitle(q) : "";
   const fb = (locked || (self && a.shown)) ? `<div class="qfb ${self ? "self" : a.c ? "ok" : "bad"}">
@@ -840,13 +877,25 @@ function qsRunPage(id) {
     el.classList.toggle("low", left < 60000);
     if (!left) { clearInterval(QS_TIMER); qsToast("Time's up."); qsFinish(run); go("#qs/result/" + run.id); }
   }, 1000);
-  document.querySelectorAll("#main .qopt").forEach((b) => (b.onclick = () => {
-    const k = b.dataset.o;
-    if (many) a.p = a.p.includes(k) ? a.p.filter((x) => x !== k) : [...a.p, k];
-    else a.p = [k];
-    if (test) a.c = qsGrade(q, a.p);
-    tick(); save(); qsRunPage(run.id);
-  }));
+  // Rule out an answer: the strike button beside it, a right-click, or a long press on it. Picking a ruled-out answer puts it back.
+  const strike = (k) => { a.x = a.x || []; a.x = a.x.includes(k) ? a.x.filter((y) => y !== k) : [...a.x, k]; if (a.x.includes(k) && a.p.includes(k) && !locked) { a.p = a.p.filter((y) => y !== k); if (test) a.c = a.p.length ? qsGrade(q, a.p) : null; } tick(); save(); qsRunPage(run.id); };
+  document.querySelectorAll("#main .qopt").forEach((b) => {
+    let lp = 0, fired = false;
+    b.onclick = (e) => {
+      if (fired) { fired = false; e.preventDefault(); return; }
+      const k = b.dataset.o;
+      if (a.x && a.x.includes(k)) a.x = a.x.filter((y) => y !== k);
+      if (many) a.p = a.p.includes(k) ? a.p.filter((x) => x !== k) : [...a.p, k];
+      else a.p = [k];
+      if (test) a.c = qsGrade(q, a.p);
+      tick(); save(); qsRunPage(run.id);
+    };
+    if (locked || self) return;
+    b.oncontextmenu = (e) => { e.preventDefault(); strike(b.dataset.o); };
+    b.addEventListener("touchstart", () => { fired = false; clearTimeout(lp); lp = setTimeout(() => { fired = true; if (navigator.vibrate) navigator.vibrate(12); strike(b.dataset.o); }, 480); }, { passive: true });
+    ["touchend", "touchmove", "touchcancel"].forEach((t) => b.addEventListener(t, () => clearTimeout(lp), { passive: true }));
+  });
+  document.querySelectorAll("#main .qx").forEach((b) => (b.onclick = () => strike(b.dataset.x)));
   const check = $("#qcheck");
   if (check) check.onclick = () => { tick(); a.c = qsGrade(q, a.p); a.shown = true; qsLog(q, a, run); save(); qsRunPage(run.id); };
   const show = $("#qshow");
