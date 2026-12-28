@@ -308,7 +308,8 @@ function showResume() {
   const r = $("#resume"), p = lastPlace();
   if (!r) return;
   r.hidden = !p || location.hash === p.h;
-  if (p) { r.href = p.h; r.title = "Resume: " + p.t; }
+  // Just a play button; pointing at it (or focusing it) shows where it goes
+  if (p) { r.href = p.h; r.setAttribute("aria-label", "Resume: " + p.t); const b = r.querySelector(".tbtip b"); if (b) b.textContent = p.t; }
 }
 
 /* ---------- router ---------- */

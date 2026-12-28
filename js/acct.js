@@ -245,13 +245,45 @@ async function acctEnter() {
   }
   Acct.guest = false;
   acctTop();
+  gaNickLoad();
   await gaPull();
   if (typeof qsOnAcct === "function") qsOnAcct();
 }
 /* ---------- top bar: an outlined Log in button (plus Sign up), or your initial and name once you're logged in.
    Same buttons and menu as Project Infrared and Project UltraViolet, in Gamma's colours. ---------- */
 const acctIsPhone = () => { try { return matchMedia("(max-width: 860px)").matches; } catch (e) { return false; } };
-const acctName = () => { const u = Acct.user; return (u && u.email ? u.email.split("@")[0] : "") || "?"; };
+const acctName = () => { const u = Acct.user; return Acct.nick || (u && u.email ? u.email.split("@")[0] : "") || "?"; };
+/* Nickname: one per account, kept in the shared sign-in (user_metadata.nickname), so a change here, on Project Infrared
+   or on Project UltraViolet shows on all three. An account that set a name on Infrared before nicknames were shared
+   brings it over the first time. */
+const nickClean = (v) => String(v || "").replace(/\s+/g, " ").trim().slice(0, 30);
+async function gaNickLoad() {
+  const uid = Acct.user && Acct.user.id;
+  if (!uid) return;
+  let nk = "";
+  try {
+    const { data } = await Acct.sb.auth.getUser();
+    if (data && data.user) nk = nickClean((data.user.user_metadata || {}).nickname);
+  } catch (e) {}
+  if (!nk) {
+    try {
+      const { data } = await Acct.sb.schema("public").from("user_prefs").select("username").eq("user_id", uid).maybeSingle();
+      nk = nickClean(data && data.username);
+      if (nk) Acct.sb.auth.updateUser({ data: { nickname: nk } }).then(() => {}, () => {});
+    } catch (e) {}
+  }
+  if (!Acct.user || Acct.user.id !== uid) return;
+  Acct.nick = nk;
+  acctTop();
+  if (hashParts()[0] === "account") render();
+}
+async function gaNickSave(v) {
+  const nk = nickClean(v);
+  const { error } = await Acct.sb.auth.updateUser({ data: { nickname: nk || null } });
+  if (error) throw error;
+  Acct.nick = nk;
+  acctTop();
+}
 function acctTop() {
   const w = $("#tbacct");
   if (!w) return;
@@ -399,10 +431,23 @@ PAGES.account = (mode) => {
   const other = acctOther();
   $("#main").innerHTML = `<section class="logincard gacard">${LOGO(52)}<h1>My account</h1>
     <p class="note">Signed in as <b>${esc(Acct.user.email)}</b>. Your review ticks are saved to this account and follow you to any device.</p>
+    <form data-f="nick">${gaField("a_nick", "Nickname", "text", "nickname", `maxlength="30" placeholder="What should we call you?" value="${esc(Acct.nick || "")}"`).replace(" required", "")}
+    <p class="gasis">Shown in the top bar. It’s the same on Project Infrared and Project UltraViolet.</p>
+    <p class="gaerr" role="alert"></p><button class="btn" type="submit">Save nickname</button></form>
     ${other ? `<p class="gasis">This login also works on ${esc(other)}.</p>` : ""}
     <div class="gaacts"><a class="btn ghost" href="#account/password">Change password</a><button type="button" class="btn ghost" data-out>Log out</button></div>
     <p class="gaalt"><a href="#account/delete" class="gadel">Delete my Project Gamma data</a></p></section>`;
   $("#main [data-out]").onclick = () => acctLogout().then(() => (location.hash = "#home"));
+  const nf = $('#main form[data-f="nick"]');
+  nf.onsubmit = async (e) => {
+    e.preventDefault();
+    const er = nf.querySelector(".gaerr"), b = nf.querySelector("button");
+    er.textContent = "";
+    b.disabled = true;
+    b.textContent = "Saving…";
+    try { await gaNickSave($("#a_nick").value); b.textContent = "Saved"; setTimeout(() => { b.textContent = "Save nickname"; b.disabled = false; }, 1500); }
+    catch (err) { er.textContent = gaErr(err); b.textContent = "Save nickname"; b.disabled = false; }
+  };
 };
 
 const GA_ERRS = [
@@ -515,6 +560,7 @@ function acctInit() {
       setTimeout(ssoOnSignIn, 0);
     } else if (!Acct.user && was) {
       Acct.guest = false;
+      Acct.nick = "";
       Acct.sites = null;
       Acct.ready = false;
       acctTop();
