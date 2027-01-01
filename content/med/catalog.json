@@ -4153,6 +4153,848 @@
       }
      ],
      "gloss": 337
+    },
+    {
+     "id": "pom-gi",
+     "title": "Gastrointestinal",
+     "sub": "GI tract, liver, biliary tree & pancreas",
+     "weeks": "Weeks 10–13",
+     "icon": 7,
+     "units": [
+      {
+       "n": 1,
+       "wk": 10,
+       "title": "Gut Structure, Motility & Swallowing",
+       "blurb": "How the GI tract is built and develops, how it moves, how we swallow, and the wall that holds it all in.",
+       "groups": [
+        {
+         "name": "1 · How the gut is built",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "g10-intro",
+           "title": "Intro to GI",
+           "who": "Dr. Townsend, Dr. Teriaky, Dr. Van Knoughnett",
+           "y": 1,
+           "mins": 10,
+           "big": "The GI block runs \"gum to bum\" over four weekly themes (dysphagia and vomiting, altered bowel habit, abnormal liver enzymes, abdominal pain), and every asynchronous module is required and examinable.",
+           "nlos": 3,
+           "ncards": 8,
+           "nsecs": 2,
+           "charts": []
+          },
+          {
+           "n": 2,
+           "id": "g10-overview",
+           "title": "Overview of the Gastrointestinal Tract",
+           "who": "",
+           "y": 3,
+           "mins": 15,
+           "big": "The gut is one tube with four wall layers, specialised cells that secrete acid, enzymes, mucus and hormones, and its own nervous system (the ENS); sympathetic NE slows it, parasympathetic ACh speeds it, and hormones like gastrin, CCK and secretin fine-tune it.",
+           "nlos": 9,
+           "ncards": 27,
+           "nsecs": 7,
+           "charts": []
+          },
+          {
+           "n": 3,
+           "id": "g10-dev",
+           "title": "Development of the Gastrointestinal Tract",
+           "who": "Dr. Martin",
+           "y": 2,
+           "mins": 30,
+           "big": "Folding in week 4 pinches the yolk sac into a gut tube (endoderm lining, splanchnic mesoderm muscle) that divides into foregut (celiac trunk), midgut (SMA) and hindgut (IMA); the stomach turns right and sits down, the midgut herniates into the cord and rotates 270° counterclockwise around the SMA, and the urorectal septum splits the cloaca.",
+           "nlos": 7,
+           "ncards": 27,
+           "nsecs": 7,
+           "charts": [
+            "vomit"
+           ]
+          },
+          {
+           "n": 4,
+           "id": "g10-abwall",
+           "title": "Anatomy of the Anterior Abdominal Wall",
+           "who": "Dr. Martin",
+           "y": 3,
+           "mins": 25,
+           "big": "Nine layers run skin to parietal peritoneum; three flat muscles and the rectus (in a sheath that changes at the arcuate line) do the work; the lateral umbilical fold carries the live inferior epigastric vessels, and an indirect hernia enters the canal lateral to them while a direct hernia pushes through Hesselbach's triangle medial to them.",
+           "nlos": 7,
+           "ncards": 27,
+           "nsecs": 7,
+           "charts": [
+            "abdo"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · Moving food: motility and swallowing",
+         "lessons": [
+          {
+           "n": 5,
+           "id": "g10-motility",
+           "title": "Gastrointestinal Motility",
+           "who": "Dr. Bell",
+           "y": 3,
+           "mins": 20,
+           "big": "ICC slow waves time contractions that neural, hormonal, myogenic and luminal signals switch on or off; the esophagus, stomach and anal sphincters are run mainly by extrinsic (CNS) pathways, while the small and large intestines are run mainly by the ENS, so damage at each level gives a different disease.",
+           "nlos": 6,
+           "ncards": 29,
+           "nsecs": 6,
+           "charts": [
+            "dysphagia"
+           ]
+          },
+          {
+           "n": 6,
+           "id": "g10-oroph",
+           "title": "Oropharyngeal Dysphagia",
+           "who": "",
+           "y": 1,
+           "mins": 15,
+           "big": "Oropharyngeal dysphagia is trouble in the oral or pharyngeal phase of swallowing (starting the swallow), mostly from neurological disease; its danger is aspiration, so the work-up (bedside assessment, then videofluoroscopy or FEES) is aimed at aspiration risk.",
+           "nlos": 5,
+           "ncards": 22,
+           "nsecs": 6,
+           "charts": [
+            "dysphagia"
+           ]
+          },
+          {
+           "n": 7,
+           "id": "g10-esodys",
+           "title": "Esophageal Dysphagia",
+           "who": "Dr. McIntosh",
+           "y": 2,
+           "mins": 20,
+           "big": "Ask where food sticks, whether it is solids alone (mechanical) or solids and liquids (motility), and whether it is intermittent or progressive: that sorts rings, strictures, cancer, EoE, achalasia, spasm and scleroderma, which are then confirmed by barium swallow, endoscopy or high-resolution manometry.",
+           "nlos": 4,
+           "ncards": 30,
+           "nsecs": 8,
+           "charts": [
+            "dysphagia"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · Secretions, acid, ulcers and reflux",
+         "lessons": [
+          {
+           "n": 8,
+           "id": "g10-secretion",
+           "title": "Gastrointestinal Secretion",
+           "who": "",
+           "y": 2,
+           "mins": 10,
+           "big": "Each gland adds its own mix of water, electrolytes, enzymes and mucus: saliva is driven by nerves, the pancreas mainly by hormones (secretin from acid in the duodenum for bicarbonate, CCK from fat and amino acids for enzymes), bile is squeezed out by CCK, and gastric acid is driven by three mediators, acetylcholine, gastrin and histamine.",
+           "nlos": 6,
+           "ncards": 25,
+           "nsecs": 6,
+           "charts": [
+            "dyspepsia"
+           ]
+          },
+          {
+           "n": 9,
+           "id": "g10-pud",
+           "title": "PUD, Dyspepsia and Acid Lowering Drugs",
+           "who": "Dr. Walsh, Dr. Crowley and Dr. McIntosh",
+           "y": 3,
+           "mins": 50,
+           "big": "Peptic ulcers form when acid and pepsin beat the mucosal defences, usually because of H. pylori (the main cause of duodenal ulcers) or NSAIDs (the main cause of gastric ulcers); every gastric ulcer is biopsied and followed to healing, H. pylori is proven with a breath test or biopsy and cured with a 14-day four-drug regimen, and PPIs, which block the final proton pump irreversibly, beat H2 blockers and antacids.",
+           "nlos": 15,
+           "ncards": 35,
+           "nsecs": 10,
+           "charts": [
+            "vomit",
+            "dyspepsia",
+            "diarrhea",
+            "bleed",
+            "abdo"
+           ]
+          },
+          {
+           "n": 10,
+           "id": "g10-gerd",
+           "title": "GERD",
+           "who": "Dr. McIntosh",
+           "y": 3,
+           "mins": 15,
+           "big": "GERD is a clinical diagnosis (typical heartburn and regurgitation, no alarm features, response to a PPI trial); endoscopy does not diagnose it but is used for alarm features, Barrett's screening, refractory or uncertain cases, and most patients are managed with lifestyle change and a PPI, with fundoplication for a few.",
+           "nlos": 4,
+           "ncards": 21,
+           "nsecs": 6,
+           "charts": [
+            "dysphagia",
+            "dyspepsia"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "4 · Looking inside: imaging and endoscopy",
+         "lessons": [
+          {
+           "n": 11,
+           "id": "g10-imaging",
+           "title": "GI Imaging",
+           "who": "Dr. Brahm",
+           "y": 3,
+           "mins": 45,
+           "big": "Pick the test that answers the question with the least harm: X-rays for free air, obstruction and radiopaque objects, ultrasound for the biliary tree, solid organs and children, CT as the workhorse for the acute abdomen and cancer, MRI to avoid radiation; on an abdominal series look first for free air under the diaphragm, then at bowel size and air-fluid levels.",
+           "nlos": 6,
+           "ncards": 33,
+           "nsecs": 7,
+           "charts": [
+            "abdo"
+           ]
+          },
+          {
+           "n": 12,
+           "id": "g10-endo",
+           "title": "Endoscopic Innovations",
+           "who": "Dr. Qiabi",
+           "y": 1,
+           "mins": 45,
+           "big": "Working in the submucosal \"third space\" lets endoscopists cut the muscle that causes achalasia (POEM) or Zenker's diverticulum (Z-POEM) and cut out early esophageal cancers (EMR, ESD) without an incision, as long as the cancer is shallow enough that it is unlikely to have reached the lymph nodes.",
+           "nlos": 4,
+           "ncards": 26,
+           "nsecs": 6,
+           "charts": [
+            "dysphagia",
+            "dyspepsia"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "5 · Nausea, vomiting and gastroparesis",
+         "lessons": [
+          {
+           "n": 13,
+           "id": "g10-nausea",
+           "title": "Nausea, Vomiting and Gastroparesis",
+           "who": "Dr. Crowley and Dr. McIntosh",
+           "y": 3,
+           "mins": 30,
+           "big": "Vomiting is coordinated by the emetic centre in the medulla, fed by the gut, the chemoreceptor trigger zone, the vestibular system and higher centres, each using different receptors; you pick the antiemetic that blocks the pathway the cause uses (antihistamines for motion, 5-HT3 antagonists for chemotherapy, D2 antagonists for drugs, migraine and opioids, prokinetics for gastroparesis), and gastroparesis itself is proven by a delayed gastric emptying study once obstruction is excluded.",
+           "nlos": 8,
+           "ncards": 34,
+           "nsecs": 8,
+           "charts": [
+            "vomit"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      },
+      {
+       "n": 2,
+       "wk": 11,
+       "title": "The Foregut, Absorption & the Bowel",
+       "blurb": "Foregut anatomy, how food is digested and absorbed, GI cancers, and the approach to constipation, infectious diarrhea, IBD, malabsorption and GI bleeding.",
+       "groups": [
+        {
+         "name": "1 · Foregut structure and absorption",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "g11-foregut",
+           "title": "Anatomy of the Foregut",
+           "who": "Dr. Martin",
+           "y": 2,
+           "mins": 25,
+           "big": "The peritoneum folds into sacs, omenta and recesses that decide which organs are intraperitoneal and where fluid pools; the stomach, first part of the duodenum, pancreas and spleen are foregut structures fed by the three branches of the celiac trunk and drained into the portal vein.",
+           "nlos": 6,
+           "ncards": 32,
+           "nsecs": 9,
+           "charts": [
+            "abdo"
+           ]
+          },
+          {
+           "n": 2,
+           "id": "g11-digest",
+           "title": "Digestion and Absorption",
+           "who": "Dr. Crowley",
+           "y": 3,
+           "mins": 15,
+           "big": "Digestion breaks food into absorbable pieces, mostly in the small intestine; fats and the fat-soluble vitamins need bile micelles and leave by lymph, B12 needs intrinsic factor and the terminal ileum, and water simply follows the sodium that a set of transporters pull across the epithelium.",
+           "nlos": 4,
+           "ncards": 31,
+           "nsecs": 8,
+           "charts": [
+            "diarrhea"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · GI cancers and the bowel: constipation, infection and function",
+         "lessons": [
+          {
+           "n": 3,
+           "id": "g11-malig",
+           "title": "Luminal GI Malignancies",
+           "who": "Dr. Driman",
+           "y": 3,
+           "mins": 30,
+           "big": "Each GI cancer follows its lining: squamous cancer where the lining is squamous, adenocarcinoma where it is glandular; esophageal adenocarcinoma grows out of Barrett's, gastric cancer out of H. pylori gastritis and presents late, and almost every colorectal cancer starts as an adenoma, which is why colorectal cancer can be screened for and prevented.",
+           "nlos": 12,
+           "ncards": 34,
+           "nsecs": 10,
+           "charts": [
+            "dysphagia",
+            "dyspepsia",
+            "bleed"
+           ]
+          },
+          {
+           "n": 4,
+           "id": "g11-constip",
+           "title": "Constipation",
+           "who": "Dr. Sey",
+           "y": 3,
+           "mins": 40,
+           "big": "Constipation is common and usually functional, but first rule out secondary causes (drugs, hypothyroidism, hypercalcemia, structural and neurological disease) and red flags that need a colonoscopy; then treat with education and fibre, and an osmotic laxative (PEG3350) as the first-line drug.",
+           "nlos": 7,
+           "ncards": 35,
+           "nsecs": 10,
+           "charts": [
+            "diarrhea"
+           ]
+          },
+          {
+           "n": 5,
+           "id": "g11-infdiar",
+           "title": "Infectious Diarrhea",
+           "who": "Dr. Chande",
+           "y": 3,
+           "mins": 30,
+           "big": "Normal flora, acid and peristalsis keep pathogens out; when they get in, sort the diarrhea as non-inflammatory (toxin, watery, rehydrate) or inflammatory (cytotoxin or invasion, fever and blood, no antimotility drugs), and remember that fluids treat almost everyone while antibiotics are for a named few.",
+           "nlos": 6,
+           "ncards": 39,
+           "nsecs": 9,
+           "charts": [
+            "diarrhea"
+           ]
+          },
+          {
+           "n": 6,
+           "id": "g11-functional",
+           "title": "Functional Gut Disorders",
+           "who": "Dr. Beaton",
+           "y": 3,
+           "mins": 40,
+           "big": "Functional gut disorders (disorders of gut-brain interaction) are real symptoms without structural disease: IBS is recurrent pain tied to defecation and stool change, functional dyspepsia is upper abdominal symptoms with a normal scope; diagnose them by history after screening for red flags, and treat mainly with a good relationship, education, diet and lifestyle.",
+           "nlos": 4,
+           "ncards": 36,
+           "nsecs": 9,
+           "charts": [
+            "vomit",
+            "dyspepsia",
+            "diarrhea"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · Inflamed and malabsorbing bowel",
+         "lessons": [
+          {
+           "n": 7,
+           "id": "g11-ibd",
+           "title": "Inflammatory Bowel Disease",
+           "who": "Dr. Walsh, Dr. Khanna",
+           "y": 3,
+           "mins": 80,
+           "big": "Crohn's disease and ulcerative colitis are chronic, relapsing inflammation of the gut from a bad mix of genes, gut microbes, a leaky barrier and an overactive T-cell response; Crohn's is patchy, transmural and can hit anywhere from mouth to anus (so it strictures, fistulizes and forms granulomas), while UC is continuous, mucosal and starts in the rectum, and both are diagnosed by colonoscopy with biopsy, followed with CRP and fecal calprotectin, and carry a colon cancer risk that needs surveillance.",
+           "nlos": 4,
+           "ncards": 40,
+           "nsecs": 11,
+           "charts": [
+            "diarrhea"
+           ]
+          },
+          {
+           "n": 8,
+           "id": "g11-malabs",
+           "title": "Diarrhea and Malabsorption",
+           "who": "Dr. Chande, Dr. Driman",
+           "y": 3,
+           "mins": 40,
+           "big": "Diarrhea is too-frequent, too-liquid stool (more than 3 a day or over 200 g, acute under 4 weeks) that you sort by mechanism, time course, blood and small vs large bowel; malabsorption is failure to absorb nutrients (mostly in the proximal small bowel) from poor digestion, damaged or lost mucosa or infection, and it shows up as deficiencies across many systems; celiac disease, a T-cell reaction to gluten in HLA-DQ2/DQ8 people, is confirmed by IgA anti-TTG serology plus duodenal biopsy and treated by a lifelong gluten-free diet.",
+           "nlos": 6,
+           "ncards": 31,
+           "nsecs": 8,
+           "charts": [
+            "diarrhea"
+           ]
+          },
+          {
+           "n": 9,
+           "id": "g11-prokin",
+           "title": "Pharmacology of Prokinetics and Antidiarrheal Drugs",
+           "who": "Dr. Crowley",
+           "y": 3,
+           "mins": 15,
+           "big": "Prokinetics speed the upper gut in a coordinated way by acting upstream of acetylcholine (D2 blockers metoclopramide and domperidone, the 5-HT4 agonist prucalopride, and erythromycin at motilin receptors), each with a signature hazard (extrapyramidal effects, QT prolongation); antidiarrheals treat the symptom by slowing the gut (μ-opioid agonists: loperamide, diphenoxylate, eluxadoline), cutting secretion (bismuth) or binding bile salts (resins), and antimotility drugs are contraindicated in invasive infection.",
+           "nlos": 6,
+           "ncards": 31,
+           "nsecs": 7,
+           "charts": [
+            "vomit",
+            "diarrhea"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "4 · The lower gut: anatomy, bleeding and screening",
+         "lessons": [
+          {
+           "n": 10,
+           "id": "g11-midhind",
+           "title": "Anatomy of the Midgut and Hindgut",
+           "who": "Dr. Martin",
+           "y": 2,
+           "mins": 30,
+           "big": "The SMA (L1) supplies the midgut from the second part of the duodenum to about two-thirds along the transverse colon and the IMA (L3) the hindgut to the rectum, joined by the marginal artery; veins drain to the portal vein except at the rectum and anal canal, a portocaval junction; the pectinate line splits the anal canal into an insensitive, portal, internal-iliac-draining upper part and a painful, caval, inguinal-draining lower part; vagal parasympathetics stop at the splenic flexure, where pelvic splanchnics (S2-S4) take over, and visceral pain rides back with sympathetics, so appendicitis first hurts at the T10 umbilicus.",
+           "nlos": 5,
+           "ncards": 35,
+           "nsecs": 8,
+           "charts": [
+            "bleed",
+            "abdo"
+           ]
+          },
+          {
+           "n": 11,
+           "id": "g11-bleed",
+           "title": "Upper and Lower GI Bleeding",
+           "who": "Dr. McIntosh",
+           "y": 3,
+           "mins": 20,
+           "big": "Bleeding above the ligament of Treitz shows as hematemesis or melena and below it as hematochezia; whatever the source, resuscitate first (ABCs, two large-bore IVs, fluids, blood, fix clotting), then scope, because endoscopy both finds and treats; non-variceal bleeds get a high-dose IV PPI and endoscopic therapy of high-risk ulcers, variceal bleeds add octreotide, antibiotics (which cut mortality) and banding, and lower bleeds go to colonoscopy if stable but to upper endoscopy, angiography or surgery if unstable.",
+           "nlos": 4,
+           "ncards": 31,
+           "nsecs": 7,
+           "charts": [
+            "bleed"
+           ]
+          },
+          {
+           "n": 12,
+           "id": "g11-crc",
+           "title": "Colorectal Cancer Screening",
+           "who": "",
+           "y": 3,
+           "mins": 20,
+           "big": "Colorectal cancer is common, deadly and largely preventable, so screening is matched to risk: average-risk people start at 50 with FIT every 2 years (or colonoscopy every 10), anyone with a first-degree relative gets colonoscopy from 40 (or 10 years before the relative's diagnosis) every 5 years, high-risk syndromes and IBD get earlier, more frequent scopes, and anyone with symptoms skips screening and goes straight to colonoscopy; a positive FIT or sigmoidoscopy always means colonoscopy.",
+           "nlos": 5,
+           "ncards": 30,
+           "nsecs": 7,
+           "charts": [
+            "bleed"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      },
+      {
+       "n": 3,
+       "wk": 12,
+       "title": "The Liver, Biliary Tree & Pancreas",
+       "blurb": "Liver structure and pathology, liver masses, abnormal liver enzymes, gallbladder disease, acute and chronic hepatitis, nutrition, the portal system, the pancreas and jaundice.",
+       "groups": [
+        {
+         "name": "1 · The liver: structure, tests and acute injury",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "g12-livhisto",
+           "title": "Histology and Pathology of the Liver & Pancreatobiliary System",
+           "who": "Dr. Walsh",
+           "y": 2,
+           "mins": 40,
+           "big": "Blood runs from the portal tracts at the corners of each lobule to the central vein, so the liver shows failure as low albumin, a high INR and a high bilirubin and shows inflammation as high enzymes; persistent injury ends in fibrosis and cirrhosis, bile that is supersaturated with cholesterol makes gallstones, and enzymes activated inside the pancreas digest it.",
+           "nlos": 3,
+           "ncards": 29,
+           "nsecs": 10,
+           "charts": [
+            "liver",
+            "abdo"
+           ]
+          },
+          {
+           "n": 2,
+           "id": "g12-enzymes",
+           "title": "Approach to Abnormal Liver Enzymes",
+           "who": "Dr. Teriaky",
+           "y": 3,
+           "mins": 25,
+           "big": "ALT, AST, ALP and GGT are enzymes that leak from injured cells and say where the injury is (hepatocytes or bile ducts); albumin, bilirubin and INR are the true tests of liver function; the pattern and size of the rise narrow the differential, ultrasound comes first, and synthetic failure, a marked rise or a suspected cancer needs urgent referral.",
+           "nlos": 6,
+           "ncards": 31,
+           "nsecs": 10,
+           "charts": [
+            "liver"
+           ]
+          },
+          {
+           "n": 3,
+           "id": "g12-acutehep",
+           "title": "Acute Hepatitis",
+           "who": "Dr. Walsh and Dr. Teriaky",
+           "y": 3,
+           "mins": 40,
+           "big": "Acute hepatitis is liver inflammation of less than 6 months, most often from viruses or drugs; hepatitis A and E never become chronic, hepatitis B becomes chronic in most infected children but under 5% of adults and is read from its serology, acetaminophen is the commonest cause of acute liver failure and is treated with N-acetylcysteine, and the King's College criteria pick who needs a transplant.",
+           "nlos": 6,
+           "ncards": 37,
+           "nsecs": 11,
+           "charts": [
+            "liver"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · Liver masses and gallbladder disease",
+         "lessons": [
+          {
+           "n": 4,
+           "id": "g12-livmass",
+           "title": "Approach to Liver Masses",
+           "who": "Dr. Walsh and Dr. Teriaky",
+           "y": 3,
+           "mins": 45,
+           "big": "Sort every liver mass by whether it is neoplastic, primary or secondary, epithelial or not, and whether the liver is cirrhotic; then the patient's story names it: metastasis is the commonest malignant mass, hemangioma the commonest benign one, hepatocellular carcinoma the commonest primary cancer (mostly in cirrhosis from viral hepatitis or alcohol), adenoma the young woman on the pill, FNH the central scar, and angiosarcoma the vinyl chloride worker.",
+           "nlos": 4,
+           "ncards": 34,
+           "nsecs": 10,
+           "charts": [
+            "liver"
+           ]
+          },
+          {
+           "n": 5,
+           "id": "g12-gallb",
+           "title": "Gallbladder Disease",
+           "who": "Dr. Walsh",
+           "y": 3,
+           "mins": 30,
+           "big": "Where a gallstone stops decides the disease: in the cystic duct it gives mucocele, acute and then chronic cholecystitis; in the common bile duct it gives cholangitis and, if prolonged, secondary biliary cirrhosis; at the ampulla it gives acute pancreatitis. Stones cause 90% of acute cholecystitis, but the acalculous 10% in the critically ill is deadlier, and biliary atresia in an infant must be found within weeks.",
+           "nlos": 6,
+           "ncards": 27,
+           "nsecs": 7,
+           "charts": [
+            "liver",
+            "abdo"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "3 · The portal system and chronic liver disease",
+         "lessons": [
+          {
+           "n": 6,
+           "id": "g12-portal",
+           "title": "Anatomy of the Hepatobiliary & Portal Systems",
+           "who": "Dr. Martin",
+           "y": 2,
+           "mins": 15,
+           "big": "The liver grows into the ventral mesentery, so its ligaments are that mesentery's remnants; it takes oxygenated blood from the hepatic arteries and all gut venous blood through the portal vein (SMV + splenic), drains to the IVC by the hepatic veins, and where portal and systemic veins meet (esophagus, umbilicus, rectum) portal hypertension opens varices; bile leaves by the common hepatic duct, joins the cystic duct as the common bile duct and enters the duodenum at the ampulla of Vater.",
+           "nlos": 6,
+           "ncards": 27,
+           "nsecs": 6,
+           "charts": [
+            "bleed"
+           ]
+          },
+          {
+           "n": 7,
+           "id": "g12-chronic",
+           "title": "Chronic Liver Failure & Complications",
+           "who": "Dr. Walsh, Dr. Teriaky",
+           "y": 3,
+           "mins": 55,
+           "big": "Many chronic liver injuries (alcohol, fat, viruses, autoimmune and biliary disease, iron, copper, A1AT) end in cirrhosis through cell death, fibrosis and regeneration; the scarred liver fails to make and clear things and blocks portal flow, and almost every decompensating event (variceal bleed, ascites, encephalopathy, jaundice) follows from that portal hypertension and failing function.",
+           "nlos": 6,
+           "ncards": 45,
+           "nsecs": 11,
+           "charts": [
+            "bleed",
+            "liver"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "4 · The pancreas and jaundice",
+         "lessons": [
+          {
+           "n": 8,
+           "id": "g12-pancreas",
+           "title": "Pancreatic Diseases & Malignancies",
+           "who": "Dr. Walsh, Dr. Khanna",
+           "y": 3,
+           "mins": 60,
+           "big": "Acute pancreatitis (gallstones or alcohol injuring acinar cells and blocking ducts, then enzymes digesting the gland) is diagnosed by pain plus a lipase rise and treated supportively, with ERCP for an impacted stone; chronic pancreatitis (mostly alcohol) is diagnosed by imaging, not enzymes, and brings pain, malabsorption and diabetes; a pancreatic mass is usually ductal adenocarcinoma of the head presenting as painless jaundice and weight loss, found by CT, proven by EUS-FNA and curable only by early surgery.",
+           "nlos": 8,
+           "ncards": 42,
+           "nsecs": 9,
+           "charts": [
+            "vomit",
+            "diarrhea",
+            "liver",
+            "abdo"
+           ]
+          },
+          {
+           "n": 9,
+           "id": "g12-jaundice",
+           "title": "Approach to Jaundice",
+           "who": "Dr. Teriaky",
+           "y": 2,
+           "mins": 30,
+           "big": "Bilirubin comes from heme, is carried unconjugated on albumin, conjugated in the hepatocyte by UGT1A1 and pumped into bile; so the first question in jaundice is whether the excess is unconjugated (too much made, or too little taken up or conjugated: hemolysis, Gilbert) or conjugated (with bilirubin in the urine), and a conjugated, cholestatic picture goes to ultrasound to ask whether the ducts are dilated (extrahepatic obstruction) or not (intrahepatic cholestasis).",
+           "nlos": 5,
+           "ncards": 38,
+           "nsecs": 8,
+           "charts": [
+            "liver",
+            "abdo"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "5 · Feeding the patient",
+         "lessons": [
+          {
+           "n": 10,
+           "id": "g12-nutrition",
+           "title": "Nutrition & Supplementation",
+           "who": "Dr. Rahman",
+           "y": 2,
+           "mins": 45,
+           "big": "About half of medical inpatients are malnourished, which slows healing and recovery; find it by history (over 10% weight loss in 6 months), exam, anthropometry and labs, think about which part of the gut is failing, and feed by the most physiologic route that works: by mouth, then by tube into the stomach or jejunum if the gut works, and only by vein when it does not, starting slowly in anyone at risk of refeeding syndrome.",
+           "nlos": 4,
+           "ncards": 34,
+           "nsecs": 8,
+           "charts": []
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      },
+      {
+       "n": 4,
+       "wk": 13,
+       "title": "Abdominal Pain, the Colon & Children",
+       "blurb": "The approach to abdominal pain, distension and masses, bowel obstruction, appendicitis and diverticular disease, anorectal disease, and diarrhea and constipation in children.",
+       "groups": [
+        {
+         "name": "1 · Abdominal pain and the acute abdomen",
+         "lessons": [
+          {
+           "n": 1,
+           "id": "g13-paindist",
+           "title": "Approach to Abdominal Pain & Distension",
+           "who": "Dr. Van Koughnett",
+           "y": 2,
+           "mins": 25,
+           "big": "Abdominal pain has a differential too long to memorize, so stay organized: sort it by system (far more than the intestines) and by location, take a focused history, examine from the vital signs outward, and use a standard panel of blood work (with lipase, HCG and lactate) and imaging (3 views, ultrasound, CT) to separate the emergency from the problem that can wait.",
+           "nlos": 5,
+           "ncards": 27,
+           "nsecs": 7,
+           "charts": [
+            "abdo"
+           ]
+          },
+          {
+           "n": 2,
+           "id": "g13-pain",
+           "title": "Abdominal Pain: the Acute Abdomen",
+           "who": "Dr. Hilsden",
+           "y": 3,
+           "mins": 35,
+           "big": "The acute (surgical) abdomen is a clinical diagnosis whose hallmark is peritonitis, and it comes from four broad causes: obstruction, perforation, ischemia and bleeding. Free air means perforation and usually the OR; pain out of proportion means small bowel arterial ischemia; bloody stools in an elderly, unwell patient mean ischemic colitis; and bleeding is sorted by where it is and whether it can be seen.",
+           "nlos": 5,
+           "ncards": 44,
+           "nsecs": 12,
+           "charts": [
+            "vomit",
+            "dyspepsia",
+            "bleed",
+            "abdo"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "2 · Obstruction, distension and masses",
+         "lessons": [
+          {
+           "n": 3,
+           "id": "g13-obstruct",
+           "title": "Bowel Obstruction",
+           "who": "Dr. Hilsden",
+           "y": 3,
+           "mins": 20,
+           "big": "Bowel obstruction is a clinical diagnosis made from obstipation (no stool and no gas); plain films (3 views, the 3-6-9 rule) and CT then show where, how severe and why, and the cause decides the plan: most adhesive small bowel obstructions settle with an NG tube and fluids, while non-adhesive SBO, closed loop obstruction and complete large bowel obstruction need surgery.",
+           "nlos": 6,
+           "ncards": 33,
+           "nsecs": 7,
+           "charts": [
+            "vomit",
+            "abdo"
+           ]
+          },
+          {
+           "n": 4,
+           "id": "g13-masses",
+           "title": "Abdominal Masses",
+           "who": "Dr. Hilsden",
+           "y": 2,
+           "mins": 10,
+           "big": "First decide whether a mass is in the abdominal wall (usually benign, more prominent when the patient tenses the wall, can often be watched) or inside the abdomen (more likely malignant, always imaged, with CT first); then let its location suggest the organ, and let the patient's risk factors and the mass's features (gradual, painless, fixed) tell you how worried to be.",
+           "nlos": 5,
+           "ncards": 26,
+           "nsecs": 7,
+           "charts": []
+          }
+         ]
+        },
+        {
+         "name": "3 · Out-pouchings and the anorectum",
+         "lessons": [
+          {
+           "n": 5,
+           "id": "g13-append",
+           "title": "Appendicitis and Diverticular Disease",
+           "who": "Dr. Leeper",
+           "y": 3,
+           "mins": 25,
+           "big": "Appendicitis and diverticulitis are the same event in two different pouches: an obstructed, inflamed out-pouching (a true, congenital one on the right; false, acquired ones usually on the left) that gives migratory pain and fever; simple labs plus ultrasound or CT make the diagnosis, the same gut bugs are covered by the same antibiotics, but most appendicitis is operated on while most diverticulitis is not (colonoscopy afterwards instead).",
+           "nlos": 5,
+           "ncards": 31,
+           "nsecs": 9,
+           "charts": [
+            "vomit",
+            "bleed",
+            "abdo"
+           ]
+          },
+          {
+           "n": 6,
+           "id": "g13-anorectal",
+           "title": "Anorectal Disease",
+           "who": "Dr. Van Koughnett",
+           "y": 3,
+           "mins": 30,
+           "big": "Almost every anorectal complaint is sorted by two questions, does it bleed and does it hurt: painless bright red bleeding is an internal hemorrhoid, sudden pain with a lump is a thrombosed external hemorrhoid, pain and bleeding with each bowel movement is a fissure, pain without bleeding is an abscess, and persistent drainage after an abscess is a fistula.",
+           "nlos": 2,
+           "ncards": 32,
+           "nsecs": 8,
+           "charts": [
+            "bleed"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "4 · Paediatric diarrhea and constipation",
+         "lessons": [
+          {
+           "n": 7,
+           "id": "g13-pdiarrhea",
+           "title": "Approach to Diarrhea in Pediatrics",
+           "who": "Dr. Zizzo",
+           "y": 2,
+           "mins": 50,
+           "big": "Define diarrhea properly (more than 10 mL/kg/day), sort it by time (acute under 2 weeks, chronic over) and mechanism (secretory or osmotic), build the differential by age, let red flags separate organic from functional disease, and test according to the differential: most acute diarrhea is viral gastroenteritis where hydration is the whole job, while chronic diarrhea points to celiac disease, milk protein intolerance, IBD or IBS.",
+           "nlos": 4,
+           "ncards": 44,
+           "nsecs": 9,
+           "charts": [
+            "diarrhea"
+           ]
+          },
+          {
+           "n": 8,
+           "id": "g13-pconstip",
+           "title": "Approach to Pediatric Constipation",
+           "who": "Dr. Woolfson",
+           "y": 2,
+           "mins": 10,
+           "big": "Constipation in children is usually functional and driven by withholding; a history and exam without red flags is enough to diagnose it, no tests are needed, and treatment is a cleanout if needed, then daily PEG 3350 titrated to soft stools, toilet retraining and months of patient parental guidance, because fluid and fibre alone do not work.",
+           "nlos": 4,
+           "ncards": 25,
+           "nsecs": 6,
+           "charts": [
+            "diarrhea"
+           ]
+          }
+         ]
+        }
+       ],
+       "sheet": true
+      }
+     ],
+     "charts": [
+      {
+       "id": "dysphagia",
+       "title": "Trouble swallowing",
+       "q": "Is it starting the swallow or food sticking after it, solids alone or solids and liquids, intermittent or progressive, and which test?",
+       "n": 5
+      },
+      {
+       "id": "vomit",
+       "title": "Nausea and vomiting",
+       "q": "Is something dangerous causing it, is the stomach blocked or just slow, and which antiemetic fits the pathway?",
+       "n": 6
+      },
+      {
+       "id": "dyspepsia",
+       "title": "Heartburn or upper abdominal pain",
+       "q": "Reflux, ulcer or functional dyspepsia, who needs a scope, and which test and drug?",
+       "n": 6
+      },
+      {
+       "id": "diarrhea",
+       "title": "Diarrhea or a change in bowel habit",
+       "q": "Acute or chronic, watery or bloody, small or large bowel, inflammatory, malabsorptive or functional, and when to scope?",
+       "n": 7
+      },
+      {
+       "id": "bleed",
+       "title": "GI bleeding",
+       "q": "Upper or lower, how sick is the patient, is it a varix, and which scope or procedure?",
+       "n": 6
+      },
+      {
+       "id": "liver",
+       "title": "Abnormal liver enzymes or jaundice",
+       "q": "Is the liver inflamed or failing, hepatocellular or cholestatic, which cause, and is it blocked?",
+       "n": 7
+      },
+      {
+       "id": "abdo",
+       "title": "Acute abdominal pain",
+       "q": "Is this a surgical abdomen, which of the four catastrophes is it, and where does the pain point?",
+       "n": 8
+      }
+     ],
+     "gloss": 498
     }
    ]
   },
